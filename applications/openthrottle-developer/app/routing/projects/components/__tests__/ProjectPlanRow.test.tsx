@@ -18,7 +18,6 @@ const LOADED: ProjectPlanTasksData = {
   planId: PLAN_ID,
   tasks: [
     {
-      __typename: 'TaskObject',
       id: 'task-1',
       sortOrder: 1000,
       status: 'COMPLETED',
@@ -45,7 +44,6 @@ describe('ProjectPlanRow Component', () => {
     props = {
       actions: [],
       plan: {
-        __typename: 'PlanObject',
         id: PLAN_ID,
         projectSortOrder: 1000,
         status: 'IN_PROGRESS',

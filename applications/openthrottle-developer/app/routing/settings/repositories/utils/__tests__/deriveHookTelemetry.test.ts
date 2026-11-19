@@ -8,14 +8,16 @@ import { REPOSITORY_HOOK_TELEMETRY_COPY } from '~/routing/settings/repositories/
 import { deriveHookTelemetry } from '~/routing/settings/repositories/utils/deriveHookTelemetry';
 
 const inspectionWith = (
-  hookTelemetry: RepositoryHookTelemetryFragment | undefined,
+  hookTelemetry: RepositoryHookTelemetryFragment | null,
 ): RepositoryCheckoutInspectionFragment => {
   return {
     agentConfig: {
       agentsMd: false,
       claudeMd: false,
       cursorRules: false,
+      hookCount: null,
       mcpJson: false,
+      mcpServerCount: null,
       skillsDir: false,
     },
     git: {
@@ -60,7 +62,7 @@ describe('deriveHookTelemetry', () => {
   });
 
   test('returns null for a snapshot written before telemetry readiness existed', () => {
-    expect(deriveHookTelemetry(inspectionWith(undefined))).toBeNull();
+    expect(deriveHookTelemetry(inspectionWith(null))).toBeNull();
   });
 
   test('recording needs no remediation and names the layer that answered', () => {

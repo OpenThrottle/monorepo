@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
 
-import type { UserObject } from '~/__generated__/graphql';
+import type { CurrentUserFragment } from '~/__generated__/graphql';
 
-export const userAtom = atom<UserObject | null>(null);
+export const userAtom = atom<CurrentUserFragment | null>(null);

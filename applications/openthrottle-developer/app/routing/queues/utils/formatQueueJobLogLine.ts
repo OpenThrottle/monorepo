@@ -1,9 +1,6 @@
 import type { QueueJobLogEventFragment } from '~/__generated__/graphql';
 
-const formatTimestamp = (value: unknown): string => {
-  if (typeof value !== 'string' && typeof value !== 'number') {
-    return '';
-  }
+const formatTimestamp = (value: string): string => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '' : date.toISOString();
 };

@@ -4,14 +4,16 @@ import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_TABLE_COPY } from '~/routing/search/data/copy';
 import { renderRoutesStub } from '~/testing/route-fixtures';
 import { searchChunkFixture } from '~/testing/search-route-fixtures';
 
 import { SearchResultsTable } from '../SearchResultsTable';
 
-function mockSearchChunk(overrides: Partial<SearchChunk> = {}): SearchChunk {
+function mockSearchChunk(
+  overrides: Partial<SearchChunkFragment> = {},
+): SearchChunkFragment {
   return {
     ...searchChunkFixture,
     content: 'Chunk content',
@@ -23,9 +25,9 @@ function mockSearchChunk(overrides: Partial<SearchChunk> = {}): SearchChunk {
 }
 
 function renderTable(
-  results: readonly SearchChunk[],
+  results: readonly SearchChunkFragment[],
   onPreview: (
-    result: SearchChunk,
+    result: SearchChunkFragment,
     trigger: HTMLElement | null,
   ) => void = vi.fn(),
   hasQuery = true,

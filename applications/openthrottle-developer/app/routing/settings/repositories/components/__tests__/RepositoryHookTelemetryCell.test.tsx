@@ -20,7 +20,7 @@ import { RepositoryHookTelemetryCell } from '../RepositoryHookTelemetryCell';
  * builds rather than duplicating the whole snapshot here.
  */
 const rowWith = (
-  hookTelemetry: RepositoryHookTelemetryFragment | undefined,
+  hookTelemetry: RepositoryHookTelemetryFragment | null,
 ): RepositoryCheckoutRow => {
   const checkout = mockCheckout({ branch: 'main', id: 'primary-1' });
   const inspection = checkout.inspection;
@@ -62,7 +62,7 @@ describe('RepositoryHookTelemetryCell Component', () => {
   let component: RenderResult;
 
   const setup = (
-    hookTelemetry: RepositoryHookTelemetryFragment | undefined,
+    hookTelemetry: RepositoryHookTelemetryFragment | null,
   ): void => {
     component = render(
       <RepositoryHookTelemetryCell row={rowWith(hookTelemetry)} />,
@@ -133,7 +133,7 @@ describe('RepositoryHookTelemetryCell Component', () => {
   });
 
   test('says the answer is unknown on a snapshot that predates the field', () => {
-    setup(undefined);
+    setup(null);
 
     const marker = component.getByText(
       REPOSITORY_HOOK_TELEMETRY_COPY.notInspectedLabel,

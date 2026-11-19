@@ -12,14 +12,12 @@ import { ProjectForm } from '../ProjectForm';
 
 const repositories: ProjectRepositoryRowFragment[] = [
   {
-    __typename: 'RepositoryObject',
     defaultBranch: 'main',
     id: 'repo-1',
     name: 'OpenThrottle/monorepo',
     normalizedRemoteUrl: 'https://github.com/OpenThrottle/monorepo',
   },
   {
-    __typename: 'RepositoryObject',
     defaultBranch: 'main',
     id: 'repo-2',
     name: 'OpenThrottle/website',

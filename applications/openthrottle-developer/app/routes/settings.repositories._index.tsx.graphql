@@ -91,11 +91,15 @@ fragment WorkspaceRepositoryFields on RepositoryObject {
   updatedAt
 }
 
+fragment WorkspacePickerCapabilities on WorkspacePickerCapabilitiesObject {
+  canUseNativeDialog
+  defaultBrowsePath
+  roots
+}
+
 query getSettingsRepositories {
   workspacePickerCapabilities {
-    canUseNativeDialog
-    defaultBrowsePath
-    roots
+    ...WorkspacePickerCapabilities
   }
   workspaceRepositories {
     ...WorkspaceRepositoryFields
@@ -151,11 +155,15 @@ fragment DiscoveredWorktreesScan on DiscoveredWorktreesObject {
   }
 }
 
+fragment DiscoveredFolder on DiscoveredFolderObject {
+  alreadyRegistered
+  name
+  path
+}
+
 query getSettingsRepositoriesDiscovery {
   discoveredFolders {
-    alreadyRegistered
-    name
-    path
+    ...DiscoveredFolder
   }
   discoveredWorktrees {
     ...DiscoveredWorktreesScan

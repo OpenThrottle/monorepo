@@ -8,7 +8,6 @@ import type { ProjectDetailViewProps } from '../ProjectDetailView';
 import { ProjectDetailView } from '../ProjectDetailView';
 
 const mockProject: ProjectDetailViewProps['project'] = {
-  __typename: 'ProjectObject',
   createdAt: '2026-01-01T00:00:00.000Z',
   description: 'A test project.',
   id: 'project-1',
@@ -31,7 +30,6 @@ describe('ProjectDetailView Component', () => {
       pageOffset: 0,
       plans: [
         {
-          __typename: 'PlanObject',
           id: 'plan-1',
           projectSortOrder: 1000,
           status: 'PENDING',

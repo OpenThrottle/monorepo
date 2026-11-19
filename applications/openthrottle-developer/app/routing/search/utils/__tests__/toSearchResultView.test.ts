@@ -1,13 +1,14 @@
 import { describe, expect, test } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_RESULT_COPY } from '~/routing/search/data/copy';
 
 import { toSearchResultView } from '../toSearchResultView';
 
-function chunk(overrides: Partial<SearchChunk> = {}): SearchChunk {
+function chunk(
+  overrides: Partial<SearchChunkFragment> = {},
+): SearchChunkFragment {
   return {
-    __typename: 'SearchChunk',
     content: 'c',
     id: 'id',
     planId: null,

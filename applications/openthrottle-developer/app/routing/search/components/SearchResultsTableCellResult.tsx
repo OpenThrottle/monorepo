@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SearchResultTargetLink } from '~/routing/search/components/SearchResultTargetLink';
 import { SEARCH_PREVIEW_COPY } from '~/routing/search/data/copy';
 import { toSearchResultView } from '~/routing/search/utils/toSearchResultView';
@@ -8,10 +8,10 @@ import { toSearchResultView } from '~/routing/search/utils/toSearchResultView';
 export interface SearchResultsTableCellResultProps {
   /** Opens this result in the preview sheet; `trigger` gets focus back when it closes. */
   readonly onPreview: (
-    result: SearchChunk,
+    result: SearchChunkFragment,
     trigger: HTMLElement | null,
   ) => void;
-  readonly result: SearchChunk;
+  readonly result: SearchChunkFragment;
 }
 
 /**

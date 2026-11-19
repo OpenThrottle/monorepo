@@ -12,7 +12,7 @@ import { ExternalLinkIcon } from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SearchWhyThisResult } from '~/routing/search/components/SearchWhyThisResult';
 import {
   SEARCH_PREVIEW_COPY,
@@ -28,7 +28,7 @@ export interface SearchResultPreviewProps {
   readonly onClose: () => void;
   readonly rankMeta: SearchRankMeta | undefined;
   /** The result being previewed; `null` keeps the sheet closed. */
-  readonly result: SearchChunk | null;
+  readonly result: SearchChunkFragment | null;
   /** The control that opened the preview. The sheet has no Radix trigger, so focus is handed back by hand. */
   readonly returnFocusTo: HTMLElement | null;
 }
@@ -62,7 +62,7 @@ export const SearchResultPreview = (
     }
   };
 
-  const renderBody = (chunk: SearchChunk): React.ReactNode => {
+  const renderBody = (chunk: SearchChunkFragment): React.ReactNode => {
     const view = toSearchResultView(chunk);
     const openLabel = SEARCH_PREVIEW_COPY.open[view.source];
     let openAction: React.ReactNode = null;

@@ -89,14 +89,18 @@ query getMyPermissions {
   myPermissions
 }
 
+fragment CurrentUser on UserObject {
+  createdAt
+  disabledAt
+  email
+  githubUsername
+  id
+  updatedAt
+}
+
 query getMyUser {
   me {
-    createdAt
-    disabledAt
-    email
-    githubUsername
-    id
-    updatedAt
+    ...CurrentUser
   }
 }
 

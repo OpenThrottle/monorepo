@@ -12,14 +12,18 @@ query getRootHealth {
   }
 }
 
+fragment CurrentUser on UserObject {
+  createdAt
+  disabledAt
+  email
+  githubUsername
+  id
+  updatedAt
+}
+
 query getMe {
   me {
-    createdAt
-    disabledAt
-    email
-    githubUsername
-    id
-    updatedAt
+    ...CurrentUser
   }
 }
 

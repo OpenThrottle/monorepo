@@ -13,7 +13,7 @@ import type {
   DiscoveredWorktreesScanFragment,
   PruneWorktreeCheckoutResultFragment,
   RemovePlanRunWorktreeResultFragment,
-  WorkspacePickerCapabilitiesObject,
+  WorkspacePickerCapabilitiesFragment,
 } from '~/__generated__/graphql';
 import { WORKSPACE_FOLDERS_COPY } from '~/routing/settings/data/copy';
 import { AddFolderDialog } from '~/routing/settings/repositories/components/AddFolderDialog';
@@ -44,10 +44,7 @@ export interface RepositoriesSectionProps {
   /** Null until the deferred scan has resolved once (or when it failed with nothing to show). */
   discoveredWorktrees: DiscoveredWorktreesScanFragment | null;
   discoveryStatus: RepositoriesDiscoveryStatus;
-  pickerCapabilities: Pick<
-    WorkspacePickerCapabilitiesObject,
-    'canUseNativeDialog' | 'defaultBrowsePath' | 'roots'
-  >;
+  pickerCapabilities: WorkspacePickerCapabilitiesFragment;
   /** Per-id outcomes from the last `pruneWorktreeCheckouts`, when that was the last action. */
   pruned?: readonly PruneWorktreeCheckoutResultFragment[] | null;
   refreshed?: RefreshedCheckout | null;

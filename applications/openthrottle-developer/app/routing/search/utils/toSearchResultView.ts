@@ -1,4 +1,4 @@
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_RESULT_COPY } from '~/routing/search/data/copy';
 import type {
   SearchResultContext,
@@ -31,7 +31,7 @@ function internal(href: string): SearchResultTarget {
 }
 
 function toDocumentationView(
-  result: SearchChunk,
+  result: SearchChunkFragment,
   relevancePercent: number,
 ): SearchResultView {
   const { sourcePath, sourceRepo, sourceSha } = result;
@@ -64,7 +64,9 @@ function toDocumentationView(
  * @description Maps a search chunk to the one header shape every result card renders:
  * the pill's source, a linked title, the meta line's context link, and relevance.
  */
-export function toSearchResultView(result: SearchChunk): SearchResultView {
+export function toSearchResultView(
+  result: SearchChunkFragment,
+): SearchResultView {
   const source = normalizeSource(result.source);
   const { planId, planTitle, taskId, taskTitle } = result;
   const relevancePercent = Math.round(result.similarity * 100);

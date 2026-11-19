@@ -60,7 +60,7 @@ const mockInspection = (
     readonly hookCount: number | null;
     readonly mcpServerCount: number | null;
   },
-): RepositoryCheckoutInspectionFragment | null | undefined => {
+): RepositoryCheckoutInspectionFragment | null => {
   if (!branch) {
     return null;
   }
@@ -83,6 +83,7 @@ const mockInspection = (
       linkedWorktrees: [],
       normalizedRemoteUrl: null,
     },
+    hookTelemetry: null,
     scannedAt: '2026-07-24T00:00:00.000Z',
     stack: {
       languages: [],
@@ -159,6 +160,7 @@ export const mockRepository = (
     id,
     name,
     normalizedRemoteUrl,
+    project: null,
     projectId: null,
     updatedAt,
   };

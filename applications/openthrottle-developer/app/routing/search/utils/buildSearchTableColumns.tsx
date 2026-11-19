@@ -8,7 +8,7 @@ import { Badge } from '@openthrottle/react-router-shadcn';
 import { GlobalPopoverActionsHeader } from '@openthrottle/react-router-ui-global';
 import * as React from 'react';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SearchResultsTableCellActions } from '~/routing/search/components/SearchResultsTableCellActions';
 import { SearchResultsTableCellResult } from '~/routing/search/components/SearchResultsTableCellResult';
 import { SEARCH_TABLE_COPY } from '~/routing/search/data/copy';
@@ -16,8 +16,8 @@ import { SEARCH_SOURCE_PILL_COLORS } from '~/routing/search/data/source-pills';
 import { normalizeSource } from '~/routing/search/utils/normalizeSource';
 
 export const buildSearchTableColumns = (
-  onPreview: (result: SearchChunk, trigger: HTMLElement | null) => void,
-): DataTableColumnDef<SearchChunk, unknown>[] => {
+  onPreview: (result: SearchChunkFragment, trigger: HTMLElement | null) => void,
+): DataTableColumnDef<SearchChunkFragment, unknown>[] => {
   return [
     {
       cell: ({ row }) => {

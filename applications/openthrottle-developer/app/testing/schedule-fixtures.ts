@@ -17,7 +17,6 @@ export const scheduleJobFixture = (
   overrides: Partial<ScheduledJobCardFragment> = {},
 ): ScheduledJobCardFragment => {
   return {
-    __typename: 'ScheduledAgentJobObject',
     allowedCommands: [],
     approvalState: 'not_required',
     createdVia: 'ui',
@@ -25,10 +24,14 @@ export const scheduleJobFixture = (
     driverId: 'claude',
     enabled: true,
     id: 'job-1',
+    intervalMs: null,
     lastRunAt: null,
     model: 'opus',
     name: 'Nightly audit',
     nextRunAt: null,
+    repository: null,
+    repositoryCheckoutId: null,
+    runAt: null,
     scheduleKind: 'cron',
     timezone: null,
     updatedAt: '2026-07-31T00:00:00.000Z',
@@ -40,13 +43,11 @@ export const scheduleInFlightRunFixture = (
   overrides: Partial<ScheduleInFlightRunFragment> = {},
 ): ScheduleInFlightRunFragment => {
   return {
-    __typename: 'ScheduledAgentJobRunObject',
     bullmqJobId: 'bull-1',
     cancelRequestedAt: null,
     driverId: 'claude',
     id: 'run-1',
     job: {
-      __typename: 'ScheduledAgentJobObject',
       id: 'job-1',
       name: 'Nightly audit',
     },
@@ -63,7 +64,6 @@ export const scheduleRunStatsFixture = (
   overrides: Partial<ScheduleRunStatsFragment> = {},
 ): ScheduleRunStatsFragment => {
   return {
-    __typename: 'ScheduledAgentJobRunStatsObject',
     cancelledCount: 0,
     failedCount: 0,
     inFlightCount: 0,
@@ -98,7 +98,6 @@ export const scheduleWebhookTriggerFixture = (
   overrides: Partial<ScheduleWebhookTriggerFragment> = {},
 ): ScheduleWebhookTriggerFragment => {
   return {
-    __typename: 'ScheduledAgentJobWebhookTriggerObject',
     coalesceWindowMs: 0,
     createdAt: '2026-07-31T00:00:00.000Z',
     deliveryIdHeader: 'X-OT-Webhook-Id',
@@ -124,7 +123,6 @@ export const scheduleWebhookDeliveryFixture = (
   overrides: Partial<ScheduleWebhookDeliveryRowFragment> = {},
 ): ScheduleWebhookDeliveryRowFragment => {
   return {
-    __typename: 'ScheduledAgentJobWebhookDeliveryObject',
     bodyBytes: 120,
     dedupeKey: 'delivery-1',
     filterIndex: null,

@@ -10,7 +10,6 @@ import type { ConsentCardProps } from '../ConsentCard';
 import { ConsentCard } from '../ConsentCard';
 
 const baseRequest: ConsentCardProps['request'] = {
-  __typename: 'OAuthAuthorizationRequestObject',
   clientHost: 'claude.ai',
   clientName: 'Claude Code',
   expiresAt: '2026-11-16T00:10:00.000Z',

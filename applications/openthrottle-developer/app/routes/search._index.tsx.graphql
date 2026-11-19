@@ -10,20 +10,24 @@ fragment SearchCorpusCoverage on EmbeddingCoverageObject {
   total
 }
 
+fragment SearchChunk on SearchChunk {
+  content
+  id
+  planId
+  planTitle
+  similarity
+  source
+  sourcePath
+  sourceRepo
+  sourceSha
+  taskId
+  taskTitle
+}
+
 query getSearchResults($input: SearchInput!) {
   search(input: $input) {
     chunks {
-      content
-      id
-      planId
-      planTitle
-      similarity
-      source
-      sourcePath
-      sourceRepo
-      sourceSha
-      taskId
-      taskTitle
+      ...SearchChunk
     }
     mode
     reason

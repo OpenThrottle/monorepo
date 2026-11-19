@@ -6,10 +6,7 @@ import {
 } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
-import type {
-  BlogAuthorSummaryFragment,
-  Scalars,
-} from '~/__generated__/graphql';
+import type { BlogAuthorSummaryFragment } from '~/__generated__/graphql';
 import { BLOG_COPY } from '~/routing/blog/data/copy';
 import {
   formatBlogDate,
@@ -20,7 +17,7 @@ import {
 export interface BlogMetaProps {
   readonly author: BlogAuthorSummaryFragment | null | undefined;
   readonly className?: string;
-  readonly publishedAt: Scalars['DateTime']['output'] | null | undefined;
+  readonly publishedAt: string | null | undefined;
   readonly readingTimeMinutes: number;
 }
 

@@ -3,14 +3,11 @@ import { FolderGit2Icon } from 'lucide-react';
 import * as React from 'react';
 import { Form } from 'react-router';
 
-import type { DiscoveredFolderObject } from '~/__generated__/graphql';
+import type { DiscoveredFolderFragment } from '~/__generated__/graphql';
 import { WORKSPACE_FOLDERS_COPY } from '~/routing/settings/data/copy';
 
 export interface AddFolderCandidateProps {
-  candidate: Pick<
-    DiscoveredFolderObject,
-    'alreadyRegistered' | 'name' | 'path'
-  >;
+  candidate: DiscoveredFolderFragment;
   isAdding: boolean;
 }
 

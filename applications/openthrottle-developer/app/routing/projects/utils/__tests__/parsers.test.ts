@@ -14,7 +14,6 @@ function apiProject(
     Pick<ProjectCardFragment, 'id' | 'name'>,
 ): ProjectCardFragment {
   return {
-    __typename: 'ProjectObject',
     createdAt: '2024-01-01T00:00:00.000Z',
     description: null,
     isFavorite: false,
@@ -49,8 +48,7 @@ describe('parseProjectWithStats', () => {
 describe('parseProjectsBySearch', () => {
   const sample: ProjectWithStats[] = [
     {
-      __typename: 'ProjectObject',
-      createdAt: null,
+      createdAt: '2024-01-01T00:00:00.000Z',
       description: 'Contains FOOBAR in description',
       id: '1',
       isFavorite: false,
@@ -60,11 +58,10 @@ describe('parseProjectsBySearch', () => {
       planCount: null,
       plans: null,
       tasks: null,
-      updatedAt: null,
+      updatedAt: '2024-02-01T00:00:00.000Z',
     },
     {
-      __typename: 'ProjectObject',
-      createdAt: null,
+      createdAt: '2024-01-01T00:00:00.000Z',
       description: null,
       id: '2',
       isFavorite: false,
@@ -74,7 +71,7 @@ describe('parseProjectsBySearch', () => {
       planCount: null,
       plans: null,
       tasks: null,
-      updatedAt: null,
+      updatedAt: '2024-02-01T00:00:00.000Z',
     },
   ];
 

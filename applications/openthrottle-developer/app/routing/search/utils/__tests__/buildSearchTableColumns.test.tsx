@@ -5,7 +5,7 @@ import type {
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_TABLE_COPY } from '~/routing/search/data/copy';
 import { renderRoutesStub } from '~/testing/route-fixtures';
 import { searchChunkFixture } from '~/testing/search-route-fixtures';
@@ -19,10 +19,10 @@ function asMock(value: unknown): unknown {
 
 interface PlainColumn {
   readonly cell?: (
-    ctx: DataTableCellContext<SearchChunk, unknown>,
+    ctx: DataTableCellContext<SearchChunkFragment, unknown>,
   ) => React.ReactNode;
   readonly header?: (
-    ctx: DataTableHeaderContext<SearchChunk, unknown>,
+    ctx: DataTableHeaderContext<SearchChunkFragment, unknown>,
   ) => React.ReactNode;
   readonly id?: string;
 }
@@ -33,7 +33,7 @@ const columns = buildSearchTableColumns(vi.fn()).map((column): PlainColumn => {
 
 const renderCell = (
   id: string,
-  result: SearchChunk,
+  result: SearchChunkFragment,
 ): ReturnType<typeof renderRoutesStub> => {
   const column = columns.find((item) => {
     return item.id === id;

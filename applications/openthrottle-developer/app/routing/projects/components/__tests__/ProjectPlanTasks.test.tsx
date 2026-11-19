@@ -16,7 +16,6 @@ const PLAN_ID = 'plan-a';
 
 const task = (index: number): ProjectPlanTaskRowFragment => {
   return {
-    __typename: 'TaskObject',
     id: `task-${index}`,
     sortOrder: index * 1000,
     status: 'PENDING',
