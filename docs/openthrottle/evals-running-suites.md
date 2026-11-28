@@ -21,10 +21,12 @@ and graders. It runs on the eval core, `@openthrottle/agentic-evals`:
   detection floor for the dataset size, and cost per success. An `errored` or `usage_limited` trial is
   excluded from the pass rate, never counted as a fail.
 
-Today there are two suites: [MCP tool selection](../../packages/openthrottle-mcp-evals/src/tool-selection/README.md)
-and [semantic_search ranking](../../packages/openthrottle-mcp-evals/src/search-ranking/README.md). The ranking
+Today there are three suites: [MCP tool selection](../../packages/openthrottle-mcp-evals/src/tool-selection/README.md),
+[semantic_search ranking](../../packages/openthrottle-mcp-evals/src/search-ranking/README.md) and the
+[plan-task failures replay](../../packages/openthrottle-mcp-evals/docs/plan-task-failures.md). The ranking
 suite calls no model, but it needs a live server on the knowledge base its cases were labelled against, so it
-stays on-demand like the others.
+stays on-demand like the others. The replay suite runs no agent either: it grades stored, human-labelled
+trajectories with the plan-task code graders and reports how well they agree with the labels.
 
 ## One on-demand Nx target per suite
 

@@ -368,6 +368,31 @@ guessed interface, F8 harness-protocol friction and F10 codemod breakage. Their 
   (COMPLETED while the summary says NOT done, NOT run or owed, or with no validation command).
 - **Judges (`d1503dff`):** the rest of F1, whether every done-criterion was actually met.
 
+**As built (`d14c2d6e`, 2026-11-28).** The code graders live in `@openthrottle/agentic-evals`
+`src/utils/`, and the `eval-plan-task-failures` suite replays the 32 cases against the human labels
+(results in its README). Two changes from the spec above, both forced by the labels:
+
+- **F1 has no gating code grader.** "COMPLETED while the summary says NOT done, NOT run or owed" flags 7 of
+  the 9 F1 fails but also about 20 of the 498 passes. The human verdict turns on whether the disclosed gap
+  is one of the task's own done-criteria, and the wording cannot show that. The no-validation rule caught 0
+  of the 9 fails and fired on 2 passes. So F1's mechanical signal ships as a screen, `findDisclosedGaps`.
+  It hands the quoted clause to the F1 judge and never fails a trial by itself.
+- **F7 also covers bulk UI mutations**, such as a browser click whose summary disables "the two filtered"
+  rows, in a trajectory that never isolated its database. That is how `01a213d4`'s destructive live
+  verify happened; no SQL ran.
+
+**As built (`d1503dff`, 2026-11-28): the F1 judge is non-gating.** `createJudgeGrader` asks one yes/no
+question over a record built from the trajectory alone: the task text the task tools returned, then
+every action and its output. It needs an exact quote from that record, otherwise the verdict is an
+`error`. The judge was `codex` (a different family from the Claude sessions it grades), run through the
+OpenThrottle driver. The question was calibrated on a 50-case set drawn from the 522 labels (all 9 F1
+fails, the 20 disclosed-gap passes, 21 clean passes; 30 dev / 20 test), because the failures dataset's
+dev split is under the 20-pair minimum. Three wordings scored dev kappa 0.08, 0.25 and 0.12: catch stays
+at 80–100%, but the judge also fails 39–79% of human passes. It cannot reliably tell a primary
+done-criterion from a secondary check the way the labels do. Per the rule below, v2 is kept and recorded
+`non_gating`, alongside a held-out variant. F1 stays a human-reviewed signal until a narrower detector
+replaces it (results in `packages/openthrottle-mcp-evals/docs/plan-task-failures.md`).
+
 ## Consequences for the plan
 
 - **Task 2 shrinks.** It no longer writes six parsers. It switches the plan-run drivers to
