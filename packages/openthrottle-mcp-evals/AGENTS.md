@@ -23,5 +23,6 @@ this package; it is run, not consumed.
 ## Pointers
 
 - [src/tool-selection/README.md](src/tool-selection/README.md) — cases, graders, baselines, flags.
+- [docs/plan-task-failures.md](docs/plan-task-failures.md) — the replay of human-labelled plan-task trajectories through the code graders (`eval-plan-task-failures`).
 - [docs/openthrottle/evals-running-suites.md](../../docs/openthrottle/evals-running-suites.md) — how
   every eval suite runs.

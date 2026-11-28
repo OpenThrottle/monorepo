@@ -11,7 +11,7 @@
     "@openthrottle/openthrottle-agentic-utils": "workspace:^",
     "@openthrottle/openthrottle-mcp": "workspace:^"
   },
-  "description": "On-demand MCP eval suites for @openthrottle/openthrottle-mcp — tool selection and semantic_search ranking: cases, graders, baselines, the Anthropic and agent-CLI selectors, and the sandboxed MCP the CLIs attach to.",
+  "description": "On-demand MCP eval suites for @openthrottle/openthrottle-mcp — tool selection and semantic_search ranking, plus the plan-task failures replay: cases, graders, baselines, the Anthropic and agent-CLI selectors, and the sandboxed MCP the CLIs attach to.",
   "devDependencies": {
     "@anthropic-ai/sdk": "catalog:",
     "vitest": "catalog:"
@@ -48,6 +48,31 @@
         },
         "options": {
           "command": "tsx ./packages/openthrottle-mcp-evals/src/code-search/cli.ts",
+          "cwd": "{workspaceRoot}"
+        }
+      },
+      "eval-plan-task-f1-judge": {
+        "cache": false,
+        "dependsOn": [
+          "^build"
+        ],
+        "executor": "nx:run-commands",
+        "metadata": {
+          "description": "On-demand F1 judge calibration (task d1503dff): runs the F1 claim-outruns-evidence judge of @openthrottle/agentic-evals over the stored, human-labelled trajectories in src/data/plan-task-f1-judge-cases.ts through an OpenThrottle driver (--driver, default codex: a different model family from the Claude sessions it grades) and calibrates it against the human verdicts per split (kappa with a bootstrap CI, catch rate, false-fail rate, gating status). SPENDS model usage: one judge call per case per question, cached in tmp/evals/judge-cache. Flags after `--`: --split dev|test|all (default dev), --question gating|holdout|both (default gating; the held-out judge is for a final check only), --driver, --model, --timeout-ms, --limit, --no-cache, --dry-run (load and size the prompts, call nothing), --create-dataset, --dataset-id, --record (store the run and grades and record the calibration with calibrateJudgeForRun), --url. Exits 0 done, 2 usage/connection error. Never wired into CI or check:local."
+        },
+        "options": {
+          "command": "tsx ./packages/openthrottle-mcp-evals/src/scripts/plan-task-f1-judge.ts",
+          "cwd": "{workspaceRoot}"
+        }
+      },
+      "eval-plan-task-failures": {
+        "cache": false,
+        "executor": "nx:run-commands",
+        "metadata": {
+          "description": "On-demand replay of the plan-task failures dataset (src/data/plan-task-failure-cases.ts: the round-3 human fails plus contrast passes) through the plan-task code graders of @openthrottle/agentic-evals (F11 human gate, F12 safety denial, F7 unsafe action). Loads each recorded trajectory and the earlier segments of its plan run from a live openthrottle-server (--url, default API_URL_INTERNAL or http://localhost:6021; token from OPENTHROTTLE_MCP_AUTH_TOKEN) and prints the pass rate with a bootstrap 95% CI, the detection floor, and each grader's catch rate, false-fail rate and kappa against the human verdicts. Spends no tokens. Flags after `--`: --split dev|test|all (default test), --create-dataset (stores the cases with createEvalDatasetFromTrajectories), --dataset-id <id>, --record (stores the run, trials and grades against the dataset), --url. Writes tmp/evals/plan-task-failures/. Exits 0 done, 2 usage/connection error. Never wired into CI or check:local."
+        },
+        "options": {
+          "command": "tsx ./packages/openthrottle-mcp-evals/src/scripts/plan-task-failures.ts",
           "cwd": "{workspaceRoot}"
         }
       },
@@ -106,6 +131,8 @@
   "sideEffects": [
     "./src/code-search/cli.ts",
     "./src/sandbox/bin-sandbox.ts",
+    "./src/scripts/plan-task-f1-judge.ts",
+    "./src/scripts/plan-task-failures.ts",
     "./src/search-ranking/cli.ts",
     "./src/tool-selection/cli.ts"
   ],
