@@ -377,6 +377,7 @@ export function toDriverEndpointChatOptions(
         description,
         groupId: cliGroupId(agent.driver),
         id: encodeCliEndpointOptionId(agent.driver, endpoint.baseUrl, model),
+        imageInput: endpoint.visionModels?.includes(model) ?? false,
         label: model,
         subLabel: agent.label,
       }));

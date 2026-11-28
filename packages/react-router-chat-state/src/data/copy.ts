@@ -12,8 +12,8 @@ export const AGENT_NOT_SIGNED_IN_SUFFIX = 'not signed in';
 export const CHAT_ATTACHMENT_COPY = {
   failed: 'Upload failed. Try again.',
   signedOut: 'Sign in again to attach images.',
-  tooLarge: 'Image is too large (10 MB max).',
-  tooMany: 'Up to 8 images per message.',
+  tooLarge: 'Image is too large ({max} MB max).',
+  tooMany: 'Up to {max} images per message.',
   unsupportedFormat: 'Only PNG, JPEG, GIF or WebP images can be attached.',
   unsupportedModel: `The selected model does not accept images. Pick an image-capable model to attach them.`,
   uploadingBlocker: 'Wait for the image uploads to finish, then send again.',

@@ -190,7 +190,11 @@ const Harness = (): React.ReactElement => {
       </span>
       <button
         onClick={() =>
-          turn.submitTurn('follow-up', { backend: 'openai', persist: 'true' })
+          turn.submitTurn(
+            'follow-up',
+            { backend: 'openai', persist: 'true' },
+            undefined,
+          )
         }
         type="button"
       >
@@ -198,8 +202,8 @@ const Harness = (): React.ReactElement => {
       </button>
       <button
         onClick={() => {
-          turn.submitTurn('one', { backend: 'openai' });
-          turn.submitTurn('two', { backend: 'openai' });
+          turn.submitTurn('one', { backend: 'openai' }, undefined);
+          turn.submitTurn('two', { backend: 'openai' }, undefined);
         }}
         type="button"
       >
@@ -240,12 +244,16 @@ const Harness = (): React.ReactElement => {
       </button>
       <button
         onClick={() =>
-          turn.submitTurn('hi', {
-            backend: 'openai',
-            baseUrl: 'x',
-            modelId: 'llama3',
-            persist: 'true',
-          })
+          turn.submitTurn(
+            'hi',
+            {
+              backend: 'openai',
+              baseUrl: 'x',
+              modelId: 'llama3',
+              persist: 'true',
+            },
+            undefined,
+          )
         }
         type="button"
       >
@@ -642,6 +650,8 @@ let cancelCalls = 0;
 // The `message` of each start POST, in order — which turns ran, and when.
 let startedMessages: string[] = [];
 const ASSISTANT_IDS = ['a1', 'a2', 'a3'];
+// When true every start after the first is rejected (a queued message the server refuses).
+let rejectLaterStarts = false;
 
 const streamAction = async ({
   request,
@@ -654,8 +664,12 @@ const streamAction = async ({
     return { cancelled: true };
   }
   const id = ASSISTANT_IDS[startCalls] ?? 'aX';
+  const isRejected = rejectLaterStarts && startCalls > 0;
   startCalls += 1;
   startedMessages.push(String(form.get('message')));
+  if (isRejected) {
+    return { conversationId: null, errorMessage: 'ATTACHMENT_NOT_FOUND' };
+  }
   return {
     assistantMessageId: id,
     conversationId: 'conv-1',
@@ -881,6 +895,49 @@ describe('useAgenticChatTurn queue', () => {
     expect(startedMessages).toEqual(['hi', 'follow-up']);
     expect(component.getByTestId('queue')).toHaveTextContent('');
     expect(component.getByTestId('queue-paused')).toHaveTextContent('no');
+  });
+
+  describe('when a message with onAccepted is queued behind a running turn', () => {
+    afterEach(() => {
+      rejectLaterStarts = false;
+    });
+
+    test('holds onAccepted until the queued start is accepted', async () => {
+      const user = userEvent.setup();
+      const component = renderRecovery();
+      await startFirstTurn(component, user);
+
+      await user.click(
+        component.getByRole('button', { name: 'Submit with callback' }),
+      );
+      expect(component.getByTestId('accepted-count')).toHaveTextContent('0');
+
+      act(() => streamControl?.markCompleted('a1'));
+
+      await waitFor(() => expect(startCalls).toBe(2));
+      await waitFor(() =>
+        expect(component.getByTestId('accepted-count')).toHaveTextContent('1'),
+      );
+    });
+
+    test('never runs onAccepted when the queued start is rejected', async () => {
+      rejectLaterStarts = true;
+      const user = userEvent.setup();
+      const component = renderRecovery();
+      await startFirstTurn(component, user);
+      await user.click(
+        component.getByRole('button', { name: 'Submit with callback' }),
+      );
+
+      act(() => streamControl?.markCompleted('a1'));
+
+      await waitFor(() => expect(startCalls).toBe(2));
+      // Let the rejected start's result settle.
+      await new Promise((resolve) => {
+        setTimeout(resolve, 50);
+      });
+      expect(component.getByTestId('accepted-count')).toHaveTextContent('0');
+    });
   });
 
   test('a second submit in the same tick queues instead of starting a parallel turn', async () => {

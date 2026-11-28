@@ -1,3 +1,5 @@
+import type { ObjectUrlStub } from '@openthrottle/react-router-testing';
+import { stubObjectUrls } from '@openthrottle/react-router-testing';
 import { act, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as React from 'react';
@@ -85,6 +87,7 @@ function CaptureHarness(props: {
 describe('useAudioCapture', () => {
   let mockStream: ReturnType<typeof createMockStream>;
   let getUserMedia: ReturnType<typeof vi.fn>;
+  let objectUrls: ObjectUrlStub;
 
   beforeEach(() => {
     MockAudioContext.instances = [];
@@ -100,17 +103,13 @@ describe('useAudioCapture', () => {
     vi.stubGlobal('AudioWorkletNode', MockAudioWorkletNode);
     // jsdom's URL lacks the object-URL methods; patch them rather than
     // replacing the URL global jsdom itself relies on.
-    Object.assign(URL, {
-      createObjectURL: vi.fn().mockReturnValue('blob:worklet'),
-      revokeObjectURL: vi.fn(),
-    });
+    objectUrls = stubObjectUrls(() => 'blob:worklet');
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
     Reflect.deleteProperty(navigator, 'mediaDevices');
-    Reflect.deleteProperty(URL, 'createObjectURL');
-    Reflect.deleteProperty(URL, 'revokeObjectURL');
+    objectUrls.restore();
   });
 
   test('reports capture as supported and idle before starting', () => {

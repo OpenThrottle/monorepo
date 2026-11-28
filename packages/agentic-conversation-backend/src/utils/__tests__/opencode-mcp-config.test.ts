@@ -61,6 +61,7 @@ describe('translateManagedMcpToOpencode — local endpoint provider', () => {
   it('emits an openai-compatible provider keyed "local" registering the model', () => {
     const config = translateManagedMcpToOpencode({}, undefined, {
       baseUrl: 'http://localhost:11434/v1',
+      imageInput: false,
       model: 'llama3',
     });
 
@@ -78,10 +79,26 @@ describe('translateManagedMcpToOpencode — local endpoint provider', () => {
     const config = translateManagedMcpToOpencode({}, undefined, {
       apiKey: 'sk-x',
       baseUrl: 'http://h:1/v1',
+      imageInput: false,
       model: 'm',
     });
 
     expect(config.provider?.['local']?.options.apiKey).toBe('sk-x');
+  });
+
+  it('declares image input on a model cleared for attachments', () => {
+    const config = translateManagedMcpToOpencode({}, undefined, {
+      baseUrl: 'http://localhost:11434/v1',
+      imageInput: true,
+      model: 'llava',
+    });
+
+    expect(config.provider?.['local']?.models).toEqual({
+      llava: {
+        attachment: true,
+        modalities: { input: ['text', 'image'], output: ['text'] },
+      },
+    });
   });
 
   it('omits the provider key when no endpoint is targeted', () => {
@@ -125,6 +142,7 @@ describe('writeOpencodeMcpConfig', () => {
       CONVERSATION_PERMISSION_MODES.fullAccess,
       {
         baseUrl: 'http://localhost:11434/v1',
+        imageInput: false,
         model: 'llama3',
       },
     );

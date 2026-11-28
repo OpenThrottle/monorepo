@@ -35,7 +35,7 @@ export type LimitFunction = <T>(task: LimitedTask<T>) => Promise<T>;
 async function fetchJson(
   url: string,
   timeoutMs: number,
-  body?: unknown,
+  body: unknown,
 ): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => {
@@ -109,12 +109,16 @@ export async function fingerprintProvider(
   const timeoutMs =
     options.fingerprintTimeoutMs ?? DEFAULT_FINGERPRINT_TIMEOUT_MS;
 
-  const ollama = await fetchJson(`${origin}/api/tags`, timeoutMs);
+  const ollama = await fetchJson(`${origin}/api/tags`, timeoutMs, undefined);
   if (isRecord(ollama) && Array.isArray(ollama.models)) {
     return `ollama`;
   }
 
-  const lmstudio = await fetchJson(`${origin}/api/v1/models`, timeoutMs);
+  const lmstudio = await fetchJson(
+    `${origin}/api/v1/models`,
+    timeoutMs,
+    undefined,
+  );
   if (isLmStudioShape(lmstudio)) {
     return `lmstudio`;
   }
@@ -163,6 +167,14 @@ function lmStudioVisionIds(payload: unknown): Set<string> {
   return ids;
 }
 
+/** Input to {@link detectVisionModels}. */
+export interface DetectVisionModelsOptions {
+  readonly models: readonly string[];
+  readonly origin: string;
+  readonly provider: ModelProvider | null;
+  readonly timeoutMs: number | undefined;
+}
+
 /**
  * Which of an endpoint's `models` accept image input, best-effort per provider
  * (Ollama `/api/show` capabilities; LM Studio model metadata). Any other server
@@ -170,11 +182,10 @@ function lmStudioVisionIds(payload: unknown): Set<string> {
  * models default to NOT vision-capable. Sorted; never throws.
  */
 export async function detectVisionModels(
-  origin: string,
-  provider: ModelProvider | null,
-  models: readonly string[],
-  timeoutMs: number = DEFAULT_FINGERPRINT_TIMEOUT_MS,
+  options: DetectVisionModelsOptions,
 ): Promise<string[]> {
+  const { models, origin, provider } = options;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_FINGERPRINT_TIMEOUT_MS;
   if (provider === `ollama`) {
     const flags = await Promise.all(
       models.map((model) => ollamaAcceptsImages(origin, model, timeoutMs)),
@@ -184,7 +195,7 @@ export async function detectVisionModels(
 
   if (provider === `lmstudio`) {
     const ids = lmStudioVisionIds(
-      await fetchJson(`${origin}/api/v1/models`, timeoutMs),
+      await fetchJson(`${origin}/api/v1/models`, timeoutMs, undefined),
     );
     return models.filter((model) => ids.has(model));
   }
@@ -205,7 +216,11 @@ export async function probeEndpoint(
   const probeTimeoutMs = options.probeTimeoutMs ?? DEFAULT_PROBE_TIMEOUT_MS;
   const origin = `http://${host}:${port}`;
 
-  const payload = await fetchJson(`${origin}/v1/models`, probeTimeoutMs);
+  const payload = await fetchJson(
+    `${origin}/v1/models`,
+    probeTimeoutMs,
+    undefined,
+  );
   const models = extractModelIds(payload);
   if (models === null) {
     return null;
@@ -215,12 +230,12 @@ export async function probeEndpoint(
     fingerprintTimeoutMs: options.fingerprintTimeoutMs,
   });
 
-  const visionModels = await detectVisionModels(
+  const visionModels = await detectVisionModels({
+    models,
     origin,
     provider,
-    models,
-    options.fingerprintTimeoutMs,
-  );
+    timeoutMs: options.fingerprintTimeoutMs,
+  });
 
   return {
     baseUrl: `${origin}/v1`,

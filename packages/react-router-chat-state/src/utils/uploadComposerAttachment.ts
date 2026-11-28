@@ -1,5 +1,8 @@
-import { isRecord } from '@openthrottle/nodejs-utils';
-import { CHAT_ATTACHMENT_UPLOAD_ROUTE } from '@openthrottle/react-router-chat';
+import { fillTemplate, isRecord } from '@openthrottle/nodejs-utils';
+import {
+  CHAT_ATTACHMENT_MAX_MEGABYTES,
+  CHAT_ATTACHMENT_UPLOAD_ROUTE,
+} from '@openthrottle/react-router-chat';
 
 import { CHAT_ATTACHMENT_COPY } from '../data/copy';
 
@@ -13,7 +16,9 @@ export type UploadComposerAttachmentResult =
 
 const toFailureMessage = (status: number): string => {
   if (status === 413) {
-    return CHAT_ATTACHMENT_COPY.tooLarge;
+    return fillTemplate(CHAT_ATTACHMENT_COPY.tooLarge, {
+      max: String(CHAT_ATTACHMENT_MAX_MEGABYTES),
+    });
   }
   if (status === 415) {
     return CHAT_ATTACHMENT_COPY.unsupportedFormat;

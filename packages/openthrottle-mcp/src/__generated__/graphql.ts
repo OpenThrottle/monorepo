@@ -10660,6 +10660,7 @@ export type DiscoverLocalModelsQuery = {
       models: Array<string>;
       port: number;
       provider?: string | null;
+      visionModels: Array<string>;
     }>;
   };
 };
@@ -16930,6 +16931,10 @@ export const DiscoverLocalModelsDocument = {
                       {
                         kind: 'Field',
                         name: { kind: 'Name', value: 'provider' },
+                      },
+                      {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'visionModels' },
                       },
                     ],
                   },

@@ -12,10 +12,15 @@ export interface AcceptsImageInputOptions {
 }
 
 /**
- * @description Whether the selected composer option takes image attachments:
- * the backend's runtime reports `imageInput`, or (a local OpenAI-compatible
- * endpoint) the selected model is itself vision-capable. One rule for the home
- * composer and the header chat dialog.
+ * @description Whether the selected composer option takes image attachments.
+ * One rule for the home composer and the header chat dialog, mirroring the
+ * server's gate:
+ *
+ * - A CLI at its own provider: the backend's runtime reports `imageInput`.
+ * - The openai HTTP backend on a local endpoint: the selected model is itself
+ *   vision-capable.
+ * - A CLI pointed at a local endpoint (codex `--oss`, opencode's custom
+ *   provider): both, since the CLI forwards the image to that endpoint's model.
  *
  * @public
  */
@@ -26,7 +31,13 @@ export const acceptsImageInput = (
   if (decodedOption === null) {
     return false;
   }
-  const modelAccepts = models.find((model) => model.id === modelId)?.imageInput === true; // prettier-ignore
+  const runtimeAccepts = agentRuntimes[decodedOption.backend]?.imageInput === true; // prettier-ignore
+  if (decodedOption.baseUrl === undefined) {
+    return runtimeAccepts;
+  }
 
-  return agentRuntimes[decodedOption.backend]?.imageInput === true || modelAccepts; // prettier-ignore
+  const modelAccepts = models.find((model) => model.id === modelId)?.imageInput === true; // prettier-ignore
+  const isHttpBackend = decodedOption.backend === 'openai';
+
+  return modelAccepts && (isHttpBackend || runtimeAccepts);
 };

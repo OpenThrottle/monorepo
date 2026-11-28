@@ -338,12 +338,13 @@ export class ConversationStreamResolver {
 
     // Attachment gate, before any row is read or written: a backend that takes
     // no images, or too long a list, is refused with a BAD_USER_INPUT error.
+    const hasAttachments = (input.attachmentIds ?? []).length > 0;
+    const acceptsImages =
+      hasAttachments && (await this.acceptsImages(backend, input));
     const attachmentIds = selectAttachmentIds(
       backend,
       input.attachmentIds,
-      (input.attachmentIds ?? []).length === 0
-        ? false
-        : await this.acceptsImages(backend, input),
+      acceptsImages,
     );
 
     // Per-user gate: a CLI backend the user disabled on /settings/agents cannot be
@@ -553,17 +554,23 @@ export class ConversationStreamResolver {
   }
 
   /**
-   * Whether this turn's backend takes images. CLI backends answer from their static capability
-   * descriptor; `openai` answers per model: the discovered endpoint must list the model in its
-   * `visionModels` (an unknown endpoint or model is false, so the later SSRF guard still owns that
-   * error).
+   * Whether this turn's backend takes images. A CLI at its own provider answers from its static
+   * capability descriptor. A turn on a discovered local endpoint also needs the model itself to be
+   * vision-capable (the endpoint lists it in `visionModels`): `openai` posts the image to that
+   * model, and a base-URL-capable CLI forwards it there too (codex `--oss --image`, opencode's
+   * custom provider), so a CLI needs both. An unknown endpoint or model is false, so the later SSRF
+   * guard still owns that error.
    */
   private async acceptsImages(
     backend: string,
     input: StartConversationStreamInput,
   ): Promise<boolean> {
-    if (backend !== OPENAI_BACKEND) {
-      return backendAcceptsImages(backend);
+    const targetsLocalEndpoint = input.baseUrl != null && input.baseUrl !== '';
+    if (backend !== OPENAI_BACKEND && !backendAcceptsImages(backend)) {
+      return false;
+    }
+    if (backend !== OPENAI_BACKEND && !targetsLocalEndpoint) {
+      return true;
     }
 
     const discovery = await this.modelDiscovery.discover();

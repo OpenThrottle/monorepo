@@ -1,3 +1,5 @@
+import type { ObjectUrlStub } from '@openthrottle/react-router-testing';
+import { stubObjectUrls } from '@openthrottle/react-router-testing';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -17,23 +19,19 @@ const png = (name = 'a.png'): File => {
 
 describe('useComposerAttachments', () => {
   let counter = 0;
-  const revoke = vi.fn();
+  let objectUrls: ObjectUrlStub;
 
   beforeEach(() => {
     counter = 0;
     uploadComposerAttachment.mockReset();
-    revoke.mockReset();
-    vi.stubGlobal('URL', {
-      createObjectURL: () => {
-        counter += 1;
-        return `blob:${counter}`;
-      },
-      revokeObjectURL: revoke,
+    objectUrls = stubObjectUrls(() => {
+      counter += 1;
+      return `blob:${counter}`;
     });
   });
 
   afterEach(() => {
-    vi.unstubAllGlobals();
+    objectUrls.restore();
   });
 
   test('uploads an added file: uploading first, then ready with the server id', async () => {
@@ -85,7 +83,7 @@ describe('useComposerAttachments', () => {
     act(() => result.current.remove(result.current.entries[0]?.localId ?? ''));
 
     expect(result.current.entries).toEqual([]);
-    expect(revoke).toHaveBeenCalledWith('blob:1');
+    expect(objectUrls.revokeObjectURL).toHaveBeenCalledWith('blob:1');
   });
 
   test('an upload that finishes after its chip was removed is ignored', async () => {
@@ -116,8 +114,8 @@ describe('useComposerAttachments', () => {
     act(() => result.current.clear());
 
     expect(result.current.entries).toEqual([]);
-    expect(revoke).toHaveBeenCalledWith('blob:1');
-    expect(revoke).toHaveBeenCalledWith('blob:2');
+    expect(objectUrls.revokeObjectURL).toHaveBeenCalledWith('blob:1');
+    expect(objectUrls.revokeObjectURL).toHaveBeenCalledWith('blob:2');
   });
 
   test('revokes live preview URLs on unmount', async () => {
@@ -128,7 +126,7 @@ describe('useComposerAttachments', () => {
     await waitFor(() => expect(result.current.hasUploading).toBe(false));
     unmount();
 
-    expect(revoke).toHaveBeenCalledWith('blob:1');
+    expect(objectUrls.revokeObjectURL).toHaveBeenCalledWith('blob:1');
   });
 
   test('files past the 8-image limit become error chips and are not uploaded', () => {

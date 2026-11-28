@@ -23,7 +23,6 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 
 import type {
   ClientConnection,
@@ -58,6 +57,7 @@ import {
   restrictToOffered,
 } from './acp-permissions.ts';
 import { AsyncQueue } from './AsyncQueue.ts';
+import { readAttachmentBase64 } from './attachments.ts';
 import { withFileMentions } from './file-mentions.ts';
 import { CONVERSATION_KEEPALIVE_CHUNK } from './keepalive.ts';
 import type { AcpLauncher } from './spawnAcpAgent.ts';
@@ -213,9 +213,8 @@ async function imageBlocks(
 ): Promise<ContentBlock[]> {
   return Promise.all(
     attachments.map(async (attachment): Promise<ContentBlock> => {
-      const bytes = await readFile(attachment.path);
       return {
-        data: bytes.toString('base64'),
+        data: await readAttachmentBase64(attachment),
         mimeType: attachment.mimeType,
         type: 'image',
       };

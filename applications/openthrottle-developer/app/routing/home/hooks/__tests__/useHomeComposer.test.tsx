@@ -9,6 +9,8 @@ import {
   DEFAULT_CHAT_DRAFTS_STATE,
   DEFAULT_CHAT_TOOLBAR_STATE,
 } from '@openthrottle/react-router-chat-state';
+import type { ObjectUrlStub } from '@openthrottle/react-router-testing';
+import { stubObjectUrls } from '@openthrottle/react-router-testing';
 import { act, render, waitFor } from '@testing-library/react';
 import { getDefaultStore } from 'jotai';
 import * as React from 'react';
@@ -418,12 +420,10 @@ describe('useHomeComposer', () => {
 
   describe('image attachments', () => {
     const png = new File(['x'], 'a.png', { type: 'image/png' });
+    let objectUrls: ObjectUrlStub;
 
     beforeEach(() => {
-      vi.stubGlobal('URL', {
-        createObjectURL: () => 'blob:preview',
-        revokeObjectURL: vi.fn(),
-      });
+      objectUrls = stubObjectUrls();
       // The upload route answers every image with the same attachment id.
       vi.stubGlobal(
         'fetch',
@@ -432,6 +432,7 @@ describe('useHomeComposer', () => {
     });
 
     afterEach(() => {
+      objectUrls.restore();
       vi.unstubAllGlobals();
     });
 

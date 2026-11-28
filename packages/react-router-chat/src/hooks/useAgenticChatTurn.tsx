@@ -119,7 +119,7 @@ export interface UseAgenticChatTurnResult {
   readonly submitTurn: (
     message: string,
     fields: Record<string, string>,
-    options?: SubmitTurnOptions,
+    options: SubmitTurnOptions | undefined,
   ) => void;
 }
 
@@ -214,6 +214,10 @@ export function useAgenticChatTurn(
   const handledStartResultRef = React.useRef<ChatStartActionResult | undefined>(undefined); // prettier-ignore
   // The in-flight start's `onAccepted`; consumed by the start-result effect.
   const startAcceptedRef = React.useRef<(() => void) | undefined>(undefined);
+  // A queued message's `onAccepted`, keyed by its queue id: held until that
+  // message's own start is accepted, so a rejected one keeps what the caller
+  // would have discarded (its attachment chips).
+  const queuedAcceptedRef = React.useRef<Map<string, () => void>>(new Map());
 
   const streamedByIdRef = React.useRef<ReadonlyMap<string, ChatMessage>>(
     new Map(),
@@ -387,14 +391,29 @@ export function useAgenticChatTurn(
   const submitTurn = (
     message: string,
     fields: Record<string, string>,
-    options?: SubmitTurnOptions,
+    options: SubmitTurnOptions | undefined,
   ): void => {
     if (isBusy || startPendingRef.current) {
-      queue.enqueue(message, fields);
-      options?.onAccepted();
+      const queuedId = queue.enqueue(message, fields);
+      if (options !== undefined) {
+        queuedAcceptedRef.current.set(queuedId, options.onAccepted);
+      }
       return;
     }
     startTurn(message, fields, options?.onAccepted);
+  };
+
+  /** Start a message taken off the queue, handing it its held `onAccepted`. */
+  const startQueued = (item: ChatQueuedMessage): void => {
+    const onAccepted = queuedAcceptedRef.current.get(item.id);
+    queuedAcceptedRef.current.delete(item.id);
+    startTurn(item.message, item.fields, onAccepted);
+  };
+
+  /** Drop a queued message; it was never sent, so its `onAccepted` never runs. */
+  const removeQueued = (id: string): void => {
+    queuedAcceptedRef.current.delete(id);
+    queue.remove(id);
   };
 
   /**
@@ -530,7 +549,7 @@ export function useAgenticChatTurn(
       cancelTurn();
       return;
     }
-    startTurn(item.message, item.fields, undefined);
+    startQueued(item);
   };
 
   const resumeQueue = (): void => {
@@ -540,12 +559,13 @@ export function useAgenticChatTurn(
     }
     const next = queue.take();
     if (next !== undefined) {
-      startTurn(next.message, next.fields, undefined);
+      startQueued(next);
     }
   };
 
   const clearQueue = (): void => {
     sendNowRef.current = null;
+    queuedAcceptedRef.current.clear();
     queue.clear();
   };
 
@@ -731,7 +751,7 @@ export function useAgenticChatTurn(
       return;
     }
     sendNowRef.current = null;
-    startTurn(sendNow.message, sendNow.fields, undefined);
+    startQueued(sendNow);
   }, [cancelFetcher.state]);
 
   // Stall watchdog: if a turn is pending but no chunk arrives for the stall
@@ -813,7 +833,7 @@ export function useAgenticChatTurn(
     const sendNow = sendNowRef.current;
     if (sendNow !== null) {
       sendNowRef.current = null;
-      startTurn(sendNow.message, sendNow.fields, undefined);
+      startQueued(sendNow);
       return;
     }
 
@@ -831,7 +851,7 @@ export function useAgenticChatTurn(
 
     const next = queue.take();
     if (next !== undefined) {
-      startTurn(next.message, next.fields, undefined);
+      startQueued(next);
     }
   }, [isBusy]);
 
@@ -887,7 +907,7 @@ export function useAgenticChatTurn(
     onRetry,
     onStop,
     queuedMessages: queue.items,
-    removeQueued: queue.remove,
+    removeQueued,
     reset,
     restore,
     resumeQueue,

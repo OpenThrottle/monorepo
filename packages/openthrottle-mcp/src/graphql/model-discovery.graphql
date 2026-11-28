@@ -11,6 +11,7 @@ query discoverLocalModels {
       models
       port
       provider
+      visionModels
     }
     scannedAt
     scannedHosts

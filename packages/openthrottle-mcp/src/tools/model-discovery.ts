@@ -21,6 +21,7 @@ type ModelEndpoint = {
   models: string[];
   port: number;
   provider: string | null;
+  visionModels: string[];
 };
 
 type DiscoverLocalModelsStructured = {
@@ -53,6 +54,7 @@ export async function discoverLocalModelsToolHandler(
           models: [...endpoint.models],
           port: endpoint.port,
           provider: endpoint.provider ?? null,
+          visionModels: [...endpoint.visionModels],
         }),
       );
 
@@ -63,7 +65,9 @@ export async function discoverLocalModelsToolHandler(
           (endpoint) =>
             `  ${endpoint.baseUrl} [${endpoint.provider ?? 'openai-compatible'}] — ${
               endpoint.models.length
-            } model(s): ${endpoint.models.join(', ') || '(none)'}`,
+            } model(s): ${endpoint.models.join(', ') || '(none)'}; vision: ${
+              endpoint.visionModels.join(', ') || '(none)'
+            }`,
         ),
       ].join('\n');
       const text = endpoints.length === 0 ? emptyText : listText;

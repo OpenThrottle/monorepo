@@ -1,3 +1,4 @@
+import { fillTemplate } from '@openthrottle/nodejs-utils';
 import { CHAT_ATTACHMENT_MAX_COUNT } from '@openthrottle/react-router-chat';
 import * as React from 'react';
 
@@ -87,7 +88,9 @@ export const useComposerAttachments = (): UseComposerAttachmentsResult => {
       if (index >= room) {
         return {
           ...base,
-          error: CHAT_ATTACHMENT_COPY.tooMany,
+          error: fillTemplate(CHAT_ATTACHMENT_COPY.tooMany, {
+            max: String(CHAT_ATTACHMENT_MAX_COUNT),
+          }),
           status: 'error',
         };
       }

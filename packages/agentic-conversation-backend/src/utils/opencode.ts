@@ -109,10 +109,15 @@ function resolveModel(
 
 interface LocalEndpoint {
   readonly baseUrl: string;
+  readonly imageInput: boolean;
   readonly model: string;
 }
 
-/** The discovered local endpoint, only when the run names a URL and a model. */
+/**
+ * The discovered local endpoint, only when the run names a URL and a model. A run that carries
+ * attachments declares the model image-capable: the server refuses attachments for a local model
+ * its endpoint does not list in `visionModels`, so any that arrive here were cleared for it.
+ */
 function resolveEndpoint(
   run: ConversationBackendRun,
 ): LocalEndpoint | undefined {
@@ -122,7 +127,11 @@ function resolveEndpoint(
     return undefined;
   }
 
-  return { baseUrl, model: run.model };
+  return {
+    baseUrl,
+    imageInput: (run.attachments ?? []).length > 0,
+    model: run.model,
+  };
 }
 
 /** Child env: the run's `mcpEnv` plus `OPENCODE_CONFIG` when a config was written. */

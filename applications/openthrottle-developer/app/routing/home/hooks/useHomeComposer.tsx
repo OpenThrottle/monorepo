@@ -219,8 +219,8 @@ export const useHomeComposer = (
     decodedOption,
     decodedOption != null ? agentRuntimes[decodedOption.backend] : undefined,
   );
-  // Images ride the turn when the runtime reports `imageInput`, or (a local
-  // OpenAI-compatible endpoint) when the selected model is itself vision-capable.
+  // Images ride the turn when the runtime reports `imageInput`; on a local
+  // endpoint the selected model must itself be vision-capable too.
   const acceptsImages = acceptsImageInput({ agentRuntimes, decodedOption, modelId, models }); // prettier-ignore
   const attachmentsDisabledReason = getAttachmentsDisabledReason(acceptsImages);
   const attachmentProps: ChatComposerAttachmentProps = {
@@ -311,7 +311,7 @@ export const useHomeComposer = (
       attachmentIds: attachments.attachmentIds,
       hasUploading: attachments.hasUploading,
     });
-    if (attachmentBlocker) {
+    if (attachmentBlocker !== undefined) {
       turn.setError(attachmentBlocker);
       return;
     }

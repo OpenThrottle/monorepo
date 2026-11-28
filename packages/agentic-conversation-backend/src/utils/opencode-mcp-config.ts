@@ -52,12 +52,27 @@ export const LOCAL_ENDPOINT_PROVIDER_ID = 'local';
 export interface OpencodeEndpointConfig {
   readonly apiKey?: string;
   readonly baseUrl: string;
+  /**
+   * Declare the model image-capable. opencode replaces an image part with an error for a
+   * custom-provider model whose `modalities.input` lacks `image`, so without this an attached
+   * image never reaches a local vision model.
+   */
+  readonly imageInput: boolean;
   readonly model: string;
+}
+
+/** The per-model slice: image capability, declared only when the model takes images. */
+interface OpencodeProviderModel {
+  readonly attachment?: true;
+  readonly modalities?: {
+    readonly input: readonly ['text', 'image'];
+    readonly output: readonly ['text'];
+  };
 }
 
 /** opencode custom-provider slice (a single `@ai-sdk/openai-compatible` provider). */
 interface OpencodeProvider {
-  readonly models: Readonly<Record<string, Record<string, never>>>;
+  readonly models: Readonly<Record<string, OpencodeProviderModel>>;
   readonly name: string;
   readonly npm: '@ai-sdk/openai-compatible';
   readonly options: { readonly apiKey: string; readonly baseURL: string };
@@ -69,6 +84,17 @@ interface OpencodeConfig {
   readonly mcp?: Readonly<Record<string, OpencodeMcpServer>>;
   readonly permission?: Readonly<Record<string, OpencodePermissionAction>>;
   readonly provider?: Readonly<Record<string, OpencodeProvider>>;
+}
+
+/** The model's slice: empty for a text-only model, an image-input declaration otherwise. */
+function buildProviderModel(imageInput: boolean): OpencodeProviderModel {
+  if (!imageInput) {
+    return {};
+  }
+  return {
+    attachment: true,
+    modalities: { input: ['text', 'image'], output: ['text'] },
+  };
 }
 
 /**
@@ -85,7 +111,7 @@ function buildOpencodeProvider(
   }
   return {
     [LOCAL_ENDPOINT_PROVIDER_ID]: {
-      models: { [endpoint.model]: {} },
+      models: { [endpoint.model]: buildProviderModel(endpoint.imageInput) },
       name: 'Local endpoint (OpenThrottle)',
       npm: '@ai-sdk/openai-compatible',
       options: {

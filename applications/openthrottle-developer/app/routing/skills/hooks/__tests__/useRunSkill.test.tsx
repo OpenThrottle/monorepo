@@ -64,10 +64,11 @@ describe('useRunSkill', () => {
       result.current.onRun(payload({ backend: 'claude', modelId: 'sonnet' })),
     );
 
-    expect(turnState.submitTurn).toHaveBeenCalledWith('/deploy staging', {
-      backend: 'claude',
-      modelId: 'sonnet',
-    });
+    expect(turnState.submitTurn).toHaveBeenCalledWith(
+      '/deploy staging',
+      { backend: 'claude', modelId: 'sonnet' },
+      undefined,
+    );
     expect(result.current.conversationOpen).toBe(true);
   });
 
@@ -81,10 +82,11 @@ describe('useRunSkill', () => {
 
     act(() => result.current.onSendFollowUp('  do it again  '));
 
-    expect(turnState.submitTurn).toHaveBeenCalledWith('do it again', {
-      backend: 'claude',
-      modelId: 'sonnet',
-    });
+    expect(turnState.submitTurn).toHaveBeenCalledWith(
+      'do it again',
+      { backend: 'claude', modelId: 'sonnet' },
+      undefined,
+    );
   });
 
   test('onSendFollowUp ignores a blank message', () => {

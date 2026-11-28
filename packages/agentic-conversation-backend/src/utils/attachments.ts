@@ -6,7 +6,7 @@
  * its Read tool may open them from outside the cwd. Image bytes are never inlined.
  */
 
-import { copyFile, link, mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, link, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 
 import { isErrorWithCode, toErrorMessage } from '@openthrottle/nodejs-utils';
@@ -22,6 +22,17 @@ export function attachmentPaths(
 ): string[] {
   const paths = (attachments ?? []).map((attachment) => attachment.path);
   return [...new Set(paths)];
+}
+
+/**
+ * The attachment's bytes, base64-encoded: what an inline image part (ACP
+ * `image` block, OpenAI `data:` URL) carries.
+ */
+export async function readAttachmentBase64(
+  attachment: ConversationAttachment,
+): Promise<string> {
+  const bytes = await readFile(attachment.path);
+  return bytes.toString('base64');
 }
 
 /**
