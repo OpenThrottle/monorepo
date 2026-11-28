@@ -273,6 +273,7 @@ describe('toDriverEndpointChatOptions', () => {
           host: 'localhost',
           models: ['llama3', 'qwen'],
           provider: 'ollama',
+          visionModels: ['qwen'],
         },
       ],
     });
@@ -282,6 +283,7 @@ describe('toDriverEndpointChatOptions', () => {
         description: 'opencode · ollama (local)',
         groupId: 'opencode',
         id: 'opencode|http://localhost:11434/v1::llama3',
+        imageInput: false,
         label: 'llama3',
         subLabel: 'opencode',
       },
@@ -289,6 +291,7 @@ describe('toDriverEndpointChatOptions', () => {
         description: 'opencode · ollama (local)',
         groupId: 'opencode',
         id: 'opencode|http://localhost:11434/v1::qwen',
+        imageInput: true,
         label: 'qwen',
         subLabel: 'opencode',
       },

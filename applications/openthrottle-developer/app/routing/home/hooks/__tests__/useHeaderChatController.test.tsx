@@ -3,6 +3,8 @@ import {
   chatToolbarStateAtom,
   DEFAULT_CHAT_TOOLBAR_STATE,
 } from '@openthrottle/react-router-chat-state';
+import type { ObjectUrlStub } from '@openthrottle/react-router-testing';
+import { stubObjectUrls } from '@openthrottle/react-router-testing';
 import { GlobalProviders } from '@openthrottle/react-router-ui-global';
 import type { RenderResult } from '@testing-library/react';
 import { act, render, waitFor } from '@testing-library/react';
@@ -200,13 +202,10 @@ describe('useHeaderChatController (header chat surface)', () => {
   describe('image attachments', () => {
     const png = new File(['x'], 'a.png', { type: 'image/png' });
     const visionModel = { ...openaiModel, imageInput: true };
+    let objectUrls: ObjectUrlStub;
 
     beforeEach(() => {
-      // Patch the two methods only: the router needs the real `URL` class.
-      Object.assign(URL, {
-        createObjectURL: () => 'blob:preview',
-        revokeObjectURL: vi.fn(),
-      });
+      objectUrls = stubObjectUrls();
       // The upload route answers every image with the same attachment id.
       vi.stubGlobal(
         'fetch',
@@ -215,8 +214,7 @@ describe('useHeaderChatController (header chat surface)', () => {
     });
 
     afterEach(() => {
-      Reflect.deleteProperty(URL, 'createObjectURL');
-      Reflect.deleteProperty(URL, 'revokeObjectURL');
+      objectUrls.restore();
       vi.unstubAllGlobals();
     });
 

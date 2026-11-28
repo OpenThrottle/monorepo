@@ -162,8 +162,8 @@ export function useHeaderChatController(
     decodedOption != null ? agentRuntimes[decodedOption.backend] : undefined,
   );
 
-  // Same gate as the home composer: the runtime's `imageInput`, or the selected
-  // model's own flag (a vision-capable local model).
+  // Same gate as the home composer: the runtime's `imageInput`, and on a local
+  // endpoint the selected model's own flag (a vision-capable local model).
   const acceptsImages = acceptsImageInput({ agentRuntimes, decodedOption, modelId, models }); // prettier-ignore
 
   // Last-used-wins write path for the capability-gated controls (see
@@ -242,7 +242,7 @@ export function useHeaderChatController(
       attachmentIds: attachments.attachmentIds,
       hasUploading: attachments.hasUploading,
     });
-    if (attachmentBlocker) {
+    if (attachmentBlocker !== undefined) {
       turn.setError(attachmentBlocker);
       return;
     }

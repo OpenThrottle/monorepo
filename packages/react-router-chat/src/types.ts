@@ -531,8 +531,8 @@ export interface ChatModelOption {
   /**
    * True when this specific model accepts image attachments, for backends where
    * that varies per model (a local OpenAI-compatible endpoint serves both text
-   * and vision models). A backend-wide `imageInput` capability still applies on
-   * top; omit when the model has no per-model flag.
+   * and vision models). A CLI pointed at such an endpoint needs both this flag
+   * and its backend-wide `imageInput`; omit when the model has no per-model flag.
    */
   readonly imageInput?: boolean;
   readonly label: string;
@@ -1129,9 +1129,10 @@ export interface ChatSessionChanges {
 /**
  * @description Per-call hooks for {@link UseAgenticChatTurnResult.submitTurn}.
  * `onAccepted` runs once the server accepted the start (it returned a
- * conversation id), or at once when the message was queued behind a running
- * turn (the queue already holds its payload). It never runs for a rejected
- * start, so a caller can keep what it would otherwise have discarded.
+ * conversation id). A message queued behind a running turn holds it until its
+ * own start is accepted. It never runs for a rejected start, or for a queued
+ * message removed or cleared before it was sent, so a caller can keep what it
+ * would otherwise have discarded.
  * @public
  */
 export interface SubmitTurnOptions {

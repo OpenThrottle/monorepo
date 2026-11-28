@@ -180,19 +180,29 @@ async function* streamClaude(
 
   const staged = stage.staged;
   try {
-    yield* streamClaudeChild(run, run.cwd, run.sessionId, staged);
+    yield* streamClaudeChild({
+      cwd: run.cwd,
+      run,
+      sessionId: run.sessionId,
+      staged,
+    });
   } finally {
     // Runs on success, error, abort, and consumer `return()`.
     await staged?.cleanup();
   }
 }
 
+interface StreamClaudeChildOptions {
+  readonly cwd: string;
+  readonly run: ConversationBackendRun;
+  readonly sessionId: string;
+  readonly staged: StagedTurnAttachments | undefined;
+}
+
 async function* streamClaudeChild(
-  run: ConversationBackendRun,
-  cwd: string,
-  sessionId: string,
-  staged: StagedTurnAttachments | undefined,
+  options: StreamClaudeChildOptions,
 ): AsyncGenerator<ConversationStreamChunk> {
+  const { cwd, run, sessionId, staged } = options;
   const claudeConfigDir = resolveClaudeConfigDirOverride();
   const configDirEnv: Record<string, string> = {};
   if (claudeConfigDir !== undefined) {

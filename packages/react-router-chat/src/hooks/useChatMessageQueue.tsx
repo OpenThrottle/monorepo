@@ -7,11 +7,14 @@ export interface UseChatMessageQueueResult {
   readonly clear: () => void;
   /** Replace a queued message's text; an empty edit removes it. */
   readonly edit: (id: string, message: string) => void;
-  /** Append a message, with the backend fields to send it with, to the tail. */
+  /**
+   * Append a message, with the backend fields to send it with, to the tail.
+   * Returns the queued message's id.
+   */
   readonly enqueue: (
     message: string,
     fields: Readonly<Record<string, string>>,
-  ) => void;
+  ) => string;
   /** True after Stop or a failed turn: nothing auto-sends until {@link resume}. */
   readonly isPaused: boolean;
   /** Queued messages, oldest first. */
@@ -50,10 +53,11 @@ export const useChatMessageQueue = (): UseChatMessageQueueResult => {
   const enqueue = (
     message: string,
     fields: Readonly<Record<string, string>>,
-  ): void => {
+  ): string => {
     nextIdRef.current += 1;
     const id = `queued-${nextIdRef.current}`;
     commit([...itemsRef.current, { fields, id, message }]);
+    return id;
   };
 
   const remove = (id: string): void => {

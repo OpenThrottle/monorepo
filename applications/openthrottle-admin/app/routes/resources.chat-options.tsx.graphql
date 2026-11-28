@@ -23,6 +23,7 @@ query DiscoverLocalModels {
       host
       models
       provider
+      visionModels
     }
     totalCount
   }

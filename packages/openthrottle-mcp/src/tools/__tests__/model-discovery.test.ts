@@ -22,6 +22,7 @@ describe('discoverLocalModelsToolHandler', () => {
             models: ['llama3', 'qwen'],
             port: 11434,
             provider: 'ollama',
+            visionModels: ['qwen'],
           },
         ],
         scannedAt: '2026-06-14T00:00:00.000Z',
@@ -35,7 +36,7 @@ describe('discoverLocalModelsToolHandler', () => {
     expect(result).toMatchObject({
       content: [
         {
-          text: expect.stringContaining('http://localhost:11434/v1'),
+          text: expect.stringContaining('vision: qwen'),
           type: 'text',
         },
       ],
@@ -47,6 +48,7 @@ describe('discoverLocalModelsToolHandler', () => {
             models: ['llama3', 'qwen'],
             port: 11434,
             provider: 'ollama',
+            visionModels: ['qwen'],
           },
         ],
         totalCount: 1,

@@ -6,8 +6,6 @@
  * consumer.
  */
 
-import { readFile } from 'node:fs/promises';
-
 import type {
   ConversationAttachment,
   ConversationBackend,
@@ -19,6 +17,7 @@ import {
   CONVERSATION_REASONING_EFFORTS,
   CONVERSATION_STREAM_CHUNK_KINDS,
 } from '../types/conversation-backend.ts';
+import { readAttachmentBase64 } from './attachments.ts';
 import { withFileMentionsMessage } from './file-mentions.ts';
 import type { ChatCompletionMessage } from './streamChatCompletion.ts';
 import { streamChatCompletion } from './streamChatCompletion.ts';
@@ -48,8 +47,8 @@ function reasoningEffort(
 
 /** The attachment bytes as a `data:` URL an `image_url` part can carry. */
 async function toDataUrl(attachment: ConversationAttachment): Promise<string> {
-  const bytes = await readFile(attachment.path);
-  return `data:${attachment.mimeType};base64,${bytes.toString('base64')}`;
+  const base64 = await readAttachmentBase64(attachment);
+  return `data:${attachment.mimeType};base64,${base64}`;
 }
 
 /**

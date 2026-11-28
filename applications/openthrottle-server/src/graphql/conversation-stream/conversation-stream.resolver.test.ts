@@ -1028,6 +1028,51 @@ describe('ConversationStreamResolver.startConversationStream attachments', () =>
     expect(streamService.start).not.toHaveBeenCalled();
   });
 
+  describe('when a CLI targets a discovered local endpoint', () => {
+    const local = {
+      ...start,
+      attachmentIds: ['att-1'],
+      backend: 'codex',
+      baseUrl: 'http://localhost:11434/v1',
+    };
+
+    it('refuses a text-only model, before any row is created', async () => {
+      const { conversations, resolver } = buildWithCheckout();
+
+      const error = await resolver
+        .startConversationStream(human, { ...local, modelId: 'llama3' })
+        .then(
+          () => null,
+          (caught: unknown) => caught,
+        );
+
+      expect(error).toMatchObject({
+        extensions: { reason: 'ATTACHMENTS_UNSUPPORTED' },
+      });
+      expect(conversations.createConversation).not.toHaveBeenCalled();
+    });
+
+    it('passes the gate for a vision model the endpoint lists', async () => {
+      const { attachmentsRepository, resolver } = buildWithCheckout();
+      attachmentsRepository.findOwnedByIds.mockResolvedValue([]);
+
+      const error = await resolver
+        .startConversationStream(human, { ...local, modelId: 'llava' })
+        .then(
+          () => null,
+          (caught: unknown) => caught,
+        );
+
+      expect(error).toMatchObject({
+        extensions: { reason: 'ATTACHMENT_NOT_FOUND' },
+      });
+      expect(attachmentsRepository.findOwnedByIds).toHaveBeenCalledWith(
+        ['att-1'],
+        'user-1',
+      );
+    });
+  });
+
   it('refuses more than 8 distinct ids, counting duplicates once', async () => {
     const { resolver } = buildWithCheckout();
     const nine = Array.from({ length: 9 }, (_, index) => `att-${index}`);

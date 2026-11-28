@@ -47,7 +47,7 @@ export const useRunSkill = (): UseRunSkillResult => {
   const onRun = (payload: RunSkillPayload): void => {
     lastFieldsRef.current = payload.fields;
     setConversationOpen(true);
-    turn.submitTurn(payload.message, payload.fields);
+    turn.submitTurn(payload.message, payload.fields, undefined);
   };
 
   const onSendFollowUp = (message: string): void => {
@@ -56,7 +56,7 @@ export const useRunSkill = (): UseRunSkillResult => {
       return;
     }
 
-    turn.submitTurn(trimmed, lastFieldsRef.current);
+    turn.submitTurn(trimmed, lastFieldsRef.current, undefined);
   };
 
   const onConversationOpenChange = (open: boolean): void => {
