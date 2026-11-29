@@ -84,7 +84,7 @@ interface Scenario {
   readonly runLoop: () => ReturnType<typeof runOtLoop>;
 }
 
-/** A stateful fake OT: tasks it is asked to create show up in later `listTasks` calls. */
+/** @description A stateful fake OT: tasks it is asked to create show up in later `listTasks` calls. */
 const createClient = (
   tasks: Map<string, LoopTask>,
   planStatuses: string[],
@@ -141,7 +141,7 @@ const createClient = (
   };
 };
 
-/** Seeds `main` (package.json, src/) on the bare origin and checks out the run branch. */
+/** @description Seeds `main` (package.json, src/) on the bare origin and checks out the run branch. */
 const seedRepo = async (cwd: string): Promise<void> => {
   await git(cwd, ['checkout', '-q', 'main']);
   await writeRepoFile(

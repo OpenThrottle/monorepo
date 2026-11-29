@@ -75,7 +75,7 @@ const cancelledRun = (
   };
 };
 
-/** A reviewer must not change anything: restore HEAD if it moved, then reset the tree to it. */
+/** @description A reviewer must not change anything: restore HEAD if it moved, then reset the tree to it. */
 const guardReadOnly = async (
   options: RunConventionReviewOptions,
   before: GitHeadState,
