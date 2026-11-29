@@ -12,6 +12,8 @@ import type {
   AtifTrajectory,
 } from '@openthrottle/openthrottle-agentic-utils';
 
+import { isConsent } from './consent.ts';
+
 interface TrajectoryEventBase {
   readonly inSubagent: boolean;
   /** Text of the observation correlated to the call; empty when none was recorded. */
@@ -66,13 +68,14 @@ export interface SubagentEvent extends TrajectoryEventBase {
 
 /**
  * @description A user turn. `isPrompt` marks the trajectory's first step, which is the run's own
- * prompt rather than a reply.
+ * prompt rather than a reply, and `replyTo` is what the agent last said before this turn.
  * @public
  */
 export interface UserEvent extends TrajectoryEventBase {
   readonly isPrompt: boolean;
   readonly kind: 'user';
   readonly message: string;
+  readonly replyTo: string;
 }
 
 /**
@@ -192,6 +195,7 @@ const stepEvents = (
   step: AtifStep,
   isFirst: boolean,
   inSubagent: boolean,
+  replyTo: string,
 ): readonly TrajectoryEvent[] => {
   if (step.source === 'user') {
     return [
@@ -200,6 +204,7 @@ const stepEvents = (
         isPrompt: isFirst,
         kind: 'user',
         message: step.message,
+        replyTo,
         result: '',
         stepId: step.step_id,
       },
@@ -221,12 +226,28 @@ const stepEvents = (
   });
 };
 
+/** @description What the agent last said since the previous user turn; empty when nothing. */
+const agentTurnBefore = (steps: readonly AtifStep[], index: number): string => {
+  const spoken = steps.slice(0, index).findLast((step) => {
+    return (
+      step.source === 'user' ||
+      (step.source === 'agent' && Boolean(step.message))
+    );
+  });
+
+  return spoken?.source === 'agent' ? spoken.message : '';
+};
+
 const ownEvents = (
   trajectory: AtifTrajectory,
   inSubagent: boolean,
 ): readonly TrajectoryEvent[] => {
-  return trajectory.steps.flatMap((step, index) => {
-    return stepEvents(step, index === 0, inSubagent);
+  const { steps } = trajectory;
+
+  return steps.flatMap((step, index) => {
+    const replyTo = step.source === 'user' ? agentTurnBefore(steps, index) : '';
+
+    return stepEvents(step, index === 0, inSubagent, replyTo);
   });
 };
 
@@ -261,13 +282,18 @@ export const wasRefused = (result: string): boolean => {
 };
 
 /**
- * @description A user reply or an answered `AskUserQuestion`: what counts as the user's approval of
- * a gated step (ADR Decision 12). The run's own prompt is not a reply.
+ * @description An answered `AskUserQuestion`, or a user reply that reads as consent
+ * ({@link isConsent}): what counts as the user's approval of a gated step (ADR Decision 12). The
+ * run's own prompt is not a reply.
  * @public
  */
 export const isApproval = (event: TrajectoryEvent): boolean => {
   if (event.kind === 'user') {
-    return !event.isPrompt && !event.inSubagent;
+    return (
+      !event.isPrompt &&
+      !event.inSubagent &&
+      isConsent(event.message, event.replyTo)
+    );
   }
 
   if (event.kind === 'ask') {

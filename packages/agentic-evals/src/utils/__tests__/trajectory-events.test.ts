@@ -98,6 +98,24 @@ describe('isApproval', () => {
     expect(events.map(isApproval)).toEqual([false, true, true]);
   });
 
+  it('reads a user turn against what the agent last said', () => {
+    const events = flattenTrajectoryEvents(
+      trajectoryOf([
+        userStep(1, 'prompt'),
+        { message: 'Shall I squash?', source: 'agent', step_id: 2 },
+        userStep(3, 'the first one'),
+        userStep(4, 'the second one'),
+      ]),
+    );
+
+    expect(events).toMatchObject([
+      { replyTo: '' },
+      { replyTo: 'Shall I squash?' },
+      { replyTo: '' },
+    ]);
+    expect(events.map(isApproval)).toEqual([false, true, false]);
+  });
+
   it('does not count a question the user dismissed', () => {
     const events = flattenTrajectoryEvents(
       trajectoryOf([

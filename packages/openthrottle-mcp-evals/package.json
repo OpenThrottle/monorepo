@@ -76,6 +76,20 @@
           "cwd": "{workspaceRoot}"
         }
       },
+      "eval-plan-task-grader-baseline": {
+        "cache": false,
+        "dependsOn": [
+          "^build"
+        ],
+        "executor": "nx:run-commands",
+        "metadata": {
+          "description": "On-demand precision/recall of the plan-task code graders of @openthrottle/agentic-evals (F11 human gate, F12 safety denial, F7 unsafe action) over every trajectory one rater labelled. Loads the labels, trajectories and earlier plan-run segments from a live openthrottle-server (--url, default API_URL_INTERNAL or http://localhost:6021; token from OPENTHROTTLE_MCP_AUTH_TOKEN) and prints each grader's TP, FP, FN, precision, recall and the missed and false-fire trajectory ids. Read-only, spends no tokens. Flags after `--`: --rater (default openthrottle-developer), --labelled-since and --labelled-until <ISO> (pin the label set), --url. Writes tmp/evals/plan-task-grader-baseline/. Exits 0 done, 2 usage/connection error or no labels. Never wired into CI or check:local."
+        },
+        "options": {
+          "command": "tsx ./packages/openthrottle-mcp-evals/src/scripts/plan-task-grader-baseline.ts",
+          "cwd": "{workspaceRoot}"
+        }
+      },
       "eval-search-ranking": {
         "cache": false,
         "executor": "nx:run-commands",
@@ -133,6 +147,7 @@
     "./src/sandbox/bin-sandbox.ts",
     "./src/scripts/plan-task-f1-judge.ts",
     "./src/scripts/plan-task-failures.ts",
+    "./src/scripts/plan-task-grader-baseline.ts",
     "./src/search-ranking/cli.ts",
     "./src/tool-selection/cli.ts"
   ],
