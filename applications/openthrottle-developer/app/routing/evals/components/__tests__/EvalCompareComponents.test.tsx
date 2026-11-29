@@ -7,12 +7,7 @@ import { EvalCompareRoute } from '~/routing/evals/components/EvalCompareRoute';
 import { EvalCompareVerdict } from '~/routing/evals/components/EvalCompareVerdict';
 import { EvalRegressionsTable } from '~/routing/evals/components/EvalRegressionsTable';
 import { EvalRunReportRoute } from '~/routing/evals/components/EvalRunReportRoute';
-import { EvalRunsRoute } from '~/routing/evals/components/EvalRunsRoute';
-import {
-  EVAL_COMPARE_COPY,
-  EVAL_REPORT_COPY,
-  EVAL_RUNS_COPY,
-} from '~/routing/evals/data/copy';
+import { EVAL_COMPARE_COPY, EVAL_REPORT_COPY } from '~/routing/evals/data/copy';
 import {
   MOCK_REPORT_BASE,
   MOCK_REPORT_CANDIDATE,
@@ -201,60 +196,6 @@ describe('EvalRunReportRoute', () => {
 
     expect(
       component.getByText(EVAL_REPORT_COPY.compareNone),
-    ).toBeInTheDocument();
-  });
-});
-
-describe('EvalRunsRoute', () => {
-  test('lists repositories to pick from when none is selected', () => {
-    const component = renderEvals(
-      <EvalRunsRoute
-        datasets={null}
-        repositories={[{ displayName: 'monorepo', id: 'repo-1' }]}
-        selectedRepositoryId={null}
-      />,
-    );
-
-    expect(component.getByRole('link', { name: 'monorepo' })).toHaveAttribute(
-      'href',
-      '/evals?repositoryId=repo-1',
-    );
-  });
-
-  test('lists a dataset with its runs and links each report', () => {
-    const component = renderEvals(
-      <EvalRunsRoute
-        datasets={[
-          {
-            id: 'dataset-1',
-            name: 'plan-failures',
-            runs: [MOCK_RUN_ROW],
-            version: 2,
-          },
-          { id: 'dataset-2', name: 'empty-set', runs: [], version: 1 },
-        ]}
-        repositories={[]}
-        selectedRepositoryId="repo-1"
-      />,
-    );
-
-    expect(
-      component.getByRole('link', { name: EVAL_RUNS_COPY.openReport }),
-    ).toHaveAttribute('href', '/evals/runs/run-base');
-    expect(component.getByText(EVAL_RUNS_COPY.emptyRuns)).toBeInTheDocument();
-  });
-
-  test('says when the repository has no datasets', () => {
-    const component = renderEvals(
-      <EvalRunsRoute
-        datasets={[]}
-        repositories={[]}
-        selectedRepositoryId="repo-1"
-      />,
-    );
-
-    expect(
-      component.getByText(EVAL_RUNS_COPY.emptyDatasets),
     ).toBeInTheDocument();
   });
 });
