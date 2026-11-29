@@ -63,7 +63,7 @@ export interface MasterResult {
   readonly heldSeconds: number;
 }
 
-const ffmpeg = async (args: readonly string[]): Promise<void> => {
+export const ffmpeg = async (args: readonly string[]): Promise<void> => {
   await execFileAsync(
     'ffmpeg',
     ['-hide_banner', '-nostdin', '-loglevel', 'error', '-y', ...args],

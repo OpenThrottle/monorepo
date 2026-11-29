@@ -1,5 +1,6 @@
 import { OT_ENV_KEYS } from '../config/ot-api.ts';
 import type { Result } from '../types/social-post.ts';
+import { readFlag } from './readFlag.ts';
 import { getUserEnvPath, readEnvValues } from './user-env-file.ts';
 
 /** @description What every social script needs to reach OpenThrottle. */
@@ -10,20 +11,6 @@ export interface SocialConfig {
   readonly otUrl: string;
   readonly planId: string;
 }
-
-const readFlag = (
-  argv: readonly string[],
-  name: string,
-): string | undefined => {
-  const index = argv.indexOf(name);
-  const inline = argv.find((arg) => arg.startsWith(`${name}=`));
-
-  if (inline !== undefined) {
-    return inline.slice(name.length + 1);
-  }
-
-  return index === -1 ? undefined : argv[index + 1];
-};
 
 /**
  * @description Resolve the config from the command line, the environment and

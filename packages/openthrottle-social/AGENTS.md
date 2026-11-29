@@ -26,6 +26,7 @@ its `.ts` extension.
     (`createOtClient.ts`, `createXClient.ts`).
   - `x-oauth.ts`, `completeXAuthorization.ts` and `createXTokenClient.ts` are OAuth PKCE and the
     rotating token client; `user-env-file.ts` reads and atomically writes `~/.openthrottle/.env`.
+- [src/data/media-catalog.ts](src/data/media-catalog.ts) — **generated** by showroom's `pnpm run social:media-catalog`; what a draft's `media` may name. Never hand-edit; `validateDrafts` checks it (`checkMediaAgainstCatalog.ts`).
 - [src/config/](src/config/) — constants: X and OT endpoints and env keys, tweet limits, exit codes.
 - [src/scripts/](src/scripts/) — the thin `pnpm run social:*` entry points (knip entries).
 
@@ -38,6 +39,9 @@ its `.ts` extension.
 - **Never double-post.** `runXPost` records each tweet id on the task before sending the next;
   keep that order in any change. A dry run must not call X at all, because a token refresh
   rotates `X_REFRESH_TOKEN`.
+- **Media is uploaded once.** `runXPost` writes `uploadedMedia` to the task before any tweet is sent
+  and reuses an unexpired id of the same `specHash`; a media tweet already in `postedTweetIds`
+  skips the upload. `checkMediaAsset` is the hard gate: no picture, no post (exit 3).
 - No secret is ever printed or written to a task: route every line through `redactSecrets`.
 
 ## Pointers
@@ -47,3 +51,5 @@ its `.ts` extension.
 - [src/data/job.\*.md](src/data/) — the reviewed prompts and settings of the two scheduled jobs,
   pasted into the MCP scheduling tools by hand; no code reads them.
 - [../AGENTS.md](../AGENTS.md) — parent-tier conventions.
+
+- Rendering (`social:media-render`) lives in `@openthrottle/openthrottle-showroom`, which depends on this package. This package must never import showroom: the developer app (`production:true`) imports it.

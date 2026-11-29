@@ -80,6 +80,8 @@ describe('runXMetrics', () => {
     const client: XClient = {
       createTweet: vi.fn(),
       getTweetMetrics,
+      setMediaAltText: vi.fn(),
+      uploadMedia: vi.fn(),
     };
 
     return { client, getTweetMetrics };
@@ -195,6 +197,8 @@ describe('runXMetrics', () => {
           ok: false,
         };
       },
+      setMediaAltText: vi.fn(),
+      uploadMedia: vi.fn(),
     };
 
     const result = await run(ot.client, client);

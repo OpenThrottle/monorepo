@@ -1,7 +1,15 @@
+import { createHash } from 'node:crypto';
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { Result } from '../../types/social-post.ts';
 import type { OtClient, OtTask, OtTaskUpdate } from '../createOtClient.ts';
-import type { XApiError, XClient, XTweetRequest } from '../createXClient.ts';
+import type {
+  XApiError,
+  XClient,
+  XMediaUploadRequest,
+  XTweetRequest,
+} from '../createXClient.ts';
 import { parseSocialPost } from '../parseSocialPost.ts';
 import { runXPost } from '../runXPost.ts';
 
@@ -85,8 +93,12 @@ const createFakeOt = (initial: readonly OtTask[]) => {
 
 const createFakeX = () => {
   const sent: XTweetRequest[] = [];
+  const uploads: XMediaUploadRequest[] = [];
+  const altTexts: string[][] = [];
   const failures = new Map<number, XApiError>();
+  const failed: { upload?: XApiError; alt?: XApiError } = {};
   let next = 100;
+  let nextMedia = 900;
 
   const client: XClient = {
     createTweet: async (tweet) => {
@@ -105,14 +117,43 @@ const createFakeX = () => {
     getTweetMetrics: async () => {
       return { ok: true, value: [] };
     },
+    setMediaAltText: async (mediaId, text) => {
+      altTexts.push([mediaId, text]);
+
+      return failed.alt === undefined
+        ? { ok: true, value: undefined }
+        : { error: failed.alt, ok: false };
+    },
+    uploadMedia: async (request) => {
+      uploads.push(request);
+
+      if (failed.upload !== undefined) {
+        return { error: failed.upload, ok: false };
+      }
+
+      nextMedia += 1;
+
+      return {
+        ok: true,
+        value: { expiresAfterSecs: 86_400, id: `m${nextMedia}` },
+      };
+    },
   };
 
   return {
+    altTexts,
     client,
+    failAlt: (error: XApiError) => {
+      failed.alt = error;
+    },
     failOnCall: (call: number, error: XApiError) => {
       failures.set(call, error);
     },
+    failUpload: (error: XApiError) => {
+      failed.upload = error;
+    },
     sent,
+    uploads,
   };
 };
 
@@ -125,18 +166,35 @@ const postedIds = (task: OtTask | undefined): readonly string[] => {
 describe('runXPost', () => {
   let x: ReturnType<typeof createFakeX>;
   let makeX: ReturnType<typeof vi.fn<() => XClient>>;
+  let files: {
+    contents: Map<string, Uint8Array<ArrayBuffer>>;
+    specHash: string;
+  };
 
   beforeEach(() => {
+    files = { contents: new Map(), specHash: 'hash1' };
     x = createFakeX();
     makeX = vi.fn(() => x.client);
   });
 
   const run = (ot: OtClient, dryRun = false, now = NOW) => {
     return runXPost({
+      computeSpecHash: async () => {
+        return { ok: true, value: files.specHash };
+      },
       dryRun,
       now: () => now,
       ot,
       planId: 'plan-1',
+      readFile: async (
+        path,
+      ): Promise<Result<Uint8Array<ArrayBuffer>, string>> => {
+        const bytes = files.contents.get(path);
+
+        return bytes === undefined
+          ? { error: 'ENOENT', ok: false }
+          : { ok: true, value: bytes };
+      },
       redact: (text) => text.replaceAll('secret-token-123', '[redacted]'),
       x: makeX,
     });
@@ -466,7 +524,53 @@ describe('runXPost', () => {
   });
 
   describe('media', () => {
-    it('leaves a media task PENDING for a human and notes it on the plan', async () => {
+    const PATH = '/media/hash1.png';
+    const PNG = new Uint8Array([1, 2, 3, 4]);
+    const sha = (bytes: Uint8Array): string => {
+      return createHash('sha256').update(bytes).digest('hex');
+    };
+    const spec = {
+      alt: 'The dashboard',
+      capture: { demoState: 'busy', kind: 'surface', path: '/' },
+      kind: 'screenshot',
+      tweetIndex: 0,
+    };
+    const asset = (overrides: Record<string, unknown> = {}) => {
+      return {
+        height: 720,
+        path: PATH,
+        renderedAt: '2026-11-29T10:00:00.000Z',
+        scan: { errors: 0, ok: true, warnings: 0 },
+        sha256: sha(PNG),
+        specHash: 'hash1',
+        width: 1280,
+        ...overrides,
+      };
+    };
+    const mediaTask = (
+      overrides: Record<string, unknown> = {},
+      status = 'PENDING',
+    ) => {
+      return makeTask('a', status, {
+        kind: 'single',
+        media: spec,
+        mediaAsset: asset(),
+        postOn: '2026-11-30',
+        text: 'look',
+        ...overrides,
+      });
+    };
+    const uploadedOf = (task: OtTask | undefined) => {
+      const parsed = parseSocialPost(task?.requirementsJson ?? '');
+
+      return parsed.ok ? parsed.value.uploadedMedia : undefined;
+    };
+
+    beforeEach(() => {
+      files.contents.set(PATH, PNG);
+    });
+
+    it('leaves a manual spec PENDING for a human and notes it on the plan', async () => {
       const ot = createFakeOt([
         makeTask('a', 'PENDING', {
           kind: 'single',
@@ -482,6 +586,326 @@ describe('runXPost', () => {
       expect(ot.task('a')?.status).toBe('PENDING');
       expect(ot.outputs[0]).toContain('post it by hand');
       expect(makeX).not.toHaveBeenCalled();
+    });
+
+    it('uploads, sets alt text, records the id BEFORE the tweet, then attaches it', async () => {
+      const ot = createFakeOt([mediaTask()]);
+
+      const result = await run(ot.client);
+
+      expect(result.exitCode).toBe(0);
+      expect(x.uploads).toHaveLength(1);
+      expect(x.uploads[0]).toMatchObject({
+        kind: 'image',
+        mimeType: 'image/png',
+      });
+      expect(x.altTexts).toEqual([['m901', 'The dashboard']]);
+      expect(x.sent.map((tweet) => tweet.mediaIds)).toEqual([['m901']]);
+
+      const recorded = ot.updates.filter((u) => u.requirements !== undefined);
+
+      // The first recording is the upload (no tweet id yet), the second the posted tweet.
+      expect(recorded).toHaveLength(2);
+      expect(JSON.stringify(recorded[0]?.requirements)).toContain('m901');
+      expect(JSON.stringify(recorded[0]?.requirements)).not.toContain('t101');
+      expect(uploadedOf(ot.task('a'))).toMatchObject({
+        mediaId: 'm901',
+        specHash: 'hash1',
+      });
+      expect(ot.task('a')?.status).toBe('COMPLETED');
+    });
+
+    it('attaches the media to the tweet at tweetIndex in a thread', async () => {
+      const ot = createFakeOt([
+        makeTask('a', 'PENDING', {
+          kind: 'thread',
+          media: { ...spec, tweetIndex: 1 },
+          mediaAsset: asset(),
+          postOn: '2026-11-30',
+          tweets: ['one', 'two', 'three'],
+        }),
+      ]);
+
+      await run(ot.client);
+
+      expect(x.sent.map((tweet) => tweet.mediaIds)).toEqual([
+        undefined,
+        ['m901'],
+        undefined,
+      ]);
+    });
+
+    it('uploads a clip as a video', async () => {
+      files.contents.set('/media/hash1.mp4', PNG);
+      const ot = createFakeOt([
+        mediaTask({
+          media: {
+            alt: 'A run',
+            flowId: 'f',
+            fromBeat: 0,
+            kind: 'clip',
+            maxSeconds: 10,
+            toBeat: 2,
+            tweetIndex: 0,
+          },
+          mediaAsset: asset({ path: '/media/hash1.mp4' }),
+        }),
+      ]);
+
+      await run(ot.client);
+
+      expect(x.uploads[0]).toMatchObject({
+        kind: 'video',
+        mimeType: 'video/mp4',
+      });
+    });
+
+    describe('a crash after the upload was recorded', () => {
+      const future = '2026-12-01T10:00:00.000Z';
+
+      it('reuses the recorded media id and never uploads again', async () => {
+        const ot = createFakeOt([
+          mediaTask(
+            {
+              uploadedMedia: {
+                expiresAt: future,
+                mediaId: 'm777',
+                specHash: 'hash1',
+              },
+            },
+            'IN_PROGRESS',
+          ),
+        ]);
+
+        const result = await run(ot.client);
+
+        expect(result.exitCode).toBe(0);
+        expect(x.uploads).toEqual([]);
+        expect(x.sent.map((tweet) => tweet.mediaIds)).toEqual([['m777']]);
+      });
+
+      it('resumes a failed post through BLOCKED and PENDING with one upload and one tweet', async () => {
+        const ot = createFakeOt([mediaTask()]);
+
+        x.failOnCall(0, { kind: 'network', message: 'offline' });
+        const first = await run(ot.client);
+
+        expect(first.exitCode).toBe(1);
+        expect(ot.task('a')?.status).toBe('BLOCKED');
+        expect(x.uploads).toHaveLength(1);
+        expect(uploadedOf(ot.task('a'))?.mediaId).toBe('m901');
+
+        await ot.client.updateTask({
+          id: 'a',
+          requirements: undefined,
+          status: 'PENDING',
+          summary: undefined,
+        });
+        const retryX = createFakeX();
+
+        makeX.mockReturnValue(retryX.client);
+        await run(ot.client);
+
+        expect(retryX.uploads).toEqual([]);
+        expect(retryX.sent.map((tweet) => tweet.mediaIds)).toEqual([['m901']]);
+        expect(ot.task('a')?.status).toBe('COMPLETED');
+      });
+
+      it('does not upload or even read the file when the media tweet is already posted', async () => {
+        files.contents.clear();
+        const ot = createFakeOt([
+          mediaTask({ postedTweetIds: ['t050'] }, 'IN_PROGRESS'),
+        ]);
+
+        const result = await run(ot.client);
+
+        expect(result.exitCode).toBe(0);
+        expect(x.uploads).toEqual([]);
+        expect(x.sent).toEqual([]);
+        expect(ot.task('a')?.status).toBe('COMPLETED');
+      });
+
+      it('resumes the later tweets of a thread without uploading', async () => {
+        files.contents.clear();
+        const ot = createFakeOt([
+          makeTask('a', 'IN_PROGRESS', {
+            kind: 'thread',
+            media: spec,
+            mediaAsset: asset(),
+            postOn: '2026-11-30',
+            postedTweetIds: ['t050'],
+            tweets: ['one', 'two'],
+          }),
+        ]);
+
+        await run(ot.client);
+
+        expect(x.uploads).toEqual([]);
+        expect(x.sent.map((tweet) => [tweet.text, tweet.mediaIds])).toEqual([
+          ['two', undefined],
+        ]);
+      });
+
+      it('uploads again when the recorded id is about to expire', async () => {
+        const ot = createFakeOt([
+          mediaTask({
+            uploadedMedia: {
+              // 5 minutes after NOW: inside the 10 minute safety margin.
+              expiresAt: '2026-11-30T15:05:00.000Z',
+              mediaId: 'm777',
+              specHash: 'hash1',
+            },
+          }),
+        ]);
+
+        await run(ot.client);
+
+        expect(x.uploads).toHaveLength(1);
+        expect(x.sent.map((tweet) => tweet.mediaIds)).toEqual([['m901']]);
+      });
+
+      it('uploads again when the recorded id was made from another spec hash', async () => {
+        const ot = createFakeOt([
+          mediaTask({
+            uploadedMedia: {
+              expiresAt: future,
+              mediaId: 'm777',
+              specHash: 'old',
+            },
+          }),
+        ]);
+
+        await run(ot.client);
+
+        expect(x.uploads).toHaveLength(1);
+      });
+    });
+
+    it('posts nothing when the upload id cannot be recorded, and says so', async () => {
+      const ot = createFakeOt([mediaTask()]);
+
+      ot.failRecordingAfter(0);
+      const result = await run(ot.client);
+
+      expect(result.exitCode).toBe(1);
+      expect(x.uploads).toHaveLength(1);
+      expect(x.sent).toEqual([]);
+      expect(
+        result.lines.some((line) => line.includes('UPLOADED media m901')),
+      ).toBe(true);
+    });
+
+    describe('blocked reasons for an upload', () => {
+      it.each([
+        [
+          { kind: 'auth', message: 'no', status: 401 } as const,
+          /^BLOCKED media upload: auth/,
+        ],
+        [
+          { kind: 'rate-limit', message: 'slow', status: 429 } as const,
+          /^BLOCKED media upload: rate-limit/,
+        ],
+        [
+          { kind: 'http', message: 'boom', status: 500 } as const,
+          /^BLOCKED media upload: http/,
+        ],
+      ])('maps %o', async (error, summary) => {
+        const ot = createFakeOt([mediaTask()]);
+
+        x.failUpload(error);
+        const result = await run(ot.client);
+
+        expect(result.exitCode).toBe(1);
+        expect(ot.task('a')?.status).toBe('BLOCKED');
+        expect(ot.task('a')?.summary).toMatch(summary);
+        expect(x.sent).toEqual([]);
+      });
+
+      it('blocks when the alt text cannot be set, keeping the recorded upload', async () => {
+        const ot = createFakeOt([mediaTask()]);
+
+        x.failAlt({
+          kind: 'auth',
+          message: 'media.write missing',
+          status: 403,
+        });
+        const result = await run(ot.client);
+
+        expect(result.exitCode).toBe(1);
+        expect(ot.task('a')?.status).toBe('BLOCKED');
+        expect(x.sent).toEqual([]);
+        expect(uploadedOf(ot.task('a'))?.mediaId).toBe('m901');
+      });
+    });
+
+    describe('the poster is the hard gate', () => {
+      it.each([
+        ['missing', { mediaAsset: undefined }],
+        ['file-missing', { mediaAsset: asset({ path: '/media/nope.png' }) }],
+        ['sha-mismatch', { mediaAsset: asset({ sha256: 'f'.repeat(64) }) }],
+        [
+          'scan-failed',
+          {
+            mediaAsset: asset({ scan: { errors: 1, ok: false, warnings: 0 } }),
+          },
+        ],
+        ['stale', { mediaAsset: asset({ specHash: 'older' }) }],
+      ])(
+        '%s leaves the task PENDING, notes it, exits 3',
+        async (reason, overrides) => {
+          const ot = createFakeOt([mediaTask(overrides)]);
+
+          const result = await run(ot.client);
+
+          expect(result.exitCode).toBe(3);
+          expect(ot.task('a')?.status).toBe('PENDING');
+          expect(ot.updates).toEqual([]);
+          expect(ot.outputs[0]).toContain(reason);
+          expect(makeX).not.toHaveBeenCalled();
+        },
+      );
+
+      it('treats a spec hash that cannot be computed as stale', async () => {
+        const ot = createFakeOt([mediaTask()]);
+
+        const result = await runXPost({
+          computeSpecHash: async () => {
+            return { error: 'no git', ok: false };
+          },
+          dryRun: false,
+          now: () => NOW,
+          ot: ot.client,
+          planId: 'plan-1',
+          readFile: async () => {
+            return { ok: true, value: PNG };
+          },
+          redact: (text) => text,
+          x: makeX,
+        });
+
+        expect(result.exitCode).toBe(3);
+        expect(ot.outputs[0]).toContain('stale');
+      });
+
+      it('never posts a poll with media: its payload does not parse', async () => {
+        const ot = createFakeOt([
+          makeTask('a', 'PENDING', {
+            durationMinutes: 60,
+            kind: 'poll',
+            media: spec,
+            mediaAsset: asset(),
+            options: ['Yes', 'No'],
+            postOn: '2026-11-30',
+            text: 'Would you?',
+          }),
+        ]);
+
+        const result = await run(ot.client);
+
+        expect(result.lines.join('\n')).toContain('does not parse');
+        expect(ot.updates).toEqual([]);
+        expect(makeX).not.toHaveBeenCalled();
+      });
     });
   });
 
@@ -508,6 +932,46 @@ describe('runXPost', () => {
         '     "two"',
         '     "more"',
       ]);
+    });
+
+    it('prints the asset and the upload plan for a media task and touches nothing', async () => {
+      const png = new Uint8Array([1, 2, 3, 4]);
+
+      files.contents.set('/media/hash1.png', png);
+      const ot = createFakeOt([
+        makeTask('a', 'PENDING', {
+          kind: 'single',
+          media: {
+            alt: 'The dashboard',
+            capture: { demoState: 'busy', kind: 'surface', path: '/' },
+            kind: 'screenshot',
+            tweetIndex: 0,
+          },
+          mediaAsset: {
+            height: 720,
+            path: '/media/hash1.png',
+            renderedAt: '2026-11-29T10:00:00.000Z',
+            scan: { errors: 0, ok: true, warnings: 0 },
+            sha256: createHash('sha256').update(png).digest('hex'),
+            specHash: 'hash1',
+            width: 1280,
+          },
+          postOn: '2026-11-30',
+          text: 'look',
+        }),
+      ]);
+
+      const result = await run(ot.client, true);
+      const text = result.lines.join('\n');
+
+      expect(result.exitCode).toBe(0);
+      expect(text).toContain('/media/hash1.png (4 bytes');
+      expect(text).toContain('specHash hash1');
+      expect(text).toContain('upload new (simple, 1 chunk(s))');
+      expect(makeX).not.toHaveBeenCalled();
+      expect(x.uploads).toEqual([]);
+      expect(ot.updates).toEqual([]);
+      expect(ot.outputs).toEqual([]);
     });
   });
 });

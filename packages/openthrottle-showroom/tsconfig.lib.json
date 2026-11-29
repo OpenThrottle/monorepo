@@ -19,6 +19,9 @@
       "path": "../openthrottle-skills/tsconfig.lib.json"
     },
     {
+      "path": "../openthrottle-social/tsconfig.lib.json"
+    },
+    {
       "path": "../openthrottle-agentic-utils/tsconfig.lib.json"
     },
     {

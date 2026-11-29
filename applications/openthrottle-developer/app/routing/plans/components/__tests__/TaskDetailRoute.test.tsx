@@ -8,6 +8,11 @@ import type {
   PlanDetailsFragment,
   TaskDetailsFragment,
 } from '~/__generated__/graphql';
+import {
+  MOCK_RENDERED_IMAGE,
+  MOCK_SOCIAL_POST_REVIEW,
+} from '~/routing/plans/data/mock.social-post-review';
+import type { SocialPostReviewData } from '~/routing/plans/types/social-post-review';
 import { renderRoutesStub } from '~/testing/route-fixtures';
 
 import type { TaskDetailRouteProps } from '../TaskDetailRoute';
@@ -82,12 +87,14 @@ const buildPlan = (status: string): PlanDetailsFragment => {
 const buildProps = (
   task: TaskDetailsFragment = mockTask,
   plan: PlanDetailsFragment | null = null,
+  socialReview: SocialPostReviewData | null = null,
 ): TaskDetailRouteProps => {
   return {
     loaderData: {
       linkedArtifacts: [],
       plan,
       planOutputChunks: [],
+      socialReview,
       tagVocabulary: [],
       task,
       trajectories: [],
@@ -184,5 +191,41 @@ describe('TaskDetailRoute Component', () => {
     expect(
       toolbar.getByRole('button', { name: /promote to plan/i }),
     ).not.toBeDisabled();
+  });
+
+  describe('for a social plan task', () => {
+    test('shows the post review card', () => {
+      const scoped = within(
+        renderRoute(buildProps(mockTask, null, MOCK_SOCIAL_POST_REVIEW))
+          .container,
+      );
+
+      expect(scoped.getByTestId('SocialPostReview')).toBeInTheDocument();
+      expect(scoped.queryByTestId('social-post-approval-warning')).toBeNull();
+    });
+
+    test('warns near the status when the asset would not post', () => {
+      const scoped = within(
+        renderRoute(
+          buildProps(mockTask, null, {
+            ...MOCK_SOCIAL_POST_REVIEW,
+            media: {
+              ...MOCK_RENDERED_IMAGE,
+              blocker: { detail: 'rendered earlier', reason: 'stale' },
+            },
+          }),
+        ).container,
+      );
+
+      expect(
+        scoped.getByTestId('social-post-approval-warning'),
+      ).toHaveAttribute('data-reason', 'stale');
+    });
+  });
+
+  test('shows no post review for a task outside a social plan', () => {
+    const scoped = within(renderRoute(buildProps()).container);
+
+    expect(scoped.queryByTestId('SocialPostReview')).toBeNull();
   });
 });

@@ -16,6 +16,9 @@ pre-publish leak scan. Consumed only by this monorepo — never published.
 - `src/episodes/_template/flow.ts` — the skeleton a new flow is copied from. Not
   registered, so nothing records it.
 - `src/flows/`, `src/surfaces/`, `src/fixtures/` — what goes on camera.
+- `src/runner/runMediaRender.ts` + `src/scripts/media-render.ts` — `pnpm run social:media-render`: renders
+  the media of upcoming social posts. It lives here (not in `@openthrottle/openthrottle-social`) so social stays
+  `production:true` for the developer app; showroom depends on social, never the reverse.
 - `src/runner/`, `src/narrate/`, `src/assemble/`, `src/scan/` — the four stages.
 
 ## Invariants & gotchas

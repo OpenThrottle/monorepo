@@ -26,8 +26,56 @@ export const POLL_MAX_DURATION_MINUTES = 10_080;
 /** @description The fewest tweets a thread holds: one tweet is a `single`. */
 export const THREAD_MIN_TWEETS = 2;
 
-/** @description The time zone every `postOn` date is read in. */
+/** @description X's longest alt text, in characters. */
+export const MEDIA_ALT_MAX_LENGTH = 1000;
+
+/**
+ * @description The shortest clip, in seconds.
+ * @public
+ */
+export const CLIP_MIN_SECONDS = 5;
+
+/**
+ * @description The longest clip, in seconds.
+ * @public
+ */
+export const CLIP_MAX_SECONDS = 30;
+
+/**
+ * @description Rendered media is always this wide, in pixels.
+ * @public
+ */
+export const MEDIA_VIEWPORT_WIDTH = 1280;
+
+/**
+ * @description Rendered media is always this tall, in pixels.
+ * @public
+ */
+export const MEDIA_VIEWPORT_HEIGHT = 720;
+
+/**
+ * @description The time zone every `postOn` date is read in.
+ * @public
+ */
 export const SOCIAL_POST_TIME_ZONE = 'America/Los_Angeles';
+
+/**
+ * @description Where rendered media is stored, as a stored `mediaAsset.path` writes it:
+ * `<SOCIAL_MEDIA_DIR>/<specHash>.<ext>`. A leading `~/` is the home directory.
+ * @public
+ */
+export const SOCIAL_MEDIA_DIR = '~/.openthrottle/social-media';
+
+/**
+ * @description The media file extensions X takes, and the MIME type each uploads as.
+ * @public
+ */
+export const MEDIA_MIME_TYPES: Readonly<Record<string, string>> = {
+  jpeg: 'image/jpeg',
+  jpg: 'image/jpeg',
+  mp4: 'video/mp4',
+  png: 'image/png',
+};
 
 /**
  * @description The code point ranges X weighs as 1 (everything else weighs 2):

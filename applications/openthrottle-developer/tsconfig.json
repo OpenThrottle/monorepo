@@ -18,6 +18,9 @@
   "include": ["**/*", "**/*.json", ".react-router/types"],
   "references": [
     {
+      "path": "../../packages/openthrottle-social"
+    },
+    {
       "path": "../../tools/dotfiles"
     },
     {
@@ -27,13 +30,13 @@
       "path": "../../packages/openthrottle-notifications"
     },
     {
-      "path": "../../packages/openthrottle-plan-config"
-    },
-    {
       "path": "../../packages/openthrottle-ide"
     },
     {
       "path": "../../packages/react-router-scheduling"
+    },
+    {
+      "path": "../../packages/react-router-markdown"
     },
     {
       "path": "../../packages/openthrottle-agentic-utils"
@@ -45,25 +48,25 @@
       "path": "../../packages/react-router-editor"
     },
     {
-      "path": "../../packages/react-router-markdown"
-    },
-    {
       "path": "../../packages/react-router-docs"
     },
     {
       "path": "../../packages/openthrottle-drivers"
     },
     {
-      "path": "../../packages/react-router-testing"
+      "path": "../../packages/openthrottle-plan-config"
     },
     {
       "path": "../../packages/react-router-chat-state"
     },
     {
-      "path": "../../packages/react-router-auth"
+      "path": "../../packages/react-router-testing"
     },
     {
-      "path": "../../packages/react-router-chat"
+      "path": "../../packages/nodejs-utils"
+    },
+    {
+      "path": "../../packages/react-router-auth"
     },
     {
       "path": "../../packages/openthrottle-developer-codegen"
@@ -75,13 +78,10 @@
       "path": "../../packages/react-router-ui"
     },
     {
-      "path": "../../packages/react-router-ui-global"
-    },
-    {
-      "path": "../../packages/nodejs-utils"
-    },
-    {
       "path": "../../packages/react-router-ide"
+    },
+    {
+      "path": "../../packages/react-router-ui-global"
     },
     {
       "path": "../../packages/react-router-notifications"
@@ -91,6 +91,9 @@
     },
     {
       "path": "../../packages/react-router-rollout"
+    },
+    {
+      "path": "../../packages/react-router-chat"
     },
     {
       "path": "../../packages/react-router-utils"
