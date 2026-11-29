@@ -54,6 +54,8 @@ export interface CaptureTakeOptions {
   readonly baseUrl: string;
   /** Output file stem. `undefined` names the file by the spec hash. */
   readonly fileStem: string | undefined;
+  /** The env of a `liveRun` flow's heartbeat; `undefined` inherits this process's. */
+  readonly liveRunEnv: Readonly<Record<string, string>> | undefined;
   readonly outDir: string;
 }
 
@@ -332,7 +334,7 @@ export const captureTake = async (
   let phase: 'encode-failed' | 'record-failed' = 'record-failed';
 
   try {
-    heartbeat = await startLiveRunHeartbeat(plan.flow);
+    heartbeat = await startLiveRunHeartbeat(plan.flow, options.liveRunEnv);
 
     if (plan.kind === 'still') {
       const shot = await recordStill(plan, options, workDir);

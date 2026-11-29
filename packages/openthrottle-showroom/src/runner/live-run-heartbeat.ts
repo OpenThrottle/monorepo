@@ -26,6 +26,7 @@ const HEARTBEAT_START_DELAY_MS = 2_000;
  */
 export const startLiveRunHeartbeat = async (
   flow: DemoFlow,
+  env: Readonly<Record<string, string>> | undefined,
 ): Promise<ChildProcess | null> => {
   const { liveRun } = flow;
 
@@ -56,7 +57,8 @@ export const startLiveRunHeartbeat = async (
     // Its own process group: `pnpm exec tsx` is two wrappers deep, and a
     // signal sent to the wrapper alone never reaches the node process that
     // holds the heartbeat, so the runner waited on it forever.
-    { cwd: repositoryRoot(), detached: true, stdio: 'inherit' },
+    // `undefined` inherits this process's env (the CLI recorder, whose shell names the demo DB).
+    { cwd: repositoryRoot(), detached: true, env, stdio: 'inherit' },
   );
   const heartbeatPid = heartbeat.pid;
 

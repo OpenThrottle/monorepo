@@ -32,6 +32,7 @@ type RenderableSpec = ClipMediaSpec | ScreenshotMediaSpec;
 /** @description A running demo stack, as the renderer needs it. */
 export interface RenderStack {
   readonly baseUrl: string;
+  readonly liveRunEnv: Readonly<Record<string, string>>;
   readonly stop: () => Promise<void>;
 }
 
@@ -43,6 +44,7 @@ export interface RunMediaRenderOptions {
     options: {
       readonly baseUrl: string;
       readonly fileStem: string;
+      readonly liveRunEnv: Readonly<Record<string, string>>;
       readonly outDir: string;
     },
   ) => Promise<TakeResult<TakeAsset>>;
@@ -270,6 +272,7 @@ export const runMediaRender = async (
       const taken = await options.capture(toTakeSpec(spec), {
         baseUrl: stack.value.baseUrl,
         fileStem: hash,
+        liveRunEnv: stack.value.liveRunEnv,
         outDir: options.outDir,
       });
 

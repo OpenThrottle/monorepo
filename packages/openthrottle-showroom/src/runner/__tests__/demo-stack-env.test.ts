@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { DEMO_USER } from '../../fixtures/demo-content.ts';
 import {
   buildDemoDeveloperEnv,
+  buildDemoLiveRunEnv,
   buildDemoServerEnv,
 } from '../demo-stack-env.ts';
 
@@ -73,5 +74,19 @@ describe('buildDemoDeveloperEnv', () => {
     expect(env['API_URL_INTERNAL']).toBe('http://localhost:7181');
     expect(env).not.toHaveProperty('FEATURE_BETA_PREVIEW');
     expect(env).not.toHaveProperty('FEATURE_DELTA_PREVIEW');
+  });
+});
+
+describe('buildDemoLiveRunEnv', () => {
+  const env = buildDemoLiveRunEnv(options);
+
+  test('points the heartbeat at the demo database, over the dev one', () => {
+    expect(env['OPENTHROTTLE_POSTGRES_URL']).toBe(options.demoDatabaseUrl);
+  });
+
+  test('keeps the caller env and drops the preview flags', () => {
+    expect(env['KEEP']).toBe('yes');
+    expect(env).not.toHaveProperty('UNSET');
+    expect(env).not.toHaveProperty('FEATURE_BETA_PREVIEW');
   });
 });

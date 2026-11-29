@@ -52,6 +52,7 @@ const main = async (): Promise<void> => {
     baseUrl:
       argValue('base') ?? process.env.DEMO_BASE_URL ?? 'http://localhost:6020',
     fileStem: argValue('stem'),
+    liveRunEnv: undefined,
     outDir,
   });
 
