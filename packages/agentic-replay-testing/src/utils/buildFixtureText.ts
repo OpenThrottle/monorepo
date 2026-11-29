@@ -4,6 +4,8 @@
  * leak check still finds.
  */
 
+import { userInfo } from 'node:os';
+
 import type { RecordingProfile } from '../config/config.backends.ts';
 import type { TranscriptHeader } from '../types/transcript.ts';
 import { replayPaths } from './replayPaths.ts';
@@ -47,6 +49,7 @@ export function buildFixtureText(
 
   const leaks = findSanitizerLeaks(text, {
     forbidden: replayPaths(cwd).map((entry) => entry.path),
+    forbiddenWords: [userInfo().username],
   });
   if (leaks.length > 0) {
     return { error: `sanitizer missed: ${leaks.join('; ')}`, ok: false };

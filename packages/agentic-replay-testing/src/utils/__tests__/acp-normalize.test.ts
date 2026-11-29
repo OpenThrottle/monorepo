@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import type { AcpFrame } from '../../types/transcript.ts';
 import {
   createAcpNormalizer,
-  redactHostUser,
   redactMcpServers,
   stripMeta,
 } from '../acp-normalize.ts';
@@ -15,6 +14,7 @@ const UUID = '3f2b8c1e-9d4a-4e6b-8a7c-1d2e3f4a5b6c';
 
 const newNormalizer = (redactKeys: readonly string[] = []) => {
   const sanitizer = createSanitizer({
+    hostUser: undefined,
     paths: [{ path: '/work/cwd', token: '<CWD>' }],
     redactKeys,
   });
@@ -260,18 +260,7 @@ describe('createAcpNormalizer', () => {
   });
 });
 
-describe('redactHostUser', () => {
-  it('replaces the user name as a whole word, everywhere', () => {
-    expect(redactHostUser('drwx 3 alice staff 96 alice-docs', 'alice')).toBe(
-      'drwx 3 <USER> staff 96 <USER>-docs',
-    );
-    expect(redactHostUser('malice', 'alice')).toBe('malice');
-  });
-
-  it('leaves text alone for a very short name', () => {
-    expect(redactHostUser('a bc', 'bc')).toBe('a bc');
-  });
-
+describe('host user redaction', () => {
   it('is applied to every string of a normalized frame', () => {
     const { username } = userInfo();
     const result = newNormalizer().normalizeFrame(

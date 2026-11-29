@@ -112,6 +112,7 @@ export async function runAcpReplayBin(
   }
 
   const sanitizer = createSanitizer({
+    hostUser: undefined,
     paths: replayPaths(process.cwd()),
     redactKeys: options.redactKeys,
   });

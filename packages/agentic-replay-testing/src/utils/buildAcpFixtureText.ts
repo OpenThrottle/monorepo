@@ -4,6 +4,8 @@
  * still finds. The shim already sanitized and normalized every frame.
  */
 
+import { userInfo } from 'node:os';
+
 import type { TranscriptHeader } from '../types/transcript.ts';
 import { TRANSCRIPT_PROTOCOLS } from '../types/transcript.ts';
 import type { FixtureTextResult } from './buildFixtureText.ts';
@@ -33,7 +35,11 @@ export function buildAcpFixtureText(
   }
 
   const paths = replayPaths(cwd);
-  const sanitizer = createSanitizer({ paths, redactKeys: [] });
+  const sanitizer = createSanitizer({
+    hostUser: undefined,
+    paths,
+    redactKeys: [],
+  });
   const text = serializeTranscript({
     ...parsed.transcript,
     header: {
@@ -44,6 +50,7 @@ export function buildAcpFixtureText(
 
   const leaks = findSanitizerLeaks(text, {
     forbidden: paths.map((entry) => entry.path),
+    forbiddenWords: [userInfo().username],
   });
   if (leaks.length > 0) {
     return { error: `sanitizer missed: ${leaks.join('; ')}`, ok: false };

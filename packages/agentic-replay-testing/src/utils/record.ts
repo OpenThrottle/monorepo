@@ -18,7 +18,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, userInfo } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -97,6 +97,7 @@ export async function recordScenario(
   // One sanitizer for the whole scenario: a session id turn 1 reports and
   // turn 2 sends back must map to the same placeholder in both transcripts.
   const sanitizer = createSanitizer({
+    hostUser: userInfo().username,
     paths: replayPaths(cwd),
     redactKeys: profile.redactKeys,
   });

@@ -181,11 +181,9 @@ describe('antigravity acp replay', () => {
     expect(terminal(chunks)?.error).toBe('cancelled');
   });
 
-  // Known defect: an unknown model id is silently ignored over ACP. The CLI
-  // path rejects it (`error` ends naming the model); here `applyModel` finds no
-  // matching `model` option, returns without a word, and the turn answers on
-  // the default model: no `session/set_config_option`, `end_turn`.
-  it('error: DEFECT - an unknown model is ignored, the turn succeeds', async () => {
+  // Like the CLI path, an unknown model ends the turn with an error naming
+  // it, before any `session/prompt`: the agent never answers on another model.
+  it('error: an unknown model fails the turn before prompting', async () => {
     const result = await replayAcpStrict(
       replayFixturePath('antigravity', 'acp/error'),
     );
@@ -196,8 +194,10 @@ describe('antigravity acp replay', () => {
 
     expect(result.transcript.header.model).toBe('not-a-real-model');
     expect(methods).not.toContain('session/set_config_option');
-    expect(textOf(chunks)).toBe('pong');
-    expect(terminal(chunks)?.error ?? null).toBeNull();
+    expect(methods).not.toContain('session/prompt');
+    expect(textOf(chunks)).toBe('');
+    expect(terminal(chunks)?.error).toContain('"not-a-real-model"');
+    expect(terminal(chunks)?.error).toContain('Available models:');
   });
 });
 

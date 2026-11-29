@@ -5,7 +5,7 @@
  */
 
 import { readdirSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { homedir, userInfo } from 'node:os';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -32,7 +32,12 @@ describe('committed transcripts', () => {
     });
 
     it('leaks nothing', () => {
-      expect(findSanitizerLeaks(text, { forbidden: [homedir()] })).toEqual([]);
+      expect(
+        findSanitizerLeaks(text, {
+          forbidden: [homedir()],
+          forbiddenWords: [userInfo().username],
+        }),
+      ).toEqual([]);
     });
 
     it('lives under its backend directory', () => {

@@ -8,8 +8,6 @@
  * this under Node's type stripping.
  */
 
-import { userInfo } from 'node:os';
-
 import { isRecord } from '@openthrottle/nodejs-utils';
 
 import type {
@@ -19,7 +17,7 @@ import type {
 } from '../types/transcript.ts';
 import { TRANSCRIPT_RPC_DIRECTIONS } from '../types/transcript.ts';
 import type { Sanitizer } from './sanitizer.ts';
-import { REDACTED } from './sanitizer.ts';
+import { REDACTED, redactHostUser } from './sanitizer.ts';
 
 /** @description The ACP methods whose params carry the MCP servers handed to the agent. */
 const SESSION_OPEN_METHODS: ReadonlySet<string> = new Set([
@@ -78,27 +76,6 @@ export function mapStrings(
     );
   }
   return value;
-}
-
-/** @description The token a recording host's OS user name becomes. */
-const HOST_USER_TOKEN = '<USER>';
-
-/**
- * @description Replace the whole-word OS user name in `text` (a tool's `ls -la` output
- * carries it as the file owner). A name shorter than three characters is left
- * alone: it would match ordinary words.
- *
- * @public
- */
-export function redactHostUser(
-  text: string,
-  username: string = userInfo().username,
-): string {
-  if (username.length < 3) {
-    return text;
-  }
-  const escaped = username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`\\b${escaped}\\b`, 'g'), HOST_USER_TOKEN);
 }
 
 /**

@@ -7,6 +7,8 @@
  * directly under Node's type stripping, with no bundler or workspace resolution.
  */
 
+import { userInfo } from 'node:os';
+
 import type { Transcript } from '../types/transcript.ts';
 
 /**
@@ -21,6 +23,13 @@ export interface SanitizerPath {
 
 /** @public */
 export interface SanitizerOptions {
+  /**
+   * The recording host's OS user name, replaced whole-word with
+   * {@link HOST_USER_TOKEN} (a tool's `ls -la` output carries it as the file
+   * owner). Set it only when recording: replay normalization must not depend
+   * on the host it runs on.
+   */
+  readonly hostUser: string | undefined;
   /**
    * Absolute paths to tokenize. Longer paths are replaced first, so a cwd under
    * the home directory becomes `<CWD>` rather than `<HOME>/…`.
@@ -73,6 +82,32 @@ export const DEFAULT_REDACT_KEYS: readonly string[] = [
   'organizationName',
   'plugins',
 ];
+
+/** @description The token a recording host's OS user name becomes. */
+export const HOST_USER_TOKEN = '<USER>';
+
+/**
+ * @description Replace the whole-word OS user name in `text` (a tool's `ls -la` output
+ * carries it as the file owner). A name shorter than three characters is left
+ * alone: it would match ordinary words.
+ *
+ * @public
+ */
+export function redactHostUser(
+  text: string,
+  username: string = userInfo().username,
+): string {
+  if (username.length < 3) {
+    return text;
+  }
+  return text.replace(wholeWordPattern(username), HOST_USER_TOKEN);
+}
+
+/** @description A global regex matching `word` only as a whole word. */
+function wholeWordPattern(word: string): RegExp {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'g');
+}
 
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
@@ -146,9 +181,12 @@ export function createSanitizer(options: SanitizerOptions): Sanitizer {
     for (const pattern of TOKEN_PATTERNS) {
       result = result.replace(pattern, REDACTED);
     }
-    return result
+    result = result
       .replace(EMAIL_PATTERN, REDACTED_EMAIL)
       .replace(UUID_PATTERN, remapUuid);
+    return options.hostUser === undefined
+      ? result
+      : redactHostUser(result, options.hostUser);
   };
 
   const sanitizeValue = (value: unknown): unknown => {
@@ -197,6 +235,12 @@ export function createSanitizer(options: SanitizerOptions): Sanitizer {
 export interface LeakCheckOptions {
   /** Literal values that must not appear, e.g. the recording host's home dir. */
   readonly forbidden: readonly string[];
+  /**
+   * Values that must not appear as a whole word, e.g. the host's OS user
+   * name, which as a plain substring would match ordinary words. One shorter
+   * than three characters is skipped, as {@link redactHostUser} skips it.
+   */
+  readonly forbiddenWords: readonly string[];
 }
 
 /**
@@ -216,6 +260,12 @@ export function findSanitizerLeaks(
   for (const value of options.forbidden) {
     if (value.length > 1 && text.includes(value)) {
       leaks.push(`forbidden value: ${value}`);
+    }
+  }
+
+  for (const word of options.forbiddenWords) {
+    if (word.length >= 3 && wholeWordPattern(word).test(text)) {
+      leaks.push(`forbidden word: ${word}`);
     }
   }
 

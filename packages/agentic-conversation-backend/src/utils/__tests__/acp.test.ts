@@ -310,6 +310,96 @@ describe('createAcpConversationBackend', () => {
 
       expect(fake.log.configSets).toEqual([]);
     });
+
+    it('keeps the account default for an empty model', async () => {
+      const fake = createFakeLauncher({
+        authMethods: [],
+        configOptions: [modelOption('default[]', ['default[]', 'gpt-5.5'])],
+        loadable: [],
+        modes: undefined,
+        onPrompt: reply('ok'),
+      });
+
+      const chunks = await collect(
+        createAcpConversationBackend(FAKE_SPEC, { launch: fake.launch }).stream(
+          run({ model: '  ' }),
+        ),
+      );
+
+      expect(fake.log.configSets).toEqual([]);
+      expect(fake.log.prompts).toHaveLength(1);
+      expect(chunks.at(-1)?.error).toBeNull();
+    });
+
+    it('fails the turn before prompting when no model value matches', async () => {
+      const fake = createFakeLauncher({
+        authMethods: [],
+        configOptions: [
+          modelOption('default[]', [
+            'default[]',
+            'gpt-5.5[fast=true]',
+            'gpt-5.5[fast=false]',
+          ]),
+        ],
+        loadable: [],
+        modes: undefined,
+        onPrompt: reply('ok'),
+      });
+
+      const chunks = await collect(
+        createAcpConversationBackend(FAKE_SPEC, { launch: fake.launch }).stream(
+          run({ model: 'not-a-real-model' }),
+        ),
+      );
+      const last = chunks.at(-1);
+
+      expect(fake.log.prompts).toEqual([]);
+      expect(fake.log.configSets).toEqual([]);
+      expect(last?.done).toBe(true);
+      expect(last?.error).toContain('"not-a-real-model"');
+      expect(last?.error).toContain('Available models: default, gpt-5.5.');
+    });
+
+    it('fails the turn when the agent offers no model option', async () => {
+      const fake = createFakeLauncher({
+        authMethods: [],
+        configOptions: [],
+        loadable: [],
+        modes: undefined,
+        onPrompt: reply('ok'),
+      });
+
+      const chunks = await collect(
+        createAcpConversationBackend(FAKE_SPEC, { launch: fake.launch }).stream(
+          run({ model: 'gpt-5.5' }),
+        ),
+      );
+
+      expect(fake.log.prompts).toEqual([]);
+      expect(chunks.at(-1)?.error).toContain('offers no model choice');
+    });
+
+    it('keeps the session usable after a refused model', async () => {
+      const fake = createFakeLauncher({
+        authMethods: [],
+        configOptions: [modelOption('default[]', ['default[]', 'gpt-5.5'])],
+        loadable: [],
+        modes: undefined,
+        onPrompt: reply('ok'),
+      });
+      const backend = createAcpConversationBackend(FAKE_SPEC, {
+        launch: fake.launch,
+      });
+
+      await collect(backend.stream(run({ model: 'not-a-real-model' })));
+      const chunks = await collect(
+        backend.stream(run({ model: 'gpt-5.5', sessionId: 'minted-1' })),
+      );
+
+      expect(fake.launches()).toBe(1);
+      expect(fake.log.prompts).toHaveLength(1);
+      expect(chunks.at(-1)?.error).toBeNull();
+    });
   });
 
   describe('session mode', () => {

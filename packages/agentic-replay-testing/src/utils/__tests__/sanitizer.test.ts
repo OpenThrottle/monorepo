@@ -11,9 +11,11 @@ import {
   createSanitizer,
   DEFAULT_REDACT_KEYS,
   findSanitizerLeaks,
+  HOST_USER_TOKEN,
   placeholderUuid,
   REDACTED,
   REDACTED_EMAIL,
+  redactHostUser,
 } from '../sanitizer.ts';
 
 const HOME = '/Users/alice';
@@ -21,6 +23,7 @@ const CWD = '/Users/alice/work/repo';
 
 const newSanitizer = (): ReturnType<typeof createSanitizer> => {
   return createSanitizer({
+    hostUser: undefined,
     paths: [
       { path: HOME, token: '<HOME>' },
       { path: CWD, token: '<CWD>' },
@@ -64,6 +67,7 @@ describe('sanitizeText', () => {
 
     it('ignores root-like paths that would match everything', () => {
       const sanitizer = createSanitizer({
+        hostUser: undefined,
         paths: [{ path: '/', token: '<ROOT>' }],
         redactKeys: [],
       });
@@ -198,7 +202,10 @@ describe('findSanitizerLeaks', () => {
   describe('when the text is clean', () => {
     it('reports nothing', () => {
       expect(
-        findSanitizerLeaks(`<CWD> ${REDACTED_EMAIL}`, { forbidden: [HOME] }),
+        findSanitizerLeaks(`<CWD> ${REDACTED_EMAIL} malice`, {
+          forbidden: [HOME],
+          forbiddenWords: ['alice'],
+        }),
       ).toEqual([]);
     });
   });
@@ -207,10 +214,62 @@ describe('findSanitizerLeaks', () => {
     it('reports forbidden values, emails and tokens', () => {
       const leaks = findSanitizerLeaks(
         `${HOME}/x bob@corp.io ghp_abcdefghijklmnopqrstuvwxyz`,
-        { forbidden: [HOME] },
+        { forbidden: [HOME], forbiddenWords: [] },
       );
 
       expect(leaks).toHaveLength(3);
+    });
+
+    it('reports a forbidden word only as a whole word', () => {
+      expect(
+        findSanitizerLeaks('-rw-r--r-- 1 alice staff', {
+          forbidden: [],
+          forbiddenWords: ['alice', 'al'],
+        }),
+      ).toEqual(['forbidden word: alice']);
+    });
+  });
+});
+
+describe('redactHostUser', () => {
+  it('replaces the user name as a whole word, everywhere', () => {
+    expect(redactHostUser('drwx 3 alice staff 96 alice-docs', 'alice')).toBe(
+      'drwx 3 <USER> staff 96 <USER>-docs',
+    );
+    expect(redactHostUser('malice', 'alice')).toBe('malice');
+  });
+
+  it('leaves text alone for a very short name', () => {
+    expect(redactHostUser('a bc', 'bc')).toBe('a bc');
+  });
+});
+
+describe('createSanitizer hostUser', () => {
+  describe('when set', () => {
+    it('redacts the user name in text and in JSON stdout lines', () => {
+      const sanitizer = createSanitizer({
+        hostUser: 'alice',
+        paths: [{ path: HOME, token: '<HOME>' }],
+        redactKeys: [],
+      });
+      const result = sanitizer.sanitizeTranscript(
+        transcript({
+          stdout: [JSON.stringify({ output: 'drwx 3 alice staff 96 .' })],
+        }),
+      );
+
+      expect(sanitizer.sanitizeText(`${HOME}/x by alice`)).toBe(
+        `<HOME>/x by ${HOST_USER_TOKEN}`,
+      );
+      expect(result.stdout).toEqual([
+        JSON.stringify({ output: `drwx 3 ${HOST_USER_TOKEN} staff 96 .` }),
+      ]);
+    });
+  });
+
+  describe('when undefined', () => {
+    it('leaves the user name alone', () => {
+      expect(newSanitizer().sanitizeText('by alice')).toBe('by alice');
     });
   });
 });

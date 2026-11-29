@@ -141,6 +141,10 @@ interface AcquireFailure {
 
 type AcquireResult = AcquireFailure | AcquiredSession;
 
+/** @description Whether the session now runs the turn's model, or why it cannot. */
+type ApplyModelResult =
+  { readonly message: string; readonly ok: false } | { readonly ok: true };
+
 /**
  * @description Options for {@link createAcpConversationBackend}.
  *
@@ -257,6 +261,19 @@ function matchModelValue(
     values.find((candidate) => candidate.name === model);
 
   return match?.value;
+}
+
+/**
+ * @description The model ids a `model` option offers, for an error message:
+ * each value's base (before cursor's `[param=…]` suffix), deduplicated, in
+ * the agent's order.
+ */
+function offeredModels(option: SessionConfigOption): string {
+  const bases = selectValues(option).map((candidate) => {
+    return candidate.value.split('[')[0] ?? candidate.value;
+  });
+
+  return [...new Set(bases)].join(', ');
 }
 
 /**
@@ -441,27 +458,40 @@ export function createAcpConversationBackend(
     return acquired;
   };
 
-  /** Point the session at the run's model through its `model` config option. */
+  /**
+   * @description Point the session at the run's model through its `model`
+   * config option. An empty or `auto` model keeps the account default. A
+   * model the agent does not offer comes back as an error message, so the
+   * turn ends there instead of silently running on another model.
+   */
   const applyModel = async (
     live: LiveAcpSession,
     model: string,
-  ): Promise<void> => {
+  ): Promise<ApplyModelResult> => {
     const wanted = model.trim();
     if (wanted === '' || wanted === 'auto') {
-      return;
+      return { ok: true };
     }
 
     const option = live.configOptions.find(
       (candidate) => candidate.category === 'model',
     );
-    const value =
-      option === undefined ? undefined : matchModelValue(option, wanted);
-    if (
-      option === undefined ||
-      value === undefined ||
-      value === option.currentValue
-    ) {
-      return;
+    if (option === undefined) {
+      return {
+        message: `The ${spec.id} ACP agent offers no model choice, so it cannot run model "${wanted}".`,
+        ok: false,
+      };
+    }
+
+    const value = matchModelValue(option, wanted);
+    if (value === undefined) {
+      return {
+        message: `The ${spec.id} ACP agent does not offer model "${wanted}". Available models: ${offeredModels(option)}.`,
+        ok: false,
+      };
+    }
+    if (value === option.currentValue) {
+      return { ok: true };
     }
 
     const updated = await live.connection.agent.request(
@@ -469,6 +499,7 @@ export function createAcpConversationBackend(
       { configId: option.id, sessionId: live.sessionId, value },
     );
     live.configOptions = updated.configOptions;
+    return { ok: true };
   };
 
   /**
@@ -651,7 +682,11 @@ export function createAcpConversationBackend(
           return;
         }
         await applyMode(live, run);
-        await applyModel(live, run.model);
+        const modelApplied = await applyModel(live, run.model);
+        if (!modelApplied.ok) {
+          queue.push(terminalError(modelApplied.message));
+          return;
+        }
         const images = await imageBlocks(attachments);
         const response = await agent.request(methods.agent.session.prompt, {
           prompt: [
