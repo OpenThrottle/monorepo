@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -65,17 +66,19 @@ export const RolloutFlagCreateDialog = (
       <DialogTrigger asChild={true}>
         <Button type="button">{ROLLOUT_COPY.createButton}</Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{ROLLOUT_COPY.createTitle}</DialogTitle>
           <DialogDescription>
             {ROLLOUT_COPY.createDescription}
           </DialogDescription>
         </DialogHeader>
-        <Form className="space-y-4" method="post">
+        <Form className="flex min-h-0 flex-col gap-4" method="post">
           <input name="intent" type="hidden" value="createRolloutFlag" />
-          <RolloutFlagFormFields idPrefix="create-rollout-flag" />
-          {actionError ? actionErrorMarkup : null}
+          <DialogBody className="space-y-4">
+            <RolloutFlagFormFields idPrefix="create-rollout-flag" />
+            {actionError ? actionErrorMarkup : null}
+          </DialogBody>
           <DialogFooter>
             <Button disabled={submitting} type="submit">
               {submitting ? 'Creating…' : ROLLOUT_COPY.createButton}

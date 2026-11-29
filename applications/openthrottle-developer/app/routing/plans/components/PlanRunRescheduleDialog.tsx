@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -111,7 +112,11 @@ export const PlanRunRescheduleDialog = (
           <DialogTitle>{copy.dialogTitle}</DialogTitle>
           <DialogDescription>{copy.dialogBody}</DialogDescription>
         </DialogHeader>
-        <RescheduleForm action={`/plans/${planId}`} method="post">
+        <RescheduleForm
+          action={`/plans/${planId}`}
+          className="flex min-h-0 flex-col gap-4"
+          method="post"
+        >
           <input name="intent" type="hidden" value="reschedulePlanRun" />
           <input name="planRunId" type="hidden" value={planRunId} />
           <input
@@ -119,16 +124,18 @@ export const PlanRunRescheduleDialog = (
             type="hidden"
             value={instant?.toISOString() ?? ''}
           />
-          <PlanRunDialogSchedule
-            date={date}
-            error={scheduleError}
-            onDateChange={setDate}
-            onTimeChange={setTime}
-            summary={scheduleSummary}
-            time={time}
-            timeZone={timeZone}
-          />
-          <DialogFooter className="mt-4">
+          <DialogBody>
+            <PlanRunDialogSchedule
+              date={date}
+              error={scheduleError}
+              onDateChange={setDate}
+              onTimeChange={setTime}
+              summary={scheduleSummary}
+              time={time}
+              timeZone={timeZone}
+            />
+          </DialogBody>
+          <DialogFooter>
             <Button
               disabled={isSubmitting}
               onClick={handleCancel}

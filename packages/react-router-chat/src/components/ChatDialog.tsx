@@ -192,10 +192,7 @@ export const ChatDialog = (props: ChatDialogProps): React.ReactElement => {
     <Dialog defaultOpen={defaultOpen} onOpenChange={onOpenChange} open={open}>
       <DialogTrigger asChild={true}>{triggerNode}</DialogTrigger>
       <DialogContent
-        className={cn(
-          'flex max-h-[min(85vh,720px)] w-full max-w-3xl flex-col',
-          className,
-        )}
+        className={cn('max-h-[min(85dvh,720px)] max-w-3xl', className)}
         data-testid="ChatDialog"
       >
         <DialogHeader>

@@ -1,6 +1,7 @@
 import type { ChatModelOption } from '@openthrottle/react-router-chat';
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -49,7 +50,6 @@ export interface PlanRunDialogProps {
 
   /** @description Resolved repositories, only to name the checkout in the read-only summary. */
   readonly repositories?: readonly PlanRunConfigRepositoryFieldsFragment[];
-
   readonly repositoryId: string;
   /** @description The plan's saved run config; model, effort and OT Loop settings read from it on every open. */
   readonly runConfigJson: string | null | undefined;
@@ -133,7 +133,7 @@ export const PlanRunDialog = (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent data-testid="PlanRunDialog">
         <fetcher.Form
-          className="flex flex-col gap-4"
+          className="flex min-h-0 flex-col gap-4"
           method="post"
           onSubmit={dialog.onSubmit}
         >
@@ -144,46 +144,50 @@ export const PlanRunDialog = (
 
           <PlanRunDialogHiddenFields fields={dialog.fields} />
 
-          <Tabs onValueChange={handleModeChange} value={draft.mode}>
-            <TabsList>
-              <TabsTrigger value="run">{copy.modeRunLabel}</TabsTrigger>
-              <TabsTrigger value="schedule">
-                {copy.modeScheduleLabel}
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="run">
-              <p className="text-muted-foreground text-sm">{copy.runSummary}</p>
-            </TabsContent>
-            <TabsContent value="schedule">
-              <PlanRunDialogSchedule
-                date={draft.scheduleDate}
-                error={dialog.scheduleError}
-                onDateChange={dialog.onScheduleDateChange}
-                onTimeChange={dialog.onScheduleTimeChange}
-                summary={dialog.scheduleSummary}
-                time={draft.scheduleTime}
-                timeZone={dialog.timeZone}
-              />
-            </TabsContent>
-          </Tabs>
+          <DialogBody className="space-y-4" data-testid="PlanRunDialog-body">
+            <Tabs onValueChange={handleModeChange} value={draft.mode}>
+              <TabsList>
+                <TabsTrigger value="run">{copy.modeRunLabel}</TabsTrigger>
+                <TabsTrigger value="schedule">
+                  {copy.modeScheduleLabel}
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="run">
+                <p className="text-muted-foreground text-sm">
+                  {copy.runSummary}
+                </p>
+              </TabsContent>
+              <TabsContent value="schedule">
+                <PlanRunDialogSchedule
+                  date={draft.scheduleDate}
+                  error={dialog.scheduleError}
+                  onDateChange={dialog.onScheduleDateChange}
+                  onTimeChange={dialog.onScheduleTimeChange}
+                  summary={dialog.scheduleSummary}
+                  time={draft.scheduleTime}
+                  timeZone={dialog.timeZone}
+                />
+              </TabsContent>
+            </Tabs>
 
-          <PlanRunDialogSettings
-            driver={draft.driver}
-            effort={draft.effort}
-            model={draft.model}
-            models={models}
-            onEffortChange={dialog.onEffortChange}
-            onModelChange={dialog.onModelChange}
-            {...dialog.otLoopSettings}
-          />
+            <PlanRunDialogSettings
+              driver={draft.driver}
+              effort={draft.effort}
+              model={draft.model}
+              models={models}
+              onEffortChange={dialog.onEffortChange}
+              onModelChange={dialog.onModelChange}
+              {...dialog.otLoopSettings}
+            />
 
-          <PlanRunDialogWorkspace
-            branch={branch}
-            checkoutId={checkoutId}
-            onNavigate={() => onOpenChange(false)}
-            repositories={repositories}
-            workingDirectory={workingDirectory}
-          />
+            <PlanRunDialogWorkspace
+              branch={branch}
+              checkoutId={checkoutId}
+              onNavigate={() => onOpenChange(false)}
+              repositories={repositories}
+              workingDirectory={workingDirectory}
+            />
+          </DialogBody>
 
           <PlanRunDialogFooter
             blockedReason={blockedReason}

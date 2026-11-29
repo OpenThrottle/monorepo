@@ -1,6 +1,7 @@
 import { toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import { THIN_TASK_BLOCK_SUMMARY } from '../data/constants.ts';
+import { LOOP_PATCHES_DIR } from '../data/git.ts';
 import { LOOP_TASK_STATUS } from '../data/loop.ts';
 import type {
   AttemptFailure,
@@ -71,23 +72,32 @@ const createFollowUps = async (
   }
 };
 
-/** Saves the task's patch and restores the worktree; posts the patch `--stat` summary (§ 5). */
+/**
+ * Saves the task's patch and restores the worktree; posts the patch `--stat` summary (§ 5).
+ * Returns the saved patch's path, or `undefined` when there was nothing to discard.
+ */
 const discardChanges = async (
   ctx: LoopRunContext,
   scope: TaskScope,
-): Promise<void> => {
+): Promise<string | undefined> => {
   const { statSummary } = await ctx.deps.git.discardTaskChanges({
     taskId: scope.task.id,
     taskStartSha: scope.startHead.sha,
   });
 
-  if (statSummary.trim() !== '') {
-    await narrate(
-      ctx,
-      `uncommitted work saved to .ot-loop/patches/${scope.task.id}.patch:\n${statSummary}`,
-      scope.task.id,
-    );
+  if (statSummary.trim() === '') {
+    return undefined;
   }
+
+  const patchPath = `${LOOP_PATCHES_DIR}/${scope.task.id}.patch`;
+
+  await narrate(
+    ctx,
+    `uncommitted work saved to ${patchPath}:\n${statSummary}`,
+    scope.task.id,
+  );
+
+  return patchPath;
 };
 
 /** Task did not complete: save the patch, restore the worktree, keep follow-ups, flip BLOCKED. */
@@ -97,9 +107,14 @@ const blockTask = async (
   summary: string,
   followUps: readonly LoopFollowUp[],
 ): Promise<TaskStep> => {
-  await discardChanges(ctx, scope);
+  const patchPath = await discardChanges(ctx, scope);
+  // The summary may describe edits that no longer exist, so say where they went.
+  const isClean = patchPath === undefined;
+  const notedSummary = `${summary}\n\nUncommitted changes were discarded from the worktree; patch saved to ${patchPath}.`;
+  const blockedSummary = isClean ? summary : notedSummary;
+
   await createFollowUps(ctx, followUps);
-  await flipTask(ctx, scope.task, LOOP_TASK_STATUS.BLOCKED, summary);
+  await flipTask(ctx, scope.task, LOOP_TASK_STATUS.BLOCKED, blockedSummary);
 
   return CONTINUE;
 };

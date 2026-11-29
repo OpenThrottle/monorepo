@@ -139,7 +139,8 @@ one at a time.
 - Do NOT edit files under .ot-loop/ other than the result file below.
 
 # When you finish, write .ot-loop/result.json
-<the § 5 schema, inlined as a JSON example with field notes>
+<the § 5 schema, inlined as a JSON example with field notes, including that a "blocked" or
+"skipped" result discards uncommitted changes to .ot-loop/patches/<taskId>.patch>
 Write it last. If you cannot finish, write status "blocked" with the reason.
 ```
 
@@ -220,10 +221,13 @@ type WorkerResultRead =
 
 ### Uncommitted work on a task that does not complete
 
-A task that ends `BLOCKED` (or is cancelled, § 9) may leave changes in the worktree that must not
-leak into the next task's commit. The job saves them as `.ot-loop/patches/<taskId>.patch`
+A task that ends `BLOCKED` or `SKIPPED` (or is cancelled, § 9) may leave changes in the worktree
+that must not leak into the next task's commit. The job saves them as `.ot-loop/patches/<taskId>.patch`
 (`git diff --binary <taskStartSha>` including untracked files, via `git add -N` first) and posts
-the patch's `--stat` summary to plan output. The file lives only inside the worktree, which teardown
+the patch's `--stat` summary to plan output. A `BLOCKED` task's `summary` also gets a closing line
+saying the changes were discarded and naming the patch (omitted when there was nothing to discard),
+so a worker `reason` that describes an edit cannot read as if the edit landed; the worker prompt
+(§ 3) states the same rule. The file lives only inside the worktree, which teardown
 or the reaper eventually deletes, so the plan-output summary is the durable record; a worktree that
 ends with a BLOCKED task is kept by the existing cleanup policy. It then restores the worktree to `taskStartSha` (`git reset --hard` + `git clean -fd`,
 which never touches ignored paths, so `.ot-loop/` survives). This only ever runs inside the run's

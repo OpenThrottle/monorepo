@@ -151,7 +151,7 @@ export const ChatSessionDrawerChangesDialog = (
   return (
     <Dialog onOpenChange={handleOpenChange} open={isOpen}>
       <DialogContent
-        className="flex max-h-[min(85vh,900px)] w-full max-w-5xl flex-col"
+        className="max-h-[min(85dvh,900px)] max-w-5xl"
         data-testid="ChatSessionDrawerChangesDialog"
         onKeyDown={handleKeyDown}
       >

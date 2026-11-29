@@ -23,7 +23,7 @@ export const DialogHeader = React.forwardRef<HTMLDivElement, DialogHeaderProps>(
     return (
       <div
         className={cn(
-          'flex flex-col space-y-1.5 text-center sm:text-left',
+          'flex shrink-0 flex-col space-y-1.5 text-center sm:text-left',
           className,
         )}
         ref={ref}

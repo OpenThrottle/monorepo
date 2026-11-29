@@ -2,6 +2,7 @@ import {
   Card,
   CardContent,
   cn,
+  DialogBody,
   DialogDescription,
   DialogTitle,
 } from '@openthrottle/react-router-shadcn';
@@ -145,11 +146,13 @@ export const GlobalFeatureOnboarding = (
   if (isDialog) {
     return (
       <div
-        className={cn('flex flex-col gap-8', className)}
+        className={cn('flex min-h-0 flex-col gap-8', className)}
         data-testid="GlobalFeatureOnboarding"
       >
         {header}
-        <GlobalFeatureOnboardingBody content={content} />
+        <DialogBody className="space-y-8">
+          <GlobalFeatureOnboardingBody content={content} />
+        </DialogBody>
       </div>
     );
   }

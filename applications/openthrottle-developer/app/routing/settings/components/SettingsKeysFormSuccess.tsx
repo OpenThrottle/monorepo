@@ -1,5 +1,6 @@
 import {
   Button,
+  DialogBody,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -60,7 +61,7 @@ export const SettingsKeysFormSuccess = (
         </DialogDescription>
       </DialogHeader>
 
-      <div className="space-y-3">
+      <DialogBody className="space-y-3">
         <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-950 dark:text-amber-50">
           Store the token in{' '}
           <code className="text-xs">OPENTHROTTLE_MCP_AUTH_TOKEN</code> or your
@@ -99,7 +100,7 @@ export const SettingsKeysFormSuccess = (
         <p className="text-muted-foreground font-mono text-xs">
           Prefix: {payload.credential.prefix}
         </p>
-      </div>
+      </DialogBody>
 
       <DialogFooter>
         <Button

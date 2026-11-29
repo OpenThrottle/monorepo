@@ -1,4 +1,5 @@
 import {
+  DialogBody,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -37,7 +38,10 @@ export const GlobalMetricsInfoModal = (
 
   return (
     <GlobalModal param={MODAL_PARAM} value={MODAL_KEY}>
-      <div data-testid="GlobalMetricsInfoModal">
+      <div
+        className="flex min-h-0 flex-col gap-4"
+        data-testid="GlobalMetricsInfoModal"
+      >
         <DialogHeader>
           <DialogTitle className="text-card-foreground text-base font-semibold">
             What you are looking at
@@ -56,7 +60,7 @@ export const GlobalMetricsInfoModal = (
           </DialogDescription>
         </DialogHeader>
 
-        <div className="text-muted-foreground mt-4 text-sm">
+        <DialogBody className="text-muted-foreground text-sm">
           <p className="text-card-foreground mb-2 text-sm font-semibold">
             Stat cards
           </p>
@@ -99,7 +103,7 @@ export const GlobalMetricsInfoModal = (
               (stable reference for support tickets).
             </p>
           )}
-        </div>
+        </DialogBody>
       </div>
     </GlobalModal>
   );

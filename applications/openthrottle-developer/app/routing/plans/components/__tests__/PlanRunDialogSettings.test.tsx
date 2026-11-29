@@ -6,7 +6,10 @@ import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { PLAN_RUN_OT_LOOP_COPY } from '~/routing/plans/data/copy';
+import {
+  PLAN_RUN_DIALOG_COPY,
+  PLAN_RUN_OT_LOOP_COPY,
+} from '~/routing/plans/data/copy';
 
 import type { PlanRunDialogSettingsProps } from '../PlanRunDialogSettings';
 import { PlanRunDialogSettings } from '../PlanRunDialogSettings';
@@ -49,8 +52,8 @@ describe('PlanRunDialogSettings Component', () => {
     const component = await renderSettings();
 
     expect(
-      component.getByTestId('PlanRunDialogSettings-plan-notice'),
-    ).toHaveTextContent("changes this plan's run config");
+      component.getByTestId('PlanRunDialogSettings-notice'),
+    ).toHaveTextContent(PLAN_RUN_DIALOG_COPY.planSettingsNotice);
     expect(
       component.getByTestId('ChatReasoningTierControl-trigger'),
     ).toHaveTextContent('High');

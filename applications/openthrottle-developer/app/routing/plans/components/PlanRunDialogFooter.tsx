@@ -48,12 +48,14 @@ export const PlanRunDialogFooter = (
     <>
       {errorMessage !== undefined && (
         <Alert data-testid="PlanRunDialog-error" variant="destructive">
-          <AlertDescription>{errorMessage}</AlertDescription>
+          <AlertDescription className="break-words">
+            {errorMessage}
+          </AlertDescription>
         </Alert>
       )}
       {blocked && (
         <p
-          className="text-muted-foreground text-sm"
+          className="text-muted-foreground text-sm break-words"
           data-testid="PlanRunDialog-blocked-reason"
           id={blockedId}
         >

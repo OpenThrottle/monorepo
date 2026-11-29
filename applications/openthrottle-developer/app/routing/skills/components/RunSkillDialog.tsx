@@ -6,6 +6,7 @@ import {
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -124,7 +125,7 @@ export const RunSkillDialog = (
           <DialogDescription>{copy.dialogDescription}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
+        <DialogBody className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label>{copy.modelLabel}</Label>
             {hasModels ? modelPicker : noModelsNotice}
@@ -144,7 +145,7 @@ export const RunSkillDialog = (
               {copy.argumentsHint}
             </p>
           </div>
-        </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button

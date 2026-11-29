@@ -16,6 +16,7 @@ import {
 } from 'vitest';
 
 import {
+  PLAN_RUN_DIALOG_COPY,
   PLAN_RUN_OT_LOOP_COPY,
   PLAN_SCHEDULE_CONFIRM_COPY,
 } from '~/routing/plans/data/copy';
@@ -137,6 +138,25 @@ describe('PlanRunDialog Component', () => {
     vi.useRealTimers();
   });
 
+  describe('layout', () => {
+    test('keeps the title and submit outside the scrolling body, submit inside the form', async () => {
+      const component = await renderDialog();
+
+      const body = component.getByTestId('PlanRunDialog-body');
+      const submit = component.getByRole('button', { name: 'Run now' });
+
+      expect(body).toContainElement(component.getByRole('tablist'));
+      expect(body).toContainElement(
+        component.getByTestId('PlanRunDialogSettings-notice'),
+      );
+      expect(body).not.toContainElement(
+        component.getByRole('heading', { level: 2 }),
+      );
+      expect(body).not.toContainElement(submit);
+      expect(submit.closest('form')).toContainElement(body);
+    });
+  });
+
   describe('modes', () => {
     test('opens on the mode the caller asked for', async () => {
       const component = await renderDialog({ props: { mode: 'schedule' } });
@@ -183,8 +203,8 @@ describe('PlanRunDialog Component', () => {
       const component = await renderDialog();
 
       expect(
-        component.getByTestId('PlanRunDialogSettings-plan-notice'),
-      ).toHaveTextContent("changes this plan's run config");
+        component.getByTestId('PlanRunDialogSettings-notice'),
+      ).toHaveTextContent(PLAN_RUN_DIALOG_COPY.planSettingsNotice);
     });
 
     test('disables effort with the reason on cursor', async () => {

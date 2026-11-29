@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -120,7 +121,7 @@ export const AddHookDialog = (
           <DialogTitle>{copy.addDialogTitle}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
+        <DialogBody className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label>{copy.sourceLabel}</Label>
             <div className="flex gap-2">
@@ -172,7 +173,7 @@ export const AddHookDialog = (
           )}
 
           {isSkillSource ? skillSlugField : titleField}
-        </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button
