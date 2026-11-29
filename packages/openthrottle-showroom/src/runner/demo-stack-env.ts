@@ -76,6 +76,20 @@ export const buildDemoServerEnv = (
 };
 
 /**
+ * @description The environment of a `liveRun` flow's heartbeat (`scripts/demo-live-run.ts`): the
+ * caller's own, pointed at the demo database. The heartbeat refuses any database whose name lacks
+ * `demo`, so without this it dies on a shell that has no Postgres env, or one aimed at the dev DB.
+ */
+export const buildDemoLiveRunEnv = (
+  options: Pick<DemoStackEnvOptions, 'baseEnv' | 'demoDatabaseUrl'>,
+): Record<string, string> => {
+  return {
+    ...startFrom(options.baseEnv),
+    OPENTHROTTLE_POSTGRES_URL: options.demoDatabaseUrl,
+  };
+};
+
+/**
  * @description The developer app's environment. The app is launched with
  * `--env-file=.env.default`, which never overrides these; `APP_ENV` must be `production` here
  * because that file says `development`, and the app refuses to boot without `APP_NAME` and the

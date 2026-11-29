@@ -19,6 +19,7 @@ import { sleep, toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import {
   buildDemoDeveloperEnv,
+  buildDemoLiveRunEnv,
   buildDemoServerEnv,
   DEMO_DEVELOPER_PORT,
   DEMO_SERVER_PORT,
@@ -31,6 +32,8 @@ import {
 export interface DemoStack {
   /** @description The developer app; pass it to `captureTake` as `baseUrl`. */
   readonly baseUrl: string;
+  /** @description The env a `liveRun` heartbeat needs: pass it to `captureTake` as `liveRunEnv`. */
+  readonly liveRunEnv: Readonly<Record<string, string>>;
   readonly stop: () => Promise<void>;
 }
 
@@ -373,5 +376,8 @@ export const startDemoStack = async (
     );
   }
 
-  return { ok: true, value: { baseUrl, stop } };
+  return {
+    ok: true,
+    value: { baseUrl, liveRunEnv: buildDemoLiveRunEnv(envOptions), stop },
+  };
 };

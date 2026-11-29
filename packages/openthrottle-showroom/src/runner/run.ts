@@ -97,7 +97,7 @@ const main = async (): Promise<void> => {
 
   // A flow that films a run in progress needs one that STAYS in progress, and
   // the seed deliberately gives it the opposite.
-  const heartbeat = await startLiveRunHeartbeat(flow);
+  const heartbeat = await startLiveRunHeartbeat(flow, undefined);
 
   const isPortrait = process.argv.includes('--portrait');
   const outputDir = isPortrait

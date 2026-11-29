@@ -10,7 +10,7 @@ import type {
 import { parseSocialPost } from '@openthrottle/openthrottle-social';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { RunMediaRenderOptions } from '../runMediaRender.ts';
+import type { RenderStack, RunMediaRenderOptions } from '../runMediaRender.ts';
 import { runMediaRender } from '../runMediaRender.ts';
 import type {
   TakeAsset,
@@ -21,6 +21,9 @@ import type {
 // 15:00 UTC on 2026-11-30 is 07:00 in Los Angeles.
 const NOW = new Date('2026-11-30T15:00:00.000Z');
 const HASH = 'a'.repeat(64);
+const LIVE_RUN_ENV = {
+  OPENTHROTTLE_POSTGRES_URL: `postgresql://u:p@localhost:6010/openthrottle_demo`,
+};
 const BYTES = new Uint8Array(new TextEncoder().encode('png-bytes'));
 const BYTES_SHA = createHash('sha256').update(BYTES).digest('hex');
 
@@ -136,13 +139,16 @@ const setup = (
   const ot = createFakeOt(tasks);
   const lines: string[] = [];
   const stop = vi.fn(async () => undefined);
-  const startStack = vi.fn(
-    async (): Promise<
-      Result<{ baseUrl: string; stop: () => Promise<void> }, string>
-    > => {
-      return { ok: true, value: { baseUrl: 'http://localhost:7180', stop } };
-    },
-  );
+  const startStack = vi.fn(async (): Promise<Result<RenderStack, string>> => {
+    return {
+      ok: true,
+      value: {
+        baseUrl: 'http://localhost:7180',
+        liveRunEnv: LIVE_RUN_ENV,
+        stop,
+      },
+    };
+  });
   const capture = vi.fn<RunMediaRenderOptions['capture']>(async () => {
     return { ok: true, value: takeAsset() };
   });
@@ -213,6 +219,7 @@ describe('runMediaRender: rendering', () => {
       {
         baseUrl: 'http://localhost:7180',
         fileStem: HASH,
+        liveRunEnv: LIVE_RUN_ENV,
         outDir: '/home/u/.openthrottle/social-media',
       },
     );

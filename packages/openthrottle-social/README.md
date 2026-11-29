@@ -12,13 +12,14 @@ posts, not code.
 
 All of them run from the repository root and read `~/.openthrottle/.env`.
 
-| Command                                                  | What it does                                                                               |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm run social:x-auth`                                 | One-time OAuth setup: approve the app in the browser, store the refresh token              |
-| `pnpm run social:x-post -- [--dry-run] [--plan <id>]`    | Post today's approved tweet (America/Los_Angeles)                                          |
-| `pnpm run social:x-metrics -- [--dry-run] [--plan <id>]` | Record views on tweets posted a day or more ago                                            |
-| `pnpm run social:x-validate -- <drafts.json>`            | Check a JSON array of draft payloads against the tweet-task contract and the media catalog |
-| `pnpm run social:media-catalog -- --write \| --check`    | Regenerate, or verify, the media catalog from the showroom flow registry                   |
+| Command                                                                 | What it does                                                                               |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm run social:x-auth`                                                | One-time OAuth setup: approve the app in the browser, store the refresh token              |
+| `pnpm run social:x-post -- [--dry-run] [--plan <id>]`                   | Post today's approved tweet (America/Los_Angeles)                                          |
+| `pnpm run social:x-metrics -- [--dry-run] [--plan <id>]`                | Record views on tweets posted a day or more ago                                            |
+| `pnpm run social:x-validate -- <drafts.json>`                           | Check a JSON array of draft payloads against the tweet-task contract and the media catalog |
+| `pnpm run social:media-catalog -- --write \| --check`                   | Regenerate, or verify, the media catalog from the showroom flow registry                   |
+| `pnpm run social:media-render -- [--days 14] [--dry-run] [--plan <id>]` | Render the screenshots and clips of posts in the next 14 days that have no current asset   |
 
 Exit codes: `0` done or nothing to do, `1` a task went `BLOCKED` or a service was unreachable,
 `2` configuration missing, `3` a media post needs a human.
@@ -35,9 +36,10 @@ X_CLIENT_SECRET=…                 # only for a confidential client
 X_REFRESH_TOKEN=…                 # written by social:x-auth, rotated by every run
 ```
 
-The two scheduled jobs' reviewed prompts and settings are
-[src/data/job.daily-poster.md](src/data/job.daily-poster.md) and
-[src/data/job.weekly-refill.md](src/data/job.weekly-refill.md). No code reads them: they are the
+The three scheduled jobs' reviewed prompts and settings are
+[src/data/job.daily-poster.md](src/data/job.daily-poster.md),
+[src/data/job.weekly-refill.md](src/data/job.weekly-refill.md) and
+[src/data/job.media-render.md](src/data/job.media-render.md). No code reads them: they are the
 copy a human (or an agent with `OPENTHROTTLE_MCP_TOOLSETS=scheduling`) pastes into the
 OpenThrottle MCP scheduling tools to create or update each job. Change the file first, then the job.
 
@@ -132,6 +134,43 @@ below). The media id is already recorded, so a retry only repeats what is left.
 before this feature lack: until you re-run `pnpm run social:x-auth` (below), uploads block with
 `auth`.
 
+### Render media
+
+`social:media-render` makes the assets that the poster uploads. It is a showroom script,
+`packages/openthrottle-showroom/src/scripts/media-render.ts`, with the root alias kept under
+`social:`. It runs daily as its own scheduled job,
+[src/data/job.media-render.md](src/data/job.media-render.md). Run it from a checkout that is
+**not** serving your stack: it rebuilds `openthrottle-server` and `openthrottle-developer` there.
+
+For every `BACKLOG` or `PENDING` post dated within `--days` (default 14) whose `screenshot` or
+`clip` has no current asset, it does this:
+
+1. Reseeds the demo database (fictional data, never your plans) and serves production builds on
+   their own ports (`--developer-port 7180 --server-port 7181`).
+2. Captures the still or clip, then runs the showroom leak scan.
+3. Writes the asset to `~/.openthrottle/social-media/<specHash>.{png,jpg,mp4}` and records
+   `mediaAsset` on the task.
+
+It never changes a task's status. A post whose asset is current is skipped, so a re-run costs
+nothing. `--dry-run` lists what it would render, and why, without starting anything.
+
+| Output                           | Meaning                                                             | Fix                                                           |
+| -------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `manual …`                       | A hand-posted (`manual`) spec. Nothing to render                    | Post it by hand (below)                                       |
+| `would render … new`             | No asset yet                                                        | Run it without `--dry-run`                                    |
+| `would render … stale`           | The spec, the app, showroom or the demo snapshot changed            | Run it. A `PENDING` post gets a "review before it posts" note |
+| `leak-scan-failed`               | The capture showed text the leak scan refuses. Nothing was recorded | Fix the demo data or the spec, then run it again              |
+| `could not start the demo stack` | Postgres or Redis is down, a port is taken, or the build failed     | `pnpm run database:start`, free the port, then run it again   |
+
+Any failure exits `1` and writes a note on the plan, scoped to the task. The post then waits for
+you, and the poster refuses it until an asset passes.
+
+**Re-render one post:** change its spec (or delete its `mediaAsset` from the requirements) and
+run the command again. A changed spec gets a new `specHash`, so the old file is never reused.
+
+**After editing a post's media**, set it back to `BACKLOG` and approve it again once you have
+seen the new asset on its task page. Approving a post approves its picture.
+
 A `manual` spec (or the legacy free-text `media`) is unchanged: the poster leaves the task `PENDING`
 and exits `3`. Post it from the X app with the media attached, then set the task `COMPLETED` with
 the post's URL in its summary. To get views recorded too, add the tweet ids (first tweet first) to
@@ -182,3 +221,6 @@ At the current calendar (about 25 posts a month, seven of them with a link in th
 reply) it comes to roughly **$2 a month**: about $0.015 a post, about $0.20 for any post that
 contains a URL (a first reply included), and about $0.001 for each daily metrics read. The links
 are most of the bill; links sit in first replies for reach, not to save money.
+
+Media adds little. Setting alt text costs $0.005 per media post (`POST /2/media/metadata`), and X
+documents no price for the upload itself. Rendering runs on this machine and calls no paid API.
