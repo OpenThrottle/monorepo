@@ -148,7 +148,6 @@ export const TEST_COVERAGE_ALLOWLIST: readonly string[] = [
   'packages/openthrottle-agentic-loop/src/utils/loop-run-context.ts',
   'packages/openthrottle-agentic-loop/src/utils/node-adapters.ts',
   'packages/openthrottle-agentic-loop/src/utils/plan-run-pr-draft.ts',
-  'packages/openthrottle-agentic-loop/src/utils/runTask.ts',
   'packages/openthrottle-agentic-utils/src/utils/createPlanRunCommandRunner.ts',
   'packages/openthrottle-agentic-utils/src/utils/foreign-skill-ledger.ts',
   'packages/openthrottle-agentic-utils/src/utils/foreign-skill-materialize.ts',
