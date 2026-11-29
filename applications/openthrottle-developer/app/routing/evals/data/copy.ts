@@ -4,6 +4,8 @@
  * updates one place and no spec breaks on copy drift. Add new copy here rather than
  * inlining sentence-length literals in components.
  */
+import type { GlobalFeatureOnboardingContent } from '@openthrottle/react-router-ui-global';
+import { FlaskConicalIcon } from 'lucide-react';
 
 /**
  * @description The task page's Trajectories tab: the list of recorded runs.
@@ -176,20 +178,47 @@ export const EVALS_TABS_COPY = {
 } as const;
 
 /**
- * @description The evals index: pick a repository, then its datasets and runs.
+ * @description The "How it works" onboarding for the evals Runs index: the modal
+ * behind the heading's trigger, and the block shown in place of the page body when
+ * no repository is registered yet. Conforms to {@link GlobalFeatureOnboardingContent}.
+ * The standing line under the heading is `EVAL_RUNS_COPY.pageDescription`.
+ */
+export const EVAL_RUNS_ONBOARDING = {
+  cta: { label: `Add a repository`, to: `/settings/repositories` },
+  icon: FlaskConicalIcon,
+  internalUsage: `We build eval datasets from recorded plan-run trajectories, score a sample by hand on the Trajectories tab so the judges have human labels to calibrate against, and compare a candidate run against a baseline before changing a prompt, skill or model.`,
+  steps: [
+    `Register a repository in Settings so its plan runs record trajectories.`,
+    `Score trajectories pass or fail on the Trajectories tab — those labels calibrate the judges.`,
+    `Pick the repository above to see its datasets and every run of each one.`,
+    `Open a run's report, then compare it against another run of the same dataset.`,
+  ],
+  tagline: `Measure whether a change to a prompt, skill or model actually made agents better — with pass rates, confidence intervals and a significance test instead of a hunch.`,
+  title: `Evals`,
+  useCases: [
+    `Check that a prompt or skill edit did not regress the cases it used to pass.`,
+    `Compare two models or effort levels on the same dataset before switching the default.`,
+    `See which graders count toward the pass rate and how well each judge agrees with human labels.`,
+  ],
+  whatItIs: `An eval runs a dataset of cases, drawn from recorded trajectories, k times each under one configuration — driver, model, effort, prompt and skill versions — and grades every attempt. A run's report shows the pass rate, pass^k and cost per success; comparing two runs tells you which cases got better or worse and whether the difference is real.`,
+} satisfies GlobalFeatureOnboardingContent;
+
+/**
+ * @description The evals Runs index: pick a repository in the toolbar, then its
+ * datasets and runs.
  */
 export const EVAL_RUNS_COPY = {
   breadcrumb: `Evals`,
   datasetHeading: `Datasets`,
   datasetVersion: `v`,
   emptyDatasets: `This repository has no eval datasets yet. Create one from recorded trajectories.`,
-  emptyRepositories: `No repositories are registered. Add one in Settings, then come back.`,
   emptyRuns: `No runs of this dataset yet.`,
   openReport: `Open report`,
   pageDescription: `Eval runs and how they compare. Every number is computed on the server over the trials that count.`,
   pageTitle: `Evals`,
   pickRepository: `Pick a repository to see its datasets and runs.`,
-  repositoryHeading: `Repositories`,
+  repositoryLabel: `Repository`,
+  repositoryPlaceholder: `Pick a repository`,
   runColumns: {
     config: `Configuration`,
     k: `k`,

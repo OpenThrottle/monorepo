@@ -42,7 +42,6 @@ export const TEST_COVERAGE_ALLOWLIST: readonly string[] = [
   'applications/openthrottle-developer/app/routing/evals/components/EvalHeadlineNumbers.tsx',
   'applications/openthrottle-developer/app/routing/evals/components/EvalRegressionsTable.tsx',
   'applications/openthrottle-developer/app/routing/evals/components/EvalRunReportRoute.tsx',
-  'applications/openthrottle-developer/app/routing/evals/components/EvalRunsRoute.tsx',
   'applications/openthrottle-developer/app/routing/evals/components/EvalStat.tsx',
   'applications/openthrottle-developer/app/routing/home/components/HomeThreadColumn.tsx',
   'applications/openthrottle-developer/app/routing/home/hooks/useAgenticChatTurn.tsx',

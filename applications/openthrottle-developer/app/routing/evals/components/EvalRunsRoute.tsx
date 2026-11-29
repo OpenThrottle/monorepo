@@ -9,18 +9,22 @@ import {
   TableRow,
 } from '@openthrottle/react-router-shadcn';
 import {
-  GlobalHeading,
+  GlobalFeatureOnboarding,
+  GlobalFeatureOnboardingModal,
   GlobalScreen,
 } from '@openthrottle/react-router-ui-global';
-import { FlaskConicalIcon } from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router';
 
 import type { EvalRunListRowFragment } from '~/__generated__/graphql';
-import { EvalRepositoryPicker } from '~/routing/evals/components/EvalRepositoryPicker';
+import { EvalsIntroduction } from '~/routing/evals/components/EvalsIntroduction';
 import { EvalsTabs } from '~/routing/evals/components/EvalsTabs';
+import { EvalsToolbar } from '~/routing/evals/components/EvalsToolbar';
 import { EVALS_TAB } from '~/routing/evals/config/defaults';
-import { EVAL_RUNS_COPY } from '~/routing/evals/data/copy';
+import {
+  EVAL_RUNS_COPY,
+  EVAL_RUNS_ONBOARDING,
+} from '~/routing/evals/data/copy';
 import {
   describeRunConfig,
   formatEvalTimestamp,
@@ -47,9 +51,11 @@ export interface EvalRunsRouteProps {
 }
 
 /**
- * @description The evals index. Without a repository it lists the repositories to
- * pick from; with one it lists each dataset with its runs and a link to each
- * run's report.
+ * @description The evals Runs index. The introduction, tabs and toolbar are the
+ * same with or without a repository picked; the toolbar's select picks one. With
+ * no repository registered the body is the onboarding block; with none picked
+ * it is a short prompt; with one picked it lists each dataset with its runs and
+ * a link to each run's report.
  */
 export const EvalRunsRoute = (
   props: EvalRunsRouteProps,
@@ -64,38 +70,12 @@ export const EvalRunsRoute = (
   const hasDatasets = (datasets ?? []).length > 0;
   const hasRepositories = repositories.length > 0;
 
-  const buildRepositoryHref = (repositoryId: string | null): string => {
-    return repositoryId === null
-      ? '/evals'
-      : `/evals?repositoryId=${repositoryId}`;
-  };
-
   // Handlers
 
   // Markup
-  const noRepositories = (
-    <p className="text-muted-foreground text-sm">{copy.emptyRepositories}</p>
-  );
-  const repositoryLinks = (
-    <EvalRepositoryPicker
-      allLabel={null}
-      buildHref={buildRepositoryHref}
-      label={copy.repositoryHeading}
-      repositories={repositories}
-      selectedRepositoryId={selectedRepositoryId}
-    />
-  );
-  const repositoryList = (
-    <section
-      aria-labelledby="eval-repositories-heading"
-      className="flex flex-col gap-2"
-    >
-      <h2 className="text-sm font-medium" id="eval-repositories-heading">
-        {copy.repositoryHeading}
-      </h2>
-      <p className="text-muted-foreground text-sm">{copy.pickRepository}</p>
-      {hasRepositories ? repositoryLinks : noRepositories}
-    </section>
+  const onboarding = <GlobalFeatureOnboarding content={EVAL_RUNS_ONBOARDING} />;
+  const pickPrompt = (
+    <p className="text-muted-foreground text-sm">{copy.pickRepository}</p>
   );
   const noRuns = (
     <p className="text-muted-foreground text-sm">{copy.emptyRuns}</p>
@@ -168,6 +148,15 @@ export const EvalRunsRoute = (
     </div>
   );
 
+  const toolbar = (
+    <EvalsToolbar
+      repositories={repositories}
+      selectedRepositoryId={selectedRepositoryId}
+    />
+  );
+  const selectedBody = selectedRepositoryId === null ? pickPrompt : datasetList;
+  const body = hasRepositories ? selectedBody : onboarding;
+
   // Life Cycle
 
   // 🔌 Short Circuit
@@ -176,15 +165,11 @@ export const EvalRunsRoute = (
     <GlobalScreen
       className={cn('flex w-full flex-col gap-6 p-4 md:p-8 lg:p-12', className)}
     >
-      <GlobalHeading
-        heading="h1"
-        icon={FlaskConicalIcon}
-        title={copy.pageTitle}
-      />
+      <GlobalFeatureOnboardingModal content={EVAL_RUNS_ONBOARDING} />
+      <EvalsIntroduction />
       <EvalsTabs active={EVALS_TAB.runs} />
-      <div data-testid="EvalRunsRoute">
-        {selectedRepositoryId === null ? repositoryList : datasetList}
-      </div>
+      {hasRepositories ? toolbar : null}
+      <div data-testid="EvalRunsRoute">{body}</div>
     </GlobalScreen>
   );
 };
