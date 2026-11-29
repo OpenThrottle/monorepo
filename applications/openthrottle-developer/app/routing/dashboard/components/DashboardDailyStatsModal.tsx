@@ -1,3 +1,8 @@
+import {
+  DialogBody,
+  DialogHeader,
+  DialogTitle,
+} from '@openthrottle/react-router-shadcn';
 import { GlobalModal } from '@openthrottle/react-router-ui-global';
 import * as React from 'react';
 import { useSearchParams } from 'react-router';
@@ -133,9 +138,11 @@ export const DashboardDailyStatsModal = (
 
   return (
     <GlobalModal param="modal" value={DashboardDailyStatsModal.key}>
-      <h2>{DAILY_STATS_MODAL_COPY.title}</h2>
+      <DialogHeader>
+        <DialogTitle>{DAILY_STATS_MODAL_COPY.title}</DialogTitle>
+      </DialogHeader>
 
-      {renderBody()}
+      <DialogBody>{renderBody()}</DialogBody>
     </GlobalModal>
   );
 };

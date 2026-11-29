@@ -5,6 +5,7 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 export const AlertDialogPortal = AlertDialogPrimitive.Portal;
 
 export * from './AlertDialogAction';
+export * from './AlertDialogBody';
 export * from './AlertDialogCancel';
 export * from './AlertDialogContent';
 export * from './AlertDialogDescription';

@@ -3,6 +3,7 @@ import {
   cn,
   DatePicker,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -104,7 +105,11 @@ export const SettingsKeysForm = (
         </DialogDescription>
       </DialogHeader>
 
-      <Form action="/settings/keys" className="space-y-4" method="post">
+      <Form
+        action="/settings/keys"
+        className="flex min-h-0 flex-col gap-4"
+        method="post"
+      >
         <input name="intent" type="hidden" value="createCredential" />
         <input
           name="serviceAccountId"
@@ -114,33 +119,35 @@ export const SettingsKeysForm = (
 
         {hasExpiry ? expiresInput : null}
 
-        <div className="space-y-2">
-          <Label htmlFor="settings-keys-credential-label">
-            Label (optional)
-          </Label>
-          <Input
-            autoComplete="off"
-            data-testid="SettingsKeysForm-label-input"
-            id="settings-keys-credential-label"
-            name="label"
-            placeholder="CI deploy, local MCP, …"
-            type="text"
-          />
-        </div>
+        <DialogBody className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="settings-keys-credential-label">
+              Label (optional)
+            </Label>
+            <Input
+              autoComplete="off"
+              data-testid="SettingsKeysForm-label-input"
+              id="settings-keys-credential-label"
+              name="label"
+              placeholder="CI deploy, local MCP, …"
+              type="text"
+            />
+          </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="settings-keys-credential-expires">
-            Expires (optional)
-          </Label>
-          <DatePicker
-            className="w-full max-w-none"
-            disabled={!canSubmit}
-            onSelect={setExpiresAt}
-            placeholder="No expiry"
-            value={expiresAt}
-          />
-          {hasExpiry ? clearExpiryButton : null}
-        </div>
+          <div className="space-y-2">
+            <Label htmlFor="settings-keys-credential-expires">
+              Expires (optional)
+            </Label>
+            <DatePicker
+              className="w-full max-w-none"
+              disabled={!canSubmit}
+              onSelect={setExpiresAt}
+              placeholder="No expiry"
+              value={expiresAt}
+            />
+            {hasExpiry ? clearExpiryButton : null}
+          </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button

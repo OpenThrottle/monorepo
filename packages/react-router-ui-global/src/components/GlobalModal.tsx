@@ -8,6 +8,11 @@ export interface GlobalModalProps extends React.PropsWithChildren {
   readonly value: string;
 }
 
+/**
+ * @description URL-synced dialog capped to the viewport. Wrap tall content in
+ * `DialogBody` to keep the header and close button pinned; a wrapper around the
+ * header and body needs `flex min-h-0 flex-col`.
+ */
 export const GlobalModal = (props: GlobalModalProps): React.ReactElement => {
   const { children, param: paramProp = 'modal', value } = props;
 
@@ -30,7 +35,7 @@ export const GlobalModal = (props: GlobalModalProps): React.ReactElement => {
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent className="data-[state=closed]:slide-out-to-top-[0%] max-h-svh max-w-5xl overflow-y-auto">
+      <DialogContent className="data-[state=closed]:slide-out-to-top-[0%] max-w-5xl">
         {children}
       </DialogContent>
     </Dialog>

@@ -177,7 +177,7 @@ export const PLAN_RUN_OT_LOOP_COPY = {
   maxRetriesInvalid: (max: number): string =>
     `Retries must be a whole number from 0 to ${max}.`,
   maxRetriesLabel: `Retries per task`,
-  otLoopHelp: `OT Loop runs one fresh worker per task and validates each before moving on. Operator messages reach the worker as guidance. "Stop after this task" is not honoured; use Cancel to stop a run.`,
+  otLoopHelp: `One fresh worker per task, validated before the next. Your messages guide it. To stop a run, use Cancel; "Stop after this task" is ignored.`,
   scope: `saved to the plan`,
   validationHint: `One command per line. Leave empty to use the repo's .openthrottle/ot-loop.json, else the Nx default.`,
   validationLabel: `Validation commands (override)`,
@@ -669,7 +669,7 @@ export const PLAN_RUN_DIALOG_COPY = {
   modeRunLabel: `Run now`,
   modeScheduleLabel: `Schedule`,
   planSettingsHeading: `Plan settings`,
-  planSettingsNotice: `Changing the model, effort or OT Loop settings changes this plan's run config. They are saved to the plan, not just to this run.`,
+  planSettingsNotice: `Saved to this plan's run config, not just to this run.`,
   relativeIn: (count: number, unit: 'day' | 'hour' | 'minute'): string =>
     `in about ${count} ${unit}${count === 1 ? '' : 's'}`,
   relativeInLessThanMinute: `in less than a minute`,

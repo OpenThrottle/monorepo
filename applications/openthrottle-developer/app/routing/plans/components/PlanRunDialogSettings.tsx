@@ -1,8 +1,9 @@
 import type { ChatModelOption } from '@openthrottle/react-router-chat';
-import { cn, Label, Skeleton } from '@openthrottle/react-router-shadcn';
+import { Label, Skeleton } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
 import { PlanDeferredSection } from '~/routing/plans/components/PlanDeferredSection';
+import { PlanRunDialogSection } from '~/routing/plans/components/PlanRunDialogSection';
 import { PlanRunEffortControl } from '~/routing/plans/components/PlanRunEffortControl';
 import { PlanRunModelPicker } from '~/routing/plans/components/PlanRunModelPicker';
 import { PlanRunOtLoopFields } from '~/routing/plans/components/PlanRunOtLoopFields';
@@ -31,8 +32,8 @@ export interface PlanRunDialogSettingsProps {
 }
 
 /**
- * @description The Run dialog's settings: model + effort, labeled as PLAN settings (the action
- * saves them to the run config), then the OT Loop validation override and retries. Reuses the
+ * @description The Run dialog's PLAN settings card (the action saves them to the run config):
+ * model + effort, then the OT Loop validation override and retries. Reuses the
  * Configuration tab's {@link PlanRunModelPicker} and
  * {@link PlanRunEffortControl}, so both surfaces edit the same fields.
  */
@@ -55,7 +56,6 @@ export const PlanRunDialogSettings = (
   } = props;
 
   // Hooks
-  const sectionId = React.useId();
 
   // Setup
   const copy = PLAN_RUN_DIALOG_COPY;
@@ -66,6 +66,7 @@ export const PlanRunDialogSettings = (
   // Markup
   const otLoopFields = (
     <PlanRunOtLoopFields
+      className="border-border gap-3 border-t pt-3"
       maxRetriesError={otLoopMaxRetriesError}
       maxRetriesText={otLoopMaxRetriesText}
       onMaxRetriesChange={onOtLoopMaxRetriesChange}
@@ -79,55 +80,43 @@ export const PlanRunDialogSettings = (
   // 🔌 Short Circuit
 
   return (
-    <div
-      className={cn('flex flex-col gap-4', className)}
-      data-testid="PlanRunDialogSettings"
+    <PlanRunDialogSection
+      className={className}
+      heading={copy.planSettingsHeading}
+      notice={copy.planSettingsNotice}
+      testId="PlanRunDialogSettings"
     >
-      <section
-        aria-labelledby={`${sectionId}-plan`}
-        className="border-border flex flex-col gap-3 rounded-lg border border-dashed p-3"
-      >
-        <h3
-          className="text-muted-foreground text-xs font-medium tracking-wide uppercase"
-          id={`${sectionId}-plan`}
-        >
-          {copy.planSettingsHeading}
-        </h3>
-        <p className="text-xs" data-testid="PlanRunDialogSettings-plan-notice">
-          {copy.planSettingsNotice}
-        </p>
-        <div className="flex flex-wrap gap-x-6 gap-y-3">
-          <div className="flex flex-col gap-1.5">
-            <Label>{fieldCopy.modelLabel}</Label>
-            <PlanDeferredSection
-              errorText={fieldCopy.modelsError}
-              fallback={<Skeleton className="h-8 w-40" />}
-              resolve={models}
-            >
-              {(resolvedModels) => (
-                <PlanRunModelPicker
-                  driver={driver}
-                  model={model}
-                  models={resolvedModels}
-                  onChange={onModelChange}
-                />
-              )}
-            </PlanDeferredSection>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>{fieldCopy.effortLabel}</Label>
-            <div>
-              <PlanRunEffortControl
+      <div className="flex flex-wrap gap-x-6 gap-y-3">
+        <div className="flex flex-col gap-1.5">
+          <Label>{fieldCopy.modelLabel}</Label>
+          <PlanDeferredSection
+            errorText={fieldCopy.modelsError}
+            fallback={<Skeleton className="h-8 w-40" />}
+            resolve={models}
+          >
+            {(resolvedModels) => (
+              <PlanRunModelPicker
                 driver={driver}
-                effort={effort}
-                onEffortChange={onEffortChange}
+                model={model}
+                models={resolvedModels}
+                onChange={onModelChange}
               />
-            </div>
+            )}
+          </PlanDeferredSection>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label>{fieldCopy.effortLabel}</Label>
+          <div>
+            <PlanRunEffortControl
+              driver={driver}
+              effort={effort}
+              onEffortChange={onEffortChange}
+            />
           </div>
         </div>
-      </section>
+      </div>
 
       {otLoopFields}
-    </div>
+    </PlanRunDialogSection>
   );
 };

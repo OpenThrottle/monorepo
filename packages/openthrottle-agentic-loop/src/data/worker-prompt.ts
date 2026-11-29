@@ -32,6 +32,9 @@ Write a JSON object with this shape:
 Field notes:
 - version: always the number 1.
 - status: "done" when the task is finished, "blocked" when you cannot finish it.
+  A "blocked" or "skipped" result DISCARDS your uncommitted changes: the caller saves them to
+  .ot-loop/patches/<taskId>.patch and resets the worktree, so later tasks will not see them. In
+  reason, do not describe a change as present; say it is only in the discarded patch.
 - reason: 1 to 2000 characters. Required for every status.
 - commitMessage: a conventional-commit message (header, optional body) or null. Do not add
   Plan-Id or Task-Id footers or any attribution trailers.

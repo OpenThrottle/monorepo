@@ -4,6 +4,7 @@ import { Button } from '../Button';
 import { Input } from '../Input';
 import { Label } from '../Label';
 import { Dialog } from './Dialog';
+import { DialogBody } from './DialogBody';
 import { DialogContent } from './DialogContent';
 import { DialogDescription } from './DialogDescription';
 import { DialogFooter } from './DialogFooter';
@@ -78,7 +79,10 @@ export const Open: Story = {
   ),
 };
 
-/** Long bodies scroll inside the content rather than growing the overlay. */
+/**
+ * Content taller than the viewport: the dialog is capped to it, `DialogBody`
+ * scrolls, and the header, footer and close button stay in place.
+ */
 export const ScrollingContent: Story = {
   render: () => (
     <Dialog defaultOpen={true}>
@@ -87,14 +91,14 @@ export const ScrollingContent: Story = {
           <DialogTitle>Release notes</DialogTitle>
           <DialogDescription>Everything in 4.8.0.</DialogDescription>
         </DialogHeader>
-        <div className="max-h-64 overflow-y-auto pr-2 text-sm">
-          {Array.from({ length: 24 }, (_value, index) => (
+        <DialogBody className="text-sm">
+          {Array.from({ length: 80 }, (_value, index) => (
             <p className="py-1" key={index}>
               Change {index + 1} — a line of release notes long enough to make
               the container scroll.
             </p>
           ))}
-        </div>
+        </DialogBody>
         <DialogFooter>
           <Button>Close</Button>
         </DialogFooter>

@@ -155,7 +155,7 @@ export const SettingsAgentsSetupLogDialog = (
         </div>
 
         <ScrollArea
-          className="bg-muted/40 h-[60vh] min-w-0 rounded-md border"
+          className="bg-muted/40 h-[60vh] min-h-0 min-w-0 rounded-md border"
           onScrollCapture={handleScrollCapture}
           ref={scrollRootRef}
         >

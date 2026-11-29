@@ -1,9 +1,9 @@
-import { cn } from '@openthrottle/react-router-shadcn';
 import { GitBranchIcon } from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router';
 
 import type { PlanRunConfigRepositoryFieldsFragment } from '~/__generated__/graphql';
+import { PlanRunDialogSection } from '~/routing/plans/components/PlanRunDialogSection';
 import { PLAN_RUN_DIALOG_COPY } from '~/routing/plans/data/copy';
 import { getPlanConfigurationTabHref } from '~/routing/plans/utils/plan-run-dialog';
 import { toPlanCheckoutOptions } from '~/routing/plans/utils/toPlanCheckoutOptions';
@@ -53,33 +53,30 @@ export const PlanRunDialogWorkspace = (
   // Handlers
 
   // Markup
+  const configurationLink = (
+    <Link
+      className="text-primary text-xs underline-offset-4 hover:underline"
+      data-testid="PlanRunDialogWorkspace-link"
+      onClick={onNavigate}
+      to={getPlanConfigurationTabHref()}
+    >
+      {copy.configurationLinkLabel}
+    </Link>
+  );
 
   // Life Cycle
 
   // 🔌 Short Circuit
 
   return (
-    <section
-      className={cn(
-        'bg-muted/40 flex flex-col gap-2 rounded-lg border p-3 text-sm',
-        className,
-      )}
-      data-testid="PlanRunDialogWorkspace"
+    <PlanRunDialogSection
+      action={configurationLink}
+      className={className}
+      heading={copy.workspaceHeading}
+      notice={copy.workspaceNotice}
+      testId="PlanRunDialogWorkspace"
     >
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-          {copy.workspaceHeading}
-        </h3>
-        <Link
-          className="text-primary text-xs underline-offset-4 hover:underline"
-          data-testid="PlanRunDialogWorkspace-link"
-          onClick={onNavigate}
-          to={getPlanConfigurationTabHref()}
-        >
-          {copy.configurationLinkLabel}
-        </Link>
-      </div>
-      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1">
+      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground flex items-center gap-1">
           <GitBranchIcon aria-hidden={true} className="size-3.5" />
           {copy.workspaceBranchLabel}
@@ -95,7 +92,6 @@ export const PlanRunDialogWorkspace = (
           {checkoutText ?? copy.checkoutNone}
         </dd>
       </dl>
-      <p className="text-muted-foreground text-xs">{copy.workspaceNotice}</p>
-    </section>
+    </PlanRunDialogSection>
   );
 };

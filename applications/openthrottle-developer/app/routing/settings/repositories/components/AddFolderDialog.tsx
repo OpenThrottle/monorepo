@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -170,10 +171,7 @@ export const AddFolderDialog = (
           {WORKSPACE_FOLDERS_COPY.addFolderButton}
         </Button>
       </DialogTrigger>
-      <DialogContent
-        className="max-h-[85vh] overflow-y-auto sm:max-w-xl"
-        data-testid="AddFolderDialog"
-      >
+      <DialogContent className="sm:max-w-xl" data-testid="AddFolderDialog">
         <DialogHeader>
           <DialogTitle>{WORKSPACE_FOLDERS_COPY.addFolderTitle}</DialogTitle>
           <DialogDescription>
@@ -181,23 +179,25 @@ export const AddFolderDialog = (
           </DialogDescription>
         </DialogHeader>
 
-        {picker.canUseNativeDialog ? nativeBrowse : inAppBrowse}
+        <DialogBody className="space-y-4">
+          {picker.canUseNativeDialog ? nativeBrowse : inAppBrowse}
 
-        {hasDiscoveredFolders ? discoveredList : null}
-        {showDiscovering ? discoveringNotice : null}
+          {hasDiscoveredFolders ? discoveredList : null}
+          {showDiscovering ? discoveringNotice : null}
 
-        <div className="space-y-2 border-t pt-4">
-          <button
-            className="text-muted-foreground text-sm hover:underline"
-            onClick={picker.handleToggleManualPath}
-            type="button"
-          >
-            {WORKSPACE_FOLDERS_COPY.advancedPathToggle}
-          </button>
-          {picker.showManualPath ? manualPathForm : null}
-        </div>
+          <div className="space-y-2 border-t pt-4">
+            <button
+              className="text-muted-foreground text-sm hover:underline"
+              onClick={picker.handleToggleManualPath}
+              type="button"
+            >
+              {WORKSPACE_FOLDERS_COPY.advancedPathToggle}
+            </button>
+            {picker.showManualPath ? manualPathForm : null}
+          </div>
 
-        {actionError ? errorAlert : null}
+          {actionError ? errorAlert : null}
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );

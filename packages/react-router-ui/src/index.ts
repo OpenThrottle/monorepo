@@ -10,7 +10,6 @@ export * from './components/OpenThrottleEntrance';
 export * from './components/OpenThrottleFieldset';
 export * from './components/OpenThrottleLoader';
 export * from './components/OpenThrottleLogo';
-export * from './components/OpenThrottleModal';
 export * from './components/OpenThrottleNavigation';
 export * from './components/OpenThrottlePagination';
 export * from './components/OpenThrottlePaginationLimit';

@@ -126,17 +126,17 @@ export const ChatImagePreviewDialog = (
     <Dialog onOpenChange={handleOpenChange} open={current !== undefined}>
       <DialogContent
         aria-describedby={undefined}
-        className="flex w-auto max-w-[95vw] flex-col items-center gap-3 p-4 sm:max-w-[95vw]"
+        className="w-auto max-w-[95vw] items-center gap-3 p-4 sm:max-w-[95vw]"
         data-testid="ChatImagePreviewDialog"
         onCloseAutoFocus={handleCloseAutoFocus}
         onKeyDown={handleKeyDown}
       >
-        <DialogTitle className="max-w-[80vw] truncate pr-8 text-sm">
+        <DialogTitle className="max-w-[80vw] shrink-0 truncate pr-8 text-sm">
           {name}
         </DialogTitle>
         <img
           alt={name}
-          className="max-h-[90vh] max-w-[90vw] object-contain"
+          className="min-h-0 max-w-[90vw] object-contain"
           src={src}
         />
         <div className="flex w-full items-center justify-between gap-2">

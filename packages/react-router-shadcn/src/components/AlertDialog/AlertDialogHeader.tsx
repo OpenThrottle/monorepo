@@ -25,7 +25,7 @@ export const AlertDialogHeader = React.forwardRef<
   return (
     <div
       className={cn(
-        'flex flex-col space-y-2 text-center sm:text-left',
+        'flex shrink-0 flex-col space-y-2 text-center sm:text-left',
         className,
       )}
       ref={ref}
