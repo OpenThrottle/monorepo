@@ -49,6 +49,8 @@ describe('DialogBody Component', () => {
       'min-h-0',
       'flex-1',
       'overflow-y-auto',
+      'overscroll-contain',
+      'relative',
       'my-body',
     );
   });

@@ -24,7 +24,7 @@ export const AlertDialogFooter = (
   return (
     <div
       className={cn(
-        'flex shrink-0 flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2',
+        'flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end',
         className,
       )}
       {...rest}
