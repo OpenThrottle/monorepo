@@ -17,6 +17,7 @@
     "@openthrottle/openthrottle-notifications": "workspace:^",
     "@openthrottle/openthrottle-plan-config": "workspace:^",
     "@openthrottle/openthrottle-skills": "workspace:^",
+    "@openthrottle/openthrottle-social": "workspace:^",
     "@openthrottle/react-router-auth": "workspace:^",
     "@openthrottle/react-router-chat": "workspace:^",
     "@openthrottle/react-router-chat-state": "workspace:^",

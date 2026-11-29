@@ -729,3 +729,32 @@ export const PLAN_PROJECT_COPY = {
   search: `Search projects…`,
   starredGroup: `Starred`,
 } as const;
+
+/**
+ * @description Copy for the social-post review on the task page: the parsed post, its media and
+ * the warnings a human sees before approving it. The keys of `blockerLabels` are the poster's own
+ * refusal reasons, so the page names exactly what the poster would refuse.
+ */
+export const SOCIAL_POST_REVIEW_COPY = {
+  altLabel: `Alt text:`,
+  assetOnRenderingMachine: `Asset is on the rendering machine`,
+  blockerLabels: {
+    'file-missing': `Asset file is missing`,
+    missing: `No rendered asset yet`,
+    'poll-with-media': `A poll cannot carry media`,
+    'scan-failed': `Leak scan failed`,
+    'sha-mismatch': `Asset does not match its recorded sha256`,
+    stale: `Asset is stale: render it again`,
+    'unsupported-type': `Unsupported asset type`,
+  },
+  freshnessUnknown: `Freshness unknown`,
+  heading: `Post review`,
+  manualPostedByHand: `Posted by hand`,
+  mediaAttachesHere: `Media attaches here`,
+  pollOptionsHeading: `Poll options`,
+  postOnLabel: `Posts on`,
+  scanCounts: `, {errors} errors, {warnings} warnings`,
+  scanFailed: `failed`,
+  scanLabel: `Leak scan:`,
+  scanOk: `ok`,
+} as const;

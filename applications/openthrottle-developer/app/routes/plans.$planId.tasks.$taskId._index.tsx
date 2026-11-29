@@ -22,6 +22,7 @@ import { TaskDetailRoute } from '~/routing/plans/components/TaskDetailRoute';
 import { TASK_DETAIL_REVALIDATE_EVENTS } from '~/routing/plans/data/plan-lifecycle-events';
 import { usePlanLifecycleRevalidation } from '~/routing/plans/hooks/usePlanLifecycleRevalidation';
 import { loadTaskDetailRelations } from '~/routing/plans/utils/loadTaskDetailRelations';
+import { loadSocialPostReview } from '~/routing/plans/utils/social-post-review.server';
 
 type HandleData = Route.ComponentProps['loaderData'];
 
@@ -56,6 +57,7 @@ export const loader = async (args: Route.LoaderArgs) => {
       linkedArtifacts: [],
       plan: null,
       planOutputChunks: [],
+      socialReview: null,
       tagVocabulary: [],
       task: null,
       trajectories: [],
@@ -77,7 +79,10 @@ export const loader = async (args: Route.LoaderArgs) => {
 
   const relations = await loadTaskDetailRelations(args.request, task, taskId);
 
-  return { ...relations, tagVocabulary, task };
+  const socialReview =
+    task === null ? null : await loadSocialPostReview(task, relations.plan);
+
+  return { ...relations, socialReview, tagVocabulary, task };
 };
 
 export const links: Route.LinksFunction = () => {

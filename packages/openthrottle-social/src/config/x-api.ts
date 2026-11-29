@@ -8,10 +8,12 @@ export const X_TOKEN_URL = 'https://api.x.com/2/oauth2/token';
 export const X_API_BASE_URL = 'https://api.x.com/2';
 
 /**
- * @description The scopes the posting jobs need. `offline.access` is what makes X issue a refresh
+ * @description The scopes the posting jobs need. `media.write` uploads images and video (a token issued
+ * before it was added cannot upload: re-run `social:x-auth`). `offline.access` is what makes X issue a refresh
  * token at all; without it the setup has to be re-run every two hours.
  */
 export const X_OAUTH_SCOPES: readonly string[] = [
+  'media.write',
   'offline.access',
   'tweet.read',
   'tweet.write',
@@ -43,3 +45,15 @@ export type XEnvKeysValue = (typeof X_ENV_KEYS)[XEnvKeysKey];
 
 /** @description The comment line written above each line this package added to the env file. */
 export const SOCIAL_ENV_MANAGED_MARKER = '# managed by openthrottle-social';
+
+/** @description X accepts a chunked-upload segment of at most 5 MB. */
+export const X_MEDIA_CHUNK_BYTES = 5 * 1024 * 1024;
+
+/** @description The longest the poster waits for X to finish processing an upload, in milliseconds. */
+export const X_MEDIA_MAX_PROCESSING_WAIT_MS = 120_000;
+
+/** @description A recorded media id is reused only if it has more than this long left, in milliseconds. */
+export const X_MEDIA_REUSE_MARGIN_MS = 10 * 60 * 1000;
+
+/** @description The wait between STATUS polls when X gives no `check_after_secs`, in seconds. */
+export const X_MEDIA_DEFAULT_CHECK_AFTER_SECS = 1;

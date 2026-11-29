@@ -2,8 +2,7 @@
  * @description Task-detail route body, mirroring {@link PlanDetailRoute}: a
  * heading + status badge, the shared {@link PlanTaskToolbar}, and an
  * {@link OpenThrottleTabs} shell (URL-synced on the `tab` param) with
- * Details / Output / Trajectories / Artifacts / Hooks tabs. The route module's default export
- * is a thin wrapper that delegates to this component for the happy path.
+ * Details / Output / Trajectories / Artifacts / Hooks tabs; a social task also gets its post review.
  */
 import {
   Button,
@@ -32,6 +31,7 @@ import { LinkedArtifactsPanel } from '~/routing/plans/components/LinkedArtifacts
 import { PlanLifecycleHooksSection } from '~/routing/plans/components/PlanLifecycleHooksSection';
 import type { PlanTagChipData } from '~/routing/plans/components/PlanTagChips';
 import { PlanTaskToolbar } from '~/routing/plans/components/PlanTaskToolbar';
+import { SocialPostReview } from '~/routing/plans/components/SocialPostReview';
 import { TaskDetailRouteHeader } from '~/routing/plans/components/TaskDetailRouteHeader';
 import { TaskDetails } from '~/routing/plans/components/TaskDetails';
 import { TaskTabOutput } from '~/routing/plans/components/TaskTabOutput';
@@ -66,8 +66,7 @@ export const TaskDetailRoute = (
   const showBetaSurfaces = FEATURE_BETA_PREVIEW; // toolbar + Hooks tab
 
   const effectivePlanId = task.planId ?? '';
-  // Status OR tag: promotion writes PROMOTED plus the legacy `promoted` tag,
-  // while older rows are SKIPPED + tag, so either marks the task as promoted.
+  // Status OR tag: promotion writes PROMOTED plus the legacy tag (older rows: SKIPPED + tag).
   const isPromoted =
     task.status === 'PROMOTED' ||
     task.tags.some((tag: PlanTagChipData) => tag.tag === 'promoted');
@@ -99,6 +98,7 @@ export const TaskDetailRoute = (
     <GlobalScreen className="-max-w-5xl flex h-full w-full flex-col gap-4 p-4 md:gap-8 md:p-8 lg:gap-12 lg:p-12">
       <TaskDetailRouteHeader status={task.status ?? ''} title={task.title} />
 
+      <SocialPostReview review={loaderData.socialReview} />
       {showBetaSurfaces && (
         <PlanTaskToolbar
           className="bg-card border-card-border rounded-lg border p-4"

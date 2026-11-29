@@ -1,19 +1,36 @@
 import { EXIT_CODES, TWEET_URL_PREFIX } from '../config/exit-codes.ts';
 import { SOCIAL_POST_TIME_ZONE } from '../config/social-post.ts';
-import type { SocialPost } from '../types/social-post.ts';
+import type {
+  ClipMediaSpec,
+  MediaSpec,
+  Result,
+  ScreenshotMediaSpec,
+  SocialPost,
+} from '../types/social-post.ts';
 import { buildTweetSequence } from './buildTweetSequence.ts';
+import type { PostableMedia } from './checkMediaAsset.ts';
+import { checkMediaAsset } from './checkMediaAsset.ts';
 import type { OtClient, OtTask } from './createOtClient.ts';
 import type { XApiError, XClient } from './createXClient.ts';
 import { getDateInTimeZone } from './getDateInTimeZone.ts';
 import { getWeightedTweetLength } from './getWeightedTweetLength.ts';
+import { isMediaReusable } from './isMediaReusable.ts';
 import { parseSocialPost, serializeSocialPost } from './parseSocialPost.ts';
 
 /** @description What {@link runXPost} needs; every side effect is injected. */
 export interface RunXPostOptions {
+  /** @description The spec hash a render of this spec would have now (spec + app + showroom + demo data). */
+  readonly computeSpecHash: (
+    spec: ClipMediaSpec | ScreenshotMediaSpec,
+  ) => Promise<Result<string, string>>;
   readonly dryRun: boolean;
   readonly now: () => Date;
   readonly ot: OtClient;
   readonly planId: string;
+  /** @description Reads a rendered asset; an error means the file is missing or unreadable. */
+  readonly readFile: (
+    path: string,
+  ) => Promise<Result<Uint8Array<ArrayBuffer>, string>>;
   /** @description Masks secrets in every line before it is printed or written to OpenThrottle. */
   readonly redact: (text: string) => string;
   /** @description Built only when a tweet is really sent, so a dry run never touches X or the token. */
@@ -30,6 +47,10 @@ interface Candidate {
   readonly post: SocialPost;
   readonly task: OtTask;
 }
+
+const describeMedia = (media: MediaSpec): string => {
+  return media.kind === 'manual' ? media.note : `${media.kind}: ${media.alt}`;
+};
 
 const describeXError = (error: XApiError): string => {
   const reasons: Record<XApiError['kind'], string> = {
@@ -64,9 +85,7 @@ const postCandidate = async (
   const sequence = buildTweetSequence(post);
   const label = `"${task.title}" (${task.id})`;
 
-  if (post.media !== undefined && post.postedTweetIds.length === 0) {
-    const note = `x-post: ${label} has media (${post.media}); v1 does not upload media, so post it by hand and mark the task COMPLETED with its URL.`;
-
+  const leaveForHuman = async (note: string): Promise<RunXPostResult> => {
     say(note);
 
     if (!input.dryRun) {
@@ -78,6 +97,38 @@ const postCandidate = async (
     }
 
     return { exitCode: EXIT_CODES.needsHuman, lines };
+  };
+
+  const { media: spec } = post;
+
+  if (spec?.kind === 'manual' && post.postedTweetIds.length === 0) {
+    return leaveForHuman(
+      `x-post: ${label} has media (${describeMedia(spec)}); a manual spec is not uploaded, so post it by hand and mark the task COMPLETED with its URL.`,
+    );
+  }
+
+  // The media tweet is already out when postedTweetIds covers its index: nothing to upload then.
+  const needsMedia =
+    spec !== undefined &&
+    spec.kind !== 'manual' &&
+    post.postedTweetIds.length <= spec.tweetIndex;
+  let media: PostableMedia | undefined;
+
+  if (needsMedia) {
+    const checked = await checkMediaAsset({
+      computeSpecHash: input.computeSpecHash,
+      post,
+      readFile: input.readFile,
+      spec,
+    });
+
+    if (!checked.ok) {
+      return leaveForHuman(
+        `x-post: ${label} has media (${describeMedia(spec)}) that is not postable: ${checked.error.reason} (${checked.error.detail}). Left PENDING for a human; the picture is never skipped.`,
+      );
+    }
+
+    media = checked.value;
   }
 
   if (input.dryRun) {
@@ -96,6 +147,25 @@ const postCandidate = async (
       );
       say(`     ${JSON.stringify(tweet.text)}`);
     });
+
+    if (media !== undefined) {
+      const { asset, plan } = media;
+      const reuse = isMediaReusable(
+        post.uploadedMedia,
+        asset.specHash,
+        input.now(),
+      );
+      const uploadAction = reuse
+        ? `reuse media id ${post.uploadedMedia?.mediaId ?? ''}`
+        : `upload new (${plan.mode}, ${plan.chunks} chunk(s))`;
+
+      say(
+        `  media: ${asset.path} (${media.bytes.byteLength} bytes, sha256 ${asset.sha256}, specHash ${asset.specHash}, scan ok: ${asset.scan.errors} error(s), ${asset.scan.warnings} warning(s))`,
+      );
+      say(
+        `  media plan: ${uploadAction}, set alt text, attach to tweet ${(spec?.kind === 'manual' ? 0 : (spec?.tweetIndex ?? 0)) + 1}`,
+      );
+    }
 
     return { exitCode: EXIT_CODES.ok, lines };
   }
@@ -141,9 +211,75 @@ const postCandidate = async (
 
   const x = input.x();
   const ids = [...post.postedTweetIds];
+  let current = post;
+  let mediaId: string | undefined;
 
   if (ids.length > 0) {
     say(`x-post: resuming ${label} after ${ids.length} posted tweet(s).`);
+  }
+
+  if (media !== undefined) {
+    const { asset } = media;
+    const reusable = isMediaReusable(
+      post.uploadedMedia,
+      asset.specHash,
+      input.now(),
+    );
+
+    if (reusable && post.uploadedMedia !== undefined) {
+      mediaId = post.uploadedMedia.mediaId;
+      say(`x-post: reusing the recorded X media id ${mediaId}.`);
+    } else {
+      const uploaded = await x.uploadMedia({
+        bytes: media.bytes,
+        kind: media.kind,
+        mimeType: media.mimeType,
+      });
+
+      if (!uploaded.ok) {
+        return block(`media upload: ${describeXError(uploaded.error)}`, ids);
+      }
+
+      mediaId = uploaded.value.id;
+
+      // The id is written to the task before any tweet is sent, so a crash after this line resumes
+      // by reusing it instead of uploading again.
+      current = {
+        ...post,
+        uploadedMedia: {
+          expiresAt: new Date(
+            input.now().getTime() + uploaded.value.expiresAfterSecs * 1000,
+          ).toISOString(),
+          mediaId,
+          specHash: asset.specHash,
+        },
+      };
+
+      const saved = await ot.updateTask({
+        id: task.id,
+        requirements: serializeSocialPost(current),
+        status: undefined,
+        summary: undefined,
+      });
+
+      if (!saved.ok) {
+        say(
+          `x-post: UPLOADED media ${mediaId} but could not record it on ${label} (${saved.error}). Nothing was posted. Add it to uploadedMedia by hand, or the re-run uploads again.`,
+        );
+
+        return { exitCode: EXIT_CODES.failed, lines };
+      }
+
+      say(`x-post: uploaded media ${mediaId} and recorded it on the task.`);
+    }
+
+    if (spec?.kind !== 'manual' && spec !== undefined) {
+      const alt = await x.setMediaAltText(mediaId, spec.alt);
+
+      if (!alt.ok) {
+        return block(`media alt text: ${describeXError(alt.error)}`, ids);
+      }
+    }
   }
 
   for (const [index, tweet] of sequence.entries()) {
@@ -153,8 +289,11 @@ const postCandidate = async (
 
     // Deliberately sequential: each tweet replies to the one before, and its id must be recorded
     // before the next is sent, or a crash in between would make a re-run post it twice.
+    const isMediaTweet = spec?.kind !== 'manual' && spec?.tweetIndex === index;
+    const attachedId = isMediaTweet ? mediaId : undefined;
     // eslint-disable-next-line no-await-in-loop -- see above
     const sent = await x.createTweet({
+      mediaIds: attachedId === undefined ? undefined : [attachedId],
       poll: tweet.poll,
       replyToId: ids.at(-1),
       text: tweet.text,
@@ -172,7 +311,7 @@ const postCandidate = async (
     // eslint-disable-next-line no-await-in-loop -- the id is recorded before the next tweet goes out
     const recorded = await ot.updateTask({
       id: task.id,
-      requirements: serializeSocialPost({ ...post, postedTweetIds: ids }),
+      requirements: serializeSocialPost({ ...current, postedTweetIds: ids }),
       status: undefined,
       summary: undefined,
     });
@@ -215,7 +354,11 @@ const postCandidate = async (
  *    mid-thread left it there, and `postedTweetIds` says which tweets already went out.
  * 2. Otherwise the `PENDING` task whose `postOn` is today in America/Los_Angeles. None is a
  *    clean "nothing to post". Only a human moves a task to `PENDING`.
- * 3. A task with `media` is left `PENDING` for a person to post, with a note on the plan.
+ * 3. A screenshot or clip task is posted only if its rendered asset passes {@link checkMediaAsset}:
+ *    then it is uploaded (or its unexpired recorded `media_id` reused), the id is recorded on the
+ *    task before any tweet is sent, and it is attached to the tweet at the spec's `tweetIndex`.
+ *    Otherwise, and for a `manual` spec, the task is left `PENDING` for a person, with a note on
+ *    the plan and exit 3.
  *
  * Each tweet id is written back to the task the moment X returns it, before the next tweet is
  * sent, so a re-run never sends the same tweet twice. An X error sets the task `BLOCKED` with the

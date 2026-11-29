@@ -1477,6 +1477,9 @@ importers:
       '@openthrottle/openthrottle-skills':
         specifier: workspace:^
         version: link:../../packages/openthrottle-skills
+      '@openthrottle/openthrottle-social':
+        specifier: workspace:^
+        version: link:../../packages/openthrottle-social
       '@openthrottle/react-router-auth':
         specifier: workspace:^
         version: link:../../packages/react-router-auth
@@ -3303,6 +3306,9 @@ importers:
       '@openthrottle/openthrottle-skills':
         specifier: workspace:^
         version: link:../openthrottle-skills
+      '@openthrottle/openthrottle-social':
+        specifier: workspace:^
+        version: link:../openthrottle-social
       pg:
         specifier: 'catalog:'
         version: 8.23.1

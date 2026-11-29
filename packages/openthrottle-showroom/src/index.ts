@@ -41,3 +41,25 @@ export {
   PLAYLISTS,
   RECORDING_MODES,
 } from './episodes/types.ts';
+export type { CaptureTakeOptions } from './runner/captureTake.ts';
+export { captureTake } from './runner/captureTake.ts';
+export type {
+  DemoStack,
+  DemoStackError,
+  StartDemoStackOptions,
+} from './runner/startDemoStack.ts';
+export { startDemoStack } from './runner/startDemoStack.ts';
+export { hashTakeSpec, parseTakeSpec, planTake } from './runner/take-plan.ts';
+export type {
+  TakeAsset,
+  TakeClipSpec,
+  TakeError,
+  TakeFlowStill,
+  TakeMessageErrorKind,
+  TakeResult,
+  TakeScreenshotSpec,
+  TakeSpec,
+  TakeStillCapture,
+  TakeSurfaceStill,
+} from './runner/take-types.ts';
+export type { TakeScan } from './scan/scanTake.ts';

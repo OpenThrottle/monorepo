@@ -18,6 +18,12 @@ import type {
   SocialPostTextField,
 } from '../types/social-post.ts';
 import { getWeightedTweetLength } from './getWeightedTweetLength.ts';
+import {
+  checkTweetIndex,
+  parseMediaAsset,
+  parseMediaSpec,
+  parseUploadedMedia,
+} from './parse-media.ts';
 
 type ParseResult<TValue> = Result<TValue, SocialPostParseError>;
 
@@ -174,10 +180,22 @@ const readBase = (
     return firstReply;
   }
 
-  const media = readOptionalString(record, 'media');
+  const media = parseMediaSpec(record['media']);
 
   if (!media.ok) {
     return media;
+  }
+
+  const mediaAsset = parseMediaAsset(record['mediaAsset']);
+
+  if (!mediaAsset.ok) {
+    return mediaAsset;
+  }
+
+  const uploadedMedia = parseUploadedMedia(record['uploadedMedia']);
+
+  if (!uploadedMedia.ok) {
+    return uploadedMedia;
   }
 
   const metrics = readMetrics(record);
@@ -195,9 +213,11 @@ const readBase = (
   return ok({
     firstReply: firstReply.value,
     media: media.value,
+    mediaAsset: mediaAsset.value,
     metrics: metrics.value,
     postOn: postOn.value,
     postedTweetIds: postedTweetIds.value,
+    uploadedMedia: uploadedMedia.value,
   });
 };
 
@@ -341,6 +361,21 @@ export const parseSocialPostValue = (
 
   if (!post.ok) {
     return post;
+  }
+
+  const tweetCount =
+    post.value.kind === 'thread' ? post.value.tweets.length : 1;
+  const badIndex = checkTweetIndex(post.value.media, tweetCount);
+
+  if (badIndex !== undefined) {
+    return { error: badIndex, ok: false };
+  }
+
+  const media = post.value.media;
+  const isRenderedMedia = media !== undefined && media.kind !== 'manual';
+
+  if (post.value.kind === 'poll' && isRenderedMedia) {
+    return shapeError('media', 'X does not allow media on a poll');
   }
 
   const tooLong = findTooLong(post.value);
