@@ -14,6 +14,7 @@ import {
   SQUASH_FALLBACK_SUBJECT,
 } from '../data/git.ts';
 import type { PlanRunFinalizePort } from '../types/plan-run-finalize-port.ts';
+import type { ConventionReviewReport } from '../types/review.ts';
 import type { WorkflowRunResult } from '../types/workflow-run-result.ts';
 import { appendCommitFooters } from './commit.ts';
 import { finalizeHandoffOwed, finalizePlanRun } from './finalizePlanRun.ts';
@@ -28,6 +29,8 @@ export interface FinalizeOtLoopRunParams {
   readonly outcome: 'complete' | 'tasks_blocked';
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
+  /** The convention review's report for the PR body (§ 13); `undefined` adds no block. */
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
   /** Squash commit header; `undefined` reuses the oldest commit's header in the range. */
   readonly squashSubject: string | undefined;
@@ -550,6 +553,7 @@ export const finalizeOtLoopRun = async (
     planId: params.planId,
     port: params.port,
     priorReason: FINALIZE_PRIOR_REASONS[params.outcome],
+    review: params.review,
     runCommand,
   });
 };

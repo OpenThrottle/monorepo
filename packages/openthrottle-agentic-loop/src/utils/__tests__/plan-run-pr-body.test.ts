@@ -144,6 +144,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: [],
       plan: PLAN,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [],
       template: `# Summary\n\n**TODO:** What changed and why.\n\n## Testing\n\n- [ ] Pipelines should be passing\n`,
     });
@@ -158,6 +159,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: ['t1'],
       plan: PLAN,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [task('t1', 'COMPLETED')],
       template,
     });
@@ -173,6 +175,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: [],
       plan: PLAN,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [
         task('done', 'COMPLETED'),
         task('pending', 'PENDING'),
@@ -197,6 +200,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: [],
       plan: PLAN,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [
         task('t1', 'COMPLETED', '\n- Run the finalize suite\nmore detail'),
       ],
@@ -213,6 +217,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: [],
       plan: undefined,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [],
       template: '## Notes\n',
     });
@@ -227,6 +232,7 @@ describe('buildPlanRunPrBody', () => {
       footerTaskIds: ['t1', 't2'],
       plan: PLAN,
       planId: PLAN_ID,
+      review: undefined,
       tasks: [],
       template,
     });

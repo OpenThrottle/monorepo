@@ -8,6 +8,8 @@ import {
 import { toErrorMessage } from '@openthrottle/nodejs-utils';
 import type {
   CommandSequenceResult,
+  ConventionReviewer,
+  ConventionReviewReport,
   LoopClient,
   LoopDeps,
   LoopOutcome,
@@ -23,6 +25,7 @@ import {
   createModelRouter,
   DEFAULT_COMMAND_TIMEOUT_MS,
   finalizeOtLoopRun,
+  findReviewSkillPath,
   firstErrorLine,
   labelForCommand,
   LOOP_OUTPUT_KIND,
@@ -35,6 +38,7 @@ import {
   readModelRoutingPolicyFromRoot,
   resolveOtLoopCommands,
   runCommandSequence,
+  runConventionReview,
   runOtLoop,
   spawnShellCommand,
   systemScheduleClock,
@@ -82,9 +86,15 @@ import {
 } from '../ot-loop.utils.ts';
 import { createOtLoopClient } from '../ot-loop-client.factory.ts';
 import { createOtLoopFinalizePort } from '../ot-loop-finalize-port.factory.ts';
+import { createOtLoopReviewRunner } from '../ot-loop-review-runner.factory.ts';
 import { createOtLoopWorkerRunner } from '../ot-loop-worker-runner.factory.ts';
 import { createPlanOutputWriter } from '../plan-output-writer.factory.ts';
 import type { RunOtLoopJobParams } from './orchestrator.types.ts';
+import {
+  resetWorktreeTo,
+  resolveReviewMergeBase,
+  summarizeConventionReview,
+} from './orchestrator.utils.ts';
 
 const DRIVER_REASONING_EFFORT_VALUES: readonly DriverReasoningEffortsValue[] =
   Object.values(DRIVER_REASONING_EFFORTS);
@@ -120,6 +130,43 @@ const compareByOrder = (a: LoopTask, b: LoopTask): number => {
 
   return a.createdAt.localeCompare(b.createdAt);
 };
+
+type ClosableOutcome = Extract<
+  LoopOutcome,
+  { kind: 'complete' | 'tasks_blocked' }
+>;
+
+const isClosable = (outcome: LoopOutcome): outcome is ClosableOutcome => {
+  return outcome.kind === 'complete' || outcome.kind === 'tasks_blocked';
+};
+
+interface CloseInput {
+  readonly baseBranch: string;
+  readonly client: LoopClient;
+  readonly cwd: string;
+  readonly deps: LoopDeps;
+  readonly finalValidation: readonly string[];
+  readonly maxRetries: number | undefined;
+  readonly onlyTaskId: string | undefined;
+  readonly outcome: LoopOutcome;
+  readonly output: PlanOutputWriter;
+  readonly planId: string;
+  readonly reviewer: ConventionReviewer;
+  readonly runCommand: PlanRunCommandRunner;
+  readonly say: (message: string) => void;
+  readonly signal: AbortSignal;
+  readonly usage: UsageLimit | undefined;
+  readonly workSessionId: string | null | undefined;
+}
+
+/** What the review step decided: close with this outcome and report, or end the run with this result. */
+type ReviewStep =
+  | {
+      readonly closing: ClosableOutcome;
+      readonly conventionReview: ConventionReviewReport;
+      readonly kind: 'close';
+    }
+  | { readonly kind: 'return'; readonly result: WorkflowRunResult };
 
 /**
  * @description The OT Loop runner (docs/workflows/ot-loop-job.md): the BullMQ job is the ot-loop
@@ -316,6 +363,17 @@ export class OtLoopOrchestratorService {
       timeoutMs: toTimeoutMs(tuning.iterationTimeoutSeconds),
       usage,
     });
+    const reviewer = this.buildReviewer({
+      cwd,
+      driver,
+      effort: toEffort(tuning.effort),
+      output,
+      planId,
+      planRunId: run?.id,
+      repoAgentConfig,
+      timeoutMs: toTimeoutMs(tuning.iterationTimeoutSeconds),
+      usage,
+    });
     const onlyTaskId = jobData.mode === 'task' ? jobData.taskId : undefined;
     const outcome = await runOtLoop({
       deps,
@@ -330,11 +388,14 @@ export class OtLoopOrchestratorService {
       baseBranch: tuning.worktreeBase?.trim() || OT_LOOP_DEFAULT_BASE_BRANCH,
       client,
       cwd,
+      deps,
       finalValidation,
+      maxRetries: jobData.otLoop?.maxRetries,
       onlyTaskId,
       outcome,
       output,
       planId,
+      reviewer,
       runCommand,
       say,
       signal,
@@ -453,18 +514,58 @@ export class OtLoopOrchestratorService {
         output,
         planId,
         planRunId: input.planRunId,
-        // OT's hook payloads: without them the in-worker plan-inbox claim
-        // never runs, so a STEER cannot reach the worker mid-attempt.
-        pluginDirs: resolveHookPluginDirs(
-          driver.pluginDirRels === undefined
-            ? {}
-            : { payloadRels: driver.pluginDirRels },
-        ),
+        pluginDirs: this.hookPluginDirs(driver),
         repoAgentConfig: input.repoAgentConfig,
         runDriver: runDriverAsync,
         timeoutMs: input.timeoutMs,
       }),
     };
+  }
+
+  /**
+   * @description OT's hook payloads: without them the in-worker plan-inbox claim never runs, so a
+   * STEER cannot reach the worker mid-attempt.
+   */
+  private hookPluginDirs(
+    driver: ReturnType<typeof getDriver>,
+  ): readonly string[] {
+    return resolveHookPluginDirs(
+      driver.pluginDirRels === undefined
+        ? {}
+        : { payloadRels: driver.pluginDirRels },
+    );
+  }
+
+  /** @description The convention reviewer (§ 13): the worker's driver, env, hooks and posture, one pass per call. */
+  private buildReviewer(input: {
+    readonly cwd: string;
+    readonly driver: DriversValue;
+    readonly effort: DriverReasoningEffortsValue | undefined;
+    readonly output: PlanOutputWriter;
+    readonly planId: string;
+    readonly planRunId: string | undefined;
+    readonly repoAgentConfig: DriverRepoAgentConfig;
+    readonly timeoutMs: number | undefined;
+    readonly usage: { current: UsageLimit | undefined };
+  }): ConventionReviewer {
+    const driver = getDriver(input.driver);
+
+    return createOtLoopReviewRunner({
+      cwd: input.cwd,
+      driver,
+      effort: input.effort,
+      env: buildWorkerEnv(),
+      onUsageLimit: (usageLimit) => {
+        input.usage.current = usageLimit;
+      },
+      output: input.output,
+      planId: input.planId,
+      planRunId: input.planRunId,
+      pluginDirs: this.hookPluginDirs(driver),
+      repoAgentConfig: input.repoAgentConfig,
+      runDriver: runDriverAsync,
+      timeoutMs: input.timeoutMs,
+    });
   }
 
   /**
@@ -520,43 +621,15 @@ export class OtLoopOrchestratorService {
   /**
    * @description Maps the loop's outcome to a `WorkflowRunResult` (docs § 1): cancelled and
    * usage-limited pass through, a failed loop is `failed`, and complete or tasks-blocked first runs
-   * the whole-plan validation, writes the plan's final status, then finalizes (push + draft PR).
+   * the whole-plan validation and the convention review (§ 13), writes the plan's final status,
+   * then finalizes (push + draft PR).
    */
-  private async close(input: {
-    readonly baseBranch: string;
-    readonly client: LoopClient;
-    readonly cwd: string;
-    readonly finalValidation: readonly string[];
-    readonly onlyTaskId: string | undefined;
-    readonly outcome: LoopOutcome;
-    readonly output: PlanOutputWriter;
-    readonly planId: string;
-    readonly runCommand: PlanRunCommandRunner;
-    readonly say: (message: string) => void;
-    readonly signal: AbortSignal;
-    readonly usage: UsageLimit | undefined;
-    readonly workSessionId: string | null | undefined;
-  }): Promise<WorkflowRunResult> {
+  private async close(input: CloseInput): Promise<WorkflowRunResult> {
     const { outcome, planId, say } = input;
+    const unfinished = await this.settleUnfinished(input, outcome);
 
-    if (outcome.kind === 'cancelled') {
-      return cancelled;
-    }
-
-    if (outcome.kind === 'usage_limited') {
-      return {
-        exitCode: 0,
-        reason: 'workflow_usage_limited',
-        status: 'finished',
-        usageLimit: input.usage ?? { rateLimitType: null, resetsAt: null },
-      };
-    }
-
-    if (outcome.kind === 'failed') {
-      say(`loop failed: ${outcome.reason}`);
-      await input.output.settled();
-
-      return failed('workflow_unhandled');
+    if (unfinished !== undefined || !isClosable(outcome)) {
+      return unfinished ?? failed('workflow_unhandled');
     }
 
     const closing = await this.runFinalValidation(input, outcome);
@@ -565,7 +638,17 @@ export class OtLoopOrchestratorService {
       return cancelled;
     }
 
-    const blocked = closing.kind === 'tasks_blocked';
+    const review = await this.reviewConventions(input, closing);
+
+    if (review.kind === 'return') {
+      return review.result;
+    }
+
+    const { conventionReview } = review;
+
+    say(summarizeConventionReview(conventionReview));
+
+    const blocked = review.closing.kind === 'tasks_blocked';
 
     // Task-centric runs settle the plan through the processor's backstop: one task says nothing
     // about whether the plan is finished.
@@ -603,6 +686,7 @@ export class OtLoopOrchestratorService {
       port: createOtLoopFinalizePort({
         executeGraphqlV2: this.executeGraphqlV2,
       }),
+      review: conventionReview,
       runCommand: input.runCommand,
       squashSubject: undefined,
       taskIds,
@@ -611,6 +695,166 @@ export class OtLoopOrchestratorService {
     await input.output.settled();
 
     return finalized;
+  }
+
+  /** @description The outcomes that end the run without a PR: cancelled, usage-limited and failed. `undefined` for a closable one. */
+  private async settleUnfinished(
+    input: Pick<CloseInput, 'output' | 'say' | 'usage'>,
+    outcome: LoopOutcome,
+  ): Promise<WorkflowRunResult | undefined> {
+    if (outcome.kind === 'cancelled') {
+      return cancelled;
+    }
+
+    if (outcome.kind === 'usage_limited') {
+      return {
+        exitCode: 0,
+        reason: 'workflow_usage_limited',
+        status: 'finished',
+        usageLimit: input.usage ?? { rateLimitType: null, resetsAt: null },
+      };
+    }
+
+    if (outcome.kind === 'failed') {
+      input.say(`loop failed: ${outcome.reason}`);
+      await input.output.settled();
+
+      return failed('workflow_unhandled');
+    }
+
+    return undefined;
+  }
+
+  /**
+   * @description The convention review (§ 13), after a green final validation and only for a whole
+   * plan with commits and a review skill; every other case is a `skipped` report. Fix findings
+   * reopen the plan and re-run the loop and the final validation inside `runConventionReview`; the
+   * outcome that comes back is mapped through the normal close branches.
+   */
+  private async reviewConventions(
+    input: CloseInput,
+    closing: ClosableOutcome,
+  ): Promise<ReviewStep> {
+    const skipped = (reason: string): ReviewStep => {
+      return {
+        closing,
+        conventionReview: { kind: 'skipped', reason },
+        kind: 'close',
+      };
+    };
+
+    if (closing.kind === 'tasks_blocked') {
+      return skipped(`the plan ended with blocked tasks`);
+    }
+
+    if (input.onlyTaskId !== undefined) {
+      return skipped(`this run is scoped to one task`);
+    }
+
+    const skillPath = await findReviewSkillPath({
+      fs: nodeResolverFs,
+      worktreeRoot: input.cwd,
+    });
+
+    if (skillPath === undefined) {
+      return skipped(`no ot-code-review skill in this checkout`);
+    }
+
+    const base = await resolveReviewMergeBase({
+      baseBranch: input.baseBranch,
+      cwd: input.cwd,
+      runCommand: input.runCommand,
+    });
+
+    if (base.kind === 'skipped') {
+      return skipped(base.reason);
+    }
+
+    return this.runReview(input, {
+      mergeBase: base.mergeBase,
+      skillPath,
+    });
+  }
+
+  private async runReview(
+    input: CloseInput,
+    review: { readonly mergeBase: string; readonly skillPath: string },
+  ): Promise<ReviewStep> {
+    const { cwd, deps, planId, runCommand } = input;
+    const blocked: { ids: readonly string[] } = { ids: [] };
+    const result = await runConventionReview({
+      deps,
+      mergeBase: review.mergeBase,
+      planId,
+      rerunFinalValidation: async () => {
+        const rerun = await this.runFinalValidation(input, {
+          completedTaskIds: [],
+          kind: 'complete',
+        });
+
+        if (rerun === 'aborted') {
+          return 'aborted';
+        }
+
+        if (rerun.kind === 'tasks_blocked') {
+          blocked.ids = rerun.blockedTaskIds;
+
+          return 'red';
+        }
+
+        return 'green';
+      },
+      rerunLoop: async () => {
+        const outcome = await runOtLoop({
+          deps,
+          maxRetries: input.maxRetries,
+          planId,
+          taskId: undefined,
+        });
+
+        await input.output.settled();
+
+        return outcome;
+      },
+      resetTree: (sha) => resetWorktreeTo({ cwd, runCommand, sha }),
+      reviewer: input.reviewer,
+      signal: input.signal,
+      skillPath: review.skillPath,
+    });
+    const conventionReview = result.report;
+
+    await input.output.settled();
+
+    if (result.kind === 'final_validation_red') {
+      return {
+        closing: { blockedTaskIds: blocked.ids, kind: 'tasks_blocked' },
+        conventionReview,
+        kind: 'close',
+      };
+    }
+
+    if (result.kind === 'unchanged') {
+      return {
+        closing: { completedTaskIds: [], kind: 'complete' },
+        conventionReview,
+        kind: 'close',
+      };
+    }
+
+    if (isClosable(result.outcome)) {
+      return {
+        closing: result.outcome,
+        conventionReview,
+        kind: 'close',
+      };
+    }
+
+    return {
+      kind: 'return',
+      result:
+        (await this.settleUnfinished(input, result.outcome)) ??
+        failed('workflow_unhandled'),
+    };
   }
 
   /**

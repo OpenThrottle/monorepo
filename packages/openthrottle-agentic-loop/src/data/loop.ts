@@ -17,6 +17,7 @@ export const LOOP_PLAN_STATUS = {
   BLOCKED: 'BLOCKED',
   COMPLETED: 'COMPLETED',
   IN_PROGRESS: 'IN_PROGRESS',
+  PENDING: 'PENDING',
 } as const;
 
 export type LoopPlanStatusKey = keyof typeof LOOP_PLAN_STATUS;

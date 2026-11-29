@@ -7,6 +7,9 @@
 
 import { createHash } from 'node:crypto';
 
+import type { ConventionReviewReport } from '../types/review.ts';
+import { withConventionReview } from './plan-run-pr-review.ts';
+
 /**
  * @description Opens a host-written PR body; a refresh only rewrites a body still wrapped in these
  * markers.
@@ -73,6 +76,8 @@ export interface BuildPlanRunPrBodyParams {
   readonly footerTaskIds: readonly string[];
   readonly plan: PlanRunPrPlan | undefined;
   readonly planId: string;
+  /** @description `undefined` adds no convention-review block. */
+  readonly review: ConventionReviewReport | undefined;
   readonly tasks: readonly PlanRunPrTask[];
   readonly template: string;
 }
@@ -344,7 +349,10 @@ export const buildPlanRunPrBody = (
   const appended = `${template.trimEnd()}\n\n## Summary\n\n${summary}\n`;
   const withSummary = summaryIndex === -1 ? appended : filledInPlace;
 
-  const filled = fillTesting(withSummary, buildTestingSteps(tasks));
+  const filled = withConventionReview({
+    body: fillTesting(withSummary, buildTestingSteps(tasks)),
+    review: params.review,
+  });
   const footer = buildPlanRunPrFooter({ footerTaskIds, planId });
 
   return wrapPlanRunBody(`${filled.trim()}\n\n${footer}`);
