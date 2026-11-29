@@ -5,7 +5,7 @@ import { BUILD_DURATIONS } from './chart-fixtures.stories-data';
 import { SimpleAreaChart } from './SimpleAreaChart';
 
 /**
- * Naming the instantiated type keeps the args strongly typed; the plain
+ * @description Naming the instantiated type keeps the args strongly typed; the plain
  * `satisfies Meta<typeof SimpleAreaChart>` form collapses the row generic to its
  * default and rejects the fixture.
  */
@@ -34,7 +34,7 @@ export const Default: Story = {
   ),
 };
 
-/** `fillOpacity` controls how solid the area beneath the line reads. */
+/** @description `fillOpacity` controls how solid the area beneath the line reads. */
 export const SolidFill: Story = {
   args: { fillOpacity: 0.6 },
   render: (args) => (

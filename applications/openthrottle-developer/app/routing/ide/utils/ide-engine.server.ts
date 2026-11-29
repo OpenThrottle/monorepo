@@ -28,10 +28,10 @@ import type {
  * bridge is active (identity otherwise).
  */
 
-/** Cap on text-search matches returned to the client. */
+/** @description Cap on text-search matches returned to the client. */
 export const MAX_SEARCH_RESULTS = 200;
 
-/** Repository roots are stored as host paths; the engine needs the local view. */
+/** @description Repository roots are stored as host paths; the engine needs the local view. */
 const toEngineConfig = (config: WorkspaceConfig): WorkspaceConfig => {
   return {
     ...config,
@@ -39,7 +39,7 @@ const toEngineConfig = (config: WorkspaceConfig): WorkspaceConfig => {
   };
 };
 
-/** Cheap (ripgrep) tier: enumerate the workspace's tracked files. */
+/** @description Cheap (ripgrep) tier: enumerate the workspace's tracked files. */
 export const listFilesVM = async (
   config: WorkspaceConfig,
   repository: IdeRepositoryRef,
@@ -49,7 +49,7 @@ export const listFilesVM = async (
   return { paths, repository, truncated: false };
 };
 
-/** Cheap (ripgrep) tier: run a text search, capped at {@link MAX_SEARCH_RESULTS}. */
+/** @description Cheap (ripgrep) tier: run a text search, capped at {@link MAX_SEARCH_RESULTS}. */
 export const searchVM = async (
   config: WorkspaceConfig,
   repository: IdeRepositoryRef,
@@ -73,7 +73,7 @@ export const searchVM = async (
   };
 };
 
-/** Expensive (ts-morph) tier: enumerate exported symbols. Loaded lazily. */
+/** @description Expensive (ts-morph) tier: enumerate exported symbols. Loaded lazily. */
 export const exportsVM = async (
   config: WorkspaceConfig,
   repository: IdeRepositoryRef,
@@ -83,7 +83,7 @@ export const exportsVM = async (
   return { repository, symbols, truncated: false };
 };
 
-/** Input identifying the symbol whose definition + references to resolve. */
+/** @description Input identifying the symbol whose definition + references to resolve. */
 export interface SymbolTargetInput {
   line?: number;
   name?: string;
@@ -97,7 +97,7 @@ const toSymbolTarget = (input: SymbolTargetInput): SymbolTarget => {
   return { column: 1, line: input.line ?? 1, path: input.path ?? '' };
 };
 
-/** Expensive (ts-morph) tier: resolve a symbol's definition + references. */
+/** @description Expensive (ts-morph) tier: resolve a symbol's definition + references. */
 export const symbolTargetVM = async (
   config: WorkspaceConfig,
   repository: IdeRepositoryRef,

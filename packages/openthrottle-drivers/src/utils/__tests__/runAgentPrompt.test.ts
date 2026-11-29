@@ -38,7 +38,7 @@ const makeChild = (): ChildProcess => {
   return child;
 };
 
-/** Kill double that closes the child (as a real SIGTERM would), enabling timeout/abort paths. */
+/** @description Kill double that closes the child (as a real SIGTERM would), enabling timeout/abort paths. */
 const makeKillableChild = (): ChildProcess => {
   const child = makeChild();
   child.kill = vi.fn(() => {

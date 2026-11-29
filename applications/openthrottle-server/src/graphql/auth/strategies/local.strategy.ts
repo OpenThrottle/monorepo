@@ -13,7 +13,7 @@ import {
 } from '@openthrottle/nestjs-repositories-server';
 import { Strategy } from 'passport-local';
 
-/** Strategy name for use with AuthGuard('local'). */
+/** @description Strategy name for use with AuthGuard('local'). */
 export const LOCAL_STRATEGY_NAME = 'local';
 
 @Injectable()

@@ -12,13 +12,13 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 
 import { resolveTelemetryDir, sanitizeSessionId } from '../data/jsonl.ts';
 
-/** Default minimum gap between two claims in one session. */
+/** @description Default minimum gap between two claims in one session. */
 export const CLAIM_THROTTLE_WINDOW_MS = 20_000;
 
 const CLAIM_STATE_DIR_BASENAME = 'plan-inbox-claims';
 
 /**
- * Default directory of per-session claim timestamps.
+ * @description Default directory of per-session claim timestamps.
  *
  * @public
  */
@@ -44,7 +44,7 @@ const readLastClaimMs = (filePath: string): number | null => {
 };
 
 /**
- * Take the session's claim slot when the window since the last claim has
+ * @description Take the session's claim slot when the window since the last claim has
  * passed, recording `nowMs` as the new last claim. Returns false when
  * throttled or when the state cannot be written.
  *

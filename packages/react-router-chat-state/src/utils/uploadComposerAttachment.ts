@@ -7,7 +7,7 @@ import {
 import { CHAT_ATTACHMENT_COPY } from '../data/copy';
 
 /**
- * Outcome of one image upload; failures are values (with the message the chip
+ * @description Outcome of one image upload; failures are values (with the message the chip
  * shows), never thrown.
  */
 export type UploadComposerAttachmentResult =

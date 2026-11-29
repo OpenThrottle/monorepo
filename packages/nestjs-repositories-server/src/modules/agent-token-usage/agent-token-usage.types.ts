@@ -17,7 +17,7 @@ export type AgentTokenUsageSource =
   (typeof AGENT_TOKEN_USAGE_SOURCES)[keyof typeof AGENT_TOKEN_USAGE_SOURCES];
 
 /**
- * A normalized usage row to persist: the folded {@link NormalizedTokenUsage} for
+ * @description A normalized usage row to persist: the folded {@link NormalizedTokenUsage} for
  * a turn plus its identity (owner, source conversation/message, provider, model).
  * Conversation/message are nullable so non-chat sources can write too.
  * @public
@@ -36,7 +36,7 @@ export interface RecordTokenUsageInput {
 }
 
 /**
- * One hook-ingested usage row (Claude Code transcript line). `occurredAt` is
+ * @description One hook-ingested usage row (Claude Code transcript line). `occurredAt` is
  * the event time from the transcript and becomes `created_at`, so a late JSONL
  * drain lands on the day the turn actually ran, not the day it was ingested.
  * @public
@@ -74,7 +74,7 @@ export interface TokenUsageBatchResult {
 }
 
 /**
- * Narrow a range read to one agent account, or to the rows no account was
+ * @description Narrow a range read to one agent account, or to the rows no account was
  * stamped on.
  * @public
  */
@@ -83,7 +83,7 @@ export type TokenUsageAccountFilter =
   | { readonly kind: 'unattributed' };
 
 /**
- * A user-scoped read over a date range: the caller's usage rows between `start`
+ * @description A user-scoped read over a date range: the caller's usage rows between `start`
  * and `end` (both YYYY-MM-DD, inclusive), optionally narrowed to one `provider`
  * and/or one agent account.
  * @public
@@ -112,7 +112,7 @@ export interface TokenUsageTotals {
 }
 
 /**
- * Summed usage for one (agent account, provider) pair over a range. A null
+ * @description Summed usage for one (agent account, provider) pair over a range. A null
  * `agentAccountId` is the unattributed bucket for that provider.
  * @public
  */

@@ -59,7 +59,7 @@ import {
   isCoverAltMissing,
 } from './write-validation/write-validation.utils.ts';
 /**
- * Column changes a write can make. Only the keys present are written, so a concurrent edit to
+ * @description Column changes a write can make. Only the keys present are written, so a concurrent edit to
  * an untouched column is never overwritten.
  */
 type BlogPostColumnChanges = Partial<
@@ -89,7 +89,7 @@ interface BlogPostAdminKeyRow {
   readonly id: string;
 }
 
-/** Timestamp at full microsecond precision, as ISO-8601 UTC text. */
+/** @description Timestamp at full microsecond precision, as ISO-8601 UTC text. */
 const cursorTimestampSql = (column: string): string => {
   return `to_char(${column} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
 };
@@ -98,7 +98,7 @@ const CURSOR_PUBLISHED_AT_SQL = cursorTimestampSql('post.publishedAt');
 const CURSOR_UPDATED_AT_SQL = cursorTimestampSql('post.updatedAt');
 
 /**
- * `updated_at` compared at millisecond precision. Postgres stores microseconds but a JS `Date`
+ * @description `updated_at` compared at millisecond precision. Postgres stores microseconds but a JS `Date`
  * (what the caller round-trips as `expectedUpdatedAt`) holds milliseconds, and the pg driver
  * truncates on read; truncating the column the same way makes a round-tripped value match.
  */

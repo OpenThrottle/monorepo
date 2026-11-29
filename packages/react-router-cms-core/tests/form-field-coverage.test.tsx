@@ -88,7 +88,7 @@ const SCHEMAS = SCHEMA_DIRS.flatMap((dir) => {
   });
 });
 
-/** Whatever a field renders, it renders at least one of these. */
+/** @description Whatever a field renders, it renders at least one of these. */
 const FIELD_CONTROLS = 'a, button, input, select, textarea';
 
 const BINDINGS: CmsFormChildren = {

@@ -39,7 +39,7 @@ import { join } from 'node:path';
 import { DEMO_MACHINE, DEMO_PLANS } from '../../fixtures/demo-content.ts';
 import { shellSurface } from '../../surfaces/shell.ts';
 
-/** The plan the agent writes on camera. Fixture-seeded, newest in the workspace. */
+/** @description The plan the agent writes on camera. Fixture-seeded, newest in the workspace. */
 const AGENT_PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000011';
 
 const agentPlan = DEMO_PLANS.find((plan) => plan.id === AGENT_PLAN_ID);
@@ -56,7 +56,7 @@ const printedBlock = readFileSync(
 ).trimEnd();
 
 /**
- * Split the printed block around the one line the short is about.
+ * @description Split the printed block around the one line the short is about.
  *
  * The command is extracted FROM the block rather than written out, so "copy it" at
  * 0:09 and "run it" at 0:15 are provably the same string — the only claim those two
@@ -87,7 +87,7 @@ const printedAfter = lines
 const launcher = `${DEMO_MACHINE.repositoryRoot}/scripts/run-openthrottle-mcp.sh`;
 
 /**
- * What the agent reports back, built from the fixture rather than written out.
+ * @description What the agent reports back, built from the fixture rather than written out.
  *
  * If someone renames a task in `demo-content.ts`, this reply changes with it — so
  * the CLI on screen and the plan the browser cuts to in the next beat cannot
@@ -106,7 +106,7 @@ const agentReply = [
 ].join('\n');
 
 /**
- * The agent CLI's startup banner.
+ * @description The agent CLI's startup banner.
  *
  * The `openthrottle-mcp ✔ connected` line is the beat's whole point: it is the
  * visible proof that the restart did something, and without it the 0:24 narration

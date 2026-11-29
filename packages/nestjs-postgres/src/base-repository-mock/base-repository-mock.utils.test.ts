@@ -9,7 +9,7 @@ import {
   createQueryBuilderMock,
 } from './base-repository-mock.utils.ts';
 
-/** A fixed timestamp, so the test never reads the real clock. */
+/** @description A fixed timestamp, so the test never reads the real clock. */
 const FIXED_NOW = new Date('2026-11-01T00:00:00.000Z');
 
 describe('createBaseRepositoryMock', () => {

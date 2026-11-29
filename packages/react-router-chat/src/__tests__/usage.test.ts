@@ -9,7 +9,7 @@ import {
 } from '../usage';
 
 /**
- * The canonical normalizer + its exhaustive per-backend fixtures now live in
+ * @description The canonical normalizer + its exhaustive per-backend fixtures now live in
  * `@openthrottle/agentic-token-usage`; this module only RE-EXPORTS them (so the
  * browser chat UI and the server persistence path run identical code). These
  * are re-export smoke tests confirming the wiring resolves and behaves — the

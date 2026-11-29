@@ -7,10 +7,10 @@ import type { ResolvedWorkspaceConfig } from '../config/workspace-config.ts';
 
 const execFileAsync = promisify(execFile);
 
-/** ripgrep exits 1 when it ran successfully but found no matches. */
+/** @description ripgrep exits 1 when it ran successfully but found no matches. */
 const RG_EXIT_NO_MATCHES = 1;
 
-/** Generous buffer so large `rg --json` result sets are not truncated (32 MiB). */
+/** @description Generous buffer so large `rg --json` result sets are not truncated (32 MiB). */
 const RG_MAX_BUFFER_BYTES = 32 * 1024 * 1024;
 
 interface RunRipgrepResult {
@@ -19,7 +19,7 @@ interface RunRipgrepResult {
 }
 
 /**
- * Build the leading ripgrep flags implied by a workspace config (gitignore
+ * @description Build the leading ripgrep flags implied by a workspace config (gitignore
  * handling, symlink following, and exclude globs). Callers append their own
  * mode-specific flags (e.g. `--files` or `--json <query>`).
  */
@@ -49,7 +49,7 @@ export function workspaceRipgrepArgs(
 }
 
 /**
- * Run the bundled ripgrep binary with the given arguments, executed from
+ * @description Run the bundled ripgrep binary with the given arguments, executed from
  * `config.root`. Treats "no matches" (exit code 1) as a successful empty
  * result rather than an error.
  *

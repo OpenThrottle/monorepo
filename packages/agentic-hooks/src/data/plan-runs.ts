@@ -53,7 +53,7 @@ import { resolveTelemetryDir } from './jsonl.ts';
 const PLAN_RUNS_DIR_BASENAME = 'plan-runs';
 
 /**
- * How long a session's state file must go untouched before its run is treated as
+ * @description How long a session's state file must go untouched before its run is treated as
  * abandoned. Deliberately far longer than any plausible quiet gap in a live loop —
  * the expensive failure here is settling a run that is still working, not leaving a
  * dead one an extra hour. The current session is excluded regardless of age, so this
@@ -64,7 +64,7 @@ const PLAN_RUNS_DIR_BASENAME = 'plan-runs';
 export const PLAN_RUN_ABANDONED_MS = 6 * 60 * 60 * 1000;
 
 /**
- * STALE via `forceSettlePlanRun`, never FAILED via `settlePlanRun`: the janitor knows
+ * @description STALE via `forceSettlePlanRun`, never FAILED via `settlePlanRun`: the janitor knows
  * contact was lost, not how the work ended, and the agent's honest-report statuses stay
  * the agent's to claim. The mutation is also guarded server-side to unsupervised
  * IN_PROGRESS rows, so it cannot clobber a run that settled itself in the meantime.
@@ -79,7 +79,7 @@ mutation ForceSettlePlanRunFromHook($input: ForceSettlePlanRunInput!) {
 `;
 
 /**
- * Written to `plan_runs.settled_reason`, so a settled run says which backstop fired.
+ * @description Written to `plan_runs.settled_reason`, so a settled run says which backstop fired.
  * @public
  */
 export const PLAN_RUN_JANITOR_SETTLED_REASON = `Claude Code Stop janitor: the session's run record was untouched past the abandonment threshold and its MCP process was gone.`;

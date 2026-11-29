@@ -14,19 +14,19 @@ export const TRAJECTORY_STEP_BATCH_SIZE = 100;
  */
 export const TRAJECTORY_CLAMP_LINES = 12;
 
-/** Companion to {@link TRAJECTORY_CLAMP_LINES} for long single-line content. */
+/** @description Companion to {@link TRAJECTORY_CLAMP_LINES} for long single-line content. */
 export const TRAJECTORY_CLAMP_CHARS = 1_600;
 
-/** A user prompt is collapsed past this many lines. */
+/** @description A user prompt is collapsed past this many lines. */
 export const TRAJECTORY_PROMPT_CLAMP_LINES = 6;
 
-/** Characters of a tool call's arguments shown inline while they are collapsed. */
+/** @description Characters of a tool call's arguments shown inline while they are collapsed. */
 export const TRAJECTORY_ARGUMENTS_PREVIEW_CHARS = 140;
 
-/** The two verdicts a rater can record (see `labelAgentTrajectory`). */
+/** @description The two verdicts a rater can record (see `labelAgentTrajectory`). */
 export const TRAJECTORY_VERDICTS = ['pass', 'fail'] as const;
 
-/** Form `intent` values the trajectory viewer route action dispatches on. */
+/** @description Form `intent` values the trajectory viewer route action dispatches on. */
 export const TRAJECTORY_LABEL_INTENT = {
   label: 'label',
   remove: 'removeLabel',
@@ -36,10 +36,10 @@ export type TrajectoryLabelIntentKey = keyof typeof TRAJECTORY_LABEL_INTENT;
 export type TrajectoryLabelIntentValue =
   (typeof TRAJECTORY_LABEL_INTENT)[TrajectoryLabelIntentKey];
 
-/** The server's cap on a label note (`LabelAgentTrajectoryInput.note`). */
+/** @description The server's cap on a label note (`LabelAgentTrajectoryInput.note`). */
 export const TRAJECTORY_NOTE_MAX_LENGTH = 4_000;
 
-/** The URL search param the Trajectories tab keeps its score filter in. */
+/** @description The URL search param the Trajectories tab keeps its score filter in. */
 export const TRAJECTORY_SCORE_FILTER_PARAM = 'score';
 
 /**
@@ -56,7 +56,7 @@ export type TrajectoryScoreFilterKey = keyof typeof TRAJECTORY_SCORE_FILTER;
 export type TrajectoryScoreFilterValue =
   (typeof TRAJECTORY_SCORE_FILTER)[TrajectoryScoreFilterKey];
 
-/** The server's score state for each URL filter value. */
+/** @description The server's score state for each URL filter value. */
 export const TRAJECTORY_SCORE_STATE_BY_FILTER: Readonly<
   Record<TrajectoryScoreFilterValue, AgentTrajectoryScoreState>
 > = {
@@ -65,14 +65,14 @@ export const TRAJECTORY_SCORE_STATE_BY_FILTER: Readonly<
   [TRAJECTORY_SCORE_FILTER.unscored]: AgentTrajectoryScoreState.Unscored,
 };
 
-/** The Trajectories tab's filters, in the order the filter bar shows them. */
+/** @description The Trajectories tab's filters, in the order the filter bar shows them. */
 export const TRAJECTORY_SCORE_FILTERS = [
   TRAJECTORY_SCORE_FILTER.unscored,
   TRAJECTORY_SCORE_FILTER.scored,
   TRAJECTORY_SCORE_FILTER.all,
 ] as const;
 
-/** The tabs of the evals area. */
+/** @description The tabs of the evals area. */
 export const EVALS_TAB = {
   runs: 'runs',
   trajectories: 'trajectories',
@@ -81,7 +81,7 @@ export const EVALS_TAB = {
 export type EvalsTabKey = keyof typeof EVALS_TAB;
 export type EvalsTabValue = (typeof EVALS_TAB)[EvalsTabKey];
 
-/** Badge colour for your verdict on a trajectory, matching the label list. */
+/** @description Badge colour for your verdict on a trajectory, matching the label list. */
 export const TRAJECTORY_VERDICT_BADGE_COLOR = {
   fail: 'red',
   pass: 'green',

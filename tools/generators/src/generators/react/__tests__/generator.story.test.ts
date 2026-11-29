@@ -29,7 +29,7 @@ vi.mock('@nx/devkit', async (importOriginal) => {
 const target = '@openthrottle/react-router-shadcn';
 const componentsRoot = 'packages/react-router-shadcn/src/components';
 
-/** A two-group `cva` component — the Button-shaped reference case. */
+/** @description A two-group `cva` component — the Button-shaped reference case. */
 const CVA_COMPONENT = `
 import * as React from 'react';
 import type { VariantProps } from 'class-variance-authority';

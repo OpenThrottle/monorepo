@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ScheduledAgentJobWebhookTrigger } from './scheduled-agent-job-webhook-trigger.entity.ts';
 
 /**
- * Factory for ScheduledAgentJobWebhookTrigger-shaped objects: an enabled `generic` trigger with
+ * @description Factory for ScheduledAgentJobWebhookTrigger-shaped objects: an enabled `generic` trigger with
  * the default admission caps. Override any field via .build({ signaturePreset: 'github' }).
  * @public
  */

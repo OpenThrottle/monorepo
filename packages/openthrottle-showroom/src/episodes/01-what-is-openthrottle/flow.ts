@@ -21,7 +21,7 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The rate-limiting plan from src/fixtures/demo-content.ts. */
+/** @description The rate-limiting plan from src/fixtures/demo-content.ts. */
 const PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 
 export const flow: DemoFlow = {

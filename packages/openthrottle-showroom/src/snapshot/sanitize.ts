@@ -44,7 +44,7 @@ const HOME_PATH_PATTERN = /\/(?:Users|home)\/[a-zA-Z0-9._-]+/g;
 const LOCAL_HOSTNAME_PATTERN = /\b[A-Za-z0-9][A-Za-z0-9-]*\.local\b/g;
 
 /**
- * Deterministic, collision-free email rewrite: the (cleaned) localpart plus a
+ * @description Deterministic, collision-free email rewrite: the (cleaned) localpart plus a
  * short hash of the full original address, on the demo domain. The hash keeps
  * two distinct real addresses distinct after scrubbing — users.email is unique.
  */
@@ -64,14 +64,14 @@ const ORGANISATION_PATTERNS = Object.entries(ORGANISATION_ALIASES).map(
   ([real, alias]) => ({ alias, pattern: new RegExp(real, 'gi') }),
 );
 
-/** Copy the case of the matched text onto the replacement's first letter. */
+/** @description Copy the case of the matched text onto the replacement's first letter. */
 const matchCase = (matched: string, replacement: string): string => {
   return matched[0] === matched[0]?.toUpperCase()
     ? replacement[0]?.toUpperCase() + replacement.slice(1)
     : replacement;
 };
 
-/** The identity scrub applied to every `scrub`-classified string. */
+/** @description The identity scrub applied to every `scrub`-classified string. */
 export const scrubIdentity = (text: string): string => {
   let scrubbed = text
     .replaceAll(EMAIL_PATTERN, (email) => scrubEmail(email))
@@ -92,7 +92,7 @@ interface SecretRule {
   pattern: RegExp;
 }
 
-/** Known key shapes. Any hit stops the export — these are never ambiguous. */
+/** @description Known key shapes. Any hit stops the export — these are never ambiguous. */
 const SECRET_RULES: SecretRule[] = [
   { id: 'aws-access-key', pattern: /\bAKIA[0-9A-Z]{16}\b/ },
   {
@@ -113,7 +113,7 @@ const CONNECTION_STRING_PATTERN =
   /\b(?:postgres(?:ql)?|mysql|rediss?|mongodb(?:\+srv)?|amqp):\/\/[^\s/:@]+:([^\s@]+)@/g;
 
 /**
- * Committed docs legitimately show connection strings with PLACEHOLDER
+ * @description Committed docs legitimately show connection strings with PLACEHOLDER
  * passwords (`openthrottle_password`, `{{password}}`, `<your-password>`, …).
  * A placeholder is not a credential; anything else in the password slot is.
  */
@@ -126,7 +126,7 @@ const isPlaceholderPassword = (password: string): boolean => {
 };
 
 /**
- * Candidate charset deliberately EXCLUDES '/', '.' and '=': with them included
+ * @description Candidate charset deliberately EXCLUDES '/', '.' and '=': with them included
  * every long path, URL tail and `ENV_VAR=value` assignment in agent output
  * reads as a token (measured 125 false positives, 0 true ones, 2026-08-27). A
  * base64 secret containing '/' now only partially matches, which is accepted:
@@ -139,7 +139,7 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Tokens the entropy heuristic must NOT flag: pure hex (git SHAs, content
+ * @description Tokens the entropy heuristic must NOT flag: pure hex (git SHAs, content
  * hashes), UUIDs, and integrity-hash prefixes (`sha512-…` in lockfile talk).
  */
 const isKnownSafeToken = (token: string): boolean => {
@@ -155,7 +155,7 @@ const hasMixedCharacterClasses = (token: string): boolean => {
 };
 
 /**
- * Returns a description of the first secret-looking match, or null. Known key
+ * @description Returns a description of the first secret-looking match, or null. Known key
  * shapes always count; long mixed-class tokens count via the entropy heuristic.
  */
 export const detectSecret = (text: string): string | null => {
@@ -206,12 +206,12 @@ export const detectSecret = (text: string): string | null => {
   return null;
 };
 
-/** Marker the loader resolves against seed time: milliseconds from the anchor. */
+/** @description Marker the loader resolves against seed time: milliseconds from the anchor. */
 export interface OffsetMsMarker {
   $offsetMs: number;
 }
 
-/** Marker for `date` columns: whole days from the anchor's UTC date. */
+/** @description Marker for `date` columns: whole days from the anchor's UTC date. */
 export interface OffsetDaysMarker {
   $offsetDays: number;
 }
@@ -219,7 +219,7 @@ export interface OffsetDaysMarker {
 const DAY_MS = 86_400_000;
 
 /**
- * Parse Postgres's raw text timestamp ('2026-08-27 17:49:00.123456+00' or
+ * @description Parse Postgres's raw text timestamp ('2026-08-27 17:49:00.123456+00' or
  * without zone) into epoch milliseconds. Sub-millisecond digits are truncated.
  */
 export const parsePostgresTimestamp = (value: string): number => {

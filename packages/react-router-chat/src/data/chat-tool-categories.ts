@@ -1,5 +1,5 @@
 /**
- * Coarse kinds of tool call, used to summarize a folded group as a sentence.
+ * @description Coarse kinds of tool call, used to summarize a folded group as a sentence.
  * Listed in the order the summary reads them, `other` always last.
  */
 export const CHAT_TOOL_CATEGORY_ORDER = [
@@ -11,11 +11,11 @@ export const CHAT_TOOL_CATEGORY_ORDER = [
   'other',
 ] as const;
 
-/** One of {@link CHAT_TOOL_CATEGORY_ORDER}. */
+/** @description One of {@link CHAT_TOOL_CATEGORY_ORDER}. */
 export type ChatToolCategory = (typeof CHAT_TOOL_CATEGORY_ORDER)[number];
 
 /**
- * Normalized tool names (lower-case, `-` as `_`) mapped to the category the
+ * @description Normalized tool names (lower-case, `-` as `_`) mapped to the category the
  * summary counts them under. A name that is not listed counts as `other`.
  *
  * Sourced from what the agent backends emit: Claude (`Bash`, `Edit`,

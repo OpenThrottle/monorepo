@@ -12,7 +12,7 @@ export interface PermissionGatedNavigationLink extends GlobalSidebarContentLinkP
   readonly subLinks?: readonly PermissionGatedNavigationLink[];
 }
 
-/** Navigation record whose links may be permission-gated. */
+/** @description Navigation record whose links may be permission-gated. */
 export type PermissionGatedNavigation = Record<
   string,
   readonly PermissionGatedNavigationLink[]

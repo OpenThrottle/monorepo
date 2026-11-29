@@ -26,7 +26,7 @@ export const PLAN_RUN_BODY_CLOSE_MARKER = '<!-- /ot:plan-run-body -->';
 const TODO_MARKER = '**TODO:**';
 const DESCRIPTION_EXCERPT_MAX = 600;
 const LINE_EXCERPT_MAX = 200;
-/** Task statuses listed under "Not delivered": everything a run left unfinished. */
+/** @description Task statuses listed under "Not delivered": everything a run left unfinished. */
 const NOT_DELIVERED_STATUSES: ReadonlySet<string> = new Set([
   'BLOCKED',
   'IN_PROGRESS',
@@ -35,7 +35,7 @@ const NOT_DELIVERED_STATUSES: ReadonlySet<string> = new Set([
   'SKIPPED',
 ]);
 
-/** Conventional types, most significant first. Unknown types rank after all of these. */
+/** @description Conventional types, most significant first. Unknown types rank after all of these. */
 const TYPE_SIGNIFICANCE = [
   'feat',
   'fix',

@@ -1,7 +1,7 @@
 import type { DocEntry, DocsSectionValue } from './buildDocsManifest';
 
 /**
- * Strip a numeric ordering prefix (`"00. "`, `"01. "`, …) from a group label
+ * @description Strip a numeric ordering prefix (`"00. "`, `"01. "`, …) from a group label
  * for display. Groups use these prefixes so the package's alphabetical group
  * ordering yields a deliberate sidebar order; they are an ordering device, not
  * part of the human-facing label.
@@ -13,7 +13,7 @@ export const formatGroupLabel = (label: string): string => {
 };
 
 /**
- * A single navigable link within a nav group. @public
+ * @description A single navigable link within a nav group. @public
  */
 export interface DocsNavItem {
   readonly path: string;
@@ -21,7 +21,7 @@ export interface DocsNavItem {
 }
 
 /**
- * A labeled group of nav items (a sidebar section). @public
+ * @description A labeled group of nav items (a sidebar section). @public
  */
 export interface DocsNavGroup {
   readonly items: readonly DocsNavItem[];
@@ -29,7 +29,7 @@ export interface DocsNavGroup {
 }
 
 /**
- * Derive the grouped sidebar navigation for one section from a manifest. Items
+ * @description Derive the grouped sidebar navigation for one section from a manifest. Items
  * preserve the manifest's per-group ordering (order, then title); groups are
  * listed alphabetically by label (see the content convention §5). The manifest
  * is already sorted, so this only partitions and labels it.
@@ -55,14 +55,14 @@ export const buildDocsNav = (
     .sort((a, b) => a.label.localeCompare(b.label));
 };
 
-/** Prev/next neighbors of a page within the flat nav sequence. @public */
+/** @description Prev/next neighbors of a page within the flat nav sequence. @public */
 export interface DocPager {
   readonly next: DocsNavItem | null;
   readonly prev: DocsNavItem | null;
 }
 
 /**
- * Flatten grouped nav into a single ordered sequence — the reading order used
+ * @description Flatten grouped nav into a single ordered sequence — the reading order used
  * for prev/next paging. Preserves group order (alphabetical by label) and each
  * group's internal order (from {@link buildDocsNav}).
  *
@@ -75,7 +75,7 @@ export const flattenDocsNav = (
 };
 
 /**
- * Resolve the previous/next pages for `currentPath` within an ordered
+ * @description Resolve the previous/next pages for `currentPath` within an ordered
  * sequence (see {@link flattenDocsNav}). Returns `null` at each boundary (no
  * prev on the first page, no next on the last) and `null`/`null` when the path
  * is not in the sequence.

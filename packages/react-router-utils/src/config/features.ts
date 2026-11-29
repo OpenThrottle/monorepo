@@ -1,7 +1,7 @@
 import { ENV_SOURCE } from './environment';
 
 /**
- * Parses a string-encoded boolean env value. Recognizes `true`/`1`/`yes`
+ * @description Parses a string-encoded boolean env value. Recognizes `true`/`1`/`yes`
  * (case-insensitive) as `true` and `false`/`0`/`no` as `false`; falls back to
  * `defaultValue` when the value is missing or unrecognized.
  */
@@ -27,7 +27,7 @@ const parseEnvBoolean = (
 };
 
 /**
- * Gates the developer app's beta-preview auth behavior (root loader health
+ * @description Gates the developer app's beta-preview auth behavior (root loader health
  * poll + protected-path redirect). Sourced from `FEATURE_BETA_PREVIEW`;
  * defaults to `true` to preserve existing behavior, and can be explicitly
  * disabled by setting the env value to a falsy string (e.g. `false`).
@@ -43,7 +43,7 @@ export const FEATURE_CHARLIE_PREVIEW = parseEnvBoolean(
 );
 
 /**
- * Gates every eval surface in the developer app: the trajectory viewer, eval
+ * @description Gates every eval surface in the developer app: the trajectory viewer, eval
  * datasets, runs and reports (docs/openthrottle/eval-system-adr.md § Decision
  * 10). UI only — trajectory capture is never gated, so data has accumulated by
  * the time the flag is turned on. Sourced from `FEATURE_DELTA_PREVIEW`;
@@ -55,7 +55,7 @@ export const FEATURE_DELTA_PREVIEW = parseEnvBoolean(
 );
 
 /**
- * Publishes the website's blog: the Blog nav/footer links, the sitemap blog
+ * @description Publishes the website's blog: the Blog nav/footer links, the sitemap blog
  * entries, the `/blog` routes and the RSS feed (all 404 when off). Sourced from
  * `FEATURE_BLOG_ENABLED`; defaults to `false` so the blog ships dark until the
  * API is publicly reachable. It is part of the public env tier, so the server

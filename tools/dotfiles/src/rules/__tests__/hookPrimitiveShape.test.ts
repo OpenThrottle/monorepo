@@ -47,7 +47,7 @@ ${MARKER_BLOCK}
 };
 `;
 
-/** A conformant hook body with the given declarations around it. */
+/** @description A conformant hook body with the given declarations around it. */
 const hookFile = (before: string, after = ''): string => {
   return `${before}
 export const useFoo = (): boolean => {

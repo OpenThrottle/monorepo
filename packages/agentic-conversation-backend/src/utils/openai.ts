@@ -23,7 +23,7 @@ import type { ChatCompletionMessage } from './streamChatCompletion.ts';
 import { streamChatCompletion } from './streamChatCompletion.ts';
 
 /**
- * Map the composer reasoning level onto the OpenAI `reasoning_effort` triple
+ * @description Map the composer reasoning level onto the OpenAI `reasoning_effort` triple
  * (`low`/`medium`/`high`), or `undefined` to omit it. OpenAI caps effort at
  * `high`, so `extraHigh`/`max`/`ultra` clamp to `high`.
  */
@@ -45,14 +45,14 @@ function reasoningEffort(
   }
 }
 
-/** The attachment bytes as a `data:` URL an `image_url` part can carry. */
+/** @description The attachment bytes as a `data:` URL an `image_url` part can carry. */
 async function toDataUrl(attachment: ConversationAttachment): Promise<string> {
   const base64 = await readAttachmentBase64(attachment);
   return `data:${attachment.mimeType};base64,${base64}`;
 }
 
 /**
- * Attach the turn's images to the LATEST user message as `data:` URLs (earlier
+ * @description Attach the turn's images to the LATEST user message as `data:` URLs (earlier
  * turns' images are not replayed). The server gates attachments on the selected
  * model's vision capability before this runs, so a non-vision model never
  * reaches here with images. Returns the list unchanged when there are none.
@@ -106,7 +106,7 @@ async function* streamOpenAi(
 }
 
 /**
- * Backend for OpenAI-compatible local endpoints (Ollama, LM Studio, vLLM, …).
+ * @description Backend for OpenAI-compatible local endpoints (Ollama, LM Studio, vLLM, …).
  *
  * @public
  */

@@ -136,7 +136,7 @@ describe('renderInstructions', () => {
 });
 
 /**
- * The screencast pipeline puts this command's output on camera (video 05,
+ * @description The screencast pipeline puts this command's output on camera (video 05,
  * `packages/openthrottle-showroom/src/episodes/05-connect-ot-mcp/`). It cannot import
  * this script — that package's tsconfig owns its own file list and a root script is
  * not in it — so it reads a committed capture of the output instead, and this test is

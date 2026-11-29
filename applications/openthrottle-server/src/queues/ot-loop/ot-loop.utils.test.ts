@@ -23,7 +23,7 @@ import {
   toTimeoutMs,
 } from './ot-loop.utils.ts';
 
-/** Secret-shaped names the server env holds that no agent child may receive. */
+/** @description Secret-shaped names the server env holds that no agent child may receive. */
 const SENTINEL_NAMES = new Set<string>([
   'AWS_ACCESS_KEY_ID',
   'AWS_SECRET_ACCESS_KEY',

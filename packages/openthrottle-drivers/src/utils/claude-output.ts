@@ -20,7 +20,7 @@ import {
 } from './account-error.ts';
 import { formatToolLine } from './formatToolLine.ts';
 
-/** Parse one NDJSON line; non-JSON noise (plugin/hook output, blank lines) yields `undefined`. */
+/** @description Parse one NDJSON line; non-JSON noise (plugin/hook output, blank lines) yields `undefined`. */
 const parseLine = (line: string): Record<string, unknown> | undefined => {
   const trimmed = line.trim();
 
@@ -105,7 +105,7 @@ export const parseClaudeStreamJsonOutput = (
   };
 };
 
-/** Text of an `assistant` event's `text` content blocks plus a `→ <tool> <arg>` line per `tool_use` block. */
+/** @description Text of an `assistant` event's `text` content blocks plus a `→ <tool> <arg>` line per `tool_use` block. */
 const renderAssistantEvent = (
   event: Record<string, unknown>,
 ): string | null => {
@@ -204,7 +204,7 @@ export interface UsageLimit {
   readonly resetsAt: string | null;
 }
 
-/** Convert unix epoch SECONDS to an ISO-8601 string, or null when not a usable number. */
+/** @description Convert unix epoch SECONDS to an ISO-8601 string, or null when not a usable number. */
 const epochSecondsToIso = (value: unknown): string | null => {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     return null;

@@ -23,7 +23,7 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** Days a soft-deleted conversation stays restorable before it is purged. */
+/** @description Days a soft-deleted conversation stays restorable before it is purged. */
 const DELETED_RETENTION_DAYS = 30;
 
 const EXPIRED_CONVERSATION_IDS = `

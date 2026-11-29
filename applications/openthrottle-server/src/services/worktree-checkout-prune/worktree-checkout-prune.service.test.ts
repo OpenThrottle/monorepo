@@ -49,7 +49,7 @@ const worktree = (name: string): RepositoryCheckout => {
   });
 };
 
-/** Paths listed in `live` are linked worktrees (`.git` is a file); everything else is gone. */
+/** @description Paths listed in `live` are linked worktrees (`.git` is a file); everything else is gone. */
 const withDisk = (live: readonly string[]): void => {
   mockStatSync.mockImplementation((path: string) => {
     const owner = path.endsWith('/.git')

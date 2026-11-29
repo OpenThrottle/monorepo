@@ -38,7 +38,7 @@ const logger = createLogger();
  * guard; `database:seed:cms` runs it first and `database:sync:cms-schemas` runs it alone.
  */
 
-/** One generated schema, read from disk and ready to upsert. */
+/** @description One generated schema, read from disk and ready to upsert. */
 export interface CmsSchemaSyncEntry {
   readonly jsonSchema: JsonObject;
   readonly source: string;
@@ -46,14 +46,14 @@ export interface CmsSchemaSyncEntry {
   readonly version: string;
 }
 
-/** What one sync changed: `typename@version` labels per kind of write. */
+/** @description What one sync changed: `typename@version` labels per kind of write. */
 export interface CmsSchemaSyncResult {
   readonly activated: readonly string[];
   readonly disabled: readonly string[];
   readonly inserted: readonly string[];
 }
 
-/** Thrown when a manifest is malformed or out of date with its schema files. */
+/** @description Thrown when a manifest is malformed or out of date with its schema files. */
 export class CmsSchemaSyncError extends Error {}
 
 const isJsonObject = (value: unknown): value is JsonObject => {
@@ -80,7 +80,7 @@ const stringField = (entry: JsonValue, key: string, where: string): string => {
   return value;
 };
 
-/** Every `packages/<pkg>/src/data/schema-manifest.json` under `root`, sorted. */
+/** @description Every `packages/<pkg>/src/data/schema-manifest.json` under `root`, sorted. */
 export function findCmsSchemaManifests(root: string): string[] {
   const packagesDir = join(root, 'packages');
 
@@ -94,7 +94,7 @@ export function findCmsSchemaManifests(root: string): string[] {
 }
 
 /**
- * Reads one manifest and its schema files. Refuses a stale manifest — a schema whose content no
+ * @description Reads one manifest and its schema files. Refuses a stale manifest — a schema whose content no
  * longer hashes to its manifest version — since syncing it would pin fragments to a lie.
  */
 export function readCmsSchemaManifest(
@@ -123,7 +123,7 @@ export function readCmsSchemaManifest(
   });
 }
 
-/** Every generated schema under `root`. A typename claimed by two packages is an error. */
+/** @description Every generated schema under `root`. A typename claimed by two packages is an error. */
 export function readCmsSchemaEntries(root: string): CmsSchemaSyncEntry[] {
   const entries = findCmsSchemaManifests(root).flatMap(readCmsSchemaManifest);
   const owners = new Map<string, string>();
@@ -167,10 +167,10 @@ const DISABLE_OTHERS = `${ENTRIES_CTE}
     AND s.status = 'ACTIVE'
   RETURNING s.typename, s.version`;
 
-/** Serializes concurrent syncs (two worktrees seeding one shared database). */
+/** @description Serializes concurrent syncs (two worktrees seeding one shared database). */
 const SYNC_LOCK_KEY = 'openthrottle-cms-schema-sync';
 
-/** The slice of a `pg` client the sync uses, so tests can pass a recorder. */
+/** @description The slice of a `pg` client the sync uses, so tests can pass a recorder. */
 export interface CmsSchemaSyncClient {
   query<TRow extends QueryResultRow>(
     text: string,
@@ -187,7 +187,7 @@ const labels = (rows: readonly SchemaRow[]): string[] => {
   return rows.map((row) => `${row.typename}@${row.version}`).sort();
 };
 
-/** Applies `entries` to the `schemas` table in one transaction. */
+/** @description Applies `entries` to the `schemas` table in one transaction. */
 export async function syncCmsSchemas(
   client: CmsSchemaSyncClient,
   entries: readonly CmsSchemaSyncEntry[],
@@ -220,7 +220,7 @@ export async function syncCmsSchemas(
   }
 }
 
-/** One line describing a sync, for the seed and the standalone script. */
+/** @description One line describing a sync, for the seed and the standalone script. */
 export function describeCmsSchemaSync(
   total: number,
   result: CmsSchemaSyncResult,

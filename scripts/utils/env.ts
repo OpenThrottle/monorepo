@@ -14,7 +14,7 @@ const isErrnoException = (error: unknown): error is NodeJS.ErrnoException => {
 };
 
 /**
- * Parse .env file contents into a map with Node's own dotenv parser
+ * @description Parse .env file contents into a map with Node's own dotenv parser
  * (`util.parseEnv`), so these scripts read a file exactly as `--env-file` and
  * `process.loadEnvFile` do: comments (inline `#` comments included), blank
  * lines, an optional `export ` prefix, single/double/backtick-quoted values.
@@ -33,7 +33,7 @@ export const parseEnvContents = (contents: string): Record<string, string> => {
 };
 
 /**
- * Read and parse a .env file. A missing file returns `{}` (matching the shell
+ * @description Read and parse a .env file. A missing file returns `{}` (matching the shell
  * scripts' `|| true`); any other read error propagates.
  */
 export const readEnvFile = (filePath: string): Record<string, string> => {
@@ -49,7 +49,7 @@ export const readEnvFile = (filePath: string): Record<string, string> => {
 };
 
 /**
- * Convenience: one key from a .env file with a fallback — the direct
+ * @description Convenience: one key from a .env file with a fallback — the direct
  * `get_env KEY` + `${VAR:-default}` replacement.
  */
 export const readEnvValue = (
@@ -62,7 +62,7 @@ export const readEnvValue = (
   return value === undefined || value === '' ? fallback : value;
 };
 
-/** First `KEY=value` match in raw .env contents (the shell's `sed | head -n1`). */
+/** @description First `KEY=value` match in raw .env contents (the shell's `sed | head -n1`). */
 export const firstEnvMatch = (
   contents: string,
   key: string,
@@ -76,7 +76,7 @@ export const firstEnvMatch = (
   return undefined;
 };
 
-/** Replace the `KEY=...` line, or append one when the key is absent. */
+/** @description Replace the `KEY=...` line, or append one when the key is absent. */
 export const upsertEnvLine = (
   contents: string,
   key: string,
@@ -105,7 +105,7 @@ const assignmentPattern = (key: string): RegExp => {
 };
 
 /**
- * Rewrite an existing `KEY` from its current (unquoted) value, keeping the
+ * @description Rewrite an existing `KEY` from its current (unquoted) value, keeping the
  * line's quote style and trailing `# comment` (the shipped .env.default values
  * are quoted and annotated). Returns `contents` unchanged when the key is
  * absent or its line has an unrecognised shape. Only the first assignment is
@@ -134,7 +134,7 @@ export const updateEnvValue = (
 };
 
 /**
- * Set `KEY` to `value` (see {@link updateEnvValue} for what is preserved), or
+ * @description Set `KEY` to `value` (see {@link updateEnvValue} for what is preserved), or
  * append `KEY=value` when the key is absent or its line has an unrecognised
  * shape.
  */

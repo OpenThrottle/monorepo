@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { toFramePixels, toRegionSample } from '../regions.ts';
 
 /**
- * The bug these guard: `assemble/timeline.ts` `cropPath` clamps region centres
+ * @description The bug these guard: `assemble/timeline.ts` `cropPath` clamps region centres
  * against `manifest.width`/`manifest.height`, which are FRAME dimensions, while
  * Playwright reports bounding boxes in CSS pixels. Those two spaces were only ever
  * equal by accident — the landscape viewport happens to match its frame size — and

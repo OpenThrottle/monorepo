@@ -39,7 +39,7 @@ import type {
  * exactly as a boot sees it.
  */
 
-/** The file name `check` emits into its temporary directory. */
+/** @description The file name `check` emits into its temporary directory. */
 const TEMPORARY_SCHEMA_FILE = 'schema.gql';
 const CONTEXT_LINES = 3;
 const DEFAULT_EXPORT_NAME = 'AppModule';

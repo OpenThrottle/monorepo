@@ -42,7 +42,7 @@ const TASK_BLOCKED = '33333333-3333-4333-8333-333333333333';
 const TASK_ON_MAIN = '44444444-4444-4444-8444-444444444444';
 const TEMPLATE = `# Summary\n\n**TODO:** Describe the changes in this PR.\n\n## Testing\n\n- [ ] Pipelines should be passing\n- [ ] **TODO:** Provide steps to test the changes fully\n`;
 
-/** Twenty commits already on main sit below the branch's single commit. */
+/** @description Twenty commits already on main sit below the branch's single commit. */
 const BASE_COMMITS = Array.from(
   { length: 20 },
   (_, index) =>
@@ -60,7 +60,7 @@ const ok = (stdout = ''): PlanRunCommandResult => {
 
 const BUNDLED_TEMPLATE = `# Summary\n\n**TODO:** What changed and why.\n\n## Testing\n\n- [ ] **TODO:** Steps to verify\n\n## Bundled follow-ups\n\n- [ ] Learnings fed back\n`;
 
-/** Where the fixture repo keeps its PR template: its own, only the skill's bundled one, or none. */
+/** @description Where the fixture repo keeps its PR template: its own, only the skill's bundled one, or none. */
 type TemplateLocation = 'bundled' | 'none' | 'repo';
 
 const createCwdWithTemplate = async (
@@ -110,7 +110,7 @@ const createCwdWithTemplate = async (
   return cwd;
 };
 
-/** An OpenThrottle install root holding the authored github-pull-request skill. */
+/** @description An OpenThrottle install root holding the authored github-pull-request skill. */
 const createOtRoot = async (): Promise<string> => {
   const root = await mkdtemp(join(tmpdir(), 'plan-run-ot-root-'));
   const skillDir = join(root, 'skills', 'github-pull-request');
@@ -205,7 +205,7 @@ interface StubOptions {
 }
 
 /**
- * Stub git/gh. `git log` honours the range: without `<base>..HEAD` it returns the branch commit
+ * @description Stub git/gh. `git log` honours the range: without `<base>..HEAD` it returns the branch commit
  * plus the 20 below it, which is what `git log -20` used to paste into the body.
  */
 const createRunCommand = (
@@ -284,7 +284,7 @@ const createRunCommand = (
 
 const execFileAsync = promisify(execFile);
 
-/** A real `git` runner, for the tests that need git's own view of ignored files. */
+/** @description A real `git` runner, for the tests that need git's own view of ignored files. */
 const realRunCommand: PlanRunCommandRunner = async ({ args, command, cwd }) => {
   try {
     const { stderr, stdout } = await execFileAsync(command, [...args], { cwd });
@@ -299,7 +299,7 @@ const realRunCommand: PlanRunCommandRunner = async ({ args, command, cwd }) => {
   }
 };
 
-/** A fresh repo with one commit and no `.gitignore` of its own. */
+/** @description A fresh repo with one commit and no `.gitignore` of its own. */
 const createGitRepo = async (): Promise<string> => {
   const cwd = await mkdtemp(join(tmpdir(), 'plan-run-draft-dir-'));
   await execFileAsync('git', ['init', '--quiet'], { cwd });

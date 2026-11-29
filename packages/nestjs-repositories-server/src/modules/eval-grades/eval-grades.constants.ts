@@ -6,7 +6,7 @@
  */
 
 /**
- * What produced a grade.
+ * @description What produced a grade.
  * @public
  */
 export const EVAL_GRADER_KIND = {
@@ -19,7 +19,7 @@ export type EvalGraderKindKey = keyof typeof EVAL_GRADER_KIND;
 export type EvalGraderKindValue = (typeof EVAL_GRADER_KIND)[EvalGraderKindKey];
 
 /**
- * A grader's answer. `error` means the grader could not decide, which is not the agent failing.
+ * @description A grader's answer. `error` means the grader could not decide, which is not the agent failing.
  * @public
  */
 export const EVAL_GRADE_VERDICT = {

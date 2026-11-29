@@ -3,7 +3,7 @@ import * as React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 /**
- * EditorWindow wraps `@monaco-editor/react`, which cannot run under jsdom.
+ * @description EditorWindow wraps `@monaco-editor/react`, which cannot run under jsdom.
  * Each test dynamically imports the component after registering its own
  * `vi.doMock` calls for `IS_BROWSER` and the Monaco module, then resets the
  * module registry afterwards so the next test starts from a clean mock —

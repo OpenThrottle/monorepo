@@ -6,7 +6,7 @@ import type {
 } from '@commitlint/types';
 
 /**
- * `@commitlint/config-nx-scopes` ships no type declarations, so describe the
+ * @description `@commitlint/config-nx-scopes` ships no type declarations, so describe the
  * single util we consume. `getProjects` resolves the workspace's Nx project
  * names, which we use as the allowed commit scopes.
  */

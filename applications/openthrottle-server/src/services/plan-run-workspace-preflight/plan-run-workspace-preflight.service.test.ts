@@ -25,7 +25,7 @@ const CURSOR_CONFIG = {
 };
 
 /**
- * Builds a directory that looks like a provisioned worktree, minus whatever the test omits.
+ * @description Builds a directory that looks like a provisioned worktree, minus whatever the test omits.
  */
 const makeWorkspace = (options: {
   readonly config?: unknown;

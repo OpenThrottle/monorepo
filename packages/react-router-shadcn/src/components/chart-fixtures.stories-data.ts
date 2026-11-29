@@ -4,7 +4,7 @@
  * is identical.
  */
 /**
- * A `type`, not an `interface`: the chart components constrain their row type
+ * @description A `type`, not an `interface`: the chart components constrain their row type
  * to `Record<string, unknown>`, and interfaces get no implicit index signature
  * — so an interface here fails to satisfy that constraint.
  */

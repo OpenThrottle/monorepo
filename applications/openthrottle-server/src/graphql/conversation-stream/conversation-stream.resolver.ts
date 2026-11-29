@@ -79,7 +79,7 @@ import {
 } from './conversation-stream.utils.ts';
 
 /**
- * Roles the model accepts; persisted `tool` rows are excluded from the prompt.
+ * @description Roles the model accepts; persisted `tool` rows are excluded from the prompt.
  *
  * A deliberate subset, declared as `Record<AgentConversationMessageRole, boolean>`
  * so every role gets an explicit yes or no. Adding a role fails typecheck here
@@ -105,7 +105,7 @@ const toChatMessage = (
   };
 };
 
-/** Prefix the last user message with the handoff preamble. */
+/** @description Prefix the last user message with the handoff preamble. */
 const withHandoffPreamble = (
   messages: ChatCompletionMessage[],
   preamble: string,
@@ -142,7 +142,7 @@ const resolveHumanUserId = (
 };
 
 /**
- * Supported backends. `openai` is the HTTP path; every CLI backend comes from
+ * @description Supported backends. `openai` is the HTTP path; every CLI backend comes from
  * the shared discovery allowlist, restricted to the drivers with a wired
  * streaming chat adapter (`chatCapable` — claude, cursor, opencode, codex, grok).
  * Any remaining plan-run-only driver is discoverable but has no chat adapter, so
@@ -160,7 +160,7 @@ const CLI_BACKENDS = new Set<string>(
 );
 
 /**
- * CLI backends that can be pointed at a discovered local OpenAI-compatible
+ * @description CLI backends that can be pointed at a discovered local OpenAI-compatible
  * endpoint (`supportsCustomBaseUrl` — opencode, codex, grok). Only these accept a
  * `baseUrl` on a CLI request; the rest (claude, cursor) reject it.
  */
@@ -170,34 +170,34 @@ const BASE_URL_CAPABLE_BACKENDS = new Set<string>(
   ).map((descriptor) => descriptor.driver),
 );
 
-/** Conversation-metadata key holding a backend's persisted session id. */
+/** @description Conversation-metadata key holding a backend's persisted session id. */
 const sessionMetadataKey = (backend: string): string => {
   return `${backend}SessionId`;
 };
-/** Conversation-metadata key holding the highest message sortOrder a backend has seen. */
+/** @description Conversation-metadata key holding the highest message sortOrder a backend has seen. */
 const seenThroughMetadataKey = (backend: string): string => {
   return `${backend}SeenThroughSortOrder`;
 };
-/** Conversation-metadata key holding a backend's persisted repository id. */
+/** @description Conversation-metadata key holding a backend's persisted repository id. */
 const repositoryMetadataKey = (backend: string): string => {
   return `${backend}RepositoryId`;
 };
 
 /**
- * Env var holding a dev-only working directory for CLI backends. Honored ONLY
+ * @description Env var holding a dev-only working directory for CLI backends. Honored ONLY
  * when NODE_ENV !== 'production' — the escape hatch is hard-disabled in prod so
  * a CLI backend there always requires a registered repository.
  */
 const DEV_CWD_ENV = 'OPENTHROTTLE_AGENT_DEV_CWD';
 
 /**
- * RFC-4122 UUID matcher: registry persona ids are UUIDs; mock composer ids are not.
+ * @description RFC-4122 UUID matcher: registry persona ids are UUIDs; mock composer ids are not.
  */
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /**
- * Fallback persona → system-prompt map for the mock composer ids (pre-registry).
+ * @description Fallback persona → system-prompt map for the mock composer ids (pre-registry).
  */
 const PERSONA_SYSTEM_PROMPTS: Record<string, string> = {
   architect: `You are the Architect. Analyze the request and propose a clear, minimal plan before making changes; prefer design clarity over speed.`,
@@ -205,7 +205,7 @@ const PERSONA_SYSTEM_PROMPTS: Record<string, string> = {
   reviewer: `You are the Reviewer. Critically review for correctness, security, and edge cases; call out risks explicitly.`,
 };
 
-/** Backend-specific run parameters resolved before the stream starts. */
+/** @description Backend-specific run parameters resolved before the stream starts. */
 interface ResolvedBackendRun {
   /**
    * Extra directories granted to a CLI beyond `cwd`, absolute + already
@@ -241,7 +241,7 @@ const isProduction = (): boolean => {
 };
 
 /**
- * The base URL a spawned MCP server uses to reach this OpenThrottle server.
+ * @description The base URL a spawned MCP server uses to reach this OpenThrottle server.
  * Mirrors `applyWorkspaceEditorConfiguration`'s apiBaseUrl resolution so the
  * chat and editor paths agree.
  */

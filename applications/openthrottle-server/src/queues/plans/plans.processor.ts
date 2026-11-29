@@ -96,7 +96,7 @@ import { WorkLedgerRunService } from './work-ledger-run/work-ledger-run.service.
 
 const CONCURRENCY = 1;
 
-/** Whether a worker may claim a run in `status` (see `PLAN_RUN_STARTABLE_STATUSES`). */
+/** @description Whether a worker may claim a run in `status` (see `PLAN_RUN_STARTABLE_STATUSES`). */
 const isStartableRunStatus = (status: string): boolean => {
   return PLAN_RUN_STARTABLE_STATUSES.some((startable) => startable === status);
 };

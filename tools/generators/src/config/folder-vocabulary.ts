@@ -9,13 +9,13 @@
  * plugin (~3s), while this package's index costs ~0.2s.
  */
 
-/** Where the rule, and the replacement for each name, is explained. */
+/** @description Where the rule, and the replacement for each name, is explained. */
 export const FOLDER_VOCABULARY_SKILL_POINTER = `skills/ot-folders/SKILL.md (rule 4, "No junk-drawer folder names")`;
 
 const UTILS_CONFIG_DATA = `utils/ (pure functions), config/ (constants, defaults) or data/ (static data); reusable library code is a package`;
 const PROMOTION_LADDER = `the promotion ladder: app/global/ within one app, then a package across apps`;
 
-/** Each banned directory name, mapped to what to use instead. */
+/** @description Each banned directory name, mapped to what to use instead. */
 export const BANNED_FOLDER_NAMES = {
   common: PROMOTION_LADDER,
   helpers: UTILS_CONFIG_DATA,
@@ -24,7 +24,7 @@ export const BANNED_FOLDER_NAMES = {
   shared: PROMOTION_LADDER,
 } as const;
 
-/** One of the banned directory names. */
+/** @description One of the banned directory names. */
 export type BannedFolderName = keyof typeof BANNED_FOLDER_NAMES;
 
 /**
@@ -87,7 +87,7 @@ export const PROJECT_ROOT_FOLDERS = [
   'tests',
 ] as const;
 
-/** A technology bucket whose top-level `src/` folders are checked. */
+/** @description A technology bucket whose top-level `src/` folders are checked. */
 export type CheckedBucket = keyof typeof BUCKET_FOLDER_VOCABULARY;
 
 /**

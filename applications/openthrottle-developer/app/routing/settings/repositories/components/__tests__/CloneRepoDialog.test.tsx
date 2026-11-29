@@ -8,7 +8,7 @@ import { describe, expect, test } from 'vitest';
 import { CloneRepoDialog } from '../CloneRepoDialog';
 
 /**
- * The one probe component (react/no-multi-comp): threads the route's action
+ * @description The one probe component (react/no-multi-comp): threads the route's action
  * `error` into the dialog via `actionError` — mirroring how the route surfaces a
  * failed clone — and renders a sibling `addFolder` submit so tests can prove a
  * failed add cannot hold the clone dialog open.
@@ -27,7 +27,7 @@ function DialogProbe(): React.ReactElement {
 }
 
 /**
- * Stubs the route action the way the real one behaves: `addFolder` always fails,
+ * @description Stubs the route action the way the real one behaves: `addFolder` always fails,
  * `cloneRepo` returns `cloneResult` — so each submission replaces actionData.
  */
 const renderDialog = (cloneResult: unknown): RenderResult => {
@@ -46,7 +46,7 @@ const renderDialog = (cloneResult: unknown): RenderResult => {
   return render(<RoutesStub />);
 };
 
-/** Fills the open dialog's git URL and submits it — scoped to the dialog so the
+/** @description Fills the open dialog's git URL and submits it — scoped to the dialog so the
  * submit button is never confused with the identically-labelled trigger. */
 const submitClone = async (
   user: ReturnType<typeof userEvent.setup>,

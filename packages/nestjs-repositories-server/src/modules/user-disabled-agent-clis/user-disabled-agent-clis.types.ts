@@ -6,7 +6,7 @@ import type { UserDisabledAgentCli } from './user-disabled-agent-cli.entity.ts';
 import type { UserDisabledAgentClisRepository } from './user-disabled-agent-clis.repository.ts';
 
 /**
- * Scalar/column fields of {@link UserDisabledAgentCli} (no relations).
+ * @description Scalar/column fields of {@link UserDisabledAgentCli} (no relations).
  * @public
  */
 export type UserDisabledAgentCliData = Pick<

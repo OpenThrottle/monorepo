@@ -15,7 +15,7 @@ import { PLAN_DETAIL_ROUTE_ID } from '~/routing/plans/data/plan-detail-route-id'
 import type { PlanDetailRouteData } from '~/routing/plans/types';
 
 /**
- * Returns the plan detail route's loader data. Throws if called outside the
+ * @description Returns the plan detail route's loader data. Throws if called outside the
  * plans.$planId._index route (where the loader has not run), which keeps the
  * return type non-nullable for the PlanTab* consumers.
  */

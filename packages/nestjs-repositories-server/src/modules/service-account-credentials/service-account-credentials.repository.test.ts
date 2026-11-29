@@ -21,7 +21,7 @@ const TEST_ROUNDS = 4;
 const SECRET = 'validSecret0123456789abcdefABCDEF';
 const SHORT_SECRET = 'validSecret12';
 
-/** A credential as `verifyBearerToken` loads it: the account is null once soft deleted. */
+/** @description A credential as `verifyBearerToken` loads it: the account is null once soft deleted. */
 interface LoadedCredential extends Omit<
   ServiceAccountCredential,
   'serviceAccount'

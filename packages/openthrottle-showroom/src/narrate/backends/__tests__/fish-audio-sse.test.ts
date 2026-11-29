@@ -19,7 +19,7 @@ import {
 } from '../fish-audio-sse.ts';
 
 /**
- * Tiny synthetic take: two chunk_seqs (the second offset 0.8 s), cumulative
+ * @description Tiny synthetic take: two chunk_seqs (the second offset 0.8 s), cumulative
  * alignment, a 44-byte WAV header on the first event only, 8 bytes of PCM per
  * event filled with the event's ordinal (1..5), and a closing empty-audio event
  * with alignment null. The text it covers is `TEXT`.

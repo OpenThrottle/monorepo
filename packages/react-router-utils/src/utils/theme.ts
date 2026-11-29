@@ -5,10 +5,10 @@
  * atom, storage, and the shadcn `isThemeId` palette check — stays in the app.
  */
 
-/** Persisted color mode. `'system'` follows the OS `prefers-color-scheme`. */
+/** @description Persisted color mode. `'system'` follows the OS `prefers-color-scheme`. */
 export type ThemeMode = 'dark' | 'light' | 'system';
 
-/** Concrete color mode after `'system'` has been resolved. */
+/** @description Concrete color mode after `'system'` has been resolved. */
 export type ResolvedThemeMode = 'dark' | 'light';
 
 /**
@@ -36,12 +36,12 @@ export const resolveThemeMode = (
 };
 
 /**
- * Default brand token from the app stylesheet (`:root { --brand }`).
+ * @description Default brand token from the app stylesheet (`:root { --brand }`).
  * When the stored brand is undefined, the stylesheet default applies.
  */
 export const DEFAULT_BRAND_HSL = 'hsl(208 100% 50%)';
 
-/** Hex for {@link DEFAULT_BRAND_HSL}; used by `<input type="color">` when brand is unset. */
+/** @description Hex for {@link DEFAULT_BRAND_HSL}; used by `<input type="color">` when brand is unset. */
 export const DEFAULT_BRAND_HEX = '#0088ff';
 
 const HEX_COLOR_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -149,7 +149,7 @@ export const getBrandColorInputValue = (brand: string | undefined): string => {
 };
 
 /**
- * `:root` custom properties set from the stored brand color in the root layout.
+ * @description `:root` custom properties set from the stored brand color in the root layout.
  * These are the source tokens referenced by `@theme` in
  * `packages/react-router-shadcn/src/theme.css` (e.g. `--color-ring: var(--ring)`).
  *
@@ -169,7 +169,7 @@ export type AppearanceBrandOverrideKey =
   (typeof APPEARANCE_BRAND_OVERRIDE_KEYS)[number];
 
 /**
- * Tailwind `@theme` color tokens that resolve through {@link APPEARANCE_BRAND_OVERRIDE_KEYS}
+ * @description Tailwind `@theme` color tokens that resolve through {@link APPEARANCE_BRAND_OVERRIDE_KEYS}
  * (for documentation and tests; not injected directly on `:root`).
  */
 export const APPEARANCE_THEME_COLOR_TOKEN_KEYS = [
@@ -183,7 +183,7 @@ export const APPEARANCE_THEME_COLOR_TOKEN_KEYS = [
 export type AppearanceThemeColorTokenKey =
   (typeof APPEARANCE_THEME_COLOR_TOKEN_KEYS)[number];
 
-/** All appearance-related CSS names (source vars + derived `@theme` tokens). */
+/** @description All appearance-related CSS names (source vars + derived `@theme` tokens). */
 export const APPEARANCE_CSS_VARIABLE_KEYS = [
   ...APPEARANCE_BRAND_OVERRIDE_KEYS,
   ...APPEARANCE_THEME_COLOR_TOKEN_KEYS,

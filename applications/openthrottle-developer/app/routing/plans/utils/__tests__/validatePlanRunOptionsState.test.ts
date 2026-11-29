@@ -23,7 +23,7 @@ const baseInput = (overrides?: Partial<PlanRunOptions>): PlanRunOptions => {
   };
 };
 
-/** Extracts the codes from a failed validation result for concise assertions. */
+/** @description Extracts the codes from a failed validation result for concise assertions. */
 const issueCodes = (
   input: PlanRunOptions,
   iterationTimeoutText = '',

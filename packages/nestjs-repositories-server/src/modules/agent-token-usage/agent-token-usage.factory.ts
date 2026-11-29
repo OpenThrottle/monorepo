@@ -9,7 +9,7 @@ import { AGENT_TOKEN_USAGE_SOURCES } from './agent-token-usage.constants.ts';
 import type { AgentTokenUsage } from './agent-token-usage.entity.ts';
 
 /**
- * Builds a chat-turn usage row by default. Override any field via `.build({ ... })`.
+ * @description Builds a chat-turn usage row by default. Override any field via `.build({ ... })`.
  * @public
  */
 export const agentTokenUsageFactory = Factory.define<AgentTokenUsage>(() => {

@@ -15,7 +15,7 @@ export interface BlogWriteOk<T> {
 }
 
 /**
- * A post, author or tag referenced by the write does not exist. `key` is the id (post) or
+ * @description A post, author or tag referenced by the write does not exist. `key` is the id (post) or
  * slug (author, tag) that was looked up.
  * @public
  */
@@ -26,7 +26,7 @@ export interface BlogWriteNotFound {
 }
 
 /**
- * Another post already uses `slug` (unique index `idx_blog_posts_slug_live`, over live posts).
+ * @description Another post already uses `slug` (unique index `idx_blog_posts_slug_live`, over live posts).
  * @public
  */
 export interface BlogWriteSlugConflict {
@@ -35,7 +35,7 @@ export interface BlogWriteSlugConflict {
 }
 
 /**
- * The post would be stored with a cover image URL but no cover alt text. Nothing was written.
+ * @description The post would be stored with a cover image URL but no cover alt text. Nothing was written.
  * @public
  */
 export interface BlogWriteCoverAltRequired {
@@ -43,7 +43,7 @@ export interface BlogWriteCoverAltRequired {
 }
 
 /**
- * The post changed since the caller read it (`expectedUpdatedAt` did not match), so nothing was
+ * @description The post changed since the caller read it (`expectedUpdatedAt` did not match), so nothing was
  * written. `currentUpdatedAt` is the post's `updated_at` now, for the caller to re-read against.
  * @public
  */
@@ -53,7 +53,7 @@ export interface BlogWriteStaleWrite {
 }
 
 /**
- * Outcome of a blog post write. Expected failures are values, not exceptions, so callers
+ * @description Outcome of a blog post write. Expected failures are values, not exceptions, so callers
  * branch on `kind` instead of a manual try/catch.
  * @public
  */

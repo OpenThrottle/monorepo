@@ -15,7 +15,7 @@ export interface NotificationInstance {
 }
 
 /**
- * Permission state: API supported and permission result, or unsupported (no API / not secure).
+ * @description Permission state: API supported and permission result, or unsupported (no API / not secure).
  *
  * @public
  */

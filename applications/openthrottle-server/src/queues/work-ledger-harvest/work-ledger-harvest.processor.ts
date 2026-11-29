@@ -42,7 +42,7 @@ import {
 const CONCURRENCY = 1;
 const TOOL_NAME = 'work-ledger-harvest';
 
-/** Seeded service account that owns harvested artifacts (databases/openthrottle/migrations/117). */
+/** @description Seeded service account that owns harvested artifacts (databases/openthrottle/migrations/117). */
 const HARVEST_SERVICE_ACCOUNT_NAME = 'work-ledger-harvest';
 
 /**
@@ -359,7 +359,7 @@ export class WorkLedgerHarvestProcessor
   }
 }
 
-/** Commit subject line, for the artifact's human-readable message. */
+/** @description Commit subject line, for the artifact's human-readable message. */
 function firstLine(message: string): string {
   return message.split('\n')[0]?.trim() ?? '';
 }

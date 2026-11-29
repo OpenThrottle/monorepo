@@ -6,7 +6,7 @@ import { EPISODES } from '../episodes/registry.ts';
 import { SEEDED_DEMO_STATE } from './take-plan.ts';
 
 /**
- * A path is gated when it IS a prefix or sits under one, the way the auth middleware matches.
+ * @description A path is gated when it IS a prefix or sits under one, the way the auth middleware matches.
  */
 const isGated = (
   path: string,

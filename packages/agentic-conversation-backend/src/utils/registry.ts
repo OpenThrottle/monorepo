@@ -26,7 +26,7 @@ import { grokConversationBackend } from './grok.ts';
 import { opencodeConversationBackend } from './opencode.ts';
 
 /**
- * CLI streaming backends keyed by driver id (the `backend` discriminator).
+ * @description CLI streaming backends keyed by driver id (the `backend` discriminator).
  * openai is the default HTTP path and is intentionally NOT here — it is not a
  * driver-backed CLI backend. Drivers with an ACP spec are wrapped in
  * `withAcpRouting`, so `OPENTHROTTLE_CHAT_ACP_BACKENDS` can move their chat onto

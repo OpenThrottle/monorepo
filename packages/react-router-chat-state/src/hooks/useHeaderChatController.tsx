@@ -45,7 +45,7 @@ import { useComposerAttachments } from './useComposerAttachments';
 import { useSessionPermissionDecay } from './useSessionPermissionDecay';
 
 /**
- * Host-provided wiring for {@link useHeaderChatController}. `streamClient` /
+ * @description Host-provided wiring for {@link useHeaderChatController}. `streamClient` /
  * `streamDocument` feed the agentic turn subscription; `contextSources` and
  * `personasFallback` are the app's toolbar seeds; `optionsCache` is an optional
  * client-side discovery cache.
@@ -68,7 +68,7 @@ export interface UseHeaderChatControllerOptions {
   >;
 }
 
-/** The header chat surface injected into GlobalProviders' ChatProvider. @public */
+/** @description The header chat surface injected into GlobalProviders' ChatProvider. @public */
 export interface UseHeaderChatControllerResult {
   readonly composer: ChatComposerControls;
   readonly composerDisabled: boolean;

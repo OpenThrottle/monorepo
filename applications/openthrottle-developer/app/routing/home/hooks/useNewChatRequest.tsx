@@ -7,7 +7,7 @@ export interface UseNewChatRequestOptions {
   readonly onNewChat: () => void;
 }
 
-/** Nothing to return: the hook only reacts to navigation. */
+/** @description Nothing to return: the hook only reacts to navigation. */
 export type UseNewChatRequestResult = void;
 
 /**

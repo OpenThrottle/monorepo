@@ -40,13 +40,13 @@ const logger = createLogger();
  * (databases/migration-runner.ts); this gate is dev/start-only.
  */
 
-/** Number of reachability attempts before giving up (probe + retries). */
+/** @description Number of reachability attempts before giving up (probe + retries). */
 export const DEFAULT_ATTEMPTS = 10;
 
-/** Delay between reachability attempts, in milliseconds (~5s total window). */
+/** @description Delay between reachability attempts, in milliseconds (~5s total window). */
 export const DEFAULT_DELAY_MS = 500;
 
-/** Bounded-retry policy for the reachability preflight. */
+/** @description Bounded-retry policy for the reachability preflight. */
 export interface WaitOptions {
   /** Total attempts (clamped to >= 1). */
   attempts: number;
@@ -54,7 +54,7 @@ export interface WaitOptions {
   delayMs: number;
 }
 
-/** Thrown when Postgres stays unreachable for the whole retry window. Message points at `database:start`. */
+/** @description Thrown when Postgres stays unreachable for the whole retry window. Message points at `database:start`. */
 export class PostgresUnreachableError extends Error {
   readonly attempts: number;
 
@@ -69,7 +69,7 @@ export class PostgresUnreachableError extends Error {
 }
 
 /**
- * Poll `probe` until it resolves or the attempt budget is exhausted, sleeping
+ * @description Poll `probe` until it resolves or the attempt budget is exhausted, sleeping
  * `delayMs` between tries. Pure of pg/timers via injected `probe`/`sleepFn` so the
  * backoff policy can be exercised with fakes. Throws {@link PostgresUnreachableError}
  * (carrying the last failure as `cause`) once the budget runs out.
@@ -100,7 +100,7 @@ export async function waitForReachable(
 }
 
 /**
- * Wait for Postgres to become reachable, then run migrations. Reachability and the
+ * @description Wait for Postgres to become reachable, then run migrations. Reachability and the
  * migrate step are injected so both the retry policy and the runner wiring are
  * unit-testable with in-memory fakes (no pg, no real timers).
  */

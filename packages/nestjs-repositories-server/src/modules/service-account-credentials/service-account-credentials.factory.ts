@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ServiceAccountCredential } from './service-account-credential.entity.ts';
 
 /**
- * Factory for building ServiceAccountCredential-shaped objects (plain data for mocks / tests):
+ * @description Factory for building ServiceAccountCredential-shaped objects (plain data for mocks / tests):
  * an active credential (not revoked, not expired, never used) by default. `serviceAccount` is
  * left out; override `serviceAccountId` to link one.
  * @public

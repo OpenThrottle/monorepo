@@ -34,7 +34,7 @@ export const resolveAttachmentsRoot = (
   return join(homedir(), DEFAULT_ATTACHMENTS_RELATIVE_PATH);
 };
 
-/** Whether a filesystem error is "no such file" (`ENOENT`). */
+/** @description Whether a filesystem error is "no such file" (`ENOENT`). */
 export const isFileMissingError = (error: unknown): boolean => {
   return isErrorWithCode(error) && error.code === 'ENOENT';
 };
@@ -43,7 +43,7 @@ export const isAttachmentSha256 = (value: string): boolean => {
   return SHA256_PATTERN.test(value);
 };
 
-/** Narrows a string to the extension allowlist. */
+/** @description Narrows a string to the extension allowlist. */
 export const isAttachmentExtension = (
   value: string,
 ): value is AttachmentExtensionValue => {
@@ -156,7 +156,7 @@ const webpDimensions = (bytes: Uint8Array): ImageDimensions | null => {
   return null;
 };
 
-/** SOF0-SOF15 carry the frame size, except DHT (c4), JPG (c8) and DAC (cc). */
+/** @description SOF0-SOF15 carry the frame size, except DHT (c4), JPG (c8) and DAC (cc). */
 const isJpegStartOfFrame = (marker: number): boolean => {
   return (
     marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)

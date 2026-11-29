@@ -8,7 +8,7 @@ import {
   parseStoreOwner,
 } from './parse-store-path.ts';
 
-/** A dependency symlink the tracer walked through, resolved to its target. */
+/** @description A dependency symlink the tracer walked through, resolved to its target. */
 export interface PackageLink {
   /** The link, relative to the trace base: a store or an app `node_modules/<name>`. */
   readonly from: string;
@@ -64,7 +64,7 @@ const isIgnored = (path: string): boolean => {
   return IGNORED_TRACED_PATTERNS.some((pattern) => pattern.test(path));
 };
 
-/** The closest placed copy of `name` Node would find from `dir`. */
+/** @description The closest placed copy of `name` Node would find from `dir`. */
 const resolveNearest = (
   placements: ReadonlyMap<string, StorePackage>,
   dir: string,
@@ -145,7 +145,7 @@ const buildGraph = (
   return { edges, phantoms, roots };
 };
 
-/** Places packages npm-style: hoist to the root, nest only on a version clash. */
+/** @description Places packages npm-style: hoist to the root, nest only on a version clash. */
 const placePackages = (
   graph: Graph,
   reasons: string[],
@@ -192,7 +192,7 @@ const placePackages = (
   return placements;
 };
 
-/** After placement, every package must resolve each dependency to the right version. */
+/** @description After placement, every package must resolve each dependency to the right version. */
 const verifyPlacements = (
   graph: Graph,
   placements: ReadonlyMap<string, StorePackage>,
@@ -211,7 +211,7 @@ const verifyPlacements = (
   }
 };
 
-/** Every package reachable from a phantom target through dependency links. */
+/** @description Every package reachable from a phantom target through dependency links. */
 const collectReachable = (graph: Graph): ReadonlySet<string> => {
   const seen = new Set<string>();
   const pending = [...graph.phantoms];

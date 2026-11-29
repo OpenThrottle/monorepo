@@ -29,7 +29,7 @@ const ROUTE_TEMPLATE = `generators/src/generators/react-router/files/route/__nam
 const REACT_HOOK_TEMPLATE = `generators/src/generators/react/files/hook/__name__.tsx`;
 const REACT_ROUTER_HOOK_TEMPLATE = `generators/src/generators/react-router/files/hook/__name__.tsx`;
 
-/** Fills the hook template's EJS placeholders the way the generator does. */
+/** @description Fills the hook template's EJS placeholders the way the generator does. */
 const renderHookTemplate = (relativeToTools: string): string => {
   return readTemplate(relativeToTools)
     .replace(/<%= namePascal %>/g, 'UseSampleThing')

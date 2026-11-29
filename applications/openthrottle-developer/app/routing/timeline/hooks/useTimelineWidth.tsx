@@ -18,7 +18,7 @@ export interface UseTimelineWidthResult {
 }
 
 /**
- * Measures the chart body so the time scale can be built in pixels. Returns the
+ * @description Measures the chart body so the time scale can be built in pixels. Returns the
  * fallback until a real measurement arrives, so the first paint is laid out
  * rather than collapsed.
  */

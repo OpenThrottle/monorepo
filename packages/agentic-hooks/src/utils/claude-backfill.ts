@@ -27,11 +27,11 @@ import { defaultClaudeProjectsDir } from './claude-transcript-projects.ts';
 // Argument parsing for the operator-run backfill CLI. Pure: argv in, a result
 // out, so the flag rules are testable without spawning a process.
 
-/** The CLI's usage line, printed on `--help` and after a bad flag. @public */
+/** @description The CLI's usage line, printed on `--help` and after a bad flag. @public */
 export const BACKFILL_USAGE = `pnpm run telemetry:backfill [--dry-run] [--since <ISO>] [--until <ISO>] [--projects-dir <path>] [--repo-root <path>] [--no-worktrees] [--timeout-ms <n>]`;
 
 /**
- * A validated backfill invocation.
+ * @description A validated backfill invocation.
  *
  * @public
  */
@@ -48,7 +48,7 @@ export interface BackfillOptions {
 }
 
 /**
- * The outcome of parsing: options, a request for help, or a message saying what
+ * @description The outcome of parsing: options, a request for help, or a message saying what
  * was wrong.
  *
  * @public
@@ -82,7 +82,7 @@ const toIso = (label: string, raw: string): string | Error => {
 };
 
 /**
- * Parse `argv` (without the node and script entries). `--flag value` and
+ * @description Parse `argv` (without the node and script entries). `--flag value` and
  * `--flag=value` both work; an unknown flag is an error rather than ignored, so
  * a typo in a one-off data command cannot silently widen what it does.
  *
@@ -195,7 +195,7 @@ const table = (counts: CountMap, indent: string): readonly string[] => {
 };
 
 /**
- * The counts a backfill is about to act on. Printed before anything is sent,
+ * @description The counts a backfill is about to act on. Printed before anything is sent,
  * and the whole output of `--dry-run`.
  *
  * @public
@@ -249,7 +249,7 @@ export const formatBackfillPlan = ({
 };
 
 /**
- * What a send did.
+ * @description What a send did.
  *
  * @public
  */
@@ -275,7 +275,7 @@ const pickEndpoint = (
 };
 
 /**
- * Run one backfill and return the process exit code. The plan's counts are
+ * @description Run one backfill and return the process exit code. The plan's counts are
  * written BEFORE any request, so an operator who interrupts has already seen
  * what was about to go out. A dry run returns right after printing them and
  * never builds an endpoint, a request or a buffer file.

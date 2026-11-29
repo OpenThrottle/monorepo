@@ -15,20 +15,20 @@
  * batch-size bug to hide.
  */
 
-/** BullMQ queue display name (Bull Board, GraphQL queueName). */
+/** @description BullMQ queue display name (Bull Board, GraphQL queueName). */
 export const DATA_RETENTION_QUEUE_NAME = 'Data Retention';
 
-/** Stable job name for the processor and repeatable registration. */
+/** @description Stable job name for the processor and repeatable registration. */
 export const DATA_RETENTION_JOB_NAME = 'data-retention-sweep';
 
 /**
- * Stable BullMQ jobId for the repeatable scheduler so redeploys upsert one
+ * @description Stable BullMQ jobId for the repeatable scheduler so redeploys upsert one
  * schedule instead of accumulating duplicates.
  */
 export const DATA_RETENTION_REPEATABLE_JOB_ID = `openthrottle-data-retention-repeatable`;
 
 /**
- * Rows deleted per statement. Retention deletes are bulk operations against
+ * @description Rows deleted per statement. Retention deletes are bulk operations against
  * tables the app is concurrently writing, so they are chunked: each batch is a
  * short transaction that takes and releases its row locks quickly rather than
  * one long DELETE holding locks over the whole backlog.
@@ -36,7 +36,7 @@ export const DATA_RETENTION_REPEATABLE_JOB_ID = `openthrottle-data-retention-rep
 export const DATA_RETENTION_BATCH_SIZE = 1_000;
 
 /**
- * Safety stop on batches per policy per sweep. A first enforced run against a
+ * @description Safety stop on batches per policy per sweep. A first enforced run against a
  * large backlog is bounded rather than deleting millions of rows in one pass;
  * the next scheduled sweep continues where this one stopped.
  */
@@ -54,5 +54,5 @@ export const DATA_RETENTION_MAX_BATCHES_PER_POLICY = 50;
  * measured impact land now, the deleting starts when someone says so.
  */
 
-/** BullMQ cron: daily at 03:30:00 (UTC unless DATA_RETENTION_TZ is set). */
+/** @description BullMQ cron: daily at 03:30:00 (UTC unless DATA_RETENTION_TZ is set). */
 export const DATA_RETENTION_DEFAULT_CRON_PATTERN = '0 30 3 * * *';

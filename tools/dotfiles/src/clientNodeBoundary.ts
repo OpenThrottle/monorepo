@@ -9,7 +9,7 @@ import { relative } from 'node:path';
 
 import type { Plugin } from 'vite';
 
-/** Vite resolves a Node builtin reached from browser code to an id with this prefix. */
+/** @description Vite resolves a Node builtin reached from browser code to an id with this prefix. */
 const BROWSER_EXTERNAL_PREFIX = '__vite-browser-external';
 
 export interface ClientNodeBoundaryViolation {

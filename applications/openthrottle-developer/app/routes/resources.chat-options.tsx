@@ -13,14 +13,14 @@ import {
 } from '~/routing/home/utils/models.server';
 
 /**
- * The response contract is single-sourced in
+ * @description The response contract is single-sourced in
  * `@openthrottle/react-router-chat-state`; re-exported here so existing
  * `~/routes/resources.chat-options` importers keep their import path.
  */
 export type { ChatOptionsResponse };
 
 /**
- * Resource route (loader-only) supplying the composer toolbar's discovery data
+ * @description Resource route (loader-only) supplying the composer toolbar's discovery data
  * — `/resources/chat-options`. The global header `ChatDialog` mounts on every
  * route, so it cannot read the `/` (home) loader; this route-independent
  * endpoint reuses the same {@link loadDiscoveredModels} / {@link loadAgentClis}
@@ -42,7 +42,7 @@ export const loader = async (
 };
 
 /**
- * Chat turns and conversation-list fetches never change discovery data, so the
+ * @description Chat turns and conversation-list fetches never change discovery data, so the
  * header ChatDialog's fetcher skips revalidating after them; other submissions
  * keep the default. Shared so the developer and admin routes cannot drift.
  */

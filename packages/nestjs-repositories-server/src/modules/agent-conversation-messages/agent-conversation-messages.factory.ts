@@ -10,7 +10,7 @@ import type { AgentConversationMessage } from './agent-conversation-message.enti
 import { AGENT_CONVERSATION_MESSAGE_ROLES } from './agent-conversation-messages.constants.ts';
 
 /**
- * Builds a user message by default. Override any field via `.build({ role: 'assistant' })`.
+ * @description Builds a user message by default. Override any field via `.build({ role: 'assistant' })`.
  * @public
  */
 export const agentConversationMessagesFactory =

@@ -38,7 +38,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
 const IS_ENABLED = process.env.OPENTHROTTLE_LIVE_SKILL_CREATE === '1';
 
-/** The checkout under test — wherever this file happens to live. */
+/** @description The checkout under test — wherever this file happens to live. */
 const WORKTREE = execFileSync('git', ['rev-parse', '--show-toplevel'], {
   encoding: 'utf8',
 }).trim();
@@ -59,7 +59,7 @@ const git = (...args: string[]): string => {
 };
 
 /**
- * `git status --porcelain`, minus this file. The test itself is untracked while
+ * @description `git status --porcelain`, minus this file. The test itself is untracked while
  * it runs, and it is not what any of these assertions is about.
  */
 const worktreeStatus = (): readonly string[] => {

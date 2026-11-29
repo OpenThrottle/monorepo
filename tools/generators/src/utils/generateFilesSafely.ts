@@ -2,7 +2,7 @@ import type { Tree } from '@nx/devkit';
 import { generateFiles, logger } from '@nx/devkit';
 import { join, relative } from 'path';
 
-/** Staging root inside the tree; never survives a call. */
+/** @description Staging root inside the tree; never survives a call. */
 const STAGING_ROOT = '.tools-generators-staging';
 
 let stagingCounter = 0;
@@ -23,7 +23,7 @@ export interface GenerateFilesSafelyResult {
 }
 
 /**
- * `generateFiles` from @nx/devkit overwrites whatever is already there and
+ * @description `generateFiles` from @nx/devkit overwrites whatever is already there and
  * reports the destruction as `UPDATE`. Regenerating a component to check
  * conventions therefore replaced hand-written `__tests__/<Name>.test.tsx`
  * files with the starter stub.

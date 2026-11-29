@@ -21,7 +21,7 @@ const asString = (value: unknown): string => {
 };
 
 /**
- * Builds a concise, human-readable one-line summary of a rule's action payload
+ * @description Builds a concise, human-readable one-line summary of a rule's action payload
  * for the rules table, so each row communicates the effect at a glance without
  * expanding the raw JSON. Falls back gracefully when the payload can't be
  * parsed.

@@ -13,7 +13,7 @@
 import type { RepoSkillEntry } from '~/routing/agents/data/repo-skills-registry';
 
 /**
- * A resolved skill row from the `skillAvailability` query, narrowed to the
+ * @description A resolved skill row from the `skillAvailability` query, narrowed to the
  * fields the overlay applies. `effectiveDisableModelInvocation` is the server's
  * decisive per-context flag (`Boolean!`); `provenance` names the decisive rung.
  */

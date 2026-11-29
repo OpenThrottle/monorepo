@@ -20,14 +20,14 @@ import {
 const MARKETPLACE_NAME = 'openthrottle';
 const PLUGIN_NAME = 'openthrottle';
 
-/** `[plugins."openthrottle@openthrottle"]`, either quote style, optional trailing comment. */
+/** @description `[plugins."openthrottle@openthrottle"]`, either quote style, optional trailing comment. */
 const PLUGIN_TABLE_HEADER =
   /^\s*\[\s*plugins\s*\.\s*(["'])openthrottle@openthrottle\1\s*\]\s*(#.*)?$/;
 const ANY_TABLE_HEADER = /^\s*\[/;
 const ENABLED_LINE = /^\s*enabled\s*=\s*(true|false)\s*(#.*)?$/;
 
 /**
- * Codex's home: `CODEX_HOME` when set, else `~/.codex`.
+ * @description Codex's home: `CODEX_HOME` when set, else `~/.codex`.
  *
  * @public
  */
@@ -40,7 +40,7 @@ export const resolveCodexHome = (
 };
 
 /**
- * Codex's marketplace cache directory under a Codex home.
+ * @description Codex's marketplace cache directory under a Codex home.
  *
  * @public
  */
@@ -49,7 +49,7 @@ export const resolveCodexMarketplaceCacheDir = (codexHome: string): string => {
 };
 
 /**
- * Whether `config.toml`'s text enables the OpenThrottle plugin: null when the text is unreadable,
+ * @description Whether `config.toml`'s text enables the OpenThrottle plugin: null when the text is unreadable,
  * false when the table is absent or `enabled = false`. A table with no `enabled` key is installed.
  * A line scan rather than a TOML parser — the table is a header plus one key, and the hook bundle
  * stays dependency-free.
@@ -82,7 +82,7 @@ export const parseCodexPluginEnabled = (
 };
 
 /**
- * The OpenThrottle marketplace install as Codex records it: the `config.toml` table decides
+ * @description The OpenThrottle marketplace install as Codex records it: the `config.toml` table decides
  * installed, the newest cache directory's manifest gives the version.
  *
  * @public

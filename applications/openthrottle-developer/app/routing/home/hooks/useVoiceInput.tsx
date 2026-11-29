@@ -42,7 +42,7 @@ export interface UseVoiceInputResult {
   readonly toggle: () => Promise<void>;
 }
 
-/** Spike latency instrumentation: mic-start→first-partial, speech-end→final. */
+/** @description Spike latency instrumentation: mic-start→first-partial, speech-end→final. */
 interface VoiceLatencyMarks {
   firstPartialAt: number | null;
   micStartAt: number | null;

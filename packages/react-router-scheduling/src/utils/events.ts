@@ -17,7 +17,7 @@ function toEngineDateTime(
 }
 
 /**
- * Map an engine-agnostic {@link CalendarEvent} to a Schedule-X event. All-day
+ * @description Map an engine-agnostic {@link CalendarEvent} to a Schedule-X event. All-day
  * events use `Temporal.PlainDate`; timed events use `Temporal.ZonedDateTime` in
  * the system timezone.
  *
@@ -50,7 +50,7 @@ export function toEngineEvent(event: CalendarEvent): CalendarEventExternal {
 }
 
 /**
- * Map a Schedule-X event back to an engine-agnostic {@link CalendarEvent}.
+ * @description Map a Schedule-X event back to an engine-agnostic {@link CalendarEvent}.
  * Datetimes become ISO 8601 strings (timed) or `YYYY-MM-DD` (all-day); all-day
  * is inferred from a `Temporal.PlainDate` start. The engine's numeric-or-string
  * id is normalized to a string.

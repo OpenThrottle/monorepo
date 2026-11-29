@@ -1,7 +1,7 @@
 import { NestjsSlackError } from './nestjs-slack.error.ts';
 
 /**
- * Injection token for NestjsSlackModuleOptions. Use when registering the module with forRoot() so the service can send to Slack.
+ * @description Injection token for NestjsSlackModuleOptions. Use when registering the module with forRoot() so the service can send to Slack.
  */
 export const NESTJS_SLACK_OPTIONS = 'NESTJS_SLACK_OPTIONS' as const;
 

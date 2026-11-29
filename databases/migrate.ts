@@ -21,7 +21,7 @@ import {
  */
 
 /**
- * Resolve the Postgres connection string from env. Precedence:
+ * @description Resolve the Postgres connection string from env. Precedence:
  * OPENTHROTTLE_POSTGRES_URL → POSTGRES_URL → POSTGRES_* pieces. Kept in sync
  * with @openthrottle/openthrottle-agentic-utils getPostgresUrl (not imported
  * here to keep the migrations image free of the workspace).
@@ -54,7 +54,7 @@ export function resolvePostgresUrl(
   return `postgresql://${POSTGRES_USER}:${encodedPassword}@${POSTGRES_HOST}:${port}/${POSTGRES_DB}`;
 }
 
-/** Open a connected `pg.Client` for `url`. */
+/** @description Open a connected `pg.Client` for `url`. */
 async function connect(url: string): Promise<Client> {
   const client = new Client({ connectionString: url });
   await client.connect();

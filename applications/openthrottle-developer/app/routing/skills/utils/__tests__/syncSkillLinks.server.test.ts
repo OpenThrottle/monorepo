@@ -19,7 +19,7 @@ import { syncSkillLinks } from '~/routing/skills/utils/syncSkillLinks.server';
 const SCRIPT_RELATIVE_PATH = 'skills/ot-skill-sync/scripts/sync.sh';
 
 /**
- * A stand-in for sync.sh. Running the real script would mutate the developer's
+ * @description A stand-in for sync.sh. Running the real script would mutate the developer's
  * checkout, and what this module actually owns is the envelope around the
  * subprocess — the path guard, the pinned cwd, and how a non-zero exit surfaces.
  */

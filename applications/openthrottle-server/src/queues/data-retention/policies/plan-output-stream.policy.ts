@@ -23,14 +23,14 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** Chunks older than this are dropped regardless of the per-plan cap. */
+/** @description Chunks older than this are dropped regardless of the per-plan cap. */
 const RETENTION_DAYS = 90;
 
-/** Newest chunks kept per plan, even inside the retention window. */
+/** @description Newest chunks kept per plan, even inside the retention window. */
 const MAX_CHUNKS_PER_PLAN = 500;
 
 /**
- * Ranks every chunk within its plan, newest first, and selects the ids that fail
+ * @description Ranks every chunk within its plan, newest first, and selects the ids that fail
  * either rule. `id` breaks ties in the ranking so the ordering is total and the
  * same row is never both kept and dropped across two batches.
  */

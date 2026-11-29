@@ -7,13 +7,13 @@ import type { MCP_CONNECTOR_AUTH_TYPES } from './mcp-connector-connections.const
 import type { McpConnectorConnectionsRepository } from './mcp-connector-connections.repository.ts';
 
 /**
- * Auth mechanism for an MCP connector connection.
+ * @description Auth mechanism for an MCP connector connection.
  * @public
  */
 export type McpConnectorAuthType = (typeof MCP_CONNECTOR_AUTH_TYPES)[number];
 
 /**
- * Scalar/column fields of {@link McpConnectorConnection} (no relations).
+ * @description Scalar/column fields of {@link McpConnectorConnection} (no relations).
  * @public
  */
 export type McpConnectorConnectionData = Pick<
@@ -33,7 +33,7 @@ export type McpConnectorConnectionData = Pick<
 >;
 
 /**
- * Input for {@link McpConnectorConnectionsRepository.connect}.
+ * @description Input for {@link McpConnectorConnectionsRepository.connect}.
  * @public
  */
 export interface ConnectMcpConnectorInput {

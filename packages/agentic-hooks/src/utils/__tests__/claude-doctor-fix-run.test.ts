@@ -21,7 +21,7 @@ const INSTALL_PLAN: PluginFixPlan = {
   kind: 'install',
 };
 
-/** A `claude` stub that appends its argv to `calls.log`, failing on `failOn` as its first arg after `plugin`. */
+/** @description A `claude` stub that appends its argv to `calls.log`, failing on `failOn` as its first arg after `plugin`. */
 const writeStub = (dir: string, failOn: string | null): string => {
   const file = path.join(dir, 'claude');
   const log = path.join(dir, 'calls.log');

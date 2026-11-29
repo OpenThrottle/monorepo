@@ -38,16 +38,16 @@ import type { VideoEpisode } from '../episodes/types.ts';
 import { PLAYLISTS } from '../episodes/types.ts';
 import { loadFormat } from '../runner/format.ts';
 
-/** Grace over the budget before a script fails rather than warns. */
+/** @description Grace over the budget before a script fails rather than warns. */
 const OVER_BUDGET_TOLERANCE_WORDS = 5;
 
 /**
- * A long-form script whose narration covers less than this fraction of its
+ * @description A long-form script whose narration covers less than this fraction of its
  * shortest permitted runtime is an outline, not a script.
  */
 const LONGFORM_MIN_NARRATION_COVERAGE = 0.4;
 
-/** Every video carries these, per `youtube-format.md`. */
+/** @description Every video carries these, per `youtube-format.md`. */
 export const BASELINE_TAGS = [
   'ai agents',
   'coding agents',
@@ -58,7 +58,7 @@ export const BASELINE_TAGS = [
 
 const BEAT_TIME = /^\d{1,2}:\d{2}$/;
 
-/** Clickbait constructions the format explicitly rules out. */
+/** @description Clickbait constructions the format explicitly rules out. */
 const CLICKBAIT = [
   "you won't believe",
   'you wont believe',

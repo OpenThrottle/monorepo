@@ -5,7 +5,7 @@
 
 import type { UsageSkillUsageByScopeFragment } from '~/__generated__/graphql';
 
-/** Count for a given scope, or 0 when the scope has no rows. */
+/** @description Count for a given scope, or 0 when the scope has no rows. */
 export const skillUsageScopeCount = (
   byScope: readonly UsageSkillUsageByScopeFragment[],
   scope: string,

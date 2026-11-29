@@ -1,6 +1,6 @@
 import { CALENDAR_EMPTY_COPY } from '~/routing/calendar/data/copy';
 
-/** Empty-state copy and call to action, keyed by whether a search is active. */
+/** @description Empty-state copy and call to action, keyed by whether a search is active. */
 export const CALENDAR_EMPTY_VARIANTS = {
   default: {
     cta: CALENDAR_EMPTY_COPY.cta,

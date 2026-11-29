@@ -7,7 +7,7 @@ import { ResolveIdRefDocument } from '~/__generated__/graphql';
 import { isIdRefMatch, toIdRefMatch } from '~/global/utils/id-ref-match';
 
 /**
- * Resource route (loader-only) backing the ⌘K commander's id lookup —
+ * @description Resource route (loader-only) backing the ⌘K commander's id lookup —
  * `/resources/resolve-id-ref?ref=<hex>`, where `ref` is a short fragment or a
  * full UUID. `resolveIdRef` is a server-side GraphQL query (client GraphQL
  * transport is server-only), so the palette debounces a `useFetcher().load`

@@ -22,7 +22,7 @@ const Probe = (props: { inFlightCount: number }): React.ReactElement => {
 };
 
 /**
- * `useRevalidator` is mocked, so the probe needs no router context — and rendering it directly is
+ * @description `useRevalidator` is mocked, so the probe needs no router context — and rendering it directly is
  * what lets a re-render keep the same component instance. Wrapping it in a fresh routes stub would
  * remount it, resetting the hook's refs and hiding the in-flight → idle transition entirely.
  */

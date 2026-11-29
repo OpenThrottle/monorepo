@@ -30,7 +30,7 @@ import {
 } from '../check-folder-vocabulary.ts';
 import { run } from '../utils/exec.ts';
 
-/** The single hit for a path that must produce exactly one. */
+/** @description The single hit for a path that must produce exactly one. */
 const onlyHit = (path: string): BannedFolderHit => {
   const hits = findBannedFolders([path]);
   if (hits.length !== 1 || hits[0] === undefined) {

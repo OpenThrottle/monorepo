@@ -73,7 +73,7 @@ const createFollowUps = async (
 };
 
 /**
- * Saves the task's patch and restores the worktree; posts the patch `--stat` summary (§ 5).
+ * @description Saves the task's patch and restores the worktree; posts the patch `--stat` summary (§ 5).
  * Returns the saved patch's path, or `undefined` when there was nothing to discard.
  */
 const discardChanges = async (
@@ -100,7 +100,7 @@ const discardChanges = async (
   return patchPath;
 };
 
-/** Task did not complete: save the patch, restore the worktree, keep follow-ups, flip BLOCKED. */
+/** @description Task did not complete: save the patch, restore the worktree, keep follow-ups, flip BLOCKED. */
 const blockTask = async (
   ctx: LoopRunContext,
   scope: TaskScope,
@@ -131,7 +131,7 @@ const skipTask = async (
   return CONTINUE;
 };
 
-/** Cancel: the task was not done, so it goes back to PENDING (never BLOCKED). */
+/** @description Cancel: the task was not done, so it goes back to PENDING (never BLOCKED). */
 const cancelTask = async (
   ctx: LoopRunContext,
   scope: TaskScope,
@@ -146,7 +146,7 @@ const cancelTask = async (
   };
 };
 
-/** Usage limit: PENDING again, worktree kept as is (no patch, no reset). */
+/** @description Usage limit: PENDING again, worktree kept as is (no patch, no reset). */
 const usageLimitTask = async (
   ctx: LoopRunContext,
   scope: TaskScope,
@@ -197,7 +197,7 @@ const commitAndComplete = async (
   return CONTINUE;
 };
 
-/** A failed attempt consumes one retry; after the last one the task is BLOCKED. */
+/** @description A failed attempt consumes one retry; after the last one the task is BLOCKED. */
 const failAttempt = async (
   ctx: LoopRunContext,
   scope: TaskScope,

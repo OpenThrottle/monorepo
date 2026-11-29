@@ -17,14 +17,14 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import type { BashGuardContext, BashGuardResult } from '../index.ts';
 import { evaluateBashGuard, formatBashGuardFindings } from '../index.ts';
 
-/** The command and directory of a `Bash` PreToolUse payload. */
+/** @description The command and directory of a `Bash` PreToolUse payload. */
 export interface ClaudeBashCall {
   readonly background: boolean;
   readonly command: string;
   readonly cwd: string | null;
 }
 
-/** The `Bash` call in a PreToolUse payload, or null for any other tool. */
+/** @description The `Bash` call in a PreToolUse payload, or null for any other tool. */
 export const readClaudeBashCall = (raw: unknown): ClaudeBashCall | null => {
   if (!isRecord(raw) || raw.tool_name !== 'Bash') return null;
   if (!isRecord(raw.tool_input)) return null;
@@ -35,7 +35,7 @@ export const readClaudeBashCall = (raw: unknown): ClaudeBashCall | null => {
   return { background, command, cwd };
 };
 
-/** The PreToolUse stdout for a guard result, or null to print nothing. */
+/** @description The PreToolUse stdout for a guard result, or null to print nothing. */
 export const renderClaudeBashGuard = (
   result: BashGuardResult,
 ): string | null => {
@@ -57,7 +57,7 @@ export const renderClaudeBashGuard = (
 };
 
 /**
- * Decide a Claude Code PreToolUse payload end to end: non-`Bash` tools pass,
+ * @description Decide a Claude Code PreToolUse payload end to end: non-`Bash` tools pass,
  * and the directory falls back to `fallbackCwd` when the payload has none.
  */
 export const decideClaudeBashGuard = async (

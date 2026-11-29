@@ -9,7 +9,7 @@ import {
 } from '~/__generated__/graphql';
 
 /**
- * Resource route action backing the agentic chat's streaming turn —
+ * @description Resource route action backing the agentic chat's streaming turn —
  * `POST /resources/conversation-stream`. Route-independent so BOTH the home
  * route and the globally-mounted header `ChatDialog` post here. The action body
  * is single-sourced in `@openthrottle/react-router-chat`

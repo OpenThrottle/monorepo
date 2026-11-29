@@ -6,7 +6,7 @@ import {
   UpdateAgentCliDocument,
 } from '~/__generated__/graphql';
 
-/** JSON shape returned by the install/update intents (mirrors StartAgentSetupResult). */
+/** @description JSON shape returned by the install/update intents (mirrors StartAgentSetupResult). */
 export interface AgentSetupActionResult {
   readonly disabled: boolean;
   readonly driver: string;
@@ -16,7 +16,7 @@ export interface AgentSetupActionResult {
 }
 
 /**
- * Resource route action backing the /settings/agents install/update controls —
+ * @description Resource route action backing the /settings/agents install/update controls —
  * `POST /resources/agent-setup`. `intent=update` runs updateAgentCli; anything else runs
  * installAgentCli. Takes only a `driver` id; the server re-validates it against the drivers
  * registry and enforces the SETTINGS_WRITE permission + the OT_AGENT_CLI_INSTALL_ENABLED flag, so a

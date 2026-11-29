@@ -12,17 +12,17 @@
 
 import type { JobsOptions } from 'bullmq';
 
-/** Number of times a failed repeatable run is retried before being marked failed. */
+/** @description Number of times a failed repeatable run is retried before being marked failed. */
 const REPEATABLE_JOB_ATTEMPTS = 3;
 
-/** Initial exponential-backoff delay (ms); doubles each attempt. */
+/** @description Initial exponential-backoff delay (ms); doubles each attempt. */
 const REPEATABLE_JOB_BACKOFF_DELAY_MS = 30_000;
 
-/** Keep completed repeatable runs for 24h, capped at the 50 most recent. */
+/** @description Keep completed repeatable runs for 24h, capped at the 50 most recent. */
 const REPEATABLE_JOB_REMOVE_ON_COMPLETE_AGE_SECONDS = 60 * 60 * 24;
 const REPEATABLE_JOB_REMOVE_ON_COMPLETE_COUNT = 50;
 
-/** Keep failed repeatable runs for 7d for debugging, capped at the 100 most recent. */
+/** @description Keep failed repeatable runs for 7d for debugging, capped at the 100 most recent. */
 const REPEATABLE_JOB_REMOVE_ON_FAIL_AGE_SECONDS = 60 * 60 * 24 * 7;
 const REPEATABLE_JOB_REMOVE_ON_FAIL_COUNT = 100;
 

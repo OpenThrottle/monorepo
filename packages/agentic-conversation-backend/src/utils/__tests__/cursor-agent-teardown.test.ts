@@ -15,19 +15,19 @@ import {
   terminateChild,
 } from '../cursor-agent-teardown.ts';
 
-/** Resolve once `child` emits `event`. */
+/** @description Resolve once `child` emits `event`. */
 function waitForEvent(child: ChildProcess, event: 'exit'): Promise<void> {
   return new Promise((resolve) => {
     child.once(event, () => resolve());
   });
 }
 
-/** Spawn a real, short-lived node child process running `script`. */
+/** @description Spawn a real, short-lived node child process running `script`. */
 function spawnNode(script: string): ChildProcess {
   return spawn(process.execPath, ['-e', script]);
 }
 
-/** Resolve once `child` writes at least one line of stdout. */
+/** @description Resolve once `child` writes at least one line of stdout. */
 function waitForReady(child: ChildProcess): Promise<void> {
   return new Promise((resolve) => {
     child.stdout?.once('data', () => resolve());
@@ -165,7 +165,7 @@ describe('terminateChild', () => {
   });
 });
 
-/** True while `pid` exists (signal 0 probes without signalling). */
+/** @description True while `pid` exists (signal 0 probes without signalling). */
 function isRunning(pid: number): boolean {
   try {
     process.kill(pid, 0);

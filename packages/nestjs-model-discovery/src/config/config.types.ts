@@ -1,5 +1,5 @@
 /**
- * Resolved model-discovery configuration. Hosts/ports are resolved up front by
+ * @description Resolved model-discovery configuration. Hosts/ports are resolved up front by
  * the core helpers (the only place `process.env` is read); the pure core stays
  * env-free.
  */

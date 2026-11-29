@@ -33,14 +33,14 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** Sessions holding a verified artifact are kept this long. */
+/** @description Sessions holding a verified artifact are kept this long. */
 const VERIFIED_RETENTION_DAYS = 365;
 
-/** Sessions with no verified artifact are kept this long. */
+/** @description Sessions with no verified artifact are kept this long. */
 const UNVERIFIED_RETENTION_DAYS = 180;
 
 /**
- * Expired closed sessions. The retention window is chosen per row by whether the
+ * @description Expired closed sessions. The retention window is chosen per row by whether the
  * session has any verified artifact, so one pass covers both classes.
  */
 const EXPIRED_SESSION_IDS = `

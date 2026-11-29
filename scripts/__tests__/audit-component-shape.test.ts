@@ -7,7 +7,7 @@ import {
 } from '../audit-component-shape.ts';
 import { countLines } from '../utils/lines.ts';
 
-/** A conformant component padded with comment lines to exactly `lines` lines. */
+/** @description A conformant component padded with comment lines to exactly `lines` lines. */
 const componentOfLines = (
   lines: number,
   header = '',
@@ -25,7 +25,7 @@ const componentOfLines = (
   return [...head, ...padding].join(newline);
 };
 
-/** ESLint `max-lines` count for `code`, read back from the rule's report. */
+/** @description ESLint `max-lines` count for `code`, read back from the rule's report. */
 const eslintLineCount = (code: string): number => {
   const [message] = new Linter().verify(code, [
     {

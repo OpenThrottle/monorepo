@@ -58,11 +58,11 @@ import {
 import { WorktreeDiscoveryService } from './worktree-discovery.service.ts';
 
 const PRIMARY = '/Users/matt/Development/openthrottle';
-/** The default rung of the shared ladder for PRIMARY: `$HOME/worktrees/<repo>`. */
+/** @description The default rung of the shared ladder for PRIMARY: `$HOME/worktrees/<repo>`. */
 const ROOT = join(homedir(), '.openthrottle', 'worktrees', 'openthrottle');
 const USER = 'user-1';
 
-/** Only the fields discovery reads; keeps the mock clear of the `repository` relation. */
+/** @description Only the fields discovery reads; keeps the mock clear of the `repository` relation. */
 type CheckoutOverrides = Partial<
   Pick<RepositoryCheckout, 'filesystemPath' | 'id' | 'kind' | 'repositoryId'>
 >;
@@ -78,7 +78,7 @@ const checkout = (overrides: CheckoutOverrides = {}): RepositoryCheckout => {
   });
 };
 
-/** Git responses keyed by the first meaningful arg after `-C <cwd>`. */
+/** @description Git responses keyed by the first meaningful arg after `-C <cwd>`. */
 interface GitScript {
   readonly branch?: string;
   readonly commonDir?: string;
@@ -146,17 +146,17 @@ const scriptGit = (script: GitScript): void => {
   );
 };
 
-/** Every path is its own realpath unless the test maps it elsewhere. */
+/** @description Every path is its own realpath unless the test maps it elsewhere. */
 const withSymlinks = (map: Readonly<Record<string, string>> = {}): void => {
   mockRealpathSync.mockImplementation((value: string) => map[value] ?? value);
 };
 
-/** An fs error carrying an errno, the way node throws them — the signal the scan branches on. */
+/** @description An fs error carrying an errno, the way node throws them — the signal the scan branches on. */
 const errnoError = (code: string, text: string): Error => {
   return Object.assign(new Error(text), { code });
 };
 
-/** `entries` are the root's children; `directories` are real clones (`.git` is a dir). */
+/** @description `entries` are the root's children; `directories` are real clones (`.git` is a dir). */
 const withRoot = (options: {
   /** Paths that do not exist on disk — e.g. a worktree git still reports after deletion. */
   readonly absent?: readonly string[];
@@ -210,7 +210,7 @@ const withRoot = (options: {
 };
 
 /**
- * The root now comes from `OPENTHROTTLE_WORKTREE_ROOT` rather than a settings row, so tests set it the way a
+ * @description The root now comes from `OPENTHROTTLE_WORKTREE_ROOT` rather than a settings row, so tests set it the way a
  * user would. `beforeEach` blanks it first: without that these assertions would depend on whatever
  * the developer happens to have in their own `.env`.
  */

@@ -4,17 +4,17 @@
  */
 
 /**
- * Plan-scoped phases run once per plan run.
+ * @description Plan-scoped phases run once per plan run.
  */
 export type WorkflowPlanLifecyclePhase = 'afterAll' | 'beforeAll';
 
 /**
- * Task-scoped phases run per task transition.
+ * @description Task-scoped phases run per task transition.
  */
 export type WorkflowTaskLifecyclePhase = 'afterEach' | 'beforeEach';
 
 /**
- * Task row context passed to beforeEach / afterEach hook invocations.
+ * @description Task row context passed to beforeEach / afterEach hook invocations.
  */
 export interface WorkflowLifecycleTaskContext {
   readonly category: string | undefined;
@@ -24,12 +24,12 @@ export interface WorkflowLifecycleTaskContext {
 }
 
 /**
- * Terminal task outcome for afterEach condition filtering.
+ * @description Terminal task outcome for afterEach condition filtering.
  */
 export type WorkflowLifecycleTaskOutcome = 'blocked' | 'completed' | 'failed';
 
 /**
- * Optional lifecycle dispatcher the orchestrator calls at plan/task boundaries.
+ * @description Optional lifecycle dispatcher the orchestrator calls at plan/task boundaries.
  * Implementations enqueue BullMQ child jobs; the orchestrator stays transport-free.
  */
 export interface WorkflowLifecycleDispatcher {

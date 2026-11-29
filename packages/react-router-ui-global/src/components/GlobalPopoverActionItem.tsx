@@ -13,7 +13,7 @@ import {
 import type { GlobalPopoverAction } from './GlobalPopover';
 
 /**
- * Renders one {@link GlobalPopover} action (optional separator + menu item).
+ * @description Renders one {@link GlobalPopover} action (optional separator + menu item).
  * Kept as its own file so `GlobalPopover` stays under the component-shape line
  * cap.
  */

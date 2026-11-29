@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { estimateAnthropicListPriceUsd } from './anthropic-list-price.utils.ts';
 
-/** A real-shaped Claude Code transcript usage object (counts only). */
+/** @description A real-shaped Claude Code transcript usage object (counts only). */
 const usage = (
   overrides: Record<string, unknown> = {},
 ): Record<string, unknown> => {

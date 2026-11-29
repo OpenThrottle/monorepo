@@ -33,13 +33,13 @@ const LANDED = 'landed';
 const MERGED = 'merged';
 const CLOSED = 'closed';
 
-/** Lifecycle states a pull_request never leaves — nothing more to ask the forge about. */
+/** @description Lifecycle states a pull_request never leaves — nothing more to ask the forge about. */
 const TERMINAL_PULL_REQUEST_STATES = [CLOSED, MERGED];
 
-/** Compare statuses that mean `head` is reachable from `base` (i.e. it has landed). */
+/** @description Compare statuses that mean `head` is reachable from `base` (i.e. it has landed). */
 const REACHABLE_STATUSES = new Set(REACHABLE_COMPARE_STATUSES);
 
-/** The payload's repo `fullName`, or null when it is not a non-empty string. */
+/** @description The payload's repo `fullName`, or null when it is not a non-empty string. */
 function payloadRepo(repo: unknown): string | null {
   return typeof repo === 'string' && repo.includes('/') ? repo : null;
 }

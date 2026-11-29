@@ -6,7 +6,7 @@ interface WorkspaceEditorOption {
 }
 
 /**
- * Display name per supported editor. Exhaustive over `WorkspaceEditorId`: adding an
+ * @description Display name per supported editor. Exhaustive over `WorkspaceEditorId`: adding an
  * editor to the schema fails typecheck here until it is given a label.
  */
 export const WORKSPACE_EDITOR_LABELS: Record<WorkspaceEditorId, string> = {
@@ -16,7 +16,7 @@ export const WORKSPACE_EDITOR_LABELS: Record<WorkspaceEditorId, string> = {
 };
 
 /**
- * Picker options, derived from the labels map rather than hand-listed.
+ * @description Picker options, derived from the labels map rather than hand-listed.
  */
 export const WORKSPACE_EDITOR_OPTIONS: readonly WorkspaceEditorOption[] =
   Object.values(WorkspaceEditorId).map((value) => ({

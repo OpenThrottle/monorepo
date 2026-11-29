@@ -14,7 +14,7 @@ function makeService(): NotificationsService {
   return new NotificationsService(pubSub, logger);
 }
 
-/** Topics passed to publish across all calls. */
+/** @description Topics passed to publish across all calls. */
 function publishedTopics(): string[] {
   return publish.mock.calls.map((call) => call[0]);
 }

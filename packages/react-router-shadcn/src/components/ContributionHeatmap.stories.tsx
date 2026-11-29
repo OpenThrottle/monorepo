@@ -6,7 +6,7 @@ import { ContributionHeatmap } from './ContributionHeatmap';
 const END_DATE = '2026-08-16';
 
 /**
- * Deterministic sample data — a fixed seed rather than `Math.random()`, so the
+ * @description Deterministic sample data — a fixed seed rather than `Math.random()`, so the
  * heatmap renders identically every time.
  */
 const VALUES: readonly ContributionHeatmapValue[] = Array.from(
@@ -33,22 +33,22 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A GitHub-style contribution grid. Counts are bucketed into five intensity
+ * @description A GitHub-style contribution grid. Counts are bucketed into five intensity
  * levels, so the exact number matters less than its band.
  */
 export const Default: Story = {};
 
-/** `weeks` controls how far back the grid reaches. */
+/** @description `weeks` controls how far back the grid reaches. */
 export const ShortRange: Story = {
   args: { weeks: 12 },
 };
 
-/** With no values every cell sits at the empty level rather than disappearing. */
+/** @description With no values every cell sits at the empty level rather than disappearing. */
 export const NoContributions: Story = {
   args: { values: [] },
 };
 
-/** `onSelectDate` makes the cells interactive. */
+/** @description `onSelectDate` makes the cells interactive. */
 export const Selectable: Story = {
   args: { onSelectDate: () => undefined },
 };

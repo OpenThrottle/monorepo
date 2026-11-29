@@ -1,6 +1,6 @@
 import type { ChartConfig } from '@openthrottle/react-router-shadcn';
 
-/** One row of chart data: date plus the six series. */
+/** @description One row of chart data: date plus the six series. */
 export interface DailyStatsChartDatum {
   date: string;
   plansCompleted: number;

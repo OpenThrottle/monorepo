@@ -1,5 +1,5 @@
 /**
- * Whether a DOM event target is an element the user types into (input,
+ * @description Whether a DOM event target is an element the user types into (input,
  * select, textarea or contentEditable).
  */
 export function isEditableTarget(target: EventTarget | null): boolean {

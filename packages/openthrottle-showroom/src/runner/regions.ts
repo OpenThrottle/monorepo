@@ -24,7 +24,7 @@ export interface BoundingBox {
 }
 
 /**
- * Scale a CSS-pixel bounding box into the captured frame's pixel space.
+ * @description Scale a CSS-pixel bounding box into the captured frame's pixel space.
  *
  * Identity when the capture matches the viewport (every landscape recording), so
  * existing manifests are unchanged.
@@ -45,7 +45,7 @@ export const toFramePixels = (
   };
 };
 
-/** `toFramePixels`, carrying the sample's beat and timestamp through. */
+/** @description `toFramePixels`, carrying the sample's beat and timestamp through. */
 export const toRegionSample = (
   box: BoundingBox,
   meta: { readonly atSeconds: number; readonly beat: string },

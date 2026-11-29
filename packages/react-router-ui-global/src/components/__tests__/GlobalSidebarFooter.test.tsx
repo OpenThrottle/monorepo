@@ -22,7 +22,7 @@ import { GlobalSidebarFooter } from '../GlobalSidebarFooter';
 
 const FIXED_NOW = Date.parse('2026-11-15T18:30:00.000Z');
 
-/** `collapsed` renders the footer in a sidebar folded to its icon rail. */
+/** @description `collapsed` renders the footer in a sidebar folded to its icon rail. */
 const renderSidebarFooter = (
   props: GlobalSidebarFooterProps = {},
   options: { readonly collapsed: boolean } = { collapsed: false },

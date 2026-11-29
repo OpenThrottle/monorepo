@@ -8,7 +8,7 @@
  */
 
 /**
- * What is being scanned.
+ * @description What is being scanned.
  *
  * `frame` is text that was ON SCREEN during the recording. `shipped` is text that
  * travels WITH the video — the caption sidecar and the upload metadata. The
@@ -30,7 +30,7 @@ export interface LeakRule {
 }
 
 /**
- * Names that must never appear in a demo FRAME. Add to this as the channel
+ * @description Names that must never appear in a demo FRAME. Add to this as the channel
  * grows; it is cheaper than remembering.
  *
  * This list used to read "any hit means the recording ran against the wrong
@@ -49,7 +49,7 @@ export interface LeakRule {
  */
 export const DENYLIST: readonly string[] = ['shiftsmart'];
 
-/** Hosts a demo frame may legitimately show. */
+/** @description Hosts a demo frame may legitimately show. */
 export const ALLOWED_HOSTS: readonly string[] = [
   'atlasworks.example',
   'github.com/OpenThrottle',

@@ -18,13 +18,13 @@ import type {
 } from 'graphql';
 import { GraphQLError, Kind } from 'graphql';
 
-/** Introspection meta-fields are exempt from depth counting (codegen/devtools). */
+/** @description Introspection meta-fields are exempt from depth counting (codegen/devtools). */
 const isIntrospectionField = (name: string): boolean => {
   return name === '__schema' || name === '__type' || name === '__typename';
 };
 
 /**
- * Walk a selection set, returning the deepest nesting depth reached. Fragment
+ * @description Walk a selection set, returning the deepest nesting depth reached. Fragment
  * spreads are resolved against the operation's fragment map; a `visited` set
  * guards against cyclic fragment references so traversal always terminates.
  */
@@ -112,7 +112,7 @@ const isOperationDefinition = (
 };
 
 /**
- * Build a {@link ValidationRule} that rejects any operation whose selection-set
+ * @description Build a {@link ValidationRule} that rejects any operation whose selection-set
  * nesting exceeds `maxDepth`. A non-positive `maxDepth` disables the rule (it
  * reports nothing), so callers can opt out by passing `0` or a negative value.
  *
@@ -152,7 +152,7 @@ export function createQueryDepthLimitRule(maxDepth: number): ValidationRule {
 }
 
 /**
- * Re-export of the operation-definition guard for callers building rule sets.
+ * @description Re-export of the operation-definition guard for callers building rule sets.
  *
  * @public
  */

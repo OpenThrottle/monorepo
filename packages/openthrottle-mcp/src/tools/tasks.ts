@@ -39,7 +39,7 @@ import { runTool } from '../utils/runTool.ts';
 import { ambientSessionOptions } from '../utils/session.ts';
 
 /**
- * Upper bound requested from the capped root tasks() query when fetching the
+ * @description Upper bound requested from the capped root tasks() query when fetching the
  * full list to filter client-side. Matches the server-side MAX_TASKS_LIMIT so
  * we get as many rows as the query allows in one round trip.
  */

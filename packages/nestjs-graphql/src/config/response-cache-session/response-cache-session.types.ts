@@ -1,7 +1,7 @@
 import type { BaseContext } from '@apollo/server';
 
 /**
- * Minimal structural subset of Apollo's `GraphQLRequestContext` this helper
+ * @description Minimal structural subset of Apollo's `GraphQLRequestContext` this helper
  * reads: the resolved context value and the optional HTTP request headers. A
  * full `GraphQLRequestContext<TContext>` is assignable to this, so the helper
  * is usable directly as the plugin's `sessionId` without a cast, while tests can

@@ -7,7 +7,7 @@ export interface SplitMatchHighlightOptions {
   matchText: string;
 }
 
-/** The three segments of a line around a matched substring. */
+/** @description The three segments of a line around a matched substring. */
 export interface HighlightSegments {
   /** The matched substring (empty when no match was located). */
   mid: string;
@@ -18,7 +18,7 @@ export interface HighlightSegments {
 }
 
 /**
- * Split `lineText` into the segments before/at/after the matched substring, so a
+ * @description Split `lineText` into the segments before/at/after the matched substring, so a
  * renderer can wrap the middle in a highlight. Prefers the 1-based `column`; falls
  * back to the first occurrence of `matchText` when the column doesn't line up.
  * Returns the whole line as `pre` (empty `mid`) when nothing matches.

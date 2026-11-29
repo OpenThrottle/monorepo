@@ -132,7 +132,7 @@ export interface ManifestStep {
 }
 
 /**
- * Where the action actually was, in pixels, at a moment in the recording. The
+ * @description Where the action actually was, in pixels, at a moment in the recording. The
  * assembly stage builds the 9:16 crop path from these — a selector alone is not
  * enough, because the crop needs coordinates, and a centre crop of a 1920-wide
  * dashboard loses the sidebar and half the content.

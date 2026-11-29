@@ -37,7 +37,7 @@ function describeEnvVarsTried(): string {
 }
 
 /**
- * Resolves the connection string, connects, and switches the session to
+ * @description Resolves the connection string, connects, and switches the session to
  * read-only. Throws a single, actionable error — naming every env var tried —
  * rather than ever returning a connection that produced a half-empty report.
  */
@@ -93,7 +93,7 @@ interface TableColumnsRow {
 }
 
 /**
- * Queries `information_schema.tables` joined to `information_schema.columns`
+ * @description Queries `information_schema.tables` joined to `information_schema.columns`
  * ONCE — a single round trip — and builds an in-memory capability map from it.
  */
 export async function probeCapabilities(
@@ -133,7 +133,7 @@ export async function probeCapabilities(
   };
 }
 
-/** Reads the migration high-water mark, or records why it could not be read. */
+/** @description Reads the migration high-water mark, or records why it could not be read. */
 export async function readMigrationHighWaterMark(
   client: pg.Pool,
   probe: CapabilityProbe,

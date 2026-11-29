@@ -20,11 +20,11 @@ export const AGENT_CLI_DRIVERS = {
 } as const;
 
 export type AgentCliDriversKey = keyof typeof AGENT_CLI_DRIVERS;
-/** A driver id the setup page can display. */
+/** @description A driver id the setup page can display. */
 export type AgentCliDriversValue =
   (typeof AGENT_CLI_DRIVERS)[AgentCliDriversKey];
 
-/** One agent CLI the setup page can display, keyed by the driver-id driver discriminator. */
+/** @description One agent CLI the setup page can display, keyed by the driver-id driver discriminator. */
 export interface AgentCliCatalogEntry {
   /**
    * Installer URL (shown as a reference link; the actual install runs server-side). Matches the
@@ -39,7 +39,7 @@ export interface AgentCliCatalogEntry {
 }
 
 /**
- * Display metadata per driver. Exhaustive over {@link AgentCliDriversValue}: a driver cannot be
+ * @description Display metadata per driver. Exhaustive over {@link AgentCliDriversValue}: a driver cannot be
  * listed without a label and an install link.
  */
 export const AGENT_CLI_CATALOG: Record<
@@ -72,7 +72,7 @@ export const AGENT_CLI_CATALOG: Record<
   },
 };
 
-/** One model of an agent CLI with the current user's per-model preferences. */
+/** @description One model of an agent CLI with the current user's per-model preferences. */
 export interface AgentCliModelStatus {
   /** Effective per-user enablement (agent-OFF already folded in server-side). */
   readonly enabled: boolean;
@@ -81,7 +81,7 @@ export interface AgentCliModelStatus {
   readonly model: string;
 }
 
-/** One available (installed) CLI as returned by the discoverAgentClis query. */
+/** @description One available (installed) CLI as returned by the discoverAgentClis query. */
 export interface AvailableAgentCli {
   readonly driver: string;
   /** Per-user enablement (false = the user disabled this agent). */
@@ -92,7 +92,7 @@ export interface AvailableAgentCli {
   readonly version?: string | null;
 }
 
-/** Per-CLI merged status for the setup table. */
+/** @description Per-CLI merged status for the setup table. */
 export interface AgentCliStatus {
   readonly driver: string;
   /**
@@ -110,44 +110,44 @@ export interface AgentCliStatus {
   readonly version: string | null;
 }
 
-/** Toolbar filter for the setup table: all rows, only enabled, or only installed. */
+/** @description Toolbar filter for the setup table: all rows, only enabled, or only installed. */
 export const AGENT_CLI_FILTERS = ['all', 'enabled', 'installed'] as const;
 
-/** One of the {@link AGENT_CLI_FILTERS} values. */
+/** @description One of the {@link AGENT_CLI_FILTERS} values. */
 export type AgentCliFilter = (typeof AGENT_CLI_FILTERS)[number];
 
-/** One agent CLI whose credential setup needs attention (from `claude auth status`). */
+/** @description One agent CLI whose credential setup needs attention (from `claude auth status`). */
 export interface AgentCliAuthWarning {
   readonly driver: string;
   readonly label: string;
   readonly warning: string;
 }
 
-/** Which agent setup action a run performs. */
+/** @description Which agent setup action a run performs. */
 export type AgentSetupMode = 'install' | 'update';
 
-/** A setup run still streaming output. */
+/** @description A setup run still streaming output. */
 export interface AgentSetupRunRunning {
   readonly kind: 'running';
 }
 
-/** A setup run that finished cleanly. */
+/** @description A setup run that finished cleanly. */
 export interface AgentSetupRunSucceeded {
   readonly kind: 'succeeded';
 }
 
-/** A setup run that failed; `exitCode` is null when the process never exited normally. */
+/** @description A setup run that failed; `exitCode` is null when the process never exited normally. */
 export interface AgentSetupRunFailed {
   readonly error: string | null;
   readonly exitCode: number | null;
   readonly kind: 'failed';
 }
 
-/** Lifecycle of one install/update run, as shown in the setup log dialog. */
+/** @description Lifecycle of one install/update run, as shown in the setup log dialog. */
 export type AgentSetupRunStatus =
   AgentSetupRunFailed | AgentSetupRunRunning | AgentSetupRunSucceeded;
 
-/** The slice of a discovered agent needed to surface its auth warning. */
+/** @description The slice of a discovered agent needed to surface its auth warning. */
 export interface AgentCliAuthSource {
   readonly auth?: { readonly warning?: string | null } | null;
   readonly driver: string;

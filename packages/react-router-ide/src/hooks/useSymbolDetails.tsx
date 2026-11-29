@@ -18,7 +18,7 @@ export interface UseSymbolDetailsResult {
 }
 
 /**
- * Wrap a React Router `fetcher` for the symbol definition/references resource
+ * @description Wrap a React Router `fetcher` for the symbol definition/references resource
  * route. The app supplies the route path (kept generic); `selectSymbol` issues a
  * GET with the symbol's `path`/`line`/`name` as search params. This is the only
  * fetcher in the package — text search is a GET `?q=` → loader round-trip instead.

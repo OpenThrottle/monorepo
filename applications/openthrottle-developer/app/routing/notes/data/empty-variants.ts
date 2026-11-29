@@ -1,4 +1,4 @@
-/** Empty-state copy and call to action, keyed by whether a search is active. */
+/** @description Empty-state copy and call to action, keyed by whether a search is active. */
 export const NOTES_EMPTY_VARIANTS = {
   default: {
     cta: 'Create note',

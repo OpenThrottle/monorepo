@@ -43,7 +43,7 @@ const COLUMNS: DataTableColumnDef<Build>[] = [
 ];
 
 /**
- * `DataTable` is generic, and the usual `satisfies Meta<typeof DataTable>` form
+ * @description `DataTable` is generic, and the usual `satisfies Meta<typeof DataTable>` form
  * collapses `TData`/`TValue` to `unknown` — which makes every `columns`/`data`
  * arg an error. Naming the instantiated type up front is what keeps the args
  * strongly typed for a generic component.
@@ -61,7 +61,7 @@ export default meta;
 type Story = StoryObj<BuildTable>;
 
 /**
- * `DataTable` is generic over the row type and takes TanStack `ColumnDef`s, so
+ * @description `DataTable` is generic over the row type and takes TanStack `ColumnDef`s, so
  * the interesting surface is the column definitions rather than props on the
  * component. A `cell` renderer is included because that is where most real
  * columns end up.
@@ -70,12 +70,12 @@ export const Default: Story = {
   args: { columns: COLUMNS, data: DATA },
 };
 
-/** The built-in empty state, shown whenever `data` is empty. */
+/** @description The built-in empty state, shown whenever `data` is empty. */
 export const Empty: Story = {
   args: { columns: COLUMNS, data: [] },
 };
 
-/** `emptyState` accepts a node, not just a string. */
+/** @description `emptyState` accepts a node, not just a string. */
 export const CustomEmptyState: Story = {
   args: {
     columns: COLUMNS,
@@ -89,7 +89,7 @@ export const CustomEmptyState: Story = {
 };
 
 /**
- * `getRowId` controls the React key and, with `getRowProps`, lets rows carry a
+ * @description `getRowId` controls the React key and, with `getRowProps`, lets rows carry a
  * stable DOM id for in-page anchors.
  */
 export const WithRowIds: Story = {

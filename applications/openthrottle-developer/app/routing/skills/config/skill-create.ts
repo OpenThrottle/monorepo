@@ -32,7 +32,7 @@ export type SkillCreateDestinationsKey = keyof typeof SKILL_CREATE_DESTINATIONS;
 export type SkillCreateDestinationsValue =
   (typeof SKILL_CREATE_DESTINATIONS)[SkillCreateDestinationsKey];
 
-/** The destination selected when the form first opens. */
+/** @description The destination selected when the form first opens. */
 export const DEFAULT_SKILL_CREATE_DESTINATION: SkillCreateDestinationsValue =
   SKILL_CREATE_DESTINATIONS.personal;
 
@@ -85,7 +85,7 @@ export const SKILL_CREATE_DESTINATION_PATH_PREFIX: Readonly<
   [SKILL_CREATE_DESTINATIONS.personal]: '',
 };
 
-/** Form field names, shared by the form and the action that parses it. */
+/** @description Form field names, shared by the form and the action that parses it. */
 export const SKILL_CREATE_FIELDS = {
   content: 'content',
   destination: 'destination',

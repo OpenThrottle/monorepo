@@ -43,30 +43,30 @@ import {
 import { primaryCheckoutDir } from './git.ts';
 import type { Logger } from './logger.ts';
 
-/** What every entry is told about where it runs. */
+/** @description What every entry is told about where it runs. */
 export interface AgentCheckoutContext {
   readonly env: NodeJS.ProcessEnv;
   /** The primary checkout. Never unregistered: it outlives its worktrees. */
   readonly primary: string;
 }
 
-/** Whether an entry's own preconditions hold (its CLI exists, the repo ships what it installs). */
+/** @description Whether an entry's own preconditions hold (its CLI exists, the repo ships what it installs). */
 export type AgentCheckoutApplies =
   | { readonly applies: false; readonly reason: string }
   | { readonly applies: true };
 
-/** One entry's result for one checkout. */
+/** @description One entry's result for one checkout. */
 export type AgentCheckoutOutcome =
   | { readonly kind: 'failed'; readonly message: string }
   | { readonly kind: 'ok'; readonly message: string }
   | { readonly kind: 'skipped'; readonly reason: string };
 
-/** The checkouts an entry still holds a registration for that no longer exist on disk. */
+/** @description The checkouts an entry still holds a registration for that no longer exist on disk. */
 export type AgentCheckoutOrphans =
   | { readonly checkouts: readonly string[]; readonly kind: 'ok' }
   | { readonly kind: 'failed'; readonly message: string };
 
-/** One agent's per-checkout registration and its removal. */
+/** @description One agent's per-checkout registration and its removal. */
 export interface AgentCheckoutRegistration {
   /** The agent's name, as the parity matrix names it (`claude`, `codex`, …). */
   readonly agent: string;
@@ -94,17 +94,17 @@ export interface AgentCheckoutRegistration {
   ) => AgentCheckoutOutcome;
 }
 
-/** One entry's outcome, labelled with its agent. */
+/** @description One entry's outcome, labelled with its agent. */
 export interface AgentCheckoutResult {
   readonly agent: string;
   readonly outcome: AgentCheckoutOutcome;
 }
 
-/** Which half of an entry to run. */
+/** @description Which half of an entry to run. */
 export type AgentCheckoutOperation = 'register' | 'unregister';
 
 /**
- * Claude Code: the repo's own plugins, installed at `--scope local` and so
+ * @description Claude Code: the repo's own plugins, installed at `--scope local` and so
  * recorded per checkout path in `~/.claude/plugins/installed_plugins.json`.
  */
 const claudeRegistration: AgentCheckoutRegistration = {
@@ -164,7 +164,7 @@ const claudeRegistration: AgentCheckoutRegistration = {
 };
 
 /**
- * Every per-checkout agent registration this repo provisions. Today that is
+ * @description Every per-checkout agent registration this repo provisions. Today that is
  * Claude alone (see `docs/monorepo/agent-editor-folders.md` §7 for why the
  * other agents need none); a new one is a new entry, register and unregister
  * together.
@@ -173,7 +173,7 @@ export const AGENT_CHECKOUT_REGISTRATIONS: readonly AgentCheckoutRegistration[] 
   [claudeRegistration];
 
 /**
- * Run one half of every entry for `checkout`. Never throws: an opt-out, an
+ * @description Run one half of every entry for `checkout`. Never throws: an opt-out, an
  * unmet precondition or a throwing step becomes that entry's outcome, and the
  * loop always reaches every entry.
  */
@@ -203,7 +203,7 @@ export const runAgentCheckoutRegistrations = (params: {
   });
 };
 
-/** Run `operation` for `checkout` against the real registry, or [] outside a git checkout. */
+/** @description Run `operation` for `checkout` against the real registry, or [] outside a git checkout. */
 const runForCheckout = (
   operation: AgentCheckoutOperation,
   checkout: string,
@@ -223,7 +223,7 @@ const runForCheckout = (
   });
 };
 
-/** Provisioning entry: register `checkout` with every agent that applies. */
+/** @description Provisioning entry: register `checkout` with every agent that applies. */
 export const registerCheckoutAgents = (
   checkout: string,
   env: NodeJS.ProcessEnv,
@@ -231,7 +231,7 @@ export const registerCheckoutAgents = (
   return runForCheckout('register', checkout, env);
 };
 
-/** Teardown entry: unregister `checkout` from every agent that applies. Call before deleting it. */
+/** @description Teardown entry: unregister `checkout` from every agent that applies. Call before deleting it. */
 export const unregisterCheckoutAgents = (
   checkout: string,
   env: NodeJS.ProcessEnv,
@@ -239,7 +239,7 @@ export const unregisterCheckoutAgents = (
   return runForCheckout('unregister', checkout, env);
 };
 
-/** The filesystem the sweep touches; injected for tests. */
+/** @description The filesystem the sweep touches; injected for tests. */
 export interface OrphanSweepFs {
   readonly exists: (path: string) => boolean;
   /** `mkdir -p`; returns the topmost directory it created, or undefined when it created none. */
@@ -258,13 +258,13 @@ const realSweepFs: OrphanSweepFs = {
   },
 };
 
-/** What the sweep did, or would do, for one orphaned checkout. */
+/** @description What the sweep did, or would do, for one orphaned checkout. */
 export interface OrphanSweepItem {
   readonly checkout: string;
   readonly outcome: AgentCheckoutOutcome;
 }
 
-/** One agent's sweep result. */
+/** @description One agent's sweep result. */
 export type AgentOrphanSweep =
   | {
       readonly agent: string;
@@ -284,7 +284,7 @@ export type AgentOrphanSweep =
     };
 
 /**
- * The nearest existing ancestor that is inside a git checkout, or undefined.
+ * @description The nearest existing ancestor that is inside a git checkout, or undefined.
  * An agent CLI run from a recreated directory there could resolve the
  * enclosing repository's root instead, and unregister THAT, so such an orphan
  * is never swept automatically.
@@ -305,7 +305,7 @@ const enclosingCheckout = (
   return undefined;
 };
 
-/** Unregister one orphan: recreate its directory, run the entry's unregister in it, remove only what was created. */
+/** @description Unregister one orphan: recreate its directory, run the entry's unregister in it, remove only what was created. */
 const sweepOrphan = (params: {
   readonly checkout: string;
   readonly context: AgentCheckoutContext;
@@ -341,7 +341,7 @@ const sweepOrphan = (params: {
 };
 
 /**
- * Unregister every registration whose checkout is gone, per agent: the
+ * @description Unregister every registration whose checkout is gone, per agent: the
  * manual recipe (recreate the empty directory, run the agent's own uninstall
  * in it, remove the directory) automated. Never edits an agent's registry
  * file; only deletes directories it created. Idempotent: an unregistered
@@ -383,7 +383,7 @@ export const pruneAgentCheckoutOrphans = (params: {
   });
 };
 
-/** The sweep against the real registry and filesystem, from the checkout at `cwd`; [] outside git. */
+/** @description The sweep against the real registry and filesystem, from the checkout at `cwd`; [] outside git. */
 export const pruneCheckoutAgentOrphans = (
   cwd: string,
   env: NodeJS.ProcessEnv,
@@ -403,7 +403,7 @@ export const pruneCheckoutAgentOrphans = (
   });
 };
 
-/** Log sweep results grouped by agent. Returns true when any agent or orphan failed. */
+/** @description Log sweep results grouped by agent. Returns true when any agent or orphan failed. */
 export const logAgentOrphanSweeps = (
   sweeps: readonly AgentOrphanSweep[],
   logger: Logger,
@@ -442,7 +442,7 @@ export const logAgentOrphanSweeps = (
   return failed;
 };
 
-/** Log each result worth telling the operator about; skips stay silent unless `verbose`. */
+/** @description Log each result worth telling the operator about; skips stay silent unless `verbose`. */
 export const logAgentCheckoutResults = (
   results: readonly AgentCheckoutResult[],
   logger: Logger,

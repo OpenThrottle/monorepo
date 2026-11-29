@@ -9,7 +9,7 @@
  */
 
 /**
- * Parse `argv` (without the node and script entries) into a flag map. A
+ * @description Parse `argv` (without the node and script entries) into a flag map. A
  * `--flag` followed by a token that does not start with `--` takes that token
  * as its value; any other `--flag` is bare and reads as `'1'`. Tokens that are
  * not flags and are not consumed as a value are ignored. A repeated flag keeps

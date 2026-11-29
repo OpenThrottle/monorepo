@@ -85,7 +85,7 @@ const logger = createLogger();
 export type { BannedFolderName };
 export { BANNED_FOLDER_NAMES };
 
-/** A path prefix exempt from the check, and why. */
+/** @description A path prefix exempt from the check, and why. */
 export interface AllowlistEntry {
   /** Matched against the path with a `**` segment standing for any depth. */
   readonly pattern: string;
@@ -93,7 +93,7 @@ export interface AllowlistEntry {
 }
 
 /**
- * Paths exempt from the check, each with the reason. Additions need a
+ * @description Paths exempt from the check, each with the reason. Additions need a
  * defensible answer to "why is a vague name right here?" — never "it was
  * already there".
  */
@@ -104,7 +104,7 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
   },
 ];
 
-/** A directory carrying a banned segment, reported once per directory. */
+/** @description A directory carrying a banned segment, reported once per directory. */
 export interface BannedFolderHit {
   /** What to use instead, from BANNED_FOLDER_NAMES. */
   readonly hint: string;
@@ -121,7 +121,7 @@ const escapeRegExp = (text: string): string => {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 };
 
-/** `a/**\/b/**` → a regex matching `a/<any depth>/b/<anything>`. */
+/** @description `a/**\/b/**` → a regex matching `a/<any depth>/b/<anything>`. */
 const allowlistPattern = (pattern: string): RegExp => {
   const source = pattern
     .split('/')
@@ -137,13 +137,13 @@ const ALLOWLIST_PATTERNS = ALLOWLIST.map((entry) =>
   allowlistPattern(entry.pattern),
 );
 
-/** True when an allowlist entry covers the path. */
+/** @description True when an allowlist entry covers the path. */
 export const isAllowlisted = (path: string): boolean => {
   return ALLOWLIST_PATTERNS.some((pattern) => pattern.test(path));
 };
 
 /**
- * Every directory in `paths` that carries a banned segment. The basename is
+ * @description Every directory in `paths` that carries a banned segment. The basename is
  * never checked — a file may be called `common.ts`. Nested hits
  * (`lib/helpers/x.ts`) report both directories; hits are deduped by directory
  * and sorted.
@@ -178,7 +178,7 @@ export const findBannedFolders = (
   return [...hits.values()].sort((a, b) => a.path.localeCompare(b.path));
 };
 
-/** A project root under `packages/` or `tools/` and the bucket its tags pick. */
+/** @description A project root under `packages/` or `tools/` and the bucket its tags pick. */
 export interface ProjectBucket {
   readonly bucket: CheckedBucket;
   /** Repo-relative, e.g. `packages/openthrottle-mcp`. */
@@ -186,7 +186,7 @@ export interface ProjectBucket {
 }
 
 /**
- * An exact `<project>/src/<folder>` or `<project>/src/<vocabulary>/<folder>`
+ * @description An exact `<project>/src/<folder>` or `<project>/src/<vocabulary>/<folder>`
  * path exempt from the bucket check.
  */
 export interface GrandfatheredFolder {
@@ -238,7 +238,7 @@ const GRANDFATHERED_PATHS = new Set(
   GRANDFATHERED_FOLDERS.map((entry) => entry.path),
 );
 
-/** A top-level `src/` folder outside its project's bucket vocabulary. */
+/** @description A top-level `src/` folder outside its project's bucket vocabulary. */
 export interface OffVocabularyHit {
   readonly allowed: readonly string[];
   readonly bucket: CheckedBucket;
@@ -274,7 +274,7 @@ export const resolveBucket = (
   return undefined;
 };
 
-/** `packages/<name>/package.json` or `tools/<name>/package.json`, one level deep. */
+/** @description `packages/<name>/package.json` or `tools/<name>/package.json`, one level deep. */
 const PROJECT_MANIFEST = /^((?:packages|tools)\/[^/]+)\/package\.json$/;
 
 /**
@@ -300,7 +300,7 @@ const readTags = (manifestPath: string): readonly string[] => {
   return tags.filter((tag): tag is string => typeof tag === 'string');
 };
 
-/** Every checked project among the tracked manifests, with its bucket. */
+/** @description Every checked project among the tracked manifests, with its bucket. */
 export const listProjectBuckets = (
   cwd: string,
   trackedPaths: readonly string[],
@@ -357,7 +357,7 @@ export const findOffVocabularyFolders = (
 
 const ROOT_FOLDERS: readonly string[] = PROJECT_ROOT_FOLDERS;
 
-/** A folder at a checked project's root that `PROJECT_ROOT_FOLDERS` does not allow. */
+/** @description A folder at a checked project's root that `PROJECT_ROOT_FOLDERS` does not allow. */
 export interface OffRootHit {
   /** `<project>/<folder>`. */
   readonly path: string;
@@ -394,7 +394,7 @@ export const findOffRootFolders = (
   return [...hits.values()].sort((a, b) => a.path.localeCompare(b.path));
 };
 
-/** The failure line for one off-root folder: the path and the allowed roots. */
+/** @description The failure line for one off-root folder: the path and the allowed roots. */
 export const formatOffRootHit = (hit: OffRootHit): string => {
   return `  ${hit.path}/ — not an allowed project-root folder; move it under src/ (its bucket's vocabulary) or use one of ${ROOT_FOLDERS.join(', ')}`;
 };
@@ -422,7 +422,7 @@ export const isAllowedNestedFolder = (
   );
 };
 
-/** A folder nested below a vocabulary folder that the flat rule forbids. */
+/** @description A folder nested below a vocabulary folder that the flat rule forbids. */
 export interface NestedFolderHit {
   readonly bucket: CheckedBucket;
   /** `<project>/src/<vocabulary>/<folder>`. */
@@ -502,7 +502,7 @@ const isRedundantEntry = (
   return isAllowedNestedFolder(project.bucket, parent, child);
 };
 
-/** Grandfather entries that no longer earn their place. */
+/** @description Grandfather entries that no longer earn their place. */
 export interface GrandfatherDrift {
   /** The folder is now in its bucket's vocabulary, or its project is unchecked. */
   readonly redundant: readonly string[];
@@ -538,17 +538,17 @@ export const findGrandfatherDrift = (
   return { redundant, stale };
 };
 
-/** The failure line for one off-vocabulary folder: the path, bucket and words. */
+/** @description The failure line for one off-vocabulary folder: the path, bucket and words. */
 export const formatOffVocabularyHit = (hit: OffVocabularyHit): string => {
   return `  ${hit.path}/ — not in the ${hit.bucket} vocabulary; use one of ${hit.allowed.join(', ')}`;
 };
 
-/** The failure line for one nested folder: the path and what to do instead. */
+/** @description The failure line for one nested folder: the path and what to do instead. */
 export const formatNestedFolderHit = (hit: NestedFolderHit): string => {
   return `  ${hit.path}/ — a feature folder below a vocabulary folder; flatten it into subject-named files, or promote it to a package`;
 };
 
-/** The failure line for one hit: the path, then what to use instead. */
+/** @description The failure line for one hit: the path, then what to use instead. */
 export const formatHit = (hit: BannedFolderHit): string => {
   return `  ${hit.path}/ — "${hit.segment}" is a junk-drawer name; use ${hit.hint}`;
 };
@@ -557,12 +557,12 @@ const splitNulSeparated = (stdout: string): string[] => {
   return stdout.split('\0').filter((path) => path !== '');
 };
 
-/** Every tracked path, including intent-to-add ones. */
+/** @description Every tracked path, including intent-to-add ones. */
 export const listTrackedPaths = (cwd: string): string[] => {
   return splitNulSeparated(run('git', ['ls-files', '-z'], { cwd }).stdout);
 };
 
-/** Paths the index adds, or renames to — never a rename's source. */
+/** @description Paths the index adds, or renames to — never a rename's source. */
 export const listStagedPaths = (cwd: string): string[] => {
   return splitNulSeparated(
     run('git', ['diff', '--cached', '--name-only', '--diff-filter=AR', '-z'], {

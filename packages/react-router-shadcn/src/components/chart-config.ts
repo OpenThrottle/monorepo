@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 
-/** Config entry for a single series (label, color, optional icon/theme). */
+/** @description Config entry for a single series (label, color, optional icon/theme). */
 export interface ChartConfigEntry {
   readonly color?: string;
   readonly icon?: ComponentType<{ className?: string }>;
@@ -11,7 +11,7 @@ export interface ChartConfigEntry {
   };
 }
 
-/** Map of data keys to chart config entries. Use with ChartContainer config prop. */
+/** @description Map of data keys to chart config entries. Use with ChartContainer config prop. */
 export type ChartConfig = Record<string, ChartConfigEntry>;
 
 /**

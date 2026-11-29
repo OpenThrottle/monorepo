@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { CustomPrompt } from './custom-prompt.entity.ts';
 
 /**
- * Factory for building CustomPrompt-shaped objects (plain data for mocks / tests): a live
+ * @description Factory for building CustomPrompt-shaped objects (plain data for mocks / tests): a live
  * `prompts` document with no owner, project or file path by default. Override any field via
  * .build({ promptType: 'personas' }) or .buildList(3, { projectId: '...' }).
  * @public

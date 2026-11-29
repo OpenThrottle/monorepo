@@ -1,6 +1,6 @@
 import type { ScheduledAgentJobScheduleKind } from '@openthrottle/nestjs-repositories-server';
 
-/** The validated schedule fields, exactly as persisted. */
+/** @description The validated schedule fields, exactly as persisted. */
 export interface ScheduleSpec {
   readonly cronPattern: string | null;
   readonly intervalMs: number | null;
@@ -8,7 +8,7 @@ export interface ScheduleSpec {
   readonly scheduleKind: ScheduledAgentJobScheduleKind;
 }
 
-/** The schedule fields a create or update request carries; undefined/null means "not supplied". */
+/** @description The schedule fields a create or update request carries; undefined/null means "not supplied". */
 export interface ScheduleSpecRequest {
   readonly cronPattern?: string | null;
   readonly intervalMs?: number | null;

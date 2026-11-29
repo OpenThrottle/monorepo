@@ -27,7 +27,7 @@ import { buildOpencodeArgv } from '../opencode-argv.ts';
 const ALL_REASONING = Object.values(CONVERSATION_REASONING_EFFORTS);
 const ALL_PERMISSIONS = Object.values(CONVERSATION_PERMISSION_MODES);
 
-/** Whether an argv carries the backend's reasoning flag with a non-empty value. */
+/** @description Whether an argv carries the backend's reasoning flag with a non-empty value. */
 const reasoningFlagPresent: Record<
   string,
   (reasoning: ConversationReasoningEffort) => boolean

@@ -30,7 +30,7 @@ import type { ProvisionPlanRunWorktreeParams } from './plan-run-worktree-provisi
 
 const execFileAsync = promisify(execFile);
 
-/** Provisioning runs `setup_worktree.ts` (install + codegen); give it room before giving up. */
+/** @description Provisioning runs `setup_worktree.ts` (install + codegen); give it room before giving up. */
 const PROVISION_TIMEOUT_MS = 20 * 60 * 1000;
 
 const PROVISION_MAX_BUFFER_BYTES = 16 * 1024 * 1024;

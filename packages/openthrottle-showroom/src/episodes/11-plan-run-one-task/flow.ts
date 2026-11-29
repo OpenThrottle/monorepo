@@ -37,11 +37,11 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The rate-limiting plan from src/fixtures/demo-content.ts, and its hero run. */
+/** @description The rate-limiting plan from src/fixtures/demo-content.ts, and its hero run. */
 const PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 const RUN_ID = 'd0d0d0d0-0000-4000-8000-00000000ff01';
 
-/** Its three tasks: COMPLETED, IN_PROGRESS, PENDING. */
+/** @description Its three tasks: COMPLETED, IN_PROGRESS, PENDING. */
 const TASK_DONE_ID = 'd0d0d0d0-0000-4000-8000-000000000101';
 const TASK_ACTIVE_ID = 'd0d0d0d0-0000-4000-8000-000000000102';
 const TASK_NEXT_ID = 'd0d0d0d0-0000-4000-8000-000000000103';
@@ -52,7 +52,7 @@ const TASK_NEXT = `#task-${TASK_NEXT_ID}`;
 
 const OUTPUT_STREAM = '[data-testid="OutputStream"]';
 
-/** One log line, found by text inside the stream. */
+/** @description One log line, found by text inside the stream. */
 const logLine = (text: string): string => {
   return `${OUTPUT_STREAM} li:has-text("${text}")`;
 };

@@ -31,7 +31,7 @@ export interface DocPageViewProps {
 }
 
 /**
- * Render a single docs page. The Markdown body (which carries its own heading)
+ * @description Render a single docs page. The Markdown body (which carries its own heading)
  * is rendered by `MarkdownRenderer`, so content is present in server-rendered
  * HTML. Optional, independently-gated upgrades: an "on this page" TOC rail with
  * heading anchors (`toc`), copy buttons on code blocks (`codeCopy`), and

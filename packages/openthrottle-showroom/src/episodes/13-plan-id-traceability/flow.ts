@@ -45,7 +45,7 @@ import {
 
 const COMMANDER_INPUT = '[data-testid="OpenThrottleCommander"] input';
 
-/** The plan description sits under the Summary heading and its rule. */
+/** @description The plan description sits under the Summary heading and its rule. */
 const PLAN_DESCRIPTION = 'hr + [data-testid="MarkdownRenderer"]';
 
 export const flow: DemoFlow = {

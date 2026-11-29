@@ -9,7 +9,7 @@ import {
   reportIndexBudget,
 } from '../memory-index-budget.ts';
 
-/** Build an index of `count` entries, each padded to a predictable width. */
+/** @description Build an index of `count` entries, each padded to a predictable width. */
 const buildIndex = (count: number, hookWidth = 40): string => {
   const lines = ['# Memory index', ''];
   for (let i = 0; i < count; i += 1) {

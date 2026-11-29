@@ -34,7 +34,7 @@ export const DATA_RETENTION_POLICIES: readonly RetentionPolicy[] = [
 ];
 
 /**
- * DI token for the policy list. Injected rather than imported directly so tests
+ * @description DI token for the policy list. Injected rather than imported directly so tests
  * can supply their own policies without mutating the registry.
  */
 export const DATA_RETENTION_POLICIES_TOKEN = 'DATA_RETENTION_POLICIES';

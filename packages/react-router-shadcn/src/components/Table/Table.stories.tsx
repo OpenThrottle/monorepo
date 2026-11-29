@@ -28,7 +28,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The unstyled primitive family — thin wrappers over the native table
+ * @description The unstyled primitive family — thin wrappers over the native table
  * elements. For anything column-driven, reach for `DataTable` instead; this is
  * the layer it is built on.
  */
@@ -59,7 +59,7 @@ export const Default: Story = {
   ),
 };
 
-/** `TableCaption` and `TableFooter` — the two parts most often forgotten. */
+/** @description `TableCaption` and `TableFooter` — the two parts most often forgotten. */
 export const WithCaptionAndFooter: Story = {
   render: () => (
     <Table className="w-[32rem]">
@@ -88,7 +88,7 @@ export const WithCaptionAndFooter: Story = {
   ),
 };
 
-/** A selected row is expressed with `data-state`, not a prop. */
+/** @description A selected row is expressed with `data-state`, not a prop. */
 export const SelectedRow: Story = {
   render: () => (
     <Table className="w-[32rem]">

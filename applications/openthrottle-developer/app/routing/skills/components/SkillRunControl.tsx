@@ -14,7 +14,7 @@ import { RunSkillDialog } from '~/routing/skills/components/RunSkillDialog';
 import { SKILL_RUN_COPY } from '~/routing/skills/data/copy';
 import type { RunSkillPayload } from '~/routing/skills/types';
 
-/** Deferred bundle the loader streams for the Run-skill modal. */
+/** @description Deferred bundle the loader streams for the Run-skill modal. */
 export interface RunSkillRunOptions {
   readonly models: ChatModelOption[];
   readonly repositories: RepositoryOption[];

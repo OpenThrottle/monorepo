@@ -29,7 +29,7 @@ const baseProps = (
   };
 };
 
-/** Renders at `path`, so the stub router has search params to read and write. */
+/** @description Renders at `path`, so the stub router has search params to read and write. */
 const renderControls = (
   props: TimelineControlsProps,
   initialEntry = '/timeline',

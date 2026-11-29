@@ -35,7 +35,7 @@ class CommandWidgetResolver {
 }
 
 /**
- * Built when the loader runs, as an app's root module is: `autoSchemaFile` comes
+ * @description Built when the loader runs, as an app's root module is: `autoSchemaFile` comes
  * from `resolveAutoSchemaFile()`, exactly as NestjsGraphqlModule configures it,
  * and reads the environment the command set before loading.
  */
@@ -54,7 +54,7 @@ const buildFixtureModule = (): Type => {
   return CommandFixtureModule;
 };
 
-/** Never provided by {@link buildUnresolvableModule}, so DI cannot construct its resolver. */
+/** @description Never provided by {@link buildUnresolvableModule}, so DI cannot construct its resolver. */
 @Injectable()
 class UnprovidedService {}
 
@@ -70,7 +70,7 @@ class UnresolvableWidgetResolver {
   }
 }
 
-/** A root module whose resolver needs a provider no module supplies. */
+/** @description A root module whose resolver needs a provider no module supplies. */
 const buildUnresolvableModule = (): Type => {
   @Module({
     imports: [

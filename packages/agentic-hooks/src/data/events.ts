@@ -48,7 +48,7 @@ export const SKILL_USAGE_OUTCOMES = Object.freeze({
 } as const) satisfies Readonly<Record<string, SkillUsageOutcome>>;
 
 /**
- * The outcomes that represent a QUALITY judgement about the skill's work, as
+ * @description The outcomes that represent a QUALITY judgement about the skill's work, as
  * opposed to the liveness of the session that loaded it. Only these belong in
  * an "outcomes reported" numerator; `session_ended` and `abandoned` say
  * something about the process, not about the skill.
@@ -59,7 +59,7 @@ export const SKILL_USAGE_QUALITY_OUTCOMES: readonly SkillUsageOutcome[] =
   Object.freeze([SKILL_USAGE_OUTCOMES.ERROR, SKILL_USAGE_OUTCOMES.SUCCESS]);
 
 /**
- * Build a tool-neutral usage event from an adapter's NormalizedInvocation.
+ * @description Build a tool-neutral usage event from an adapter's NormalizedInvocation.
  * Returns null when there is no skill name to attribute.
  *
  * @public
@@ -128,7 +128,7 @@ export const buildUsageEvent = ({
 };
 
 /**
- * Build an outcome enrichment event for our skills (Phase 4). Additive — never
+ * @description Build an outcome enrichment event for our skills (Phase 4). Additive — never
  * a replacement for harness start capture. Returns null on bad input.
  *
  * @public
@@ -207,7 +207,7 @@ export const buildOutcomeEvent = ({
 };
 
 /**
- * Map a usage event → RecordSkillUsageInput (camelCase).
+ * @description Map a usage event → RecordSkillUsageInput (camelCase).
  *
  * @public
  */
@@ -264,7 +264,7 @@ export const toRecordSkillUsageInput = (
 };
 
 /**
- * Map an outcome event → RecordSkillUsageOutcomeInput (camelCase).
+ * @description Map an outcome event → RecordSkillUsageOutcomeInput (camelCase).
  *
  * @public
  */

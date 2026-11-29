@@ -65,7 +65,7 @@ import { spawnAcpAgent } from './spawnAcpAgent.ts';
 import { toAcpMcpServers } from './toAcpMcpServers.ts';
 
 /**
- * Env var: milliseconds an idle live session is kept before its process is
+ * @description Env var: milliseconds an idle live session is kept before its process is
  * disposed. Defaults to 15 minutes.
  *
  * @public
@@ -73,7 +73,7 @@ import { toAcpMcpServers } from './toAcpMcpServers.ts';
 export const ACP_IDLE_TTL_MS_ENV = 'OPENTHROTTLE_ACP_IDLE_TTL_MS';
 
 /**
- * Env var: maximum live sessions per ACP backend; the least recently used idle
+ * @description Env var: maximum live sessions per ACP backend; the least recently used idle
  * one is disposed past it. Defaults to 8.
  *
  * @public
@@ -84,19 +84,19 @@ const DEFAULT_IDLE_TTL_MS = 15 * 60 * 1000;
 
 const DEFAULT_MAX_LIVE_SESSIONS = 8;
 
-/** Keepalive cadence while a turn waits on a human permission decision. */
+/** @description Keepalive cadence while a turn waits on a human permission decision. */
 const PERMISSION_KEEPALIVE_MS = 10_000;
 
-/** How long a cancelled turn may take to settle before its process is killed. */
+/** @description How long a cancelled turn may take to settle before its process is killed. */
 const CANCEL_GRACE_MS = 5000;
 
-/** A permission request arriving outside a turn is refused. */
+/** @description A permission request arriving outside a turn is refused. */
 const REFUSE_OUTSIDE_TURN: RequestPermissionResponse = {
   outcome: { outcome: 'cancelled' },
 };
 
 /**
- * Where a live session's inbound traffic goes. Re-pointed at each turn; between
+ * @description Where a live session's inbound traffic goes. Re-pointed at each turn; between
  * turns updates are dropped (this is what discards a `session/load` replay) and
  * permission requests are refused.
  */
@@ -107,7 +107,7 @@ interface TurnRoutes {
   onUpdate: ((update: SessionUpdate) => void) | null;
 }
 
-/** One agent process bound to one ACP session. */
+/** @description One agent process bound to one ACP session. */
 interface LiveAcpSession {
   configOptions: readonly SessionConfigOption[];
   readonly connection: ClientConnection;
@@ -125,7 +125,7 @@ interface LiveAcpSession {
   turn: Promise<void>;
 }
 
-/** A live session plus how it was obtained for this turn. */
+/** @description A live session plus how it was obtained for this turn. */
 interface AcquiredSession {
   /** True when `session/new` minted it (no prior context in the agent). */
   readonly fresh: boolean;
@@ -133,7 +133,7 @@ interface AcquiredSession {
   readonly ok: true;
 }
 
-/** Why no session could be opened (spawn, initialize, auth or session/new failed). */
+/** @description Why no session could be opened (spawn, initialize, auth or session/new failed). */
 interface AcquireFailure {
   readonly message: string;
   readonly ok: false;
@@ -142,7 +142,7 @@ interface AcquireFailure {
 type AcquireResult = AcquireFailure | AcquiredSession;
 
 /**
- * Options for {@link createAcpConversationBackend}.
+ * @description Options for {@link createAcpConversationBackend}.
  *
  * @public
  */
@@ -156,12 +156,12 @@ function positiveIntOr(value: string | undefined, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-/** `cwd` + session id, so a session is never reused from another checkout. */
+/** @description `cwd` + session id, so a session is never reused from another checkout. */
 function poolKey(cwd: string, sessionId: string): string {
   return `${cwd}\u0000${sessionId}`;
 }
 
-/** A readable message for a failed JSON-RPC call, with the agent's details. */
+/** @description A readable message for a failed JSON-RPC call, with the agent's details. */
 function describeAcpError(error: unknown, stderrTail: string): string {
   const message = toErrorMessage(error);
   const data = isRecord(error) ? error['data'] : undefined;
@@ -182,7 +182,7 @@ function terminalError(message: string): ConversationStreamChunk {
 }
 
 /**
- * The prompt text for a turn. A session the agent already holds gets only the
+ * @description The prompt text for a turn. A session the agent already holds gets only the
  * new message; a freshly minted one also gets the persona. Prior turns reach a
  * fresh session through the server's budgeted handoff preamble, which is
  * already part of the latest user message.
@@ -204,10 +204,10 @@ function composePrompt(run: ConversationBackendRun, fresh: boolean): string {
   return body;
 }
 
-/** The message of the terminal error when attachments meet an agent without image input. */
+/** @description The message of the terminal error when attachments meet an agent without image input. */
 const IMAGES_UNSUPPORTED_MESSAGE = 'This agent does not accept images.';
 
-/** One ACP `image` content block per attachment, read concurrently. */
+/** @description One ACP `image` content block per attachment, read concurrently. */
 async function imageBlocks(
   attachments: readonly ConversationAttachment[],
 ): Promise<ContentBlock[]> {
@@ -222,7 +222,7 @@ async function imageBlocks(
   );
 }
 
-/** Select options of an ACP select config, flattening groups. */
+/** @description Select options of an ACP select config, flattening groups. */
 function selectValues(
   option: SessionConfigOption,
 ): ReadonlyArray<{ readonly name: string; readonly value: string }> {
@@ -243,7 +243,7 @@ function selectValues(
 }
 
 /**
- * The agent's value for an OT model id: an exact value, a value whose base
+ * @description The agent's value for an OT model id: an exact value, a value whose base
  * (before cursor's `[param=…]` suffix) matches, or a display name.
  */
 function matchModelValue(
@@ -260,7 +260,7 @@ function matchModelValue(
 }
 
 /**
- * Create an ACP conversation backend for one agent spec. Each backend owns its
+ * @description Create an ACP conversation backend for one agent spec. Each backend owns its
  * own pool of live sessions.
  *
  * @public

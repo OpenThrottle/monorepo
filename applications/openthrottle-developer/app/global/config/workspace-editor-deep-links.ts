@@ -35,7 +35,7 @@ export interface WorkspaceEditorDeepLink {
 }
 
 /**
- * `URLSearchParams` form-encodes spaces as `+`. That is legal in a query
+ * @description `URLSearchParams` form-encodes spaces as `+`. That is legal in a query
  * string, but a handler that reads the value with `decodeURIComponent` gets a
  * literal `+` back. Percent-encoding is unambiguous under both readings, so
  * normalize after building — never hand-roll the encoding itself.
@@ -49,7 +49,7 @@ const buildClaudeHref = (params: URLSearchParams): string => {
 };
 
 /**
- * Plain-language, not `/ot-loop <planId>`: the Claude desktop app defuses a
+ * @description Plain-language, not `/ot-loop <planId>`: the Claude desktop app defuses a
  * leading `/` in any link-supplied prompt (it seeds `／`, U+FF0F) so a link can
  * never arm a slash command. Naming the skill lets the model invoke it instead,
  * which requires `ot-loop` to keep `disable-model-invocation: false`.
@@ -113,7 +113,7 @@ const buildVscodeFolderHref = (workingDirectory: string): string | null => {
 };
 
 /**
- * Deep-link metadata per supported editor. Exhaustive over `WorkspaceEditorId`
+ * @description Deep-link metadata per supported editor. Exhaustive over `WorkspaceEditorId`
  * on purpose: adding an editor to the schema fails typecheck here until its
  * link shape is declared, rather than silently rendering a dead link.
  *
@@ -170,7 +170,7 @@ export const WORKSPACE_EDITOR_DEEP_LINKS: Record<
 };
 
 /**
- * Resolve deep-link metadata for an editor id, tolerating ids the server knows
+ * @description Resolve deep-link metadata for an editor id, tolerating ids the server knows
  * but this client's generated enum does not yet.
  */
 export const getWorkspaceEditorDeepLink = (

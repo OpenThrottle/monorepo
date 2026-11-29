@@ -21,7 +21,7 @@ const installed = (): boolean => {
   return true;
 };
 
-/** A fake `claude` that answers `marketplace list --json` with `listed` and records every call. */
+/** @description A fake `claude` that answers `marketplace list --json` with `listed` and records every call. */
 const fakeClaude = (
   listed: readonly unknown[],
   failInstallOf: string | null = null,
@@ -157,7 +157,7 @@ describe('ensureRepoClaudePlugins', () => {
   });
 });
 
-/** A fake `claude` for uninstall: `absent` plugins answer not_installed_at_scope, `broken` ones fail outright. */
+/** @description A fake `claude` for uninstall: `absent` plugins answer not_installed_at_scope, `broken` ones fail outright. */
 const fakeUninstall = (
   absent: readonly string[] = [],
   broken: readonly string[] = [],

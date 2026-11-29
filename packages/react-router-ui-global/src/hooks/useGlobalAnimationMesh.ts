@@ -25,7 +25,7 @@ interface MeshPoint {
 }
 
 /**
- * Tunables for the dot-lattice mesh. Every field is optional; omitting one
+ * @description Tunables for the dot-lattice mesh. Every field is optional; omitting one
  * falls back to {@link DEFAULT_GLOBAL_ANIMATION_MESH}, so passing `{}`
  * reproduces the default look exactly.
  */
@@ -61,7 +61,7 @@ export interface UseGlobalAnimationMeshOptions {
 }
 
 /**
- * Interactive dot-lattice mesh — a CSP-safe, canvas-based animated backdrop.
+ * @description Interactive dot-lattice mesh — a CSP-safe, canvas-based animated backdrop.
  *
  * Attach the returned ref to a `<canvas>` sized to fill its container. A
  * lattice of dots is pinned at grid intersections and wired to their

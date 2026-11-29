@@ -23,7 +23,7 @@ const opts = (attempts: number, delayMs = 1): WaitOptions => {
   };
 };
 
-/** A probe that rejects its first `failures` calls, then resolves — models a DB coming up mid-window. */
+/** @description A probe that rejects its first `failures` calls, then resolves — models a DB coming up mid-window. */
 const flakyProbe = (failures: number): (() => Promise<void>) => {
   let calls = 0;
   return async () => {
@@ -34,7 +34,7 @@ const flakyProbe = (failures: number): (() => Promise<void>) => {
   };
 };
 
-/** In-memory {@link MigrationStore} recording applies — same shape as the runner's own test fake. */
+/** @description In-memory {@link MigrationStore} recording applies — same shape as the runner's own test fake. */
 class FakeStore implements MigrationStore {
   readonly ledger = new Map<string, string | null>();
   readonly applyLog: string[] = [];

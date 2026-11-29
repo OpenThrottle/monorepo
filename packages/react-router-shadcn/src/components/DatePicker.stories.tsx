@@ -4,7 +4,7 @@ import * as React from 'react';
 import { DatePicker } from './DatePicker';
 
 /**
- * A fixed date keeps the story deterministic — `new Date()` would make every
+ * @description A fixed date keeps the story deterministic — `new Date()` would make every
  * render differ and any future snapshot churn.
  */
 const SAMPLE_DATE = new Date('2026-08-16T00:00:00Z');
@@ -46,7 +46,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Click the trigger to open the calendar popover. */
+/** @description Click the trigger to open the calendar popover. */
 export const Default: Story = {
   render: () => <ControlledDatePicker placeholder="Pick a date" />,
 };

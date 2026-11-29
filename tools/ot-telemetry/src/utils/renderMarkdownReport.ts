@@ -660,7 +660,7 @@ function renderScheduledAgentJobs(envelope: ReportEnvelope): string {
   ].join('\n');
 }
 
-/** Renders the full `report.md` body for `envelope`. Every section degrades to nothing (not an error) when its metric was skipped. */
+/** @description Renders the full `report.md` body for `envelope`. Every section degrades to nothing (not an error) when its metric was skipped. */
 export function renderMarkdownReport(envelope: ReportEnvelope): string {
   const sections = [
     renderHeader(envelope),

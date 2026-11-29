@@ -27,7 +27,7 @@ import { logHookError } from '../utils/logging.ts';
 import { normalizeRemoteUrl } from '../utils/normalizeRemoteUrl.ts';
 
 /**
- * The user-global config directory. Also the home of the buffered telemetry
+ * @description The user-global config directory. Also the home of the buffered telemetry
  * written when no endpoint resolves.
  *
  * Resolved per call rather than at module load: `os.homedir()` follows `$HOME`
@@ -40,7 +40,7 @@ export const userConfigDir = (): string => {
 };
 
 /**
- * Marker identifying an OpenThrottle checkout. The root `package.json` is named
+ * @description Marker identifying an OpenThrottle checkout. The root `package.json` is named
  * `monorepo`, which identifies nothing, so the marker is the server application
  * this repo exists to publish. Structural rather than path-name based: a
  * worktree, a clone under any directory name, and a rename of the checkout all
@@ -56,7 +56,7 @@ const OT_MARKER_NAME = 'openthrottle-server';
 const checkoutCache = new Map<string, boolean>();
 
 /**
- * Is `repoRoot` an OpenThrottle checkout? Fails CLOSED — an unreadable or
+ * @description Is `repoRoot` an OpenThrottle checkout? Fails CLOSED — an unreadable or
  * ambiguous root is treated as foreign, so the worst outcome is telemetry that
  * buffers locally rather than a stranger's `.env` being read.
  *
@@ -93,7 +93,7 @@ export const isOpenThrottleCheckout = (
 };
 
 /**
- * Resolve the current git branch for `repoRoot`. Fail-open → '' on any error.
+ * @description Resolve the current git branch for `repoRoot`. Fail-open → '' on any error.
  *
  * @public
  */
@@ -113,7 +113,7 @@ export const resolveGitBranch = (repoRoot: string): string => {
 const repoIdentityCache = new Map<string, string | null>();
 
 /**
- * The checkout's `remote.origin.url`, normalized client-side with
+ * @description The checkout's `remote.origin.url`, normalized client-side with
  * `normalizeRemoteUrl` so a credential in the remote never leaves the machine.
  * Null when there is no remote or it does not normalize — never the path
  * (docs/monorepo/child-repo-hook-telemetry-contract.md §3). Cached per root,
@@ -149,7 +149,7 @@ export const resolveRepoIdentity = (repoRoot: string): string | null => {
 };
 
 /**
- * The working directory a record may carry for `repoRoot`: the observed one in
+ * @description The working directory a record may carry for `repoRoot`: the observed one in
  * an OpenThrottle checkout, null in a foreign repo, whose absolute path would
  * leak the user's home-directory layout (contract §3). Fails closed with
  * `isOpenThrottleCheckout`.
@@ -166,14 +166,14 @@ export const resolveReportableCwd = (
   return cwd || null;
 };
 
-/** One `KEY=value` assignment parsed out of a `.env` line. @public */
+/** @description One `KEY=value` assignment parsed out of a `.env` line. @public */
 export interface EnvLineAssignment {
   readonly key: string;
   readonly value: string;
 }
 
 /**
- * Parse one `.env` line. Null for a blank line, a comment, or anything that is
+ * @description Parse one `.env` line. Null for a blank line, a comment, or anything that is
  * not `KEY=value`. Surrounding single or double quotes are stripped; an inline
  * `# …` after the value is NOT a comment — it stays part of the value.
  *
@@ -206,7 +206,7 @@ export const parseEnvLine = (line: string): EnvLineAssignment | null => {
 };
 
 /**
- * Parse a `.env` file into a plain object (no process.env mutation). Missing or
+ * @description Parse a `.env` file into a plain object (no process.env mutation). Missing or
  * unreadable files yield an empty map.
  *
  * @public
@@ -231,7 +231,7 @@ export const readEnvFile = (envPath: string): Record<string, string> => {
 };
 
 /**
- * Parse repo `.env` — but ONLY for an OpenThrottle checkout. A foreign repo's
+ * @description Parse repo `.env` — but ONLY for an OpenThrottle checkout. A foreign repo's
  * `.env` is never opened, which is the claim both plugin READMEs make.
  *
  * @public
@@ -243,7 +243,7 @@ export const readRepoEnvFile = (repoRoot: string): Record<string, string> => {
 };
 
 /**
- * Parse the user-global `~/.openthrottle/.env`. Same key names as the repo
+ * @description Parse the user-global `~/.openthrottle/.env`. Same key names as the repo
  * `.env`; only the location differs.
  *
  * @public
@@ -253,7 +253,7 @@ export const readUserEnvFile = (): Record<string, string> => {
 };
 
 /**
- * Load KEY=VALUE pairs from repo `.env` into process.env without overriding
+ * @description Load KEY=VALUE pairs from repo `.env` into process.env without overriding
  * keys already set (fill-in for missing keys only). Blank values are skipped.
  *
  * @public
@@ -289,14 +289,14 @@ export interface EnvResolutionOptions {
   readonly includeProcessEnv?: boolean;
 }
 
-/** Keys that set the GraphQL endpoint, in the order a layer is read. */
+/** @description Keys that set the GraphQL endpoint, in the order a layer is read. */
 const GRAPHQL_ENDPOINT_ENV_KEYS = [
   'OPENTHROTTLE_GRAPHQL_URL',
   'OPENTHROTTLE_WORKER_GRAPHQL_URL',
   'OPENTHROTTLE_SERVER_APP_URL',
 ] as const;
 
-/** Keys that set the ingest auth token, in the order a layer is read. */
+/** @description Keys that set the ingest auth token, in the order a layer is read. */
 const AUTH_TOKEN_ENV_KEYS = [
   'OPENTHROTTLE_MCP_AUTH_TOKEN',
   'OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN',
@@ -316,7 +316,7 @@ interface EnvLayer {
 }
 
 /**
- * The layers, highest first. One definition, so `resolveOtEnv`,
+ * @description The layers, highest first. One definition, so `resolveOtEnv`,
  * `resolveGraphqlUrl` and `resolveAuthToken` cannot disagree about order or
  * membership.
  */
@@ -338,7 +338,7 @@ const envLayers = (
   ];
 };
 
-/** True when `layer` ends the lookup for a concern made of `keys`. */
+/** @description True when `layer` ends the lookup for a concern made of `keys`. */
 const isExplicitlyBlank = (
   layer: EnvLayer,
   keys: readonly string[],
@@ -353,7 +353,7 @@ const isExplicitlyBlank = (
 };
 
 /**
- * Walk the layers for one concern: the first layer whose `pick` answers wins,
+ * @description Walk the layers for one concern: the first layer whose `pick` answers wins,
  * and an explicit blank in `process.env` for any of `keys` answers "nothing".
  */
 const resolveConcern = <TValue>(
@@ -383,7 +383,7 @@ const pickTrimmed = (
 };
 
 /**
- * Resolve one OT env value by location: this OT checkout's `.env`, then the
+ * @description Resolve one OT env value by location: this OT checkout's `.env`, then the
  * ambient shell, then `~/.openthrottle/.env`. A key set to `''` in the ambient
  * shell resolves to `''` without consulting the user-global file.
  *
@@ -402,7 +402,7 @@ export const resolveOtEnv = (
 };
 
 /**
- * Matches a host of exactly `localhost` in the authority position: the scheme,
+ * @description Matches a host of exactly `localhost` in the authority position: the scheme,
  * optional userinfo, then the host, which must end at a port, path, query,
  * fragment or the end of the string.
  *
@@ -414,7 +414,7 @@ const LOOPBACK_AUTHORITY =
   /^([a-z][a-z0-9+.-]*:\/\/(?:[^/?#@]*@)?)localhost(?=[:/?#]|$)/i;
 
 /**
- * Rewrite a `localhost` host to `127.0.0.1`, leaving scheme, userinfo, port,
+ * @description Rewrite a `localhost` host to `127.0.0.1`, leaving scheme, userinfo, port,
  * path, query and fragment untouched.
  *
  * Node's `fetch` (undici) and `curl` order address families differently for
@@ -435,7 +435,7 @@ export const normalizeLoopbackHost = (url: string): string => {
 };
 
 /**
- * Build a graphql URL from an env map (file or process).
+ * @description Build a graphql URL from an env map (file or process).
  *
  * @public
  */
@@ -456,7 +456,7 @@ export const graphqlUrlFromEnvMap = (
 };
 
 /**
- * Resolve the GraphQL endpoint by location. Each layer is asked for a COMPLETE
+ * @description Resolve the GraphQL endpoint by location. Each layer is asked for a COMPLETE
  * answer before the next is consulted, so a layer that sets only
  * `OPENTHROTTLE_SERVER_APP_URL` is not silently married to a lower layer's
  * `OPENTHROTTLE_GRAPHQL_URL`.
@@ -476,7 +476,7 @@ export const resolveGraphqlUrl = (
 };
 
 /**
- * Auth token for ingest (service account or worker token), resolved as one
+ * @description Auth token for ingest (service account or worker token), resolved as one
  * concern: each layer is asked for either key before the next layer is read,
  * and a blank for either key in the ambient shell resolves to `''`.
  *

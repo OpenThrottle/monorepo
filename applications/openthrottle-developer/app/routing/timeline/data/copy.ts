@@ -16,14 +16,14 @@ export const TIMELINE_EMPTY_COPY = {
   title: `Nothing in this window`,
 } as const;
 
-/** Human labels for the window presets. */
+/** @description Human labels for the window presets. */
 export const TIMELINE_WINDOW_LABELS = {
   '24h': `24 hours`,
   '30d': `30 days`,
   '7d': `7 days`,
 } as const;
 
-/** Human labels for the lane grouping modes. */
+/** @description Human labels for the lane grouping modes. */
 export const TIMELINE_GROUPING_LABELS = {
   BY_CHECKOUT: `By checkout`,
   BY_DRIVER: `By driver`,
@@ -31,7 +31,7 @@ export const TIMELINE_GROUPING_LABELS = {
 } as const;
 
 /**
- * Disclosures for the data gaps this view sits on. Rendering the view without
+ * @description Disclosures for the data gaps this view sits on. Rendering the view without
  * these would present derived numbers as measured ones.
  *
  * `grillingScope` is conditional, not permanent: skill events carry a real
@@ -46,7 +46,7 @@ export const TIMELINE_DISCLOSURE_COPY = {
   taskUpdated: `Only the most recent write to a task is stored, so a task shows one update marker however many times it changed.`,
 } as const;
 
-/** Tooltip lines that explain a rendering treatment rather than the data. */
+/** @description Tooltip lines that explain a rendering treatment rather than the data. */
 export const TIMELINE_SPAN_TOOLTIP_COPY = {
   clippedEnd: `Continues past the end of this window.`,
   clippedStart: `Started before this window.`,

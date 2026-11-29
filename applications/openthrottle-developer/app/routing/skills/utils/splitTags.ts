@@ -1,4 +1,4 @@
-/** Splits a comma-separated tag field into trimmed, non-empty tags. */
+/** @description Splits a comma-separated tag field into trimmed, non-empty tags. */
 export const splitTags = (raw: string): readonly string[] => {
   return raw
     .split(',')

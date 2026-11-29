@@ -43,7 +43,7 @@ import { parseLinkedWorktrees } from './repository-inspection.utils.ts';
 
 const OPENTHROTTLE_MANIFEST_RELATIVE_PATH = `.openthrottle/workspace-editors.json`;
 
-/** Root-level marker files → language tags. Root checks only, no walks. */
+/** @description Root-level marker files → language tags. Root checks only, no walks. */
 const LANGUAGE_MARKERS: ReadonlyArray<readonly [string, string]> = [
   ['Cargo.toml', 'rust'],
   ['Gemfile', 'ruby'],

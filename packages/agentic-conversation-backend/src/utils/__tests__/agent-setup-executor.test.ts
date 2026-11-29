@@ -17,14 +17,14 @@ import {
   runAgentSetup,
 } from '../agent-setup-executor.ts';
 
-/** A minimal ChildProcess stand-in: stdout/stderr emitters + kill spy. */
+/** @description A minimal ChildProcess stand-in: stdout/stderr emitters + kill spy. */
 class FakeChild extends EventEmitter {
   public readonly stderr = new EventEmitter();
   public readonly stdout = new EventEmitter();
   public readonly kill = vi.fn();
 }
 
-/** A driver installed through npm — no shipped driver uses that channel today. */
+/** @description A driver installed through npm — no shipped driver uses that channel today. */
 const NPM_DRIVER: AgentDriver = {
   ...getDriver('claude'),
   install: { method: 'npm', packageName: '@example/agent-cli' },

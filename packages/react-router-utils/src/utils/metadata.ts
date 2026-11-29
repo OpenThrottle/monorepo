@@ -6,7 +6,7 @@ import type {
 } from 'react-router';
 
 /**
- * Route-module meta arg shape relied on by {@link mergeRouteModuleMeta}.
+ * @description Route-module meta arg shape relied on by {@link mergeRouteModuleMeta}.
  *
  * React Router v7 no longer ships the old `react-router/route-module` entry
  * (its `CreateMetaArgs`/`MetaDescriptors` helpers now live in the non-public
@@ -21,11 +21,11 @@ interface RouteModuleMetaArgs {
   matches: ReadonlyArray<{ meta?: MetaDescriptor[] } | undefined>;
 }
 
-/** Return type of a route-module meta function. */
+/** @description Return type of a route-module meta function. */
 type MetaDescriptors = MetaDescriptor[];
 
 /**
- * Merging helper
+ * @description Merging helper
  *
  * {@link https://remix.run/docs/en/main/route/meta#meta-merging-helper}
  *
@@ -79,7 +79,7 @@ export function mergeMeta<
 }
 
 /**
- * Merging helper that works with Route Module Type Safety
+ * @description Merging helper that works with Route Module Type Safety
  *
  * If you can't avoid the merge problem with global meta or index routes, we've created
  * a helper that you can put in your app that can override and append to parent meta easily.

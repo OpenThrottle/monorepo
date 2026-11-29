@@ -73,7 +73,7 @@ const TEST_ACCOUNT_ERROR = {
 } as const;
 
 /**
- * Stand-in structured driver: `LIMIT:<text>` marks a usage limit, `ACCOUNT:<text>` a fatal account
+ * @description Stand-in structured driver: `LIMIT:<text>` marks a usage limit, `ACCOUNT:<text>` a fatal account
  * error, anything else is passthrough.
  */
 const parseTestOutput = (stdout: string): DriverParsedOutput => {
@@ -102,7 +102,7 @@ const structuredDriver: AgentDriver = defineDriver({
   parseOutput: parseTestOutput,
 });
 
-/** Renderer double: upper-cases lines, drops `skip` lines. */
+/** @description Renderer double: upper-cases lines, drops `skip` lines. */
 const renderTestLine = (line: string): string | null => {
   return line === 'skip' ? null : line.toUpperCase();
 };

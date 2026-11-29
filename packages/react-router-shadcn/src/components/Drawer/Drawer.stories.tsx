@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Built on Vaul rather than Radix, so it is drag-dismissable — the visible
+ * @description Built on Vaul rather than Radix, so it is drag-dismissable — the visible
  * handle is not decoration. `Sheet` is the Radix equivalent without the drag
  * behaviour.
  */
@@ -53,7 +53,7 @@ export const Default: Story = {
   ),
 };
 
-/** `direction` is a prop on the ROOT here, unlike Sheet's `side` on content. */
+/** @description `direction` is a prop on the ROOT here, unlike Sheet's `side` on content. */
 export const Directions: Story = {
   render: () => (
     <div className="flex flex-wrap gap-2">

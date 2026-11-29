@@ -11,7 +11,7 @@ import type { BlogPostState } from './visibility/visibility.types.ts';
 export type BlogPostStatus =
   (typeof BLOG_POST_STATUS)[keyof typeof BLOG_POST_STATUS];
 /**
- * Scalar/column fields of {@link BlogPost} (no relations).
+ * @description Scalar/column fields of {@link BlogPost} (no relations).
  * @public
  */
 export type BlogPostData = Pick<
@@ -35,7 +35,7 @@ export type BlogPostData = Pick<
 >;
 
 /**
- * Input for {@link BlogPostsRepository.findPublished}.
+ * @description Input for {@link BlogPostsRepository.findPublished}.
  * @public
  */
 export interface FindPublishedBlogPostsInput {
@@ -48,7 +48,7 @@ export interface FindPublishedBlogPostsInput {
 }
 
 /**
- * One page of publicly visible posts, newest first.
+ * @description One page of publicly visible posts, newest first.
  * @public
  */
 export interface BlogPostPage {
@@ -60,7 +60,7 @@ export interface BlogPostPage {
 }
 
 /**
- * Input for {@link BlogPostsRepository.createPost}. Posts are always created as DRAFT; go live
+ * @description Input for {@link BlogPostsRepository.createPost}. Posts are always created as DRAFT; go live
  * with {@link BlogPostsRepository.publishPost}.
  * @public
  */
@@ -78,7 +78,7 @@ export interface BlogPostDraftInput {
 }
 
 /**
- * Partial update for {@link BlogPostsRepository.updatePost}. A property that is `undefined` (or
+ * @description Partial update for {@link BlogPostsRepository.updatePost}. A property that is `undefined` (or
  * omitted) is left unchanged; `null` clears a nullable column. Status and `published_at` are
  * not patchable — use the publish / unpublish / archive transitions.
  * @public
@@ -96,7 +96,7 @@ export interface BlogPostPatch {
 }
 
 /**
- * Input for {@link BlogPostsRepository.findAdminPosts}.
+ * @description Input for {@link BlogPostsRepository.findAdminPosts}.
  * @public
  */
 export interface FindAdminBlogPostsInput {
@@ -111,7 +111,7 @@ export interface FindAdminBlogPostsInput {
 }
 
 /**
- * Lookup for {@link BlogPostsRepository.findAdminPost}: by id or by slug.
+ * @description Lookup for {@link BlogPostsRepository.findAdminPost}: by id or by slug.
  * @public
  */
 export type FindAdminBlogPostInput =

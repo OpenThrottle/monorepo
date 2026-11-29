@@ -8,7 +8,7 @@ import {
   SEARCH_SCOPE,
 } from '~/routing/search/config';
 
-/** Parsed search URL parameters. */
+/** @description Parsed search URL parameters. */
 export interface ParsedSearchParams {
   /** When true, power-user mode: expand ranking details on each result (`details=ranking`). */
   readonly expandRankingDetails: boolean;
@@ -20,7 +20,7 @@ export interface ParsedSearchParams {
   readonly scope: SearchScopeValue;
 }
 
-/** Options {@link buildSearchUrl} carries besides the query, page and limit. */
+/** @description Options {@link buildSearchUrl} carries besides the query, page and limit. */
 export interface BuildSearchUrlOptions {
   readonly detailsRanking?: boolean;
   readonly repositoryId?: string | null;

@@ -6,7 +6,7 @@
  */
 
 /**
- * What a dataset evaluates.
+ * @description What a dataset evaluates.
  * @public
  */
 export const EVAL_DATASET_TARGET = {
@@ -20,7 +20,7 @@ export type EvalDatasetTargetValue =
   (typeof EVAL_DATASET_TARGET)[EvalDatasetTargetKey];
 
 /**
- * Which side of a dataset a case sits on: `dev` for iterating, `test` held out.
+ * @description Which side of a dataset a case sits on: `dev` for iterating, `test` held out.
  * @public
  */
 export const EVAL_SPLIT = {

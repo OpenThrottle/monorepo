@@ -5,7 +5,7 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
 import type { McpConnectorConnectionData } from '@openthrottle/nestjs-repositories-server';
 
-/** Public connection fields (excludes credentialSecretHash). */
+/** @description Public connection fields (excludes credentialSecretHash). */
 type PublicMcpConnectorConnectionData = Omit<
   McpConnectorConnectionData,
   'credentialSecretHash'

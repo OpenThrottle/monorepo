@@ -11,20 +11,20 @@ import { ROLLOUT_COPY } from '~/routing/settings/data/copy';
 import type { RolloutFlagKindOption } from '~/routing/settings/data/rollout-kinds';
 import { isRolloutFlagKind } from '~/routing/settings/utils/isRolloutFlagKind';
 
-/** Form-facing variation row (valueJson is already JSON-serialized). */
+/** @description Form-facing variation row (valueJson is already JSON-serialized). */
 export interface RolloutFormVariation {
   description: string;
   name: string;
   valueJson: string;
 }
 
-/** Form-facing fallthrough bucket. */
+/** @description Form-facing fallthrough bucket. */
 export interface RolloutFormFallthroughBucket {
   variation: number;
   weight: number;
 }
 
-/** Full typed config payload submitted via hidden form fields. */
+/** @description Full typed config payload submitted via hidden form fields. */
 export interface RolloutFormTypedConfig {
   fallthrough: { variations: RolloutFormFallthroughBucket[] };
   kind: RolloutFlagKindOption;
@@ -53,7 +53,7 @@ const blankVariation = (valueJson: string): RolloutFormVariation => {
   };
 };
 
-/** Default editable raw string when adding a variation of the given kind. */
+/** @description Default editable raw string when adding a variation of the given kind. */
 export const defaultRawValueForKind = (kind: RolloutFlagKindOption): string => {
   switch (kind) {
     case RolloutFlagKind.Boolean:
@@ -67,7 +67,7 @@ export const defaultRawValueForKind = (kind: RolloutFlagKindOption): string => {
   }
 };
 
-/** Label for a variation row / allocation picker (name, else valueJson). */
+/** @description Label for a variation row / allocation picker (name, else valueJson). */
 export const formatRolloutVariationLabel = (
   variation: Pick<RolloutFormVariation, 'name' | 'valueJson'> | undefined,
   index: number,
@@ -77,7 +77,7 @@ export const formatRolloutVariationLabel = (
   return variation?.valueJson ?? `${ROLLOUT_COPY.variationIndexPrefix}${index}`;
 };
 
-/** LD-like boolean defaults: false/true, off=0, 100% on true. */
+/** @description LD-like boolean defaults: false/true, off=0, 100% on true. */
 export const defaultTypedConfigForKind = (
   kind: RolloutFlagKindOption,
 ): RolloutFormTypedConfig => {
@@ -116,7 +116,7 @@ export const defaultTypedConfigForKind = (
   }
 };
 
-/** Seed the controlled form from an existing GraphQL flag fragment. */
+/** @description Seed the controlled form from an existing GraphQL flag fragment. */
 export const typedConfigFromFlag = (
   flag: Pick<
     RolloutFlagFieldsFragment,
@@ -143,7 +143,7 @@ export const typedConfigFromFlag = (
   };
 };
 
-/** Integer percent weights for fallthrough; must sum to 100. */
+/** @description Integer percent weights for fallthrough; must sum to 100. */
 export const sumFallthroughWeights = (
   buckets: readonly RolloutFormFallthroughBucket[],
 ): number => {
@@ -157,7 +157,7 @@ export const fallthroughWeightsAreValid = (
 };
 
 /**
- * Serialize a raw UI string into valueJson for the given kind.
+ * @description Serialize a raw UI string into valueJson for the given kind.
  * boolean/number/json parse; string JSON-encodes the raw text.
  */
 export const encodeVariationValueJson = (
@@ -191,7 +191,7 @@ export const encodeVariationValueJson = (
   }
 };
 
-/** Decode valueJson to the editable UI string for the kind. */
+/** @description Decode valueJson to the editable UI string for the kind. */
 export const decodeVariationValueForEdit = (
   kind: RolloutFlagKindOption,
   valueJson: string,
@@ -335,7 +335,7 @@ const parseOffVariation = (raw: FormDataEntryValue | null): number => {
 };
 
 /**
- * Parse typed config from create/update FormData fields:
+ * @description Parse typed config from create/update FormData fields:
  * `kind`, `offVariation`, `variationsJson`, `fallthroughJson`.
  */
 export const parseRolloutTypedConfig = (
@@ -388,7 +388,7 @@ export const parseRolloutTypedConfig = (
   };
 };
 
-/** GraphQL create/update input slice from a validated typed config. */
+/** @description GraphQL create/update input slice from a validated typed config. */
 export const toRolloutGraphqlTypedInput = (
   config: RolloutFormTypedConfig,
 ): {

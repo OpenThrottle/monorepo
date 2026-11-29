@@ -42,22 +42,22 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The rate-limiting plan — the seeded rule fires on it at 0:00. */
+/** @description The rate-limiting plan — the seeded rule fires on it at 0:00. */
 const PLAN_A = 'd0d0d0d0-0000-4000-8000-000000000001';
 
-/** The layer-catalogue plan — the on-camera rule fires on it at 0:42. */
+/** @description The layer-catalogue plan — the on-camera rule fires on it at 0:42. */
 const PLAN_B = 'd0d0d0d0-0000-4000-8000-000000000007';
 
-/** The seeded rule's title, as fixed in the fixture. */
+/** @description The seeded rule's title, as fixed in the fixture. */
 const SEEDED_RULE_TITLE = 'Review anything tagged needs-review';
 
-/** What the seeded rule injects: its titleTemplate applied to PLAN_A's title. */
+/** @description What the seeded rule injects: its titleTemplate applied to PLAN_A's title. */
 const INJECTED_A = 'Review: Add rate limiting to the public API';
 
-/** The rule created on camera. */
+/** @description The rule created on camera. */
 const NEW_RULE_TITLE = 'Add a testing task';
 
-/** InjectTaskExecutor's default title for a rule with no titleTemplate. */
+/** @description InjectTaskExecutor's default title for a rule with no titleTemplate. */
 const INJECTED_B = 'Run /write-tests (required by rule)';
 
 export const flow: DemoFlow = {

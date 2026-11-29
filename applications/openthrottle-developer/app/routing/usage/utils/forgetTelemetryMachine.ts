@@ -3,19 +3,19 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import { ForgetUsageTelemetryMachineDocument } from '~/__generated__/graphql';
 import { FORGET_TELEMETRY_MACHINE_INTENT } from '~/routing/usage/data/telemetry-coverage-copy';
 
-/** The machine was forgotten; `deletedCount` is how many heartbeat rows went. */
+/** @description The machine was forgotten; `deletedCount` is how many heartbeat rows went. */
 interface ForgetTelemetryMachineSuccess {
   readonly deletedCount: number;
   readonly kind: 'forgotten';
   readonly machineId: string;
 }
 
-/** The submission was not a forget, or carried no machine id. */
+/** @description The submission was not a forget, or carried no machine id. */
 interface ForgetTelemetryMachineIgnored {
   readonly kind: 'ignored';
 }
 
-/** The mutation failed; the row stays and the error is logged. */
+/** @description The mutation failed; the row stays and the error is logged. */
 interface ForgetTelemetryMachineFailure {
   readonly kind: 'failed';
   readonly machineId: string;

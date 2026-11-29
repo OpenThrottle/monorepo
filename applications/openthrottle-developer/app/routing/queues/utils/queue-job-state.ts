@@ -1,7 +1,7 @@
 import type { BadgeProps } from '@openthrottle/react-router-shadcn';
 
 /**
- * The eight canonical BullMQ job states (mirrors the server's `VALID_JOB_STATES`).
+ * @description The eight canonical BullMQ job states (mirrors the server's `VALID_JOB_STATES`).
  * This is the single source of truth the Queues UI keys colors and labels off of.
  */
 export const QUEUE_JOB_STATES = [

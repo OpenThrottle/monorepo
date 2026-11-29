@@ -3,5 +3,5 @@
  * Hoisted out of the route module per the route primitive shape (R3).
  */
 
-/** Fixed detail-route window, matching the /usage 30-day contract. */
+/** @description Fixed detail-route window, matching the /usage 30-day contract. */
 export const SKILL_USAGE_RANGE_DAYS = 30;

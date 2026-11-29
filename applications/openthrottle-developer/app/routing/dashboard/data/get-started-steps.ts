@@ -2,7 +2,7 @@ import type { OnboardingStepIdValue } from '~/routing/dashboard/utils/onboarding
 import { ONBOARDING_STEP_ID } from '~/routing/dashboard/utils/onboarding-steps';
 
 /**
- * Static metadata for one Get Started checklist step: its stable id (the join
+ * @description Static metadata for one Get Started checklist step: its stable id (the join
  * key to derived completion + copy) and the deep-link destination its CTA opens.
  * Copy (title/description/cta) lives in `GET_STARTED_STEP_COPY`, keyed by id.
  */
@@ -12,7 +12,7 @@ export interface GetStartedStepMeta {
 }
 
 /**
- * The Get Started checklist steps in display order. Each row pairs a step id
+ * @description The Get Started checklist steps in display order. Each row pairs a step id
  * with the route its CTA deep-links to. Completion for each is derived from real
  * loader state (see `deriveOnboardingCompletion`), not from following the link.
  */

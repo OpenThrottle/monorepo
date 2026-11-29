@@ -6,7 +6,7 @@ import type { User } from './user.entity.ts';
 import type { UsersRepository } from './users.repository.ts';
 
 /**
- * Scalar/column fields of User (no relations, no `deletedAt`). Use to type GraphQL objects or
+ * @description Scalar/column fields of User (no relations, no `deletedAt`). Use to type GraphQL objects or
  * DTOs that mirror the entity.
  * @public
  */

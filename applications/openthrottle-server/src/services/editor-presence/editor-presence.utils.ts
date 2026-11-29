@@ -45,19 +45,19 @@ import type {
   EditorPresenceState,
 } from './editor-presence.types.ts';
 
-/** The one platform with a detection mechanism we could verify. See module JSDoc. */
+/** @description The one platform with a detection mechanism we could verify. See module JSDoc. */
 const SUPPORTED_PLATFORM: NodeJS.Platform = 'darwin';
 
-/** Container marker files — Docker and Podman respectively. */
+/** @description Container marker files — Docker and Podman respectively. */
 const CONTAINER_MARKERS = ['/.dockerenv', '/run/.containerenv'] as const;
 
-/** macOS application roots, in the order Launch Services itself prefers. */
+/** @description macOS application roots, in the order Launch Services itself prefers. */
 const MACOS_APPLICATION_ROOTS = ['/Applications', '~/Applications'] as const;
 
 const DEFAULT_MDFIND_TIMEOUT_MS = 3000;
 
 /**
- * How to recognise one editor on macOS. Bundle names drive the cheap stat sweep;
+ * @description How to recognise one editor on macOS. Bundle names drive the cheap stat sweep;
  * the identifier is used only by the Spotlight fallback.
  */
 interface EditorProbe {
@@ -71,7 +71,7 @@ interface EditorProbe {
 }
 
 /**
- * Per-editor probe table. Exhaustive over {@link WorkspaceEditorId}, so adding an
+ * @description Per-editor probe table. Exhaustive over {@link WorkspaceEditorId}, so adding an
  * editor to the vocabulary fails typecheck here rather than silently reporting
  * `not_found` for it.
  *
@@ -100,7 +100,7 @@ const EDITOR_PROBES: Record<WorkspaceEditorId, EditorProbe> = {
   },
 };
 
-/** Resolves `~`-prefixed application roots against HOME; absolute roots pass through. */
+/** @description Resolves `~`-prefixed application roots against HOME; absolute roots pass through. */
 function resolveApplicationRoots(env: NodeJS.ProcessEnv): readonly string[] {
   const home = env.HOME?.trim();
 
@@ -111,10 +111,10 @@ function resolveApplicationRoots(env: NodeJS.ProcessEnv): readonly string[] {
   });
 }
 
-/** Errno codes that mean the path genuinely is not there. */
+/** @description Errno codes that mean the path genuinely is not there. */
 const ABSENT_ERROR_CODES = ['ENOENT', 'ENOTDIR'] as const;
 
-/** True when the rejection is an errno error proving the path is absent. */
+/** @description True when the rejection is an errno error proving the path is absent. */
 const isAbsentError = (error: unknown): boolean => {
   if (typeof error !== 'object' || error === null || !('code' in error)) {
     return false;
@@ -125,7 +125,7 @@ const isAbsentError = (error: unknown): boolean => {
 };
 
 /**
- * True when `path` exists, false when it provably does not — and **throws** when we
+ * @description True when `path` exists, false when it provably does not — and **throws** when we
  * cannot tell (EACCES, EIO, a stubbed-out filesystem). Callers turn that throw into
  * `unknown`, which is the point: swallowing it would let an unreadable filesystem
  * masquerade as "the editor is not installed", the exact confidently-wrong answer this
@@ -142,7 +142,7 @@ async function exists(path: string): Promise<boolean> {
 }
 
 /**
- * Whether the probe may make claims about the caller's machine at all. A containerized
+ * @description Whether the probe may make claims about the caller's machine at all. A containerized
  * server sees its own filesystem, not the user's, so it must never say `not_found` —
  * that would tell someone their working editor is missing.
  *
@@ -164,7 +164,7 @@ async function isTrustedHost(
 }
 
 /**
- * Spotlight lookup by bundle identifier, to catch an editor installed somewhere
+ * @description Spotlight lookup by bundle identifier, to catch an editor installed somewhere
  * non-standard before we claim it is absent. Resolves `installed` on a hit,
  * `not_found` on a clean empty result, and `unknown` on anything that means the query
  * did not complete (spawn error, non-zero exit, timeout) — a failed probe is never
@@ -223,7 +223,7 @@ function findByBundleId(
 }
 
 /**
- * Probe one editor: stat the allowlisted bundle paths first (measured at ~0.07ms for
+ * @description Probe one editor: stat the allowlisted bundle paths first (measured at ~0.07ms for
  * the whole sweep), and only fall through to a Spotlight spawn (~70ms) when every
  * path missed. That pays the spawn solely to justify a negative — the one positive
  * claim this module makes — while still reporting `installed` for an app in an
@@ -250,7 +250,7 @@ async function probeEditor(
 }
 
 /**
- * Probe every editor in the vocabulary for installed-ness on the server's host.
+ * @description Probe every editor in the vocabulary for installed-ness on the server's host.
  *
  * Tolerant by construction: an untrusted host or an unsupported platform short-circuits
  * to all-`unknown`, and one editor's probe throwing degrades that editor to `unknown`

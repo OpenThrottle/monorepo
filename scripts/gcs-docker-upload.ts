@@ -30,7 +30,7 @@ export interface ProjectResolution {
 }
 
 /**
- * Resolve the GCP project from PRODUCTION/OPENTHROTTLE_CONFIRM_PRODUCTION —
+ * @description Resolve the GCP project from PRODUCTION/OPENTHROTTLE_CONFIRM_PRODUCTION —
  * production requires explicit confirmation
  * (openthrottle-docker.yml: production on main uses
  * GOOGLE_PROJECT_ID_PRODUCTION; else staging).

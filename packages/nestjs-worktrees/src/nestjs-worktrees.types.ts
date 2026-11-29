@@ -7,12 +7,12 @@ import type { WorkflowRunnerId } from '@openthrottle/openthrottle-agentic-utils'
 import type { WorkflowConfigDebug } from '@openthrottle/openthrottle-agentic-utils';
 
 /**
- * Status of a worktree target: available for work or locked by a job.
+ * @description Status of a worktree target: available for work or locked by a job.
  */
 export type WorktreeTargetStatus = 'available' | 'locked';
 
 /**
- * Snapshot of a worktree target in available state.
+ * @description Snapshot of a worktree target in available state.
  */
 export interface WorktreeTargetAvailable {
   readonly id: string;
@@ -21,7 +21,7 @@ export interface WorktreeTargetAvailable {
 }
 
 /**
- * Snapshot of a worktree target in locked state.
+ * @description Snapshot of a worktree target in locked state.
  */
 export interface WorktreeTargetLocked {
   readonly id: string;
@@ -31,19 +31,19 @@ export interface WorktreeTargetLocked {
 }
 
 /**
- * Discriminated union for worktree target state.
+ * @description Discriminated union for worktree target state.
  */
 export type WorktreeTarget = WorktreeTargetAvailable | WorktreeTargetLocked;
 
 /**
- * Result of attempting to acquire a worktree target.
+ * @description Result of attempting to acquire a worktree target.
  */
 export type AcquireResult =
   | { ok: true; target: WorktreeTargetLocked }
   | { ok: false; reason: 'no_targets' | 'all_locked' | 'id_not_found' };
 
 /**
- * Result of attempting to release a worktree target.
+ * @description Result of attempting to release a worktree target.
  */
 export type ReleaseResult =
   | { ok: true }
@@ -85,7 +85,7 @@ export interface IWorktreeTargetsTracker {
 }
 
 /**
- * Payload passed from parent job to child (plan-run loop) after acquiring target and creating branch.
+ * @description Payload passed from parent job to child (plan-run loop) after acquiring target and creating branch.
  */
 export interface ParentJobHandoff {
   readonly branchName: string;
@@ -94,7 +94,7 @@ export interface ParentJobHandoff {
 }
 
 /**
- * Options for the parent job: acquire target and create branch.
+ * @description Options for the parent job: acquire target and create branch.
  */
 export interface ParentJobAcquireOptions {
   /** Base branch to create from (e.g. main). Defaults to "main". */
@@ -117,7 +117,7 @@ export interface ParentJobAcquireOptions {
 }
 
 /**
- * Result of parent job acquire + create-branch step.
+ * @description Result of parent job acquire + create-branch step.
  */
 export type ParentJobAcquireResult =
   | { handoff: ParentJobHandoff; ok: true }
@@ -128,14 +128,14 @@ export type ParentJobAcquireResult =
     };
 
 /**
- * Chunk of stdout or stderr from a child job process (for streaming).
+ * @description Chunk of stdout or stderr from a child job process (for streaming).
  */
 export type ChildJobStreamChunk =
   | { readonly data: string; readonly stream: 'stdout' }
   | { readonly data: string; readonly stream: 'stderr' };
 
 /**
- * Input for the child job: run the plan-run loop in the worktree and return branch + SHA.
+ * @description Input for the child job: run the plan-run loop in the worktree and return branch + SHA.
  */
 export interface ChildJobInput {
   /** Shim debug for nested runs; forwarded as `--debug` or `--verbose`. */
@@ -164,7 +164,7 @@ export interface ChildJobInput {
 }
 
 /**
- * Successful result of the child job: branch and commit SHA for parent to validate before release.
+ * @description Successful result of the child job: branch and commit SHA for parent to validate before release.
  */
 export interface ChildJobSuccess {
   readonly branchName: string;
@@ -175,7 +175,7 @@ export interface ChildJobSuccess {
 }
 
 /**
- * Failed result of the child job.
+ * @description Failed result of the child job.
  */
 export interface ChildJobFailure {
   readonly ok: false;
@@ -184,7 +184,7 @@ export interface ChildJobFailure {
 }
 
 /**
- * Result of running the child job (plan-run loop); returned to BullMQ parent for commit checks and release.
+ * @description Result of running the child job (plan-run loop); returned to BullMQ parent for commit checks and release.
  */
 export type ChildJobResult = ChildJobSuccess | ChildJobFailure;
 
@@ -203,14 +203,14 @@ export interface ParentJobEnsureCommitOptions {
 }
 
 /**
- * Success: working tree clean and checks (if requested) passed.
+ * @description Success: working tree clean and checks (if requested) passed.
  */
 export interface ParentJobEnsureCommitSuccess {
   readonly ok: true;
 }
 
 /**
- * Failure: working tree has uncommitted changes.
+ * @description Failure: working tree has uncommitted changes.
  */
 export interface ParentJobEnsureCommitFailureDirty {
   readonly detail?: string;
@@ -219,7 +219,7 @@ export interface ParentJobEnsureCommitFailureDirty {
 }
 
 /**
- * Failure: lint, or typecheck failed.
+ * @description Failure: lint, or typecheck failed.
  * @deprecated ensureCommit no longer runs nx checks; this variant is never produced.
  * Retained in the union so existing consumer narrowing keeps type-checking during transition.
  *
@@ -239,7 +239,7 @@ export interface ParentJobEnsureCommitFailureChecks {
 }
 
 /**
- * Result of ensure-commit-before-release step.
+ * @description Result of ensure-commit-before-release step.
  */
 export type ParentJobEnsureCommitResult =
   | ParentJobEnsureCommitSuccess
@@ -247,13 +247,13 @@ export type ParentJobEnsureCommitResult =
   | ParentJobEnsureCommitFailureChecks;
 
 /**
- * Result of attempting to push a branch to the remote.
+ * @description Result of attempting to push a branch to the remote.
  */
 export type PushBranchResult =
   { readonly ok: true } | { readonly ok: false; readonly stderr: string };
 
 /**
- * Minimal result from a workflow loop (e.g. a plan-run child job or custom runner).
+ * @description Minimal result from a workflow loop (e.g. a plan-run child job or custom runner).
  * Used by the reusable worktree workflow to run any loop with allocation and commit guarantees.
  */
 export type WorkflowLoopResult =
@@ -261,7 +261,7 @@ export type WorkflowLoopResult =
   | { readonly ok: false; readonly reason: string; readonly stderr?: string };
 
 /**
- * Options for the reusable worktree workflow: acquire target, run a loop, ensure commit, then release.
+ * @description Options for the reusable worktree workflow: acquire target, run a loop, ensure commit, then release.
  * Supports fan-out/fan-in: one caller can run multiple workflows (each acquires a target); each run
  * is independent with its own lock and release.
  */
@@ -280,7 +280,7 @@ export interface WorktreeWorkflowOptions {
 }
 
 /**
- * Result of running the worktree workflow. Each step is reported so callers can retry or alert.
+ * @description Result of running the worktree workflow. Each step is reported so callers can retry or alert.
  */
 export interface WorktreeWorkflowResult {
   /** Whether the target was acquired and branch created. */

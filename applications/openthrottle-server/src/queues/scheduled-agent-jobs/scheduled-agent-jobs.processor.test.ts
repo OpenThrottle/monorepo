@@ -70,7 +70,7 @@ const result = (
   };
 };
 
-/** The usage columns a run with no parseable usage persists (all null). */
+/** @description The usage columns a run with no parseable usage persists (all null). */
 const NULL_USAGE_COLUMNS = {
   cacheReadTokens: null,
   cacheWriteTokens: null,
@@ -82,7 +82,7 @@ const NULL_USAGE_COLUMNS = {
   totalTokens: null,
 } as const;
 
-/** A realistic claude stream-json run: an assistant line (usage nested under `message`, ignored by
+/** @description A realistic claude stream-json run: an assistant line (usage nested under `message`, ignored by
  * the normalizer) plus the terminal `result` line carrying top-level usage + total_cost_usd. */
 const CLAUDE_JSONL = [
   JSON.stringify({

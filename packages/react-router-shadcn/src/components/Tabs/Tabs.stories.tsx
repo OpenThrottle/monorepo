@@ -43,7 +43,7 @@ export const Default: Story = {
 };
 
 /**
- * The `cva` map lives on `TabsList`, not on `Tabs` — the root is a Radix
+ * @description The `cva` map lives on `TabsList`, not on `Tabs` — the root is a Radix
  * primitive with no variants. That is why the matrix iterates the LIST's
  * variants while composing the whole family.
  */
@@ -74,7 +74,7 @@ export const ListVariants: Story = {
 };
 
 /**
- * `orientation` is read by the triggers through `group-data-[orientation=…]`,
+ * @description `orientation` is read by the triggers through `group-data-[orientation=…]`,
  * so the vertical layout comes from the root rather than from list styling.
  */
 export const Vertical: Story = {

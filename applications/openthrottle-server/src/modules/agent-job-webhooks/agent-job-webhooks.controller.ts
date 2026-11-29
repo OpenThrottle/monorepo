@@ -4,12 +4,12 @@ import { Public } from '@openthrottle/nestjs-auth';
 import { AgentJobWebhooksService } from './agent-job-webhooks.service.ts';
 import type { WebhookIngressResponseBody } from './agent-job-webhooks.types.ts';
 
-/** The slice of the Express response the controller sets the status on. */
+/** @description The slice of the Express response the controller sets the status on. */
 interface StatusSettableResponse {
   status(code: number): unknown;
 }
 
-/** Request carrying the raw bytes the sender signed (Nest `rawBody: true`). */
+/** @description Request carrying the raw bytes the sender signed (Nest `rawBody: true`). */
 interface RequestWithRawBody {
   readonly rawBody?: Buffer;
 }

@@ -7,7 +7,7 @@ import type {
 } from './postgres-profiling.types.ts';
 
 /**
- * Shared Winston logger for every profiling sink. Pass
+ * @description Shared Winston logger for every profiling sink. Pass
  * `{ context: POSTGRES_PROFILING_LOGGER_CONTEXT }` as the meta argument.
  */
 export const POSTGRES_PROFILING_LOGGER = new LoggerService();

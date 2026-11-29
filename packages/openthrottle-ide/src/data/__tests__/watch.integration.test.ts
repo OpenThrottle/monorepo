@@ -15,7 +15,7 @@ import type { WatchEvent, WatchHandle, WorkspaceIndex } from '../watch.ts';
 import { createWorkspaceIndex, watchWorkspace } from '../watch.ts';
 import type { SnapshotDiff } from '../workspace.ts';
 
-/** Records batches and resolves waiters from the listener, never a clock. */
+/** @description Records batches and resolves waiters from the listener, never a clock. */
 interface Recorder<TItem> {
   readonly items: TItem[];
   readonly push: (batch: readonly TItem[]) => void;

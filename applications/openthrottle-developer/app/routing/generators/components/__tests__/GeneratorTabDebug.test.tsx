@@ -17,7 +17,7 @@ const mockGenerator: GeneratorDetailCardFragment = {
   schemaJson: null,
 };
 
-/** Narrows an element to a textarea, failing the test otherwise. */
+/** @description Narrows an element to a textarea, failing the test otherwise. */
 function assertTextArea(
   element: HTMLElement,
 ): asserts element is HTMLTextAreaElement {

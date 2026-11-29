@@ -26,7 +26,7 @@ import { isRecord, isStringArray } from '@openthrottle/nodejs-utils';
 import type { ConversationPermissionModesValue } from '../types/conversation-backend.ts';
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
-/** opencode's per-server MCP config shape (local/stdio server). */
+/** @description opencode's per-server MCP config shape (local/stdio server). */
 interface OpencodeMcpServer {
   readonly command: readonly string[];
   readonly enabled: true;
@@ -34,17 +34,17 @@ interface OpencodeMcpServer {
   readonly type: 'local';
 }
 
-/** opencode permission action for a tool/category (`ask` is opencode's default). */
+/** @description opencode permission action for a tool/category (`ask` is opencode's default). */
 type OpencodePermissionAction = 'allow' | 'ask' | 'deny';
 
 /**
- * Provider id opencode uses for a discovered local endpoint. The model string a
+ * @description Provider id opencode uses for a discovered local endpoint. The model string a
  * caller passes to `-m` is `<LOCAL_ENDPOINT_PROVIDER_ID>/<modelId>`.
  */
 export const LOCAL_ENDPOINT_PROVIDER_ID = 'local';
 
 /**
- * A discovered local OpenAI-compatible endpoint to target. `apiKey` is a
+ * @description A discovered local OpenAI-compatible endpoint to target. `apiKey` is a
  * placeholder for keyless local servers (the openai-compatible SDK still wants a
  * value). `model` is registered under the custom provider so `-m local/<model>`
  * resolves.
@@ -61,7 +61,7 @@ export interface OpencodeEndpointConfig {
   readonly model: string;
 }
 
-/** The per-model slice: image capability, declared only when the model takes images. */
+/** @description The per-model slice: image capability, declared only when the model takes images. */
 interface OpencodeProviderModel {
   readonly attachment?: true;
   readonly modalities?: {
@@ -70,7 +70,7 @@ interface OpencodeProviderModel {
   };
 }
 
-/** opencode custom-provider slice (a single `@ai-sdk/openai-compatible` provider). */
+/** @description opencode custom-provider slice (a single `@ai-sdk/openai-compatible` provider). */
 interface OpencodeProvider {
   readonly models: Readonly<Record<string, OpencodeProviderModel>>;
   readonly name: string;
@@ -78,7 +78,7 @@ interface OpencodeProvider {
   readonly options: { readonly apiKey: string; readonly baseURL: string };
 }
 
-/** opencode config file shape (only the `mcp` + `permission` + `provider` slices we manage). */
+/** @description opencode config file shape (only the `mcp` + `permission` + `provider` slices we manage). */
 interface OpencodeConfig {
   readonly $schema: string;
   readonly mcp?: Readonly<Record<string, OpencodeMcpServer>>;
@@ -86,7 +86,7 @@ interface OpencodeConfig {
   readonly provider?: Readonly<Record<string, OpencodeProvider>>;
 }
 
-/** The model's slice: empty for a text-only model, an image-input declaration otherwise. */
+/** @description The model's slice: empty for a text-only model, an image-input declaration otherwise. */
 function buildProviderModel(imageInput: boolean): OpencodeProviderModel {
   if (!imageInput) {
     return {};
@@ -98,7 +98,7 @@ function buildProviderModel(imageInput: boolean): OpencodeProviderModel {
 }
 
 /**
- * Build the custom-provider slice that points opencode at a discovered local
+ * @description Build the custom-provider slice that points opencode at a discovered local
  * endpoint. Undefined when no endpoint is targeted. The provider is keyed by
  * {@link LOCAL_ENDPOINT_PROVIDER_ID} and registers the one discovered model so
  * `-m local/<model>` resolves.
@@ -122,7 +122,7 @@ function buildOpencodeProvider(
   };
 }
 
-/** A written temp config and the cleanup that removes it. */
+/** @description A written temp config and the cleanup that removes it. */
 export interface OpencodeMcpConfigFile {
   /** Remove the temp dir + file. Idempotent; never throws. */
   readonly cleanup: () => void;
@@ -144,7 +144,7 @@ const toStringRecord = (value: unknown): Record<string, string> | undefined => {
 };
 
 /**
- * Build opencode's `permission` slice for a permission mode. opencode 1.19.5
+ * @description Build opencode's `permission` slice for a permission mode. opencode 1.19.5
  * defaults `edit` and `bash` to `allow`, so a turn with no slice wrote files
  * with no approval. Every non-`fullAccess` posture therefore sets them
  * explicitly: `ask`, which a headless `opencode run` auto-rejects ("The user
@@ -175,7 +175,7 @@ function buildOpencodePermission(
 }
 
 /**
- * Translate a canonical managed map (`{ name: { command, args, env } }`) into
+ * @description Translate a canonical managed map (`{ name: { command, args, env } }`) into
  * opencode's `{ mcp: { name: { type:'local', command:[cmd,...args], environment,
  * enabled:true } } }`, plus a `permission` slice derived from `permissionMode`
  * (see {@link buildOpencodePermission}). Servers whose `command` is not a string
@@ -214,7 +214,7 @@ export function translateManagedMcpToOpencode(
 }
 
 /**
- * Write the translated managed servers + permission slice to a fresh temp
+ * @description Write the translated managed servers + permission slice to a fresh temp
  * `opencode.json` outside any checkout and return its path + a cleanup. Returns
  * null when there is nothing to write (no servers translated, no provider, and
  * no permission slice — only `fullAccess`, whose posture is `--auto`).

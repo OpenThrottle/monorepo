@@ -11,13 +11,13 @@ import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
  */
 export const BLANK_JOB_RUN_HOOK_PROMPT = '';
 
-/** When a hook runs relative to the main plan run. */
+/** @description When a hook runs relative to the main plan run. */
 export type JobRunHookPhase = 'after_run' | 'before_run';
 
-/** How hook failure affects the job. */
+/** @description How hook failure affects the job. */
 export type JobRunHookOnFailure = 'block' | 'ignore' | 'warn';
 
-/** Matches hook entry variants. */
+/** @description Matches hook entry variants. */
 export type JobRunHookKind = 'prompt_profile' | 'skill';
 
 export type JobRunHookPromptDelivery = 'file' | 'named';
@@ -83,7 +83,7 @@ const sortJobRunHookEntries = (
   return [...hooks].sort(compareJobRunHookEntries);
 };
 
-/** Stable React key for an editable hook row. */
+/** @description Stable React key for an editable hook row. */
 export type JobRunHookDraftRow = JobRunHookEntry & {
   readonly draftId: string;
 };

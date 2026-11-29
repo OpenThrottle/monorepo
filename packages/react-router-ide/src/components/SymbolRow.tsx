@@ -14,7 +14,7 @@ export interface SymbolRowProps {
 }
 
 /**
- * A single exported symbol: its name, declaration kind, an optional default-export
+ * @description A single exported symbol: its name, declaration kind, an optional default-export
  * indicator, and origin line. Presentational; activation is reported via `onSelect`.
  *
  * @public

@@ -17,7 +17,7 @@ import {
   resolvePrivacyLevel,
 } from '../../index.ts';
 
-/** Give `root` the marker that identifies an OpenThrottle checkout. */
+/** @description Give `root` the marker that identifies an OpenThrottle checkout. */
 const makeOpenThrottleCheckout = (root: string): void => {
   const dir = path.join(root, 'applications', 'openthrottle-server');
   fs.mkdirSync(dir, { recursive: true });

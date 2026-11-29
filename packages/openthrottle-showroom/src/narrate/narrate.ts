@@ -53,7 +53,7 @@ import { RENDER_MODE } from './types.ts';
 
 const execFileAsync = promisify(execFile);
 
-/** Voice used when `macos-say` is selected. Rehearsal only — not the ship voice. */
+/** @description Voice used when `macos-say` is selected. Rehearsal only — not the ship voice. */
 const DEFAULT_SAY_VOICE = 'Samantha';
 
 const BACKENDS: Readonly<Record<string, TtsBackend>> = {
@@ -90,7 +90,7 @@ const probeDuration = async (path: string): Promise<number> => {
   return Number.parseFloat(stdout.trim());
 };
 
-/** Pass one: measure. Returns the values loudnorm wants back in pass two. */
+/** @description Pass one: measure. Returns the values loudnorm wants back in pass two. */
 const measureLoudness = async (
   path: string,
   targetLufs: number,
@@ -165,7 +165,7 @@ interface RenderedSegments {
   readonly totalSeconds: number;
 }
 
-/** The per-sentence path: one backend call per sentence, then one gain per take. */
+/** @description The per-sentence path: one backend call per sentence, then one gain per take. */
 const renderPerSentence = async (
   options: RenderOptions & { readonly slug: string },
 ): Promise<RenderedSegments> => {

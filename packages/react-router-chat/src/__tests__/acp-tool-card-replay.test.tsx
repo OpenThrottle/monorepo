@@ -20,7 +20,7 @@ import { ChatToolCall } from '../components/ChatToolCall';
 import { foldPersistedTurnEvents } from '../turn-events';
 import type { ChatTurnEvent, ChatTurnToolEvent } from '../types';
 
-/** A persisted `toolMetadata` blob holding the server's saved event array. */
+/** @description A persisted `toolMetadata` blob holding the server's saved event array. */
 const persisted = (events: ReadonlyArray<Record<string, unknown>>): string => {
   return JSON.stringify({ events });
 };
@@ -29,7 +29,7 @@ const isToolEvent = (event: ChatTurnEvent): event is ChatTurnToolEvent => {
   return event.kind === 'tool';
 };
 
-/** The text a single card renders when fully expanded. */
+/** @description The text a single card renders when fully expanded. */
 const cardText = (event: ChatTurnToolEvent): string => {
   return (
     render(<ChatToolCall defaultOpen={true} event={event} />).container
@@ -39,7 +39,7 @@ const cardText = (event: ChatTurnToolEvent): string => {
 
 // --- The shapes the ACP mapper emits -----------------------------------------
 
-/** The held `tool_call` chunk: emitted once the call's `rawInput` is known. */
+/** @description The held `tool_call` chunk: emitted once the call's `rawInput` is known. */
 const toolCall = (
   callId: string,
   toolName: string,
@@ -52,7 +52,7 @@ const toolCall = (
   };
 };
 
-/** A `completed` update: `{ output, status }`, `isError` false. */
+/** @description A `completed` update: `{ output, status }`, `isError` false. */
 const completed = (
   callId: string,
   toolName: string,
@@ -71,7 +71,7 @@ const completed = (
   };
 };
 
-/** A `failed` update: its readable error text, `isError` true. */
+/** @description A `failed` update: its readable error text, `isError` true. */
 const failed = (
   callId: string,
   toolName: string,

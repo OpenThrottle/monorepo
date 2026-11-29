@@ -70,7 +70,7 @@ const AUTH_METHOD_DECORATORS = [
   '@UseGuards',
 ] as const;
 
-/** Returns the contiguous decorator/comment lines directly above an `async <method>(` declaration. */
+/** @description Returns the contiguous decorator/comment lines directly above an `async <method>(` declaration. */
 function methodDecoratorBlock(src: string, methodName: string): string {
   const lines = src.split('\n');
   const methodLineIdx = lines.findIndex((line) =>
@@ -89,7 +89,7 @@ function methodDecoratorBlock(src: string, methodName: string): string {
   return block.join('\n');
 }
 
-/** The auth-relevant decorators present in a method's decorator block. */
+/** @description The auth-relevant decorators present in a method's decorator block. */
 function authDecoratorsFor(src: string, methodName: string): string[] {
   const block = methodDecoratorBlock(src, methodName);
 

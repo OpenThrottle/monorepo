@@ -1,6 +1,6 @@
 import type { AgentSetupMode } from '@openthrottle/agentic-conversation-backend';
 
-/** A single chunk published to `agent-setup:<runId>:stream`. */
+/** @description A single chunk published to `agent-setup:<runId>:stream`. */
 export interface AgentSetupStreamChunkPayload {
   /** Incremental stdout/stderr text (empty on the terminal chunk). */
   readonly data: string;
@@ -21,14 +21,14 @@ export interface AgentSetupStreamChunkPayload {
 }
 
 /**
- * PubSub publish envelope. The key MUST equal {@link AGENT_SETUP_CHUNK_FIELD} (the subscription
+ * @description PubSub publish envelope. The key MUST equal {@link AGENT_SETUP_CHUNK_FIELD} (the subscription
  * field name) so @nestjs/graphql resolves the payload. Buffered replay yields the same envelope
  * shape as the live PubSub iterator.
  */
 export interface AgentSetupStreamChunkEnvelope {
   readonly agentSetupChunkAdded: AgentSetupStreamChunkPayload;
 }
-/** Inputs for one install/update run. */
+/** @description Inputs for one install/update run. */
 export interface StartAgentSetupRun {
   /** Driver id — already validated by the resolver against the registry. */
   readonly driver: string;

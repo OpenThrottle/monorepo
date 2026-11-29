@@ -1,5 +1,5 @@
 /**
- * Flag value kinds. Wire strings match `@openthrottle/nestjs-rollout`
+ * @description Flag value kinds. Wire strings match `@openthrottle/nestjs-rollout`
  * `ROLLOUT_FLAG_KIND` and the GraphQL `RolloutFlagKind` enum.
  *
  * @public
@@ -13,7 +13,7 @@ export const ROLLOUT_FLAG_KIND = {
 
 export type RolloutFlagKindKey = keyof typeof ROLLOUT_FLAG_KIND;
 /**
- * Union of rollout flag kind wire values.
+ * @description Union of rollout flag kind wire values.
  *
  * @public
  */
@@ -23,7 +23,7 @@ export type RolloutFlagKindValue =
 const ROLLOUT_FLAG_KINDS = new Set<string>(Object.values(ROLLOUT_FLAG_KIND));
 
 /**
- * Type guard for a runtime kind string.
+ * @description Type guard for a runtime kind string.
  *
  * @public
  */

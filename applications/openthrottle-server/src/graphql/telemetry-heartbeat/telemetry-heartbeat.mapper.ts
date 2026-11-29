@@ -37,7 +37,7 @@ const assertCount = (label: string, value: number): void => {
   }
 };
 
-/** Trimmed value, or null when absent/blank. */
+/** @description Trimmed value, or null when absent/blank. */
 const toOptionalTrimmed = (value: string | null | undefined): string | null => {
   const trimmed = value?.trim() ?? '';
 

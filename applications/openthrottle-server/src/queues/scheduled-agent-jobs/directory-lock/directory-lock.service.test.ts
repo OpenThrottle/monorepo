@@ -18,7 +18,7 @@ import {
 import { ScheduledAgentJobDirectoryLockService } from './directory-lock.service.ts';
 
 /**
- * Minimal in-memory stand-in for the two Redis operations the lock uses: `SET NX PX` and the two Lua
+ * @description Minimal in-memory stand-in for the two Redis operations the lock uses: `SET NX PX` and the two Lua
  * scripts. Ignores TTL expiry (no test needs a wall-clock expiry; the renew/release token checks are
  * what the scripts actually guard).
  */

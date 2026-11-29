@@ -14,7 +14,7 @@ import {
 } from '~/routing/settings/utils/agent-setup-run-status';
 import { getAgentCliActionLabel } from '~/routing/settings/utils/getAgentCliActionLabel';
 
-/** Resource-route action path backing the install/update controls. */
+/** @description Resource-route action path backing the install/update controls. */
 const AGENT_SETUP_ACTION = '/resources/agent-setup';
 
 export interface SettingsAgentsCliControlsProps {

@@ -17,7 +17,7 @@ import type {
   ScheduleSpecRequest,
   ScheduleSpecResult,
 } from './schedule-spec.types.ts';
-/** ISO 8601 date-time with a mandatory offset: `2026-11-03T09:00Z`, `...T09:00:00.000-08:00`. */
+/** @description ISO 8601 date-time with a mandatory offset: `2026-11-03T09:00Z`, `...T09:00:00.000-08:00`. */
 const ISO_WITH_OFFSET =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
 

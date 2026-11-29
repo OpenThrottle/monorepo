@@ -24,7 +24,7 @@ import { createAcpConversationBackend } from './acp.ts';
 import { ACP_AGENT_SPECS } from './acp-agent-specs.ts';
 
 /**
- * Env var naming the driver ids whose chat runs over ACP (`cursor`, or
+ * @description Env var naming the driver ids whose chat runs over ACP (`cursor`, or
  * `all`).
  *
  * @public
@@ -32,7 +32,7 @@ import { ACP_AGENT_SPECS } from './acp-agent-specs.ts';
 export const CHAT_ACP_BACKENDS_ENV = 'OPENTHROTTLE_CHAT_ACP_BACKENDS';
 
 /**
- * True when the flag routes `driverId`'s chat through ACP and an ACP spec
+ * @description True when the flag routes `driverId`'s chat through ACP and an ACP spec
  * exists for it.
  *
  * @public
@@ -53,7 +53,7 @@ export function isAcpChatEnabled(
 }
 
 /**
- * Wrap a driver's CLI backend so each turn goes to its ACP backend when the
+ * @description Wrap a driver's CLI backend so each turn goes to its ACP backend when the
  * flag selects it, and to the CLI backend otherwise. The ACP backend (and its
  * session pool) is created on first use.
  *

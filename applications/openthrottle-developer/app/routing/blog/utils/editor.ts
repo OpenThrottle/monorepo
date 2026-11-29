@@ -65,7 +65,7 @@ export const isSameTagSet = (
   return right.every((slug) => set.has(slug));
 };
 
-/** `''` clears a nullable field on the server, which expects `null`. */
+/** @description `''` clears a nullable field on the server, which expects `null`. */
 const toNullable = (value: string): string | null => {
   return value === '' ? null : value;
 };

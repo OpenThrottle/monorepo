@@ -19,10 +19,10 @@ import { graphqlUrlFromEnvMap } from '@openthrottle/agentic-hooks';
 
 import type { Logger } from './logger.ts';
 
-/** Where a local primary server answers when nothing else says otherwise. */
+/** @description Where a local primary server answers when nothing else says otherwise. */
 export const DEFAULT_LOCAL_GRAPHQL_URL = 'http://127.0.0.1:6021/graphql';
 
-/** Why a script did not write the file. */
+/** @description Why a script did not write the file. */
 export const USER_ENV_SCRIPT_SKIP_REASONS = Object.freeze({
   NO_TOKEN: 'no_token',
   WORKTREE: 'worktree',
@@ -57,7 +57,7 @@ export interface SyncUserEnvFileParams {
 }
 
 /**
- * The endpoint a script should write: an explicit `OPENTHROTTLE_*` URL from the
+ * @description The endpoint a script should write: an explicit `OPENTHROTTLE_*` URL from the
  * environment it runs in (the root `.env` sets `OPENTHROTTLE_SERVER_APP_URL`),
  * else the local primary server's default.
  */
@@ -67,7 +67,7 @@ export const resolveScriptGraphqlUrl = (
   return graphqlUrlFromEnvMap(env) ?? DEFAULT_LOCAL_GRAPHQL_URL;
 };
 
-/** Run the writer under the script skip rules and log what happened. Never throws. */
+/** @description Run the writer under the script skip rules and log what happened. Never throws. */
 export const syncUserEnvFile = ({
   authToken,
   configDir,
@@ -98,7 +98,7 @@ export const syncUserEnvFile = ({
   return { kind: 'ran', result };
 };
 
-/** The config dir override the server honours too, or `undefined`. */
+/** @description The config dir override the server honours too, or `undefined`. */
 export const resolveScriptConfigDir = (
   env: Record<string, string | undefined>,
 ): string | undefined => {
@@ -106,7 +106,7 @@ export const resolveScriptConfigDir = (
   return dir === '' ? undefined : dir;
 };
 
-/** True when the process runs for a worktree (its checkout or its isolated DB). */
+/** @description True when the process runs for a worktree (its checkout or its isolated DB). */
 export const isWorktreeContext = (
   env: Record<string, string | undefined>,
   isLinkedWorktree: () => boolean,

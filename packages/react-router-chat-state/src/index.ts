@@ -26,7 +26,7 @@ export * from './hooks/useChatDraft';
 export * from './hooks/useComposerAttachments';
 export * from './hooks/useHeaderChatController';
 /**
- * Pre-split public names for the header chat controller's input and result.
+ * @description Pre-split public names for the header chat controller's input and result.
  * @public
  */
 export type {

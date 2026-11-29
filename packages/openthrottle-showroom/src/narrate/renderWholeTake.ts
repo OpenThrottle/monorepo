@@ -95,7 +95,7 @@ const lookupCachedTake = (
   return findCachedTake(cache.dir, key);
 };
 
-/** A cache miss: buy the take, then store it with its words under its key. */
+/** @description A cache miss: buy the take, then store it with its words under its key. */
 const renderAndStore = async (
   options: RenderAndStoreOptions,
 ): Promise<RenderedTake> => {

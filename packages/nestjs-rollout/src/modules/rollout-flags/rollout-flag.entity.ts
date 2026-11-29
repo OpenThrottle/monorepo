@@ -18,7 +18,7 @@ import type {
   RolloutFlagVariation,
 } from './rollout-flags.types.ts';
 
-/** Scalar/column fields of RolloutFlag (no relations). */
+/** @description Scalar/column fields of RolloutFlag (no relations). */
 export type RolloutFlagData = Pick<
   RolloutFlag,
   | 'createdAt'

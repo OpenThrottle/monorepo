@@ -13,11 +13,11 @@ export interface SummarizableArtifact {
   verification: string;
 }
 
-/** Sentinel meaning "no filter applied" for either dimension. */
+/** @description Sentinel meaning "no filter applied" for either dimension. */
 export const ARTIFACT_FILTER_ALL = 'all';
 
 /**
- * Verification states, ordered so the one worth acting on reads last and
+ * @description Verification states, ordered so the one worth acting on reads last and
  * loudest. `orphaned` is a claim git could not confirm.
  */
 export const ARTIFACT_VERIFICATIONS: readonly string[] = [

@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ServiceAccount } from './service-account.entity.ts';
 
 /**
- * Factory for building ServiceAccount-shaped objects (plain data for mocks / tests): a live,
+ * @description Factory for building ServiceAccount-shaped objects (plain data for mocks / tests): a live,
  * enabled, unlinked account with no relations by default. Override any field via
  * .build({ name: 'plan-runner' }) or .buildList(3).
  * @public

@@ -15,18 +15,18 @@ import type {
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the codex binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the codex binary; overrides PATH lookup.
  * Matches the `OPENTHROTTLE_CODEX_BIN` override the drivers registry advertises.
  */
 export const CODEX_BIN_ENV = `OPENTHROTTLE_CODEX_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset.
+ * @description Default binary name, resolved off PATH when the env override is unset.
  */
 export const CODEX_DEFAULT_BIN = `codex`;
 
 /**
- * Inputs for one streamed codex turn.
+ * @description Inputs for one streamed codex turn.
  */
 export interface CodexArgvOptions {
   /**
@@ -70,7 +70,7 @@ export interface CodexArgvOptions {
   readonly sessionId?: string;
 }
 
-/** The codex sandbox policy for a composer permission posture, or null to bypass it. */
+/** @description The codex sandbox policy for a composer permission posture, or null to bypass it. */
 function sandboxMode(
   permissionMode: ConversationPermissionModesValue | undefined,
 ): 'read-only' | 'workspace-write' | null {
@@ -85,7 +85,7 @@ function sandboxMode(
 }
 
 /**
- * Map a composer permission posture onto codex sandbox flags. `codex exec`
+ * @description Map a composer permission posture onto codex sandbox flags. `codex exec`
  * takes `--sandbox <mode>`, but `codex exec resume` (0.167.0) rejects it
  * ("unexpected argument '--sandbox'") and has no equivalent flag, so a resumed
  * turn sets the same policy through the `sandbox_mode` config key instead. The
@@ -106,7 +106,7 @@ function sandboxFlags(
 }
 
 /**
- * Assemble the argv for a streamed, headless codex turn. `--json` emits the
+ * @description Assemble the argv for a streamed, headless codex turn. `--json` emits the
  * JSONL thread-event stream; `--skip-git-repo-check` lets codex run in a
  * workspace that is not a git repo. The prompt is always the final element,
  * after a `--` end-of-options marker (verified: codex honors `--`, so a prompt

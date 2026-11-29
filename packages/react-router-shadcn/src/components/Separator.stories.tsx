@@ -20,7 +20,7 @@ export const Default: Story = {
 };
 
 /**
- * `orientation="vertical"` needs a height from the parent — the separator has
+ * @description `orientation="vertical"` needs a height from the parent — the separator has
  * no intrinsic size of its own.
  */
 export const Vertical: Story = {
@@ -37,7 +37,7 @@ export const Vertical: Story = {
 };
 
 /**
- * `decorative` defaults to true, which hides it from assistive technology. Pass
+ * @description `decorative` defaults to true, which hides it from assistive technology. Pass
  * `decorative={false}` when the rule genuinely separates two regions.
  */
 export const Semantic: Story = {

@@ -7,7 +7,7 @@ import { createSchedule } from '../utils/createSchedule';
 import type { SchedulingPlugins } from '../utils/plugins';
 
 /**
- * A schedule: the underlying Schedule-X instance plus engine-agnostic event CRUD
+ * @description A schedule: the underlying Schedule-X instance plus engine-agnostic event CRUD
  * (all values in {@link CalendarEvent} shape, adapters applied internally). The
  * `instance` is the source of truth handed to `useCalendar` and `<Calendar>`.
  *
@@ -33,7 +33,7 @@ export interface UseScheduleResult {
 }
 
 /**
- * Create and own a schedule — a Schedule-X app instance plus engine-agnostic
+ * @description Create and own a schedule — a Schedule-X app instance plus engine-agnostic
  * event CRUD. The instance is created once for the lifetime of the component and
  * can be used with no calendar view (e.g. an agenda list) or handed to
  * `useCalendar` / `<Calendar>` for a calendar surface.

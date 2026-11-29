@@ -10,7 +10,7 @@
 import type { Transcript } from '../types/transcript.ts';
 
 /**
- * One absolute path to replace with a stable token, e.g. the spawn cwd → `<CWD>`.
+ * @description One absolute path to replace with a stable token, e.g. the spawn cwd → `<CWD>`.
  *
  * @public
  */
@@ -42,21 +42,21 @@ export interface Sanitizer {
 }
 
 /**
- * Replacement for a redacted secret or config value.
+ * @description Replacement for a redacted secret or config value.
  *
  * @public
  */
 export const REDACTED = `<REDACTED>`;
 
 /**
- * Replacement for any email address.
+ * @description Replacement for any email address.
  *
  * @public
  */
 export const REDACTED_EMAIL = `user@example.com`;
 
 /**
- * JSON keys that carry account configuration in the CLIs recorded so far.
+ * @description JSON keys that carry account configuration in the CLIs recorded so far.
  *
  * @public
  */
@@ -72,7 +72,7 @@ export const DEFAULT_REDACT_KEYS: readonly string[] = [
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
 /**
- * Secrets that must never reach a fixture: Anthropic/OpenAI keys, GitHub
+ * @description Secrets that must never reach a fixture: Anthropic/OpenAI keys, GitHub
  * tokens, bearer headers and JWTs.
  */
 const TOKEN_PATTERNS: readonly RegExp[] = [
@@ -89,7 +89,7 @@ const UUID_PATTERN =
 const PLACEHOLDER_UUID_PREFIX = `00000000-0000-4000-8000-`;
 
 /**
- * The nth (1-based) deterministic placeholder UUID. Recorded session ids map
+ * @description The nth (1-based) deterministic placeholder UUID. Recorded session ids map
  * onto these in order of first appearance, so a replay test passes
  * `placeholderUuid(1)` as its session id.
  *
@@ -104,7 +104,7 @@ function isPlaceholderUuid(value: string): boolean {
 }
 
 /**
- * Create a sanitizer. One instance should cover one transcript: its UUID map is
+ * @description Create a sanitizer. One instance should cover one transcript: its UUID map is
  * stateful, so a session id in argv and the same id in stdout get the same
  * placeholder.
  *
@@ -194,7 +194,7 @@ export interface LeakCheckOptions {
 }
 
 /**
- * Report anything a sanitized transcript still leaks: a forbidden literal, an
+ * @description Report anything a sanitized transcript still leaks: a forbidden literal, an
  * email other than {@link REDACTED_EMAIL}, or a token-shaped secret. An empty
  * array means clean. Used by the record script before writing, and by a guard
  * test over every committed fixture.

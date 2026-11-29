@@ -35,7 +35,7 @@ import { PlanRunWorktreeProvisionService } from '../plan-run-worktree-provision/
 import { PLAN_RUN_WORKTREE_TEARDOWN_OUTCOME } from './plan-run-worktree-teardown.constants.ts';
 import { PlanRunWorktreeTeardownService } from './plan-run-worktree-teardown.service.ts';
 
-/** The env keys this test overrides, restored after each case. */
+/** @description The env keys this test overrides, restored after each case. */
 const OVERRIDDEN_ENV_KEYS = [
   'OPENTHROTTLE_WORKTREE_PROVISION',
   'OPENTHROTTLE_WORKTREE_REMOVAL_LOG',

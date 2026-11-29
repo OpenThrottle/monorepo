@@ -1,4 +1,4 @@
-/** Labels for the notes stats panel. */
+/** @description Labels for the notes stats panel. */
 export const NOTES_STATS_COPY = {
   authors: `Authors`,
   createdLast30Days: `Created in 30 days`,
@@ -6,7 +6,7 @@ export const NOTES_STATS_COPY = {
   updatedLast7Days: `Updated in 7 days`,
 } as const;
 
-/** Labels for the per-row actions popover in the notes table. */
+/** @description Labels for the per-row actions popover in the notes table. */
 export const NOTES_ROW_ACTIONS_COPY = {
   deleteAction: `Delete`,
   deleteConfirmCancel: `Cancel`,

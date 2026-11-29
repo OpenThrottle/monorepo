@@ -4,7 +4,7 @@
 // `.dark`/`.light` class is set), so this mirrors that resolution order.
 
 /**
- * Whether the host app is currently in dark mode: `.dark` on the document
+ * @description Whether the host app is currently in dark mode: `.dark` on the document
  * element wins, then `.light` (forces light), otherwise the OS preference.
  * Returns `false` outside the browser.
  */

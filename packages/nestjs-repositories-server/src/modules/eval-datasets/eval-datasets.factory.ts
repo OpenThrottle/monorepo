@@ -9,7 +9,7 @@ import type { EvalDataset } from './eval-dataset.entity.ts';
 import { EVAL_DATASET_TARGET } from './eval-datasets.constants.ts';
 
 /**
- * Builds a live version 1 of a plan_task dataset. Override any field via
+ * @description Builds a live version 1 of a plan_task dataset. Override any field via
  * `.build({ version: 2 })`.
  * @public
  */

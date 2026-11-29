@@ -10,7 +10,7 @@ import type { EvalJudgeCalibration } from './eval-judge-calibration.entity.ts';
 import { EVAL_CALIBRATION_STATUS } from './eval-judge-calibrations.constants.ts';
 
 /**
- * Builds a gating calibration of a judge over 20 pairs. Override any field via
+ * @description Builds a gating calibration of a judge over 20 pairs. Override any field via
  * `.build({ status: EVAL_CALIBRATION_STATUS.NON_GATING })`.
  * @public
  */

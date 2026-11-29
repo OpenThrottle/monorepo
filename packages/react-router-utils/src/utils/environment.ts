@@ -121,7 +121,7 @@ const PUBLIC_ENV_KEYS = [
 ] as const satisfies readonly (keyof OpenThrottlePublicEnv)[];
 
 /**
- * The public env a root `Layout` serializes into `window.env`. Loose on
+ * @description The public env a root `Layout` serializes into `window.env`. Loose on
  * purpose: an app root may assemble its own subset (cms does).
  */
 export type DocumentEnv = Readonly<

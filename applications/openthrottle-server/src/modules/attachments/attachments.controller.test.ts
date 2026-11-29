@@ -42,7 +42,7 @@ const ALICE = randomUUID();
 const BOB = randomUUID();
 const SERVICE_ACCOUNT = randomUUID();
 
-/** Stands in for the global auth guard: `x-test-user` / `x-test-sa` pick the principal, else 401. */
+/** @description Stands in for the global auth guard: `x-test-user` / `x-test-sa` pick the principal, else 401. */
 @Injectable()
 class FakeAuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {

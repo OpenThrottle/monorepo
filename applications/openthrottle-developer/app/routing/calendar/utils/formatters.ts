@@ -21,7 +21,7 @@ export const formatCalendarRange = (
   return `${formatCalendarDate(startsAt)} – ${format(new Date(endsAt), 'h:mm a')}`;
 };
 
-/** Format an ISO string for a native `datetime-local` input value. */
+/** @description Format an ISO string for a native `datetime-local` input value. */
 export const toDatetimeLocalValue = (iso: string): string => {
   return format(new Date(iso), "yyyy-MM-dd'T'HH:mm");
 };

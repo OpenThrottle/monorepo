@@ -8,13 +8,13 @@ import { IS_BROWSER } from '@openthrottle/react-router-utils';
  */
 const PERSISTENT_SETTING_KEY_PREFIX = 'openthrottle-developer:setting:';
 
-/** Builds the namespaced localStorage key for a setting name. */
+/** @description Builds the namespaced localStorage key for a setting name. */
 export const buildPersistentSettingKey = (name: string): string => {
   return `${PERSISTENT_SETTING_KEY_PREFIX}${name}`;
 };
 
 /**
- * Per-key snapshot cache. `useSyncExternalStore` requires `getSnapshot` to
+ * @description Per-key snapshot cache. `useSyncExternalStore` requires `getSnapshot` to
  * return a referentially-stable value when nothing changed; we key the cache on
  * the raw stored string so object values keep a stable identity across renders.
  */

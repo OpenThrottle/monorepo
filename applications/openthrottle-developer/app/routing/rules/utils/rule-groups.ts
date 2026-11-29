@@ -1,6 +1,6 @@
 import type { TagActionRuleRowFragment } from '~/__generated__/graphql';
 
-/** A rule row plus the evaluator's specificity score, attached by the loader. */
+/** @description A rule row plus the evaluator's specificity score, attached by the loader. */
 export interface RankedTagActionRule extends TagActionRuleRowFragment {
   readonly specificity: number;
 }

@@ -36,7 +36,7 @@ export interface SetupStep {
 }
 
 /**
- * The post-install step plan, as data so the sequence is unit-testable
+ * @description The post-install step plan, as data so the sequence is unit-testable
  * without executing anything. Order is load-bearing — see the module doc.
  */
 export const buildSetupSteps = (): SetupStep[] => {
@@ -55,7 +55,7 @@ export const buildSetupSteps = (): SetupStep[] => {
   ];
 };
 
-/** Run one step streaming to the terminal; false (after a banner) on failure. */
+/** @description Run one step streaming to the terminal; false (after a banner) on failure. */
 const runStep = (step: SetupStep): boolean => {
   logger.heading(step.title);
   logger.detail(`${step.command} ${step.args.join(' ')}`);
@@ -75,7 +75,7 @@ const runStep = (step: SetupStep): boolean => {
   return true;
 };
 
-/** The closing instructions the shell version printed as a banner block. */
+/** @description The closing instructions the shell version printed as a banner block. */
 const outro = (): void => {
   logger.blank();
   logger.heading('setup complete 👀');

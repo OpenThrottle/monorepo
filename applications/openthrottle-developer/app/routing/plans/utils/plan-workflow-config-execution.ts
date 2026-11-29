@@ -1,6 +1,6 @@
 import type { PlanRunDriverUi } from '~/routing/plans/utils/plan-run-options';
 
-/** Runner drivers offered in the execution selector, in display order. */
+/** @description Runner drivers offered in the execution selector, in display order. */
 export const PLAN_RUN_SELECTABLE_DRIVERS = [
   'cursor',
   'claude',

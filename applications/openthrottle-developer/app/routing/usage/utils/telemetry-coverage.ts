@@ -8,10 +8,10 @@ import {
   TELEMETRY_WARNING_KINDS,
 } from '~/routing/usage/data/telemetry-coverage-copy';
 
-/** Characters of the machine id shown when the machine has no label. */
+/** @description Characters of the machine id shown when the machine has no label. */
 const SHORT_MACHINE_ID_LENGTH = 8;
 
-/** Order warnings are listed in: the loudest failure first. */
+/** @description Order warnings are listed in: the loudest failure first. */
 const WARNING_KIND_ORDER: readonly string[] = [
   TELEMETRY_WARNING_KINDS.MACHINE_SILENT,
   TELEMETRY_WARNING_KINDS.MANUAL_SESSIONS_UNCOVERED,
@@ -21,7 +21,7 @@ const WARNING_KIND_ORDER: readonly string[] = [
   TELEMETRY_WARNING_KINDS.BUFFER_GROWING,
 ];
 
-/** One warning, unique per (machine, kind). */
+/** @description One warning, unique per (machine, kind). */
 export interface TelemetryCoverageWarningEntry {
   readonly key: string;
   readonly kind: string;
@@ -29,12 +29,12 @@ export interface TelemetryCoverageWarningEntry {
   readonly message: string;
 }
 
-/** The first characters of a machine id, for a label-less machine. */
+/** @description The first characters of a machine id, for a label-less machine. */
 export const shortMachineId = (machineId: string): string => {
   return machineId.slice(0, SHORT_MACHINE_ID_LENGTH);
 };
 
-/** The machine's label when it has one, else its short id. */
+/** @description The machine's label when it has one, else its short id. */
 export const machineDisplayName = (
   machine: Pick<
     UsageTelemetryCoverageMachineFragment,
@@ -51,7 +51,7 @@ export const machineDisplayName = (
 };
 
 /**
- * `org/repo` for a git remote URL (https, ssh or scp-style, with or without a
+ * @description `org/repo` for a git remote URL (https, ssh or scp-style, with or without a
  * `.git` suffix), or `null` for no remote. A value that is not a recognizable
  * URL is returned as-is rather than dropped.
  */
@@ -82,12 +82,12 @@ export const repoDisplayName = (
   return segments.slice(-2).join('/');
 };
 
-/** Display label for a delivery leg, falling back to the raw id. */
+/** @description Display label for a delivery leg, falling back to the raw id. */
 export const deliveryLegLabel = (leg: string): string => {
   return TELEMETRY_DELIVERY_LEG_LABELS[leg] ?? leg;
 };
 
-/** True when the machine has delivered through `leg`. */
+/** @description True when the machine has delivered through `leg`. */
 export const hasDeliveryLeg = (
   machine: Pick<UsageTelemetryCoverageMachineFragment, 'deliveryLegsSeen'>,
   leg: string,
@@ -110,7 +110,7 @@ export const telemetryWarningVariant = (
   return 'default';
 };
 
-/** What the Plugin column shows: the version, or the install state. */
+/** @description What the Plugin column shows: the version, or the install state. */
 export const pluginDisplay = (
   machine: Pick<
     UsageTelemetryCoverageMachineFragment,
@@ -131,7 +131,7 @@ export const pluginDisplay = (
 };
 
 /**
- * Every warning across `machines`, one per (machine, kind), ordered by kind
+ * @description Every warning across `machines`, one per (machine, kind), ordered by kind
  * severity and then machine order. Unknown kinds sort last.
  */
 export const groupTelemetryWarnings = (
@@ -165,14 +165,14 @@ export const groupTelemetryWarnings = (
   return entries.toSorted((left, right) => rank(left.kind) - rank(right.kind));
 };
 
-/** Number of distinct warning kinds on one machine. */
+/** @description Number of distinct warning kinds on one machine. */
 export const countMachineWarnings = (
   machine: Pick<UsageTelemetryCoverageMachineFragment, 'warnings'>,
 ): number => {
   return new Set(machine.warnings.map((warning) => warning.kind)).size;
 };
 
-/** Delivery legs a repo came through, as `Leg 2h ago, Leg 1d ago`. */
+/** @description Delivery legs a repo came through, as `Leg 2h ago, Leg 1d ago`. */
 export const repoLegSummary = (
   repo: Pick<UsageTelemetryCoverageRepoFragment, 'deliveryLegs'>,
   formatRelative: (iso: string) => string,

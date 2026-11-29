@@ -20,7 +20,7 @@ import { getDriver } from '@openthrottle/openthrottle-drivers';
 import { DEFAULT_REDACT_KEYS } from '../utils/sanitizer.ts';
 
 /**
- * How a backend gets the session a resume turn continues:
+ * @description How a backend gets the session a resume turn continues:
  * - `caller` — the caller supplies the id on every turn (claude mints a UUID;
  *   cursor pre-mints one with `create-chat`). Replays use `placeholderUuid(1)`.
  * - `cli` — the CLI mints it and reports it in a `session` chunk; the next
@@ -68,7 +68,7 @@ export interface RecordingProfile {
 }
 
 /**
- * The part of a profile a replay needs.
+ * @description The part of a profile a replay needs.
  *
  * @public
  */
@@ -86,7 +86,7 @@ function parseJsonLine(line: string): unknown {
 }
 
 /**
- * Claude replays the host user's SessionStart plugin hooks on every headless
+ * @description Claude replays the host user's SessionStart plugin hooks on every headless
  * turn unless `OPENTHROTTLE_CLAUDE_CONFIG_DIR` isolates it. Those `system`
  * `hook_*` events carry the recording machine's plugins and CLAUDE.md, never
  * protocol the backend depends on (it maps them to nothing).
@@ -102,7 +102,7 @@ function isClaudeHookEvent(line: string): boolean {
 }
 
 /**
- * codex reports problems in the host user's `~/.codex/config.toml` as
+ * @description codex reports problems in the host user's `~/.codex/config.toml` as
  * `item.completed` error items on every turn, quoting that file's settings
  * (its MCP servers among them).
  */
@@ -125,7 +125,7 @@ function neverDrop(): boolean {
 }
 
 /**
- * A profile whose bin env, binary and version flags come from the drivers
+ * @description A profile whose bin env, binary and version flags come from the drivers
  * registry — the single source the backends and discovery also read.
  */
 function profileFor(
@@ -220,7 +220,7 @@ export const ANTIGRAVITY_RECORDING_PROFILE: RecordingProfile = profileFor(
 );
 
 /**
- * Recording profiles by driver id.
+ * @description Recording profiles by driver id.
  *
  * @public
  */

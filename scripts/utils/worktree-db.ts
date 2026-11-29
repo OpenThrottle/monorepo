@@ -15,26 +15,26 @@ import { join } from 'node:path';
 
 import { firstEnvMatch, readEnvFile, upsertEnvLine } from './env.ts';
 
-/** The env key carrying the marker. */
+/** @description The env key carrying the marker. */
 export const WORKTREE_DB_ENV_KEY = 'OT_WORKTREE_DB';
 
-/** Worktree-relative .env files the marker lives in: the root one and the server's. */
+/** @description Worktree-relative .env files the marker lives in: the root one and the server's. */
 export const WORKTREE_DB_ENV_FILES: readonly string[] = [
   '.env',
   'applications/openthrottle-server/.env',
 ];
 
 /**
- * How a checkout relates to the database. `primary` is "marker absent" (and is
+ * @description How a checkout relates to the database. `primary` is "marker absent" (and is
  * what an unrecognised value degrades to, so it owns its containers rather than
  * silently leaning on someone else's).
  */
 export type WorktreeDbMode = 'isolated' | 'primary' | 'shared';
 
-/** Marker values that are written to disk (`primary` is the absence of a marker). */
+/** @description Marker values that are written to disk (`primary` is the absence of a marker). */
 export type WorktreeDbMarker = Exclude<WorktreeDbMode, 'primary'>;
 
-/** Resolve the raw marker value (trimmed, quote-stripped, case-insensitive) to a mode. */
+/** @description Resolve the raw marker value (trimmed, quote-stripped, case-insensitive) to a mode. */
 export const resolveWorktreeDbMode = (
   value: string | undefined,
 ): WorktreeDbMode => {
@@ -47,7 +47,7 @@ export const resolveWorktreeDbMode = (
   return 'primary';
 };
 
-/** The mode from a process environment (the server reads this; scripts add the .env file). */
+/** @description The mode from a process environment (the server reads this; scripts add the .env file). */
 export const worktreeDbModeFromEnv = (
   env: Readonly<Record<string, string | undefined>>,
 ): WorktreeDbMode => {
@@ -55,7 +55,7 @@ export const worktreeDbModeFromEnv = (
 };
 
 /**
- * The mode for the checkout at `root`: the process environment first (an
+ * @description The mode for the checkout at `root`: the process environment first (an
  * `--env-file` or an explicit override), then the root `.env`. Used by scripts
  * that must not depend on how they were launched.
  */
@@ -69,7 +69,7 @@ export const readWorktreeDbMode = (
   );
 };
 
-/** `.env` files under `root` that actually exist. */
+/** @description `.env` files under `root` that actually exist. */
 const existingEnvFiles = (root: string): string[] => {
   return WORKTREE_DB_ENV_FILES.map((relative) => join(root, relative)).filter(
     (path) => existsSync(path),
@@ -77,7 +77,7 @@ const existingEnvFiles = (root: string): string[] => {
 };
 
 /**
- * Write `OT_WORKTREE_DB=<marker>` into the root and server .env under `root`,
+ * @description Write `OT_WORKTREE_DB=<marker>` into the root and server .env under `root`,
  * replacing any existing value. Used by the provisioner, which resets every
  * .env first and so always wants the marker present. Returns the files written.
  */
@@ -96,7 +96,7 @@ export const writeWorktreeDbMarker = (
 };
 
 /**
- * Heal backfill: write `OT_WORKTREE_DB=shared` into each root/server .env under
+ * @description Heal backfill: write `OT_WORKTREE_DB=shared` into each root/server .env under
  * `root` that has no marker yet, so worktrees provisioned before the marker
  * existed pick it up on their next `dev`. An existing value (`shared` or
  * `isolated`) is never touched. Returns the files changed (empty = no-op).

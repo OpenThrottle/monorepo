@@ -6,7 +6,7 @@
 
 import { formatDuration } from '@openthrottle/nodejs-utils';
 
-/** Full timestamp for a tooltip or popover. */
+/** @description Full timestamp for a tooltip or popover. */
 export const formatTimelineTimestamp = (
   value: Date | number | string,
 ): string => {
@@ -18,7 +18,7 @@ export const formatTimelineTimestamp = (
   });
 };
 
-/** Short axis tick: hours inside a day-scale window, dates above it. */
+/** @description Short axis tick: hours inside a day-scale window, dates above it. */
 export const formatTimelineTick = (
   value: Date | number | string,
   scale: 'day' | 'hour',
@@ -36,14 +36,14 @@ export const formatTimelineTick = (
 };
 
 /**
- * The viewer's IANA zone (e.g. `America/Los_Angeles`), for the axis label.
+ * @description The viewer's IANA zone (e.g. `America/Los_Angeles`), for the axis label.
  * Falls back to a neutral string where the runtime cannot report one.
  */
 export const timelineZoneLabel = (): string => {
   return Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'local time';
 };
 
-/** Human duration for a span tooltip: `2h 14m`, `45s`. */
+/** @description Human duration for a span tooltip: `2h 14m`, `45s`. */
 export const formatTimelineDuration = (ms: number): string => {
   if (ms < 1000) return '<1s';
 

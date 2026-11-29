@@ -11,10 +11,10 @@ import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { NotesResolver } from './notes.resolver.ts';
 
-/** Starts as an empty `notes` table; each test stubs what it asserts on. */
+/** @description Starts as an empty `notes` table; each test stubs what it asserts on. */
 const notesRepository = createNotesRepositoryMock();
 
-/** Stands in for the per-request CLS `user` slot; set per test to steer derivation. */
+/** @description Stands in for the per-request CLS `user` slot; set per test to steer derivation. */
 const clsGet = vi.fn();
 
 const mockGlobalCls = createMock<GlobalClsService>({ get: clsGet });

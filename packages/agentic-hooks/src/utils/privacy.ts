@@ -22,14 +22,14 @@ export const PRIVACY_LEVELS = Object.freeze({
   TRUNCATED: 'truncated',
 } as const) satisfies Readonly<Record<string, PrivacyLevel>>;
 
-/** The OpenThrottle-checkout default: args redacted and capped. @public */
+/** @description The OpenThrottle-checkout default: args redacted and capped. @public */
 export const DEFAULT_PRIVACY_LEVEL: PrivacyLevel = PRIVACY_LEVELS.TRUNCATED;
 
-/** The foreign-checkout default: no args at all. @public */
+/** @description The foreign-checkout default: no args at all. @public */
 export const FOREIGN_PRIVACY_LEVEL: PrivacyLevel = PRIVACY_LEVELS.NAME_ONLY;
 
 /**
- * The `~/.openthrottle/.env` key listing foreign repos opted in to `truncated`.
+ * @description The `~/.openthrottle/.env` key listing foreign repos opted in to `truncated`.
  * Read ONLY from the user-global file, never `process.env`: a foreign repo can
  * set its own shell environment (direnv, mise, devcontainers), so an env value
  * would be a value the repo could set on itself.
@@ -39,7 +39,7 @@ export const FOREIGN_PRIVACY_LEVEL: PrivacyLevel = PRIVACY_LEVELS.NAME_ONLY;
 export const TRUNCATED_REPOS_ENV_KEY = `OPENTHROTTLE_TELEMETRY_TRUNCATED_REPOS`;
 
 /**
- * The parsed opt-in list: `repos` are normalized remotes, `invalid` the raw
+ * @description The parsed opt-in list: `repos` are normalized remotes, `invalid` the raw
  * entries that did not normalize (they match nothing).
  *
  * @public
@@ -50,7 +50,7 @@ export interface TruncatedRepoOptIns {
 }
 
 /**
- * Parse the per-repo opt-in line from `~/.openthrottle/.env`. Comma-separated,
+ * @description Parse the per-repo opt-in line from `~/.openthrottle/.env`. Comma-separated,
  * whitespace-tolerant; each entry goes through `normalizeRemoteUrl`. Fails
  * closed: any error yields an empty list.
  *
@@ -94,7 +94,7 @@ const isOptedInForeignRepo = (repoRoot: string | undefined): boolean => {
 };
 
 /**
- * The privacy level for `repoRoot`, from the same checkout test that gates the
+ * @description The privacy level for `repoRoot`, from the same checkout test that gates the
  * `.env` layer — so a repo is either ours for both purposes or neither.
  *
  * The asymmetry is about consent, not about the redactor's quality: in this
@@ -137,7 +137,7 @@ const SECRET_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * Redact known secret shapes from a string.
+ * @description Redact known secret shapes from a string.
  *
  * @public
  */
@@ -165,7 +165,7 @@ const stringifyArgs = (args: unknown): string => {
 };
 
 /**
- * Apply the privacy level to raw args. `name-only` drops args entirely; `full`
+ * @description Apply the privacy level to raw args. `name-only` drops args entirely; `full`
  * keeps redacted args; `truncated` (default) additionally caps length.
  *
  * @public

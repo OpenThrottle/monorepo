@@ -34,7 +34,7 @@ const logger = createLogger();
 
 const SOURCE_REF = 'main';
 
-/** The snapshot commit message for a prefix at a monorepo short SHA. */
+/** @description The snapshot commit message for a prefix at a monorepo short SHA. */
 export const snapshotMessage = (prefix: string, short: string): string => {
   return `chore: sync ${prefix} from monorepo\n\nSnapshot of ${prefix} at monorepo ${SOURCE_REF} ${short}.`;
 };

@@ -30,7 +30,7 @@ export interface CalendarProps {
 }
 
 /**
- * Primitive view component: renders a {@link UseScheduleResult} in a
+ * @description Primitive view component: renders a {@link UseScheduleResult} in a
  * Schedule-X calendar with the official shadcn theme (`@schedule-x/theme-shadcn`)
  * and the explicit sizing Schedule-X requires; the calendar tracks the host
  * app's light/dark mode. Pair with `useCalendar` (or use `CalendarLayout`) for

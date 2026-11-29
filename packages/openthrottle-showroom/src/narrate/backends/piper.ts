@@ -17,7 +17,7 @@ import type { RenderRequest, TtsBackend } from '../types.ts';
 
 const execFileAsync = promisify(execFile);
 
-/** The pinned ship voice. Do not change mid-season — see NARRATION.md. */
+/** @description The pinned ship voice. Do not change mid-season — see NARRATION.md. */
 export const DEFAULT_PIPER_VOICE = 'en_US-libritts_r-medium'; // 🌟🌟🌟🌟🌟
 // export const DEFAULT_PIPER_VOICE = 'en_US-hfc_male-medium'; // 🌟🌟🌟🌟🌟
 // export const DEFAULT_PIPER_VOICE = 'en_US-lessac-high'; // 🌟🌟🌟

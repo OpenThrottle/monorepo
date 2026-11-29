@@ -16,18 +16,18 @@ import type {
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the grok binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the grok binary; overrides PATH lookup.
  * Matches the `OPENTHROTTLE_GROK_BIN` override the drivers registry advertises.
  */
 export const GROK_BIN_ENV = `OPENTHROTTLE_GROK_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset.
+ * @description Default binary name, resolved off PATH when the env override is unset.
  */
 export const GROK_DEFAULT_BIN = `grok`;
 
 /**
- * Inputs for one streamed grok turn.
+ * @description Inputs for one streamed grok turn.
  */
 export interface GrokArgvOptions {
   /** Workspace directory; passed as `--cwd` (and used as the spawn cwd). */
@@ -58,7 +58,7 @@ export interface GrokArgvOptions {
   readonly systemPrompt?: string;
 }
 
-/** Map a composer permission posture onto a grok `--permission-mode` value, or undefined to omit. */
+/** @description Map a composer permission posture onto a grok `--permission-mode` value, or undefined to omit. */
 function permissionModeFlag(
   permissionMode: ConversationPermissionModesValue | undefined,
 ): string | undefined {
@@ -75,7 +75,7 @@ function permissionModeFlag(
 }
 
 /**
- * Assemble the argv for a headless, session-scoped, JSON-streamed grok turn.
+ * @description Assemble the argv for a headless, session-scoped, JSON-streamed grok turn.
  * `--output-format streaming-json` emits the incremental `thought`/`text`/`end`
  * JSONL stream. `--single=<prompt>` is the headless single-turn flag. On resume,
  * `-r <sessionId>` continues the prior session (grok mints the id on turn one

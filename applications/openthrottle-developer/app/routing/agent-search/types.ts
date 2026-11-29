@@ -3,20 +3,20 @@
  * Normalizes DB (custom_prompt embeddings) and disk-fallback results into one row shape.
  */
 
-/** Agent-asset prompt types surfaced by this search (subset of CustomPromptType). */
+/** @description Agent-asset prompt types surfaced by this search (subset of CustomPromptType). */
 export const AGENT_ASSET_PROMPT_TYPES = ['skills', 'personas'] as const;
 
 export type AgentAssetPromptType = (typeof AGENT_ASSET_PROMPT_TYPES)[number];
 
-/** Tab values: an "all" tab plus one per prompt type. */
+/** @description Tab values: an "all" tab plus one per prompt type. */
 export const AGENT_SEARCH_TABS = ['all', 'skills', 'personas'] as const;
 
 export type AgentSearchTab = (typeof AGENT_SEARCH_TABS)[number];
 
-/** Where a result came from: the DB semantic index or a live disk-scan fallback. */
+/** @description Where a result came from: the DB semantic index or a live disk-scan fallback. */
 export type AgentAssetResultSource = 'db' | 'disk';
 
-/** Normalized result row rendered by AgentAssetCard (DB semantic or disk fallback). */
+/** @description Normalized result row rendered by AgentAssetCard (DB semantic or disk fallback). */
 export interface AgentAssetResult {
   readonly content: string;
   /** Parent custom_prompt UUID; null for disk-fallback rows (not in the DB index). */
@@ -32,7 +32,7 @@ export interface AgentAssetResult {
   readonly title: string;
 }
 
-/** Per-tab result counts for tab labels. */
+/** @description Per-tab result counts for tab labels. */
 export interface AgentSearchCounts {
   readonly all: number;
   readonly personas: number;

@@ -5,7 +5,7 @@ import {
   WEBHOOK_MAX_DRAIN_BYTES,
 } from '../agent-job-webhooks.constants.ts';
 
-/** The request as this middleware sees it: Node's message plus the slot Nest's `rawBody` uses. */
+/** @description The request as this middleware sees it: Node's message plus the slot Nest's `rawBody` uses. */
 interface RequestWithRawBodySlot extends IncomingMessage {
   rawBody?: Buffer;
 }

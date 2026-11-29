@@ -13,7 +13,7 @@
 import { isRecord } from '@openthrottle/nodejs-utils';
 
 /**
- * A route action's failure envelope: `ok: false` with a human-readable error.
+ * @description A route action's failure envelope: `ok: false` with a human-readable error.
  */
 export interface ActionFailure {
   readonly error: string;
@@ -21,12 +21,12 @@ export interface ActionFailure {
 }
 
 /**
- * A route action's success envelope: `ok: true` plus any payload fields.
+ * @description A route action's success envelope: `ok: true` plus any payload fields.
  */
 export type ActionSuccess<TData = unknown> = { readonly ok: true } & TData;
 
 /**
- * Discriminated union for actions that adopt the `{ ok }` envelope. Actions
+ * @description Discriminated union for actions that adopt the `{ ok }` envelope. Actions
  * that omit `ok` (returning a bare `{ error?: string }`) are still readable via
  * {@link getActionError}, which does not require the discriminant.
  */

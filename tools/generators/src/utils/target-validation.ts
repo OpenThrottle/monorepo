@@ -9,7 +9,7 @@ interface GeneratorErrorPayload {
 }
 
 /**
- * Throws an Error with an embedded machine-readable payload.
+ * @description Throws an Error with an embedded machine-readable payload.
  * The payload can be extracted by tooling by searching for `TEMPLATES_ERROR=`.
  */
 export const throwGeneratorError = (payload: GeneratorErrorPayload): never => {
@@ -35,7 +35,7 @@ interface ResolvedProject {
 }
 
 /**
- * Resolves a user-supplied project reference against the Nx project graph.
+ * @description Resolves a user-supplied project reference against the Nx project graph.
  * Falls back to a scope-insensitive match so `react-router-chat` resolves to
  * `@openthrottle/react-router-chat` — the shape agents actually type.
  */
@@ -63,7 +63,7 @@ const listProjectsByTag = (
 };
 
 /**
- * Fails fast when `--application` is not an application, naming the generator
+ * @description Fails fast when `--application` is not an application, naming the generator
  * that does scaffold into the supplied target.
  *
  * Without this the generator reaches `applications/<package>/app/routing` and
@@ -102,7 +102,7 @@ export const assertReactRouterApplication = async (
 };
 
 /**
- * Fails a `--destination` that is not a valid React target, listing the valid
+ * @description Fails a `--destination` that is not a valid React target, listing the valid
  * ones and the discovery command instead of a bare "invalid destination".
  * Mirror of assertReactRouterApplication.
  *
@@ -128,7 +128,7 @@ export const throwInvalidDestinationError = async (
 };
 
 /**
- * Rejects a `--folder` that points outside `applications/<app>/app`, with a
+ * @description Rejects a `--folder` that points outside `applications/<app>/app`, with a
  * directed message rather than an ENOENT further down.
  *
  * @public

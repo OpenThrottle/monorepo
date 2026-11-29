@@ -1,4 +1,4 @@
-/** Corpus cards in display order: the entities the server reports embedding coverage for. */
+/** @description Corpus cards in display order: the entities the server reports embedding coverage for. */
 export const SEARCH_CORPUS_ENTITIES = [
   'plan',
   'task',
@@ -6,7 +6,7 @@ export const SEARCH_CORPUS_ENTITIES = [
   'code',
 ] as const;
 
-/** Stat grid columns per stats view, sized to its card count. */
+/** @description Stat grid columns per stats view, sized to its card count. */
 export const SEARCH_STATS_GRID_CLASS = {
   code: 'md:grid-cols-3',
   corpus: 'md:grid-cols-2 lg:grid-cols-4',

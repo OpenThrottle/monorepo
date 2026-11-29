@@ -43,7 +43,7 @@ const makeTempDir = (): string => {
   return dir;
 };
 
-/** A `node` stand-in: answers `--version`, otherwise prints its version and arguments and exits 7. */
+/** @description A `node` stand-in: answers `--version`, otherwise prints its version and arguments and exits 7. */
 const installStubNode = (binDir: string, version: string): string => {
   mkdirSync(binDir, { recursive: true });
   const path = join(binDir, 'node');
@@ -62,7 +62,7 @@ interface Fixture {
   readonly target: string;
 }
 
-/** The committed stub copied beside a fake `dist/` bundle that reports the Node it ran on. */
+/** @description The committed stub copied beside a fake `dist/` bundle that reports the Node it ran on. */
 const makeFixture = (nvmInstalls: readonly string[]): Fixture => {
   const scratch = makeTempDir();
   const plugin = join(scratch, 'plugin');

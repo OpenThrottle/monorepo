@@ -1,7 +1,7 @@
 import { GRAPHQL_SCHEMA_FILE_ENV } from './auto-schema-file.constants.ts';
 
 /**
- * The `autoSchemaFile` option for the app's GraphQLModule: the file named by
+ * @description The `autoSchemaFile` option for the app's GraphQLModule: the file named by
  * {@link GRAPHQL_SCHEMA_FILE_ENV}, or `true` (build the schema in memory, write
  * nothing) when it is unset or empty. A boot never writes a file, in any
  * environment, so only `graphql-schema:write` produces the committed

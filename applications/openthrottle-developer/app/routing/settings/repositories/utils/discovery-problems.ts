@@ -20,7 +20,7 @@ export type WorktreeProblemGroupKey = keyof typeof WORKTREE_PROBLEM_GROUP;
 export type WorktreeProblemGroupValue =
   (typeof WORKTREE_PROBLEM_GROUP)[WorktreeProblemGroupKey];
 
-/** One rendered block: a sentence a person can act on, plus the raw lines behind it. */
+/** @description One rendered block: a sentence a person can act on, plus the raw lines behind it. */
 export interface WorktreeProblemGroup {
   /** Raw server `detail` strings, shown only behind a disclosure. */
   readonly details: readonly string[];
@@ -30,7 +30,7 @@ export interface WorktreeProblemGroup {
   readonly summary: string;
 }
 
-/** Everything the notice needs, decided here so the component stays presentational. */
+/** @description Everything the notice needs, decided here so the component stays presentational. */
 export interface WorktreeDiscoverySummary {
   /** Roots that do not exist yet — a count, never a bullet per repository. */
   readonly emptyRootCount: number;
@@ -40,7 +40,7 @@ export interface WorktreeDiscoverySummary {
 }
 
 /**
- * The kinds that mean "the scan could not read something". CAP_EXCEEDED has its own
+ * @description The kinds that mean "the scan could not read something". CAP_EXCEEDED has its own
  * droppedCount line, and NOT_A_GIT_REPO is reported on the repository's own row —
  * neither belongs in a page-level list.
  */
@@ -50,7 +50,7 @@ const DEGRADED_KINDS: readonly WorktreeDiscoveryProblemKind[] = [
   WorktreeDiscoveryProblemKind.RootUnreadable,
 ];
 
-/** `n one` / `n other`, so the copy file holds whole clauses rather than fragments. */
+/** @description `n one` / `n other`, so the copy file holds whole clauses rather than fragments. */
 const counted = (count: number, one: string, other: string): string => {
   return `${count} ${count === 1 ? one : other}`;
 };
@@ -123,7 +123,7 @@ export const summarizeDiscovery = (
   };
 };
 
-/** One raw line: the path it is about, then the underlying message. */
+/** @description One raw line: the path it is about, then the underlying message. */
 const describe = (problem: DiscoveredWorktreeProblemFragment): string => {
   return problem.path === null
     ? problem.detail

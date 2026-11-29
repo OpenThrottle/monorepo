@@ -1,5 +1,5 @@
 /**
- * The ot-worktree actions the server execs. Each maps to `skills/ot-worktree/scripts/<action>.sh`.
+ * @description The ot-worktree actions the server execs. Each maps to `skills/ot-worktree/scripts/<action>.sh`.
  */
 export const OT_WORKTREE_ACTION = {
   CREATE: 'create',
@@ -11,7 +11,7 @@ export type OtWorktreeActionKey = keyof typeof OT_WORKTREE_ACTION;
 export type OtWorktreeActionValue =
   (typeof OT_WORKTREE_ACTION)[OtWorktreeActionKey];
 
-/** Which rung of the resolution ladder produced the script, in ladder order. */
+/** @description Which rung of the resolution ladder produced the script, in ladder order. */
 export const OT_WORKTREE_SCRIPT_RUNG = {
   AGENTS_OVERLAY: 'agents-overlay',
   CHECKOUT_SKILLS: 'checkout-skills',
@@ -23,5 +23,5 @@ export type OtWorktreeScriptRungKey = keyof typeof OT_WORKTREE_SCRIPT_RUNG;
 export type OtWorktreeScriptRungValue =
   (typeof OT_WORKTREE_SCRIPT_RUNG)[OtWorktreeScriptRungKey];
 
-/** The skill's script directory, relative to a skills root. */
+/** @description The skill's script directory, relative to a skills root. */
 export const OT_WORKTREE_SCRIPTS_RELATIVE_PATH = 'ot-worktree/scripts';

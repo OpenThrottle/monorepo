@@ -25,10 +25,10 @@ import { dirname, join } from 'node:path';
 import { run } from './exec.ts';
 import { primaryCheckoutDir } from './git.ts';
 
-/** What the user config says about a project path. */
+/** @description What the user config says about a project path. */
 export type CodexTrustState = 'absent' | 'other' | 'trusted';
 
-/** Outcome of {@link ensureCodexProjectTrust}. */
+/** @description Outcome of {@link ensureCodexProjectTrust}. */
 export type EnsureCodexTrustResult =
   | { readonly kind: 'added'; readonly configPath: string }
   | { readonly kind: 'declined'; readonly configPath: string }
@@ -45,23 +45,23 @@ export interface EnsureCodexTrustOptions {
   readonly projectPath: string;
 }
 
-/** The env switch that turns the write off. */
+/** @description The env switch that turns the write off. */
 export const CODEX_TRUST_OPT_OUT_ENV = 'OPENTHROTTLE_CODEX_TRUST';
 
-/** `$CODEX_HOME/config.toml`, defaulting CODEX_HOME to `~/.codex`. */
+/** @description `$CODEX_HOME/config.toml`, defaulting CODEX_HOME to `~/.codex`. */
 export const codexConfigPath = (env: NodeJS.ProcessEnv): string => {
   const home = env.CODEX_HOME;
 
   return join(home !== undefined && home !== '' ? home : join(homedir(), '.codex'), 'config.toml'); // prettier-ignore
 };
 
-/** The TOML table header for a project path (a JSON string is a valid TOML basic string). */
+/** @description The TOML table header for a project path (a JSON string is a valid TOML basic string). */
 export const codexProjectHeader = (projectPath: string): string => {
   return `[projects.${JSON.stringify(projectPath)}]`;
 };
 
 /**
- * Read the trust level recorded for `projectPath` in a codex config's text.
+ * @description Read the trust level recorded for `projectPath` in a codex config's text.
  * Line-based, not a TOML parser: it finds the exact table header and reads
  * `trust_level` until the next table. `other` means the user set something
  * other than "trusted" (e.g. "untrusted"), which is never overwritten.
@@ -95,12 +95,12 @@ export const codexTrustState = (
   return 'other';
 };
 
-/** True when a `codex` binary resolves on PATH. */
+/** @description True when a `codex` binary resolves on PATH. */
 export const codexOnPath = (): boolean => {
   return run('codex', ['--version'], { allowFailure: true }).exitCode === 0;
 };
 
-/** A log line for a result worth telling the operator about; undefined when there is nothing new. */
+/** @description A log line for a result worth telling the operator about; undefined when there is nothing new. */
 export const describeCodexTrustResult = (
   result: EnsureCodexTrustResult,
   projectPath: string,
@@ -124,7 +124,7 @@ export const describeCodexTrustResult = (
 };
 
 /**
- * Idempotently append a trust entry for `projectPath` to the user's codex
+ * @description Idempotently append a trust entry for `projectPath` to the user's codex
  * config. Never throws: a failure is returned, so provisioning can log it and
  * carry on (codex trust is a convenience, not a precondition of a worktree).
  */
@@ -168,7 +168,7 @@ export const ensureCodexProjectTrust = (
 };
 
 /**
- * Provision/heal entry: ensure the codex trust entry for the primary checkout
+ * @description Provision/heal entry: ensure the codex trust entry for the primary checkout
  * that owns `cwd`, and return the line worth logging (if any).
  */
 export const ensurePrimaryCheckoutCodexTrust = (

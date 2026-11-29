@@ -16,7 +16,7 @@ import type {
 } from '@openthrottle/nestjs-repositories-server';
 
 import type { NextSelfScheduledSlotInput } from './schedule-kind.types.ts';
-/** The kinds that arm their own delayed job instead of registering a BullMQ job scheduler. */
+/** @description The kinds that arm their own delayed job instead of registering a BullMQ job scheduler. */
 type SelfScheduledKind = Exclude<ScheduledAgentJobScheduleKind, 'cron'>;
 
 /** @description Whether a schedule kind arms its own delayed job (interval, once) rather than cron. */

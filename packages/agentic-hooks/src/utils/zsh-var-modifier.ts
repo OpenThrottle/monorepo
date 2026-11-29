@@ -22,7 +22,7 @@ const NAME_START = /[A-Za-z_]/;
 const NAME_CHAR = /[A-Za-z0-9_]/;
 
 /**
- * Every `$name:x` in `raw` (a word as written) that zsh would read as a
+ * @description Every `$name:x` in `raw` (a word as written) that zsh would read as a
  * modifier, as the offending text (e.g. `$p:t`).
  *
  * @public

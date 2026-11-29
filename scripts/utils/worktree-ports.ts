@@ -25,7 +25,7 @@ import { join } from 'node:path';
 import { run } from './exec.ts';
 
 /**
- * The canonical 6020..6026 ports from .env.default, in app order. The block
+ * @description The canonical 6020..6026 ports from .env.default, in app order. The block
  * preserves these relative offsets (developer=base+0 … mcp=base+6). This is
  * the single source for the provisioner's port-rewrite map.
  */
@@ -50,7 +50,7 @@ export type CanonicalAppPortsKey = keyof typeof CANONICAL_APP_PORTS;
 export type CanonicalAppPortsValue =
   (typeof CANONICAL_APP_PORTS)[CanonicalAppPortsKey];
 
-/** The app names in canonical order, for cast-free iteration over the map. */
+/** @description The app names in canonical order, for cast-free iteration over the map. */
 export const APP_PORT_NAMES: readonly CanonicalAppPortsKey[] = [
   'admin',
   'cms',
@@ -67,7 +67,7 @@ export const PORT_BLOCK_SIZE = 10;
 export const PORT_BASE_MAX = 7990; // ceiling while bumping (collision headroom)
 
 /**
- * Offsets inside a block reserved for an isolated worktree's own Postgres and
+ * @description Offsets inside a block reserved for an isolated worktree's own Postgres and
  * Redis. Offsets 0-6 are the app ports (see {@link CANONICAL_APP_PORTS}); 7 is
  * left spare.
  */
@@ -76,13 +76,13 @@ export const DB_PORT_OFFSETS = { postgres: 8, redis: 9 } as const;
 export type DbPortOffsetsKey = keyof typeof DB_PORT_OFFSETS;
 export type DbPortOffsetsValue = (typeof DB_PORT_OFFSETS)[DbPortOffsetsKey];
 
-/** The host ports an isolated worktree's database uses. */
+/** @description The host ports an isolated worktree's database uses. */
 export interface WorktreeDbPorts {
   readonly postgres: number;
   readonly redis: number;
 }
 
-/** The seven app ports for a block base, preserving the canonical offsets. */
+/** @description The seven app ports for a block base, preserving the canonical offsets. */
 export const portsForBase = (
   base: number,
 ): Record<CanonicalAppPortsKey, number> => {
@@ -98,7 +98,7 @@ export const portsForBase = (
 };
 
 /**
- * POSIX `cksum` CRC (ISO/IEC 8802-3 CRC-32, MSB-first, length appended,
+ * @description POSIX `cksum` CRC (ISO/IEC 8802-3 CRC-32, MSB-first, length appended,
  * complemented) — byte-compatible with the shell's `printf '%s' name | cksum`
  * so existing worktrees keep their deterministic block.
  */
@@ -127,12 +127,12 @@ export const posixCksum = (input: string): number => {
   return ~crc >>> 0;
 };
 
-/** The deterministic block base for a worktree name (before collision bump). */
+/** @description The deterministic block base for a worktree name (before collision bump). */
 export const deriveBase = (name: string): number => {
   return PORT_BASE_MIN + (posixCksum(name) % PORT_BLOCKS) * PORT_BLOCK_SIZE;
 };
 
-/** True when a TCP port has a LISTENing socket on this host. */
+/** @description True when a TCP port has a LISTENing socket on this host. */
 export const isPortListening = (port: number): boolean => {
   return (
     run('lsof', ['-nP', `-iTCP:${port}`, '-sTCP:LISTEN'], {
@@ -175,7 +175,7 @@ const writeCachedBase = (worktreeDir: string, base: number): void => {
 };
 
 /**
- * Resolve the app-port block for a worktree: cached pin first (so a worktree
+ * @description Resolve the app-port block for a worktree: cached pin first (so a worktree
  * keeps its ports across re-setups even through a collision-bumped
  * allocation), then the deterministic hash slot, bumping past blocks that are
  * (partly) in use. Throws when no block is free below the ceiling.
@@ -223,7 +223,7 @@ export const resolveWorktreePorts = (
   return { base, ports: portsForBase(base) };
 };
 
-/** The isolated-database ports of a block: base+8 (Postgres) and base+9 (Redis). */
+/** @description The isolated-database ports of a block: base+8 (Postgres) and base+9 (Redis). */
 export const dbPortsForBase = (base: number): WorktreeDbPorts => {
   return {
     postgres: base + DB_PORT_OFFSETS.postgres,
@@ -232,7 +232,7 @@ export const dbPortsForBase = (base: number): WorktreeDbPorts => {
 };
 
 /**
- * Allocate an isolated worktree's Postgres/Redis host ports from its existing
+ * @description Allocate an isolated worktree's Postgres/Redis host ports from its existing
  * block: base+8/base+9, with the same free-port bump as the app block — step a
  * whole block (10) at a time while either port is in use, throwing past the
  * ceiling. The app-port derivation above is untouched, so worktrees already on

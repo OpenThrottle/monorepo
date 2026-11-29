@@ -1,6 +1,6 @@
 import type { WorkspaceBreadcrumbSegment } from '~/routing/settings/repositories/types';
 
-/** Cumulative POSIX breadcrumb segments, marking those still under a root. */
+/** @description Cumulative POSIX breadcrumb segments, marking those still under a root. */
 export const buildBreadcrumbs = (
   path: string,
   roots: string[],

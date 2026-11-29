@@ -20,7 +20,7 @@ import { createRoutesStub } from 'react-router';
 import { PLAN_DETAIL_ROUTE_ID } from '~/routing/plans/data/plan-detail-route-id';
 import type { PlanDetailRouteData } from '~/routing/plans/types';
 
-/** Loose shape for seed loader data — tests provide only the fields they assert on. */
+/** @description Loose shape for seed loader data — tests provide only the fields they assert on. */
 export type PlanDetailRouteDataSeed = Record<string, unknown>;
 
 export const renderWithPlanDetailRouteData = (
@@ -52,7 +52,7 @@ export const renderWithPlanDetailRouteData = (
 };
 
 /**
- * Overloaded identity helper that launders a loose seed as the generated loader
+ * @description Overloaded identity helper that launders a loose seed as the generated loader
  * type — the same trick `usePlanDetailRoute.test.tsx` uses, and the reason this
  * file needs no `as` cast (`consistent-type-assertions` bans them outright). Tests keep
  * seeding only the fields they assert on, while consumers still receive the

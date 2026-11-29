@@ -23,7 +23,7 @@
 import { isRecord } from '@openthrottle/nodejs-utils';
 
 /**
- * Normalized, best-effort token accounting for a single turn (or a cumulative
+ * @description Normalized, best-effort token accounting for a single turn (or a cumulative
  * session total). Every field is optional: backends report wildly different
  * subsets, and an absent field means "not reported by this backend" — never
  * zero. Produced by {@link normalizeUsage} and accumulated by {@link sumUsage}.
@@ -69,7 +69,7 @@ const asNonEmptyString = (value: unknown): string | undefined => {
   return typeof value === 'string' && value !== '' ? value : undefined;
 };
 
-/** First finite number among the candidates, else undefined. */
+/** @description First finite number among the candidates, else undefined. */
 const firstNumber = (...candidates: readonly unknown[]): number | undefined => {
   for (const candidate of candidates) {
     const parsed = asFiniteNumber(candidate);
@@ -82,7 +82,7 @@ const firstNumber = (...candidates: readonly unknown[]): number | undefined => {
 };
 
 /**
- * Largest `contextWindow` across claude's per-model usage map. A turn can call
+ * @description Largest `contextWindow` across claude's per-model usage map. A turn can call
  * several models (a small one for housekeeping); the conversation's own model
  * is the one with the biggest window.
  */
@@ -127,7 +127,7 @@ const toMetaRecord = (input: unknown): Record<string, unknown> | null => {
 };
 
 /**
- * Normalize a backend's usage metadata into a typed {@link NormalizedTokenUsage}.
+ * @description Normalize a backend's usage metadata into a typed {@link NormalizedTokenUsage}.
  * Accepts either the parsed metadata record or its JSON string; anything else
  * (null, array, unparseable, primitive) yields an empty `{}`.
  *
@@ -228,7 +228,7 @@ export const normalizeUsage = (input: unknown): NormalizedTokenUsage => {
   };
 };
 
-/** True when the usage carries no reported numbers (all token/cost fields absent). */
+/** @description True when the usage carries no reported numbers (all token/cost fields absent). */
 const hasNoCounts = (usage: NormalizedTokenUsage): boolean => {
   return (
     usage.inputTokens === undefined &&
@@ -242,7 +242,7 @@ const hasNoCounts = (usage: NormalizedTokenUsage): boolean => {
 };
 
 /**
- * True when a {@link NormalizedTokenUsage} has at least one reported numeric
+ * @description True when a {@link NormalizedTokenUsage} has at least one reported numeric
  * count. Renderers use this to decide whether to show anything at all; the
  * persistence path uses it to skip writing an empty usage row.
  *
@@ -266,7 +266,7 @@ const addOptional = (
 };
 
 /**
- * Accumulate two usages into a running total. Token counts and cost add; the
+ * @description Accumulate two usages into a running total. Token counts and cost add; the
  * model is the most recent non-empty one (b wins). Absent-on-both fields stay
  * absent so the result degrades as gracefully as its inputs. Used to fold
  * opencode's multiple mid-stream `step_finish` chunks into one turn total.
@@ -310,7 +310,7 @@ const trimTrailingZero = (value: number): string => {
 };
 
 /**
- * Compact human token count: `1234` → `1.2k`, `12000` → `12k`, `1_500_000` →
+ * @description Compact human token count: `1234` → `1.2k`, `12000` → `12k`, `1_500_000` →
  * `1.5M`, `< 1000` rounded to an integer. Non-finite input renders `0`.
  *
  * @public
@@ -334,7 +334,7 @@ export const formatTokenCount = (value: number): string => {
 };
 
 /**
- * Format a dollar cost for display: `< $1` keeps 3 decimals (`$0.042`), larger
+ * @description Format a dollar cost for display: `< $1` keeps 3 decimals (`$0.042`), larger
  * amounts 2 (`$1.20`). Returns `undefined` for absent/non-finite input so
  * callers can omit the cost entirely.
  *

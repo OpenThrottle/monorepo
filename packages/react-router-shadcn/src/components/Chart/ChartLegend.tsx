@@ -7,7 +7,7 @@ import { Legend as RechartsLegend } from 'recharts';
 export interface ChartLegendProps extends RechartsLegendProps {}
 
 /**
- * Recharts Legend wired to ChartLegendContent. Use inside a chart:
+ * @description Recharts Legend wired to ChartLegendContent. Use inside a chart:
  * <ChartLegend content={<ChartLegendContent />} /> or <ChartLegend />.
  */
 export const ChartLegend = (props: ChartLegendProps): React.ReactElement => {

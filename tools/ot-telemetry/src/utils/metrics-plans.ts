@@ -19,7 +19,7 @@ import { countInWindow } from './countInWindow.ts';
  * `plans.description`, or `plans.summary`.
  */
 
-/** Time from `created_at` to `completed_at` for plans completed in the window. */
+/** @description Time from `created_at` to `completed_at` for plans completed in the window. */
 export interface TimeToCompleteStats {
   readonly medianSeconds: number | null;
   readonly p90Seconds: number | null;
@@ -106,7 +106,7 @@ async function countZeroTaskPlans(client: pg.Pool): Promise<number> {
   return rows[0]?.count ?? 0;
 }
 
-/** `metrics.plans` — lifetime/window counts, distributions, and completion latency. */
+/** @description `metrics.plans` — lifetime/window counts, distributions, and completion latency. */
 export const plansMetricQuery: MetricQuery<PlansMetrics> = {
   name: 'plans',
   requires: {
@@ -162,7 +162,7 @@ export const plansMetricQuery: MetricQuery<PlansMetrics> = {
   },
 };
 
-/** `metrics.plan_tags` — vocabulary distribution only (tag slugs, never plan content). */
+/** @description `metrics.plan_tags` — vocabulary distribution only (tag slugs, never plan content). */
 export const planTagsMetricQuery: MetricQuery<readonly TagCount[]> = {
   name: 'plan_tags',
   requires: {

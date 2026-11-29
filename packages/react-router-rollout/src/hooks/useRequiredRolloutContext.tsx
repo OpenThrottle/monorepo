@@ -6,7 +6,7 @@ import type { RolloutFlagCatalog } from '../types';
 import { isRolloutContextForCatalog } from '../utils';
 
 /**
- * Reads rollout context for `flags`, or throws an actionable invariant naming
+ * @description Reads rollout context for `flags`, or throws an actionable invariant naming
  * the calling hook: outside a provider, or under a provider built from a
  * different catalog object. Internal shared helper — not exported from the
  * package; prefer the public hooks.

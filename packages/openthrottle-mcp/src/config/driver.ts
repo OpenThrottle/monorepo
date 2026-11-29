@@ -19,7 +19,7 @@
  */
 
 /**
- * The drivers `plan_runs.driver` accepts. Declared here rather than imported
+ * @description The drivers `plan_runs.driver` accepts. Declared here rather than imported
  * so the MCP stays decoupled from the server's repositories layer; kept in lockstep with
  * the `plan_runs_driver_check` constraint (migrations 105, 106). The server is
  * the authority and rejects anything it does not accept — this union only shapes detection.
@@ -28,7 +28,7 @@ export type PlanRunDriver =
   'antigravity' | 'claude' | 'codex' | 'cursor' | 'grok' | 'opencode';
 
 /**
- * Environment signatures, most-specific first. Each entry is a variable the harness sets
+ * @description Environment signatures, most-specific first. Each entry is a variable the harness sets
  * in the environment of the processes it launches — including this MCP server.
  *
  * `CLAUDECODE` is verified: it is present, alongside CLAUDE_CODE_ENTRYPOINT and

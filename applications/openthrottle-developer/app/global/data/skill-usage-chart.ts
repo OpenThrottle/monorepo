@@ -27,7 +27,7 @@ export const SKILL_USAGE_CHART_CONFIG: ChartConfig = {
 };
 
 /**
- * Stack order, bottom to top. The last entry carries the rounded cap, so the
+ * @description Stack order, bottom to top. The last entry carries the rounded cap, so the
  * chart reads the radius off the position rather than hardcoding which series
  * happens to be on top.
  */

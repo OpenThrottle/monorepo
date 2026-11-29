@@ -20,7 +20,7 @@ export type LinkedArtifactDestination =
 const NO_DESTINATION: LinkedArtifactDestination = { kind: 'none' };
 
 /**
- * GitHub is assumed for git_commit / pull_request because the server derives
+ * @description GitHub is assumed for git_commit / pull_request because the server derives
  * those external keys as `github:<repo>@<sha>` and `github:<repo>#<n>` — the
  * host is baked into the key format, not carried in the payload. Supporting a
  * non-GitHub forge means teaching the server to record the host first; that is

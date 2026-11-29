@@ -13,7 +13,7 @@ import {
 import { toContainerPath } from './workspace-paths.ts';
 
 /**
- * Marker file that identifies the OpenThrottle monorepo (pnpm workspace) root.
+ * @description Marker file that identifies the OpenThrottle monorepo (pnpm workspace) root.
  *
  * Exported so docs and call sites reference the single source of truth rather
  * than re-typing the literal (which previously drifted to `pnpm-workspace.yaml`).
@@ -23,7 +23,7 @@ import { toContainerPath } from './workspace-paths.ts';
 export const OPENTHROTTLE_WORKSPACE_MARKER = `.openthrottle.mjs`;
 
 /**
- * Returns true when `dir` exists and is a directory. Never throws.
+ * @description Returns true when `dir` exists and is a directory. Never throws.
  */
 const isDirectory = (dir: string): boolean => {
   try {
@@ -34,14 +34,14 @@ const isDirectory = (dir: string): boolean => {
 };
 
 /**
- * Returns true when `dir` contains the OpenThrottle workspace marker ({@link OPENTHROTTLE_WORKSPACE_MARKER}).
+ * @description Returns true when `dir` contains the OpenThrottle workspace marker ({@link OPENTHROTTLE_WORKSPACE_MARKER}).
  */
 const hasWorkspaceMarker = (dir: string): boolean => {
   return fs.existsSync(path.join(dir, OPENTHROTTLE_WORKSPACE_MARKER));
 };
 
 /**
- * Walks up from `startDir` to find the OpenThrottle monorepo root (the first ancestor containing {@link OPENTHROTTLE_WORKSPACE_MARKER}).
+ * @description Walks up from `startDir` to find the OpenThrottle monorepo root (the first ancestor containing {@link OPENTHROTTLE_WORKSPACE_MARKER}).
  * Returns undefined when no marker is found. Never throws.
  */
 const walkUpForWorkspaceRoot = (startDir: string): string | undefined => {
@@ -67,7 +67,7 @@ const walkUpForWorkspaceRoot = (startDir: string): string | undefined => {
 };
 
 /**
- * Reads `import.meta.url` at runtime without a static `import.meta` reference so
+ * @description Reads `import.meta.url` at runtime without a static `import.meta` reference so
  * CommonJS-compiling consumers (e.g. NestJS packages) do not require ESM module settings.
  */
 const readImportMetaUrl = (): string | undefined => {
@@ -79,7 +79,7 @@ const readImportMetaUrl = (): string | undefined => {
 };
 
 /**
- * Returns the directory of this module, or undefined when it cannot be resolved.
+ * @description Returns the directory of this module, or undefined when it cannot be resolved.
  * Walking up from here lands in the OpenThrottle monorepo regardless of `cwd`.
  *
  * Supports CommonJS (`__dirname`) and native ESM (`import.meta.url`) so consumers compiled
@@ -103,7 +103,7 @@ const getModuleDir = (): string | undefined => {
 };
 
 /**
- * Resolves the OpenThrottle monorepo root, in priority order:
+ * @description Resolves the OpenThrottle monorepo root, in priority order:
  *
  * 1. {@link PLAN_RUN_OT_ROOT_ENV} (explicit; trusted when the directory exists),
  * 2. `WORKSPACE_ROOT` (when it contains {@link OPENTHROTTLE_WORKSPACE_MARKER}),
@@ -137,7 +137,7 @@ export function getOpenThrottleRoot(
 }
 
 /**
- * Resolves the directory used to load `.openthrottle/ot-loop.json` and the plan-run defaults.
+ * @description Resolves the directory used to load `.openthrottle/ot-loop.json` and the plan-run defaults.
  * Priority: job worktree (`workingDirectory`), then `WORKSPACE_ROOT`, then `process.cwd()`.
  */
 export function getWorkflowConfigCwd(
@@ -160,12 +160,12 @@ export function getWorkflowConfigCwd(
 }
 
 /**
- * Opt-in plan-run debug shim level parsed from env (no logger instance).
+ * @description Opt-in plan-run debug shim level parsed from env (no logger instance).
  */
 export type WorkflowDebugLevel = `off` | `debug` | `verbose`;
 
 /**
- * Returns true when `OPENTHROTTLE_PLAN_RUN_VERBOSE` (or equivalent) requests verbose lines.
+ * @description Returns true when `OPENTHROTTLE_PLAN_RUN_VERBOSE` (or equivalent) requests verbose lines.
  */
 export const isWorkflowVerboseEnvTruthy = (
   value: string | undefined,
@@ -181,7 +181,7 @@ export const isWorkflowVerboseEnvTruthy = (
 };
 
 /**
- * Reads workflow debug level from env (`OPENTHROTTLE_PLAN_RUN_DEBUG`, `OPENTHROTTLE_PLAN_RUN_VERBOSE`). Pure; no I/O.
+ * @description Reads workflow debug level from env (`OPENTHROTTLE_PLAN_RUN_DEBUG`, `OPENTHROTTLE_PLAN_RUN_VERBOSE`). Pure; no I/O.
  */
 export const readWorkflowDebugLevelFromEnv = (
   env: NodeJS.ProcessEnv = process.env,
@@ -209,19 +209,19 @@ export const readWorkflowDebugLevelFromEnv = (
 };
 
 /**
- * Which CLI/process runs each agentic iteration.
+ * @description Which CLI/process runs each agentic iteration.
  * @deprecated Use {@link DriversValue} from `@openthrottle/openthrottle-drivers`.
  */
 export type WorkflowRunnerId = DriversValue;
 
 /**
- * Returns true when `value` is a supported {@link WorkflowRunnerId}.
+ * @description Returns true when `value` is a supported {@link WorkflowRunnerId}.
  * @deprecated Use `isDriverId` from `@openthrottle/openthrottle-drivers`.
  */
 export const isWorkflowRunnerId = isDriverId;
 
 /**
- * Normalizes and validates a runner id from CLI, env, or defaults file.
+ * @description Normalizes and validates a runner id from CLI, env, or defaults file.
  * @deprecated Use `parseDriverId` from `@openthrottle/openthrottle-drivers`.
  */
 export const parseWorkflowRunnerId = parseDriverId;

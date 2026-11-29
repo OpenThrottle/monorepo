@@ -11,7 +11,7 @@ interface HarnessProps {
 }
 
 /**
- * One deferred region plus a button that swaps in a never-settling replacement
+ * @description One deferred region plus a button that swaps in a never-settling replacement
  * promise — which is exactly what a route revalidation does to a deferred
  * loader key, without unmounting the region.
  */

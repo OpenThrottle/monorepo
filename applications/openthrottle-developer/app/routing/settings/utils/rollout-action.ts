@@ -2,7 +2,7 @@
  * @description Form-data parsers for the rollout (feature-flag) settings routes.
  */
 
-/** Comma-separated role names → trimmed, de-duped, non-empty list. */
+/** @description Comma-separated role names → trimmed, de-duped, non-empty list. */
 export const parseRolloutTargetRoles = (
   value: FormDataEntryValue | null,
 ): string[] => {
@@ -14,12 +14,12 @@ export const parseRolloutTargetRoles = (
   return Array.from(new Set(roles));
 };
 
-/** Render a role-name list back into the comma-separated input value. */
+/** @description Render a role-name list back into the comma-separated input value. */
 export const formatRolloutTargetRoles = (roles: readonly string[]): string => {
   return roles.join(', ');
 };
 
-/** Path to a rollout flag's detail page (`/settings/rollout/:flagId`). */
+/** @description Path to a rollout flag's detail page (`/settings/rollout/:flagId`). */
 export const rolloutFlagDetailPath = (flagId: string): string => {
   return `/settings/rollout/${flagId}`;
 };

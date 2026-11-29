@@ -55,7 +55,7 @@ import {
 } from './foreign-skill-ledger.ts';
 import { getWorkspacePathMapping } from './workspace-paths.ts';
 
-/** Each layer writes its own `.git/info/exclude` block. */
+/** @description Each layer writes its own `.git/info/exclude` block. */
 const EXCLUDE_OWNER_BY_LAYER: Readonly<
   Record<ForeignSkillMaterializationLayerValue, GitExcludeOwnerValue>
 > = {
@@ -65,7 +65,7 @@ const EXCLUDE_OWNER_BY_LAYER: Readonly<
     GIT_EXCLUDE_OWNER.WORKTREE_SKILL_OVERLAY,
 };
 
-/** Paths OTHER layers have ledgered in this repo — never ours to touch, never target-owned. */
+/** @description Paths OTHER layers have ledgered in this repo — never ours to touch, never target-owned. */
 const siblingLedgeredRelPaths = (
   repoPath: string,
   env: NodeJS.ProcessEnv,
@@ -81,7 +81,7 @@ const siblingLedgeredRelPaths = (
   return paths;
 };
 
-/** Real path when it exists, so two spellings of one exclude file compare equal. */
+/** @description Real path when it exists, so two spellings of one exclude file compare equal. */
 const canonicalPath = (absPath: string): string => {
   try {
     return realpathSync(absPath);
@@ -188,7 +188,7 @@ export interface TeardownOptions {
   readonly repoPath: string;
 }
 
-/** A dangling symlink is invisible to existsSync; lstat still sees it. */
+/** @description A dangling symlink is invisible to existsSync; lstat still sees it. */
 const isBrokenSymlink = (absPath: string): boolean => {
   try {
     return lstatSync(absPath).isSymbolicLink();
@@ -208,7 +208,7 @@ const skillMdFingerprint = (skillDir: string): string | undefined => {
 };
 
 /**
- * True when the on-disk entry at `injectedAbs` is still the one OT created:
+ * @description True when the on-disk entry at `injectedAbs` is still the one OT created:
  * a symlink still pointing at `sourcePath`, or a copied directory whose
  * `SKILL.md` still matches the recorded fingerprint. A user-replaced path
  * returns false so it is never touched.
@@ -241,7 +241,7 @@ const isEntryStillOurs = (
   );
 };
 
-/** Creates missing ancestor dirs of `relDir` under `repoPath`, recording which it created. */
+/** @description Creates missing ancestor dirs of `relDir` under `repoPath`, recording which it created. */
 const ensureDirRecordingCreated = (
   repoPath: string,
   relDir: string,
@@ -321,7 +321,7 @@ const resolveTargetDirs = (
 };
 
 /**
- * True when the entry at `absPath` is a real skill rather than a bare directory:
+ * @description True when the entry at `absPath` is a real skill rather than a bare directory:
  * a symlink (someone else's materialization, which we must not clobber), or a
  * directory that actually carries a readable `SKILL.md`.
  *
@@ -347,7 +347,7 @@ const isRealSkillEntry = (absPath: string): boolean => {
 };
 
 /**
- * Reclaims an EMPTY directory sitting where a skill should go, so injection can
+ * @description Reclaims an EMPTY directory sitting where a skill should go, so injection can
  * proceed. Returns true when the path is now free.
  *
  * Only a directory with no children at all is removed — anything carrying content
@@ -371,7 +371,7 @@ const reclaimEmptyDir = (absPath: string): boolean => {
 };
 
 /**
- * Skill names the target repo already owns: real skills present under its two
+ * @description Skill names the target repo already owns: real skills present under its two
  * skill dirs that are NOT one of our own ledgered injected paths.
  */
 const scanTargetOwnedSkillNames = (

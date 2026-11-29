@@ -1,7 +1,7 @@
 import type { RolloutFlagKindValue } from './config/rollout-flag-kind';
 
 /**
- * JSON-serializable values for `kind = json`.
+ * @description JSON-serializable values for `kind = json`.
  * Runtime defaults must be plain objects or arrays (aligned with nestjs-rollout).
  *
  * @public
@@ -15,7 +15,7 @@ export type RolloutJsonValue =
   | { readonly [key: string]: RolloutJsonValue };
 
 /**
- * Maps a declared kind to the TypeScript type of `defaultValue` / resolved value.
+ * @description Maps a declared kind to the TypeScript type of `defaultValue` / resolved value.
  *
  * @public
  */
@@ -27,7 +27,7 @@ export type RolloutFlagValueByKind = {
 };
 
 /**
- * One catalog entry for a specific kind.
+ * @description One catalog entry for a specific kind.
  *
  * @public
  */
@@ -37,7 +37,7 @@ export type RolloutFlagDefinitionForKind<TKey extends RolloutFlagKindValue> = {
 };
 
 /**
- * Discriminated catalog entry (any supported kind).
+ * @description Discriminated catalog entry (any supported kind).
  *
  * @public
  */
@@ -48,7 +48,7 @@ export type RolloutFlagDefinition =
   | RolloutFlagDefinitionForKind<'string'>;
 
 /**
- * Client flag catalog: key → kind + defaultValue.
+ * @description Client flag catalog: key → kind + defaultValue.
  *
  * @public
  */
@@ -57,7 +57,7 @@ export type RolloutFlagCatalog = {
 };
 
 /**
- * Keys declared in a catalog.
+ * @description Keys declared in a catalog.
  *
  * @public
  */
@@ -65,7 +65,7 @@ export type RolloutFlagKey<TCatalog extends RolloutFlagCatalog> =
   keyof TCatalog & string;
 
 /**
- * Resolved value type for a catalog key (from declared `kind`, not the default literal).
+ * @description Resolved value type for a catalog key (from declared `kind`, not the default literal).
  *
  * @public
  */
@@ -75,7 +75,7 @@ export type RolloutFlagValue<
 > = RolloutFlagValueByKind[TCatalog[TKey]['kind']];
 
 /**
- * Catalog keys whose kind is `boolean` (for `useIsRolloutEnabled`).
+ * @description Catalog keys whose kind is `boolean` (for `useIsRolloutEnabled`).
  *
  * @public
  */
@@ -86,7 +86,7 @@ export type RolloutBooleanFlagKey<TCatalog extends RolloutFlagCatalog> = {
 }[RolloutFlagKey<TCatalog>];
 
 /**
- * One evaluated flag from the GraphQL `FeatureFlagObject` shape (injected
+ * @description One evaluated flag from the GraphQL `FeatureFlagObject` shape (injected
  * fetcher; package does not import app codegen).
  *
  * @public
@@ -101,7 +101,7 @@ export type RolloutEvaluation = {
 };
 
 /**
- * Arguments passed to the injected evaluation fetcher.
+ * @description Arguments passed to the injected evaluation fetcher.
  *
  * @public
  */
@@ -111,7 +111,7 @@ export type RolloutFetchEvaluationsArgs = {
 };
 
 /**
- * Injected adapter that loads evaluations (typically `evaluateFeatureFlags`).
+ * @description Injected adapter that loads evaluations (typically `evaluateFeatureFlags`).
  *
  * @public
  */
@@ -120,14 +120,14 @@ export type RolloutFetchEvaluations = (
 ) => Promise<readonly RolloutEvaluation[]>;
 
 /**
- * Where validated evaluation payloads are cached between mounts.
+ * @description Where validated evaluation payloads are cached between mounts.
  *
  * @public
  */
 export type RolloutCacheStorage = 'memory' | 'sessionStorage';
 
 /**
- * Optional TTL cache for evaluation payloads keyed by application + identity.
+ * @description Optional TTL cache for evaluation payloads keyed by application + identity.
  *
  * @public
  */
@@ -137,7 +137,7 @@ export type RolloutCacheOptions = {
 };
 
 /**
- * Provider hydration lifecycle (discriminated on `status`).
+ * @description Provider hydration lifecycle (discriminated on `status`).
  *
  * @public
  */

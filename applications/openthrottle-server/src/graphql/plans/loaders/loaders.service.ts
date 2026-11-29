@@ -20,7 +20,7 @@ import DataLoader from 'dataloader';
 import { RUNNABLE_TASK_STATUSES } from '../plan-enqueue/runnable-tasks/runnable-tasks.constants.ts';
 
 /**
- * Task statuses that count as "resolved" for {@link PlansLoaders.tasksCompletedCountByPlanIdLoader}
+ * @description Task statuses that count as "resolved" for {@link PlansLoaders.tasksCompletedCountByPlanIdLoader}
  * — mirrors client `getResolvedTaskCount` (COMPLETED + SKIPPED + PROMOTED; PROMOTED is
  * resolved but not complete: the work continued as its own plan).
  */

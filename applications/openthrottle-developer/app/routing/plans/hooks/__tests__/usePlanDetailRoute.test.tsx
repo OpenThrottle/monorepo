@@ -16,7 +16,7 @@ vi.mock('~/services/getGraphqlWsClient', () => ({
   getGraphqlWsClient: () => null,
 }));
 
-/** Overloaded identity helper to launder a loose seed as a generated type. */
+/** @description Overloaded identity helper to launder a loose seed as a generated type. */
 function asType<T>(value: unknown): T;
 function asType(value: unknown): unknown {
   return value;

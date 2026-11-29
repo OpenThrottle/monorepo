@@ -33,7 +33,7 @@ import { resolveArtifactForWrite } from '../artifact-type-registry/artifact-type
 import type { RecordStatusChangeParams } from './work-ledger-capture.types.ts';
 
 /**
- * Recorded as the tool_name of an instant session when the request carried no usable
+ * @description Recorded as the tool_name of an instant session when the request carried no usable
  * `x-app-name`. Deliberately not a guess: an honest "unknown" is worth more to a reviewer
  * than a plausible-looking client that did not actually make the call.
  */
@@ -62,7 +62,7 @@ function resolveActorColumns(
 }
 
 /**
- * True when the session's actor matches the request principal (ambient-attribution guard;
+ * @description True when the session's actor matches the request principal (ambient-attribution guard;
  * G11 in docs/monorepo/work-ledger-sessions.md).
  */
 function sessionBelongsToActor(

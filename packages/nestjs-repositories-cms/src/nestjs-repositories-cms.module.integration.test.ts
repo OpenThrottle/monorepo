@@ -43,7 +43,7 @@ import { NestjsRepositoriesCmsModule } from './nestjs-repositories-cms.module.ts
  * host, so a host run overrides it — or sets CMS_POSTGRES_URL instead.
  */
 
-/** A TypeORM column's metadata, without reaching into typeorm's internals. */
+/** @description A TypeORM column's metadata, without reaching into typeorm's internals. */
 type EntityColumn = DataSource['entityMetadatas'][number]['columns'][number];
 
 interface DbColumn {
@@ -78,10 +78,10 @@ function actualDbType(column: DbColumn): string {
 
 const ENABLED = process.env.OT_CMS_DB_INTEGRATION === 'true';
 
-/** Join tables that do not fit BaseUuidModel keep a thin service. */
+/** @description Join tables that do not fit BaseUuidModel keep a thin service. */
 const SERVICES = [FragmentsChildrenService, LayoutsLibrariesService];
 
-/** Tables on BaseRepository (uuid + is_deleted). */
+/** @description Tables on BaseRepository (uuid + is_deleted). */
 const REPOSITORIES = [
   FragmentsRepository,
   LayoutsRepository,

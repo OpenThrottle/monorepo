@@ -70,10 +70,10 @@ const logger = createLogger();
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEIGHTS_PATH = join(HERE, 'shard-weights.json');
 
-/** Targets whose cost lands on the box that draws the project. */
+/** @description Targets whose cost lands on the box that draws the project. */
 const MEASURED_TARGETS = 'lint,typecheck,test';
 
-/** Suite-sharded projects: `test` is excluded — see the header. */
+/** @description Suite-sharded projects: `test` is excluded — see the header. */
 const SUITE_SHARDED_TARGETS = 'lint,typecheck';
 
 export interface ShardWeights {
@@ -162,7 +162,7 @@ const getCommit = (): string => {
   }
 };
 
-/** Sorted keys so regeneration produces a minimal, reviewable diff. */
+/** @description Sorted keys so regeneration produces a minimal, reviewable diff. */
 const buildWeights = (
   measured: ReadonlyMap<string, number>,
 ): Record<string, number> => { return Object.fromEntries([...measured.entries()].sort(([a], [b]) => a.localeCompare(b))); }; // prettier-ignore

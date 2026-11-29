@@ -9,14 +9,14 @@ import { resolveChatBackendCapabilities } from './capabilities.ts';
 import type { ChatCompletionMessage } from './streamChatCompletion.ts';
 
 /**
- * Env var overriding the handoff token budget.
+ * @description Env var overriding the handoff token budget.
  *
  * @public
  */
 export const CHAT_HANDOFF_TOKEN_BUDGET_ENV = `OPENTHROTTLE_CHAT_HANDOFF_TOKEN_BUDGET`;
 
 /**
- * Default handoff budget in estimated tokens.
+ * @description Default handoff budget in estimated tokens.
  *
  * @public
  */
@@ -25,7 +25,7 @@ export const CHAT_HANDOFF_DEFAULT_TOKEN_BUDGET = 16000;
 const CHARS_PER_TOKEN = 4;
 
 /**
- * Result of {@link selectHandoffMessages}.
+ * @description Result of {@link selectHandoffMessages}.
  *
  * @public
  */
@@ -41,7 +41,7 @@ const estimateTokens = (message: ChatCompletionMessage): number => {
 };
 
 /**
- * Resolve the handoff budget from the env, falling back to the default for a
+ * @description Resolve the handoff budget from the env, falling back to the default for a
  * missing or non-positive-integer value.
  *
  * @public
@@ -59,7 +59,7 @@ export function resolveHandoffTokenBudget(
 }
 
 /**
- * Walk newest to oldest taking whole messages while they fit the budget; stop
+ * @description Walk newest to oldest taking whole messages while they fit the budget; stop
  * at the first that does not. Never truncates a message.
  *
  * @public
@@ -94,7 +94,7 @@ const ROLE_LABELS: Record<ChatCompletionMessage['role'], string> = {
 };
 
 /**
- * Render a selection as a preamble for the next user message; '' when nothing
+ * @description Render a selection as a preamble for the next user message; '' when nothing
  * was included.
  *
  * @public
@@ -118,7 +118,7 @@ export function formatHandoffPreamble(selection: HandoffSelection): string {
 }
 
 /**
- * True when the backend is handed the full message history on every turn (so a
+ * @description True when the backend is handed the full message history on every turn (so a
  * handoff would duplicate it). Reads {@link resolveChatBackendCapabilities}.
  *
  * @public

@@ -1,5 +1,5 @@
 /**
- * What the page asks main to show as a native notification.
+ * @description What the page asks main to show as a native notification.
  *
  * @public
  */
@@ -11,7 +11,7 @@ export interface DesktopNotifyInput {
 }
 
 /**
- * Outcome of a notify call. `shown: false` is not an error: main suppresses a
+ * @description Outcome of a notify call. `shown: false` is not an error: main suppresses a
  * native notification while the window is focused (the in-app toast covers it).
  *
  * @public
@@ -21,7 +21,7 @@ export type DesktopNotifyResult =
   | { readonly ok: true; readonly shown: boolean };
 
 /**
- * Outcome of an openExternal call; only http and https URLs are opened.
+ * @description Outcome of an openExternal call; only http and https URLs are opened.
  *
  * @public
  */
@@ -29,7 +29,7 @@ export type DesktopOpenExternalResult =
   { readonly ok: false; readonly reason: string } | { readonly ok: true };
 
 /**
- * The typed `window.openthrottleDesktop` surface. Deliberately small; the
+ * @description The typed `window.openthrottleDesktop` surface. Deliberately small; the
  * Developer app feature-detects it with `getDesktopBridge` and must behave
  * identically in a normal browser when it is absent.
  *
@@ -47,7 +47,7 @@ export interface OpenThrottleDesktopBridge {
 }
 
 /**
- * What main answers the preload's synchronous handshake: whether the page that
+ * @description What main answers the preload's synchronous handshake: whether the page that
  * is loading is the Developer app's current origin, and the values the bridge
  * exposes. The preload exposes nothing unless `allowed` is true.
  *

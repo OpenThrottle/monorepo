@@ -55,7 +55,7 @@ export const WEBHOOK_FILTER_OP_OPTIONS: readonly WebhookOption<string>[] = [
   { label: `starts with`, value: WEBHOOK_FILTER_OP.prefix },
 ];
 
-/** Ops that take no value. */
+/** @description Ops that take no value. */
 export const WEBHOOK_FILTER_NO_VALUE_OPS: readonly string[] = [
   WEBHOOK_FILTER_OP.exists,
   WEBHOOK_FILTER_OP.notExists,
@@ -78,7 +78,7 @@ export const WEBHOOK_LIMITS = {
 export type WebhookLimitsKey = keyof typeof WEBHOOK_LIMITS;
 export type WebhookLimitsValue = (typeof WEBHOOK_LIMITS)[WebhookLimitsKey];
 
-/** Badge hue per delivery status: accepted is green, a rejection red, everything the server chose to skip amber. */
+/** @description Badge hue per delivery status: accepted is green, a rejection red, everything the server chose to skip amber. */
 export const WEBHOOK_DELIVERY_STATUS_COLOR: Record<
   string,
   BadgeProps['color']
@@ -111,7 +111,7 @@ export const WEBHOOK_REJECT_REASON_LABEL: Record<string, string> = {
   unsupported_media_type: `The content type was not application/json.`,
 };
 
-/** The fixed explanation for a status that carries no reject reason of its own. */
+/** @description The fixed explanation for a status that carries no reject reason of its own. */
 export const WEBHOOK_DELIVERY_STATUS_REASON: Record<string, string> = {
   coalesced: `Another delivery inside the coalesce window already started a run.`,
   deduplicated: `This delivery id or body was already seen in the last 7 days.`,

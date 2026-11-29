@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { OPENTHROTTLE_WORKSPACE_MARKER } from '../workflow.js';
 
 /**
- * Pins the README to the real marker constant so the documentation cannot
+ * @description Pins the README to the real marker constant so the documentation cannot
  * drift back to `pnpm-workspace.yaml` (or any other literal) while the code
  * keeps using `.openthrottle.mjs`.
  */

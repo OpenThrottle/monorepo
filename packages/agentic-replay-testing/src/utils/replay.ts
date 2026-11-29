@@ -69,7 +69,7 @@ async function replayTurn(
 }
 
 /**
- * Replay a transcript and return the backend's chunks plus the bin's report.
+ * @description Replay a transcript and return the backend's chunks plus the bin's report.
  * Throws when an earlier turn it depends on does not replay cleanly.
  *
  * @public

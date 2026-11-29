@@ -8,18 +8,18 @@
 
 import type { ChildProcess } from 'node:child_process';
 
-/** Env override: idle (no-output) timeout in ms. */
+/** @description Env override: idle (no-output) timeout in ms. */
 export const AGENT_IDLE_TIMEOUT_MS_ENV = `OPENTHROTTLE_AGENT_IDLE_TIMEOUT_MS`;
 /**
- * Env override: idle timeout in ms for the chat-stream orchestrator backstop
+ * @description Env override: idle timeout in ms for the chat-stream orchestrator backstop
  * (`ConversationStreamService.runStream()`), independent of the per-agent knob.
  */
 export const CHAT_IDLE_TIMEOUT_MS_ENV = 'OPENTHROTTLE_CHAT_IDLE_TIMEOUT_MS';
-/** Env override: wall-clock timeout in ms. */
+/** @description Env override: wall-clock timeout in ms. */
 export const AGENT_WALLCLOCK_TIMEOUT_MS_ENV = `OPENTHROTTLE_AGENT_WALLCLOCK_TIMEOUT_MS`;
-/** Env override: grace period before SIGKILL after SIGTERM, in ms. */
+/** @description Env override: grace period before SIGKILL after SIGTERM, in ms. */
 export const AGENT_KILL_GRACE_MS_ENV = 'OPENTHROTTLE_AGENT_KILL_GRACE_MS';
-/** Env override: timeout for minting a CLI session (e.g. cursor create-chat), in ms. */
+/** @description Env override: timeout for minting a CLI session (e.g. cursor create-chat), in ms. */
 export const AGENT_SESSION_TIMEOUT_MS_ENV = `OPENTHROTTLE_AGENT_SESSION_TIMEOUT_MS`;
 
 const DEFAULT_IDLE_TIMEOUT_MS = 120_000;
@@ -27,7 +27,7 @@ const DEFAULT_WALLCLOCK_TIMEOUT_MS = 900_000;
 const DEFAULT_KILL_GRACE_MS = 5_000;
 const DEFAULT_SESSION_TIMEOUT_MS = 30_000;
 /**
- * Margin added on top of the per-agent idle timeout when deriving the
+ * @description Margin added on top of the per-agent idle timeout when deriving the
  * chat-stream orchestrator backstop, so the CLI backends' own idle timeout +
  * SIGTERM→SIGKILL teardown gets to fire first and the orchestrator only catches
  * the pathological cases (a wedged HTTP endpoint, or a CLI that stalled without
@@ -35,7 +35,7 @@ const DEFAULT_SESSION_TIMEOUT_MS = 30_000;
  */
 const DEFAULT_CHAT_IDLE_MARGIN_MS = 30_000;
 
-/** Resolved resource bounds for one spawned agent run. */
+/** @description Resolved resource bounds for one spawned agent run. */
 export interface AgentTimeouts {
   readonly graceMs: number;
   readonly idleMs: number;
@@ -53,7 +53,7 @@ function positiveIntOr(value: string | undefined, fallback: number): number {
 }
 
 /**
- * Read the (env-overridable) timeouts; falls back to safe defaults.
+ * @description Read the (env-overridable) timeouts; falls back to safe defaults.
  */
 export function resolveAgentTimeouts(
   env: NodeJS.ProcessEnv = process.env,
@@ -72,7 +72,7 @@ export function resolveAgentTimeouts(
 }
 
 /**
- * Idle timeout (ms) for the chat-stream orchestrator backstop in
+ * @description Idle timeout (ms) for the chat-stream orchestrator backstop in
  * `ConversationStreamService.runStream()` — the single choke point that must
  * terminate ANY backend (including the otherwise-unbounded HTTP one) when no
  * chunk has arrived for this long.
@@ -101,7 +101,7 @@ export function resolveChatIdleTimeoutMs(
 }
 
 /**
- * Read the (env-overridable) timeout for minting a CLI session; safe default.
+ * @description Read the (env-overridable) timeout for minting a CLI session; safe default.
  */
 export function resolveSessionCreateTimeoutMs(
   env: NodeJS.ProcessEnv = process.env,
@@ -113,14 +113,14 @@ export function resolveSessionCreateTimeoutMs(
 }
 
 /**
- * True once the child has exited (by code or signal).
+ * @description True once the child has exited (by code or signal).
  */
 function hasExited(child: ChildProcess): boolean {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
 /**
- * Options for {@link terminateChild}.
+ * @description Options for {@link terminateChild}.
  */
 export interface TerminateChildOptions {
   /**
@@ -142,7 +142,7 @@ export interface TerminateChildOptions {
 }
 
 /**
- * Signal the child, and — when `processGroup` is set — its process group too.
+ * @description Signal the child, and — when `processGroup` is set — its process group too.
  *
  * The direct child is ALWAYS signalled first: the group call is extra reach for
  * grandchildren, never a substitute for it. Both calls are best-effort, since
@@ -171,7 +171,7 @@ function signalChild(
 }
 
 /**
- * Terminate a child (and, with `processGroup`, everything it spawned): SIGTERM
+ * @description Terminate a child (and, with `processGroup`, everything it spawned): SIGTERM
  * now, then SIGKILL after `graceMs` if it has not exited. No-op when the child
  * has already exited. The grace timer is unref'd so it never keeps the process
  * alive, and cleared once the child closes.

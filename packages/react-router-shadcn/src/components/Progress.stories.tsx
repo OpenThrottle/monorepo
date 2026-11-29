@@ -22,7 +22,7 @@ export const Default: Story = {
   ),
 };
 
-/** The full range, so a fill or rounding regression is obvious at a glance. */
+/** @description The full range, so a fill or rounding regression is obvious at a glance. */
 export const Steps: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -38,7 +38,7 @@ export const Steps: Story = {
 };
 
 /**
- * `value` is optional. With none supplied the indicator sits at zero rather
+ * @description `value` is optional. With none supplied the indicator sits at zero rather
  * than animating — this is not an indeterminate state.
  */
 export const NoValue: Story = {

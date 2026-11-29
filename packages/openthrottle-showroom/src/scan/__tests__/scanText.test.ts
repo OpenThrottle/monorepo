@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { scanText } from '../scanText.ts';
 
 /**
- * These tests are the negative proof for the publish gate. The gate's whole value is
+ * @description These tests are the negative proof for the publish gate. The gate's whole value is
  * that it fails on a real leak, so each case here is a leak that has actually been
  * seen (or nearly shipped) in this project.
  */

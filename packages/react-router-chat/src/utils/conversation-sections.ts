@@ -3,12 +3,12 @@ import type {
   AgentConversationListItem,
 } from '../types';
 
-/** The date buckets the sidebar files ungrouped conversations under. */
+/** @description The date buckets the sidebar files ungrouped conversations under. */
 export type ConversationDateSectionKey =
   'older' | 'pinned' | 'previous-week' | 'today';
 
 /**
- * One sidebar section: a fixed date bucket (or Pinned), or a user-defined
+ * @description One sidebar section: a fixed date bucket (or Pinned), or a user-defined
  * group. A group section is listed even when empty, so it can be filled.
  */
 export type ConversationSection =

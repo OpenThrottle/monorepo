@@ -8,7 +8,7 @@ import type {
  * (databases/openthrottle/migrations/084 + 089). `as const` objects instead of TS enums.
  */
 
-/** Flag value kinds. Mirrors chk_rollout_flags_kind. */
+/** @description Flag value kinds. Mirrors chk_rollout_flags_kind. */
 export const ROLLOUT_FLAG_KIND = {
   BOOLEAN: 'boolean',
   JSON: 'json',
@@ -19,19 +19,19 @@ export const ROLLOUT_FLAG_KIND = {
 export type RolloutFlagKindKey = keyof typeof ROLLOUT_FLAG_KIND;
 export type RolloutFlagKindValue =
   (typeof ROLLOUT_FLAG_KIND)[RolloutFlagKindKey];
-/** LD-like boolean defaults used by migration 089 and entity column defaults. */
+/** @description LD-like boolean defaults used by migration 089 and entity column defaults. */
 export const ROLLOUT_BOOLEAN_DEFAULT_VARIATIONS: RolloutFlagVariation[] = [
   { value: false },
   { value: true },
 ];
 
-/** 100% weight on variation index 1 (`true` in the LD boolean defaults). */
+/** @description 100% weight on variation index 1 (`true` in the LD boolean defaults). */
 export const ROLLOUT_BOOLEAN_DEFAULT_FALLTHROUGH: RolloutFallthrough = {
   variations: [{ variation: 1, weight: 100 }],
 };
 
 /**
- * Why a specific variation was chosen. Non-sticky bucketing caveat: `fallthrough`
+ * @description Why a specific variation was chosen. Non-sticky bucketing caveat: `fallthrough`
  * uses principal-id → mod 100 as a stand-in for sticky hashing (replaced later).
  */
 export const ROLLOUT_EVALUATION_REASON = {

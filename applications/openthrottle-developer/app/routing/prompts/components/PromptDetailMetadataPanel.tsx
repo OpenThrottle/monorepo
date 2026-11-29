@@ -22,7 +22,7 @@ export interface PromptDetailMetadataPanelProps {
 }
 
 /**
- * Debug-oriented versioning metadata (timestamps, ids, repo path) for
+ * @description Debug-oriented versioning metadata (timestamps, ids, repo path) for
  * custom prompts.
  */
 export const PromptDetailMetadataPanel = (

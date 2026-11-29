@@ -107,13 +107,13 @@ export interface SafeArea {
   readonly top: number;
 }
 
-/** packages/openthrottle-showroom/src/runner -> repository root. */
+/** @description packages/openthrottle-showroom/src/runner -> repository root. */
 export const repositoryRoot = (): string => {
   return join(import.meta.dirname, '..', '..', '..', '..');
 };
 
 /**
- * Where every stage writes: `packages/openthrottle-showroom/output/<slug>/`.
+ * @description Where every stage writes: `packages/openthrottle-showroom/output/<slug>/`.
  *
  * One definition on purpose. Each stage used to walk up from its own directory
  * with `join(import.meta.dirname, '..', 'output')`, which was correct while they
@@ -129,7 +129,7 @@ export const outputRoot = (): string => {
 };
 
 /**
- * Where an episode's **picture** lives: `output/<slug>/`.
+ * @description Where an episode's **picture** lives: `output/<slug>/`.
  *
  * Frames, the concat list, the step manifest, the portrait pass and the per-beat
  * text dumps. Shared by every variant on purpose — all of an episode's variants
@@ -144,7 +144,7 @@ export const captureDir = (slug: string): string => {
 };
 
 /**
- * Where one **take** lives: `output/<slug>/<variant>/`.
+ * @description Where one **take** lives: `output/<slug>/<variant>/`.
  *
  * Audio, timings, masters, captions and upload metadata — everything downstream
  * of the words. Two variants of an episode can be rendered from a single capture
@@ -162,7 +162,7 @@ export const takeDir = (slug: string, variant: string): string => {
 };
 
 /**
- * Structural check on the parsed spec. A malformed or half-edited format.json
+ * @description Structural check on the parsed spec. A malformed or half-edited format.json
  * should fail here with the offending path named, rather than surfacing later as a
  * recording at the wrong resolution.
  */

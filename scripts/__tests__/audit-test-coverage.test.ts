@@ -11,7 +11,7 @@ import {
 const STUB = "test('FIXME: should be defined', () => {});";
 
 /**
- * Build a readFile over an in-memory content map so the pure core can be driven
+ * @description Build a readFile over an in-memory content map so the pure core can be driven
  * without the filesystem. Unlisted paths read as empty (no pragma, no stub).
  */
 const reader = (contents: Record<string, string> = {}) => {

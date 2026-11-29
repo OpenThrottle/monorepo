@@ -4,22 +4,22 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import { NestjsThrottlerError } from './nestjs-throttler.error.ts';
 
 /**
- * Injection token for resolved {@link NestjsThrottlerModuleOptions} (including defaults).
+ * @description Injection token for resolved {@link NestjsThrottlerModuleOptions} (including defaults).
  */
 export const NESTJS_THROTTLER_MODULE_OPTIONS = `NESTJS_THROTTLER_MODULE_OPTIONS`;
 
 /**
- * Default request limit per {@link DEFAULT_THROTTLER_TTL_MS} window.
+ * @description Default request limit per {@link DEFAULT_THROTTLER_TTL_MS} window.
  */
 export const DEFAULT_THROTTLER_LIMIT = 1_000;
 
 /**
- * Default sliding window in milliseconds.
+ * @description Default sliding window in milliseconds.
  */
 export const DEFAULT_THROTTLER_TTL_MS = 60_000;
 
 /**
- * A single named throttler tier (e.g. anon vs auth, per-route bucket).
+ * @description A single named throttler tier (e.g. anon vs auth, per-route bucket).
  */
 export interface ThrottlerTierOptions {
   /** Maximum number of requests allowed within {@link ThrottlerTierOptions.ttl}. */
@@ -31,7 +31,7 @@ export interface ThrottlerTierOptions {
 }
 
 /**
- * Static registration options for {@link NestjsThrottlerModule.forRoot}.
+ * @description Static registration options for {@link NestjsThrottlerModule.forRoot}.
  */
 export interface NestjsThrottlerModuleOptions {
   /** When true, register the dynamic module as global. */
@@ -44,7 +44,7 @@ export interface NestjsThrottlerModuleOptions {
 }
 
 /**
- * Async registration options for {@link NestjsThrottlerModule.forRootAsync}.
+ * @description Async registration options for {@link NestjsThrottlerModule.forRootAsync}.
  */
 export interface NestjsThrottlerModuleAsyncOptions {
   readonly imports?: ModuleMetadata['imports'];
@@ -61,7 +61,7 @@ const DEFAULT_THROTTLERS: ReadonlyArray<ThrottlerTierOptions> = [
 ];
 
 /**
- * Applies defaults for optional fields; does not validate (use {@link validateNestjsThrottlerModuleOptions}).
+ * @description Applies defaults for optional fields; does not validate (use {@link validateNestjsThrottlerModuleOptions}).
  */
 export const applyNestjsThrottlerModuleDefaults = (
   options: NestjsThrottlerModuleOptions,
@@ -79,7 +79,7 @@ export const applyNestjsThrottlerModuleDefaults = (
 };
 
 /**
- * Options after {@link applyNestjsThrottlerModuleDefaults}.
+ * @description Options after {@link applyNestjsThrottlerModuleDefaults}.
  */
 export type ResolvedNestjsThrottlerModuleOptions = ReturnType<
   typeof applyNestjsThrottlerModuleDefaults
@@ -90,7 +90,7 @@ const isPositiveInt = (n: number): boolean => {
 };
 
 /**
- * Validates module options at bootstrap.
+ * @description Validates module options at bootstrap.
  * @throws NestjsThrottlerError when fields or numeric bounds are invalid.
  */
 export function validateNestjsThrottlerModuleOptions(
@@ -145,7 +145,7 @@ export function validateNestjsThrottlerModuleOptions(
 }
 
 /**
- * Validates then returns the same object reference as {@link NestjsThrottlerModuleOptions}.
+ * @description Validates then returns the same object reference as {@link NestjsThrottlerModuleOptions}.
  */
 export const parseNestjsThrottlerModuleOptions = (
   input: unknown,

@@ -2,7 +2,7 @@ import type { UsageSkillUsageBySkillFragment } from '~/__generated__/graphql';
 import type { SkillUsageChartDatum } from '~/global/data/skill-usage-chart';
 
 /**
- * The composed invocation the parent submits through the streamed-conversation
+ * @description The composed invocation the parent submits through the streamed-conversation
  * path. `message` is the `/<slug> <args>` command; `fields` are the
  * `StartConversationStreamInput`-shaped values derived from the picked option.
  */
@@ -11,7 +11,7 @@ export interface RunSkillPayload {
   readonly message: string;
 }
 
-/** One skill's aggregates over the range — shaped like the bySkill fragment. */
+/** @description One skill's aggregates over the range — shaped like the bySkill fragment. */
 export interface SkillDetailUsageSkillStats {
   readonly abandonedCount: number;
   readonly avgDurationMs: number | null;

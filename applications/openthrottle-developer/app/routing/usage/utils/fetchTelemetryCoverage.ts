@@ -4,7 +4,7 @@ import type { UsageTelemetryCoverageReportFragment } from '~/__generated__/graph
 import { GetUsageTelemetryCoverageDocument } from '~/__generated__/graphql';
 
 /**
- * The `telemetryCoverage` result, or `null` when the query fails. Coverage is
+ * @description The `telemetryCoverage` result, or `null` when the query fails. Coverage is
  * a diagnostic section: its failure must not take the rest of /usage down with
  * it, so the loader renders the section's own "unavailable" state instead.
  */

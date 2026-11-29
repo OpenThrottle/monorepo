@@ -54,7 +54,7 @@ function loadRepoEnvFile(): void {
   process.env.POSTGRES_HOST = 'localhost';
 }
 
-/** Resolves the base connection string, or `null` when required env is missing entirely. */
+/** @description Resolves the base connection string, or `null` when required env is missing entirely. */
 function tryResolveBaseUrl(): string | null {
   loadRepoEnvFile();
   try {
@@ -64,7 +64,7 @@ function tryResolveBaseUrl(): string | null {
   }
 }
 
-/** True when a real Postgres answers at the resolved connection — never throws. */
+/** @description True when a real Postgres answers at the resolved connection — never throws. */
 export async function isLocalPostgresReachable(): Promise<boolean> {
   const baseUrl = tryResolveBaseUrl();
   if (!baseUrl) return false;
@@ -88,7 +88,7 @@ function withDatabaseName(baseUrl: string, database: string): string {
 }
 
 /**
- * Applies every migration via the SAME ledgered runner `pnpm run
+ * @description Applies every migration via the SAME ledgered runner `pnpm run
  * database:migrate` uses (`scripts/openthrottle-database-migrations.ts`),
  * run as a subprocess (`tsx`) rather than imported directly — that script
  * lives under the root `monorepo` project, whose own `typecheck` target is a
@@ -168,13 +168,13 @@ const SCRATCH_DATABASE_PREFIX = 'ot_telemetry_test_';
  */
 const SCRATCH_DATABASE_TTL_SECONDS = 2 * 60 * 60;
 
-/** `ot_telemetry_test_<unixSeconds>_<hex>` — the name carries its own age, since Postgres records none. */
+/** @description `ot_telemetry_test_<unixSeconds>_<hex>` — the name carries its own age, since Postgres records none. */
 const TIMESTAMPED_NAME = /^ot_telemetry_test_(\d+)_[0-9a-f]+$/;
 
-/** `ot_telemetry_test_<hex>` — the pre-timestamp format, with no age to read. */
+/** @description `ot_telemetry_test_<hex>` — the pre-timestamp format, with no age to read. */
 const LEGACY_NAME = /^ot_telemetry_test_[0-9a-f]+$/;
 
-/** What a sweep does with one existing database. */
+/** @description What a sweep does with one existing database. */
 type SweepAction = 'drop' | 'drop-if-idle' | 'keep';
 
 /**

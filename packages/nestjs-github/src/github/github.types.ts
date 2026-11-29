@@ -2,7 +2,7 @@
  * @description One review from GET /repos/:owner/:repo/pulls/:number/reviews (state and submitted_at for review cycle time).
  */
 
-/** GitHub review state from REST API. */
+/** @description GitHub review state from REST API. */
 export type PullReviewState = 'APPROVED' | 'CHANGES_REQUESTED' | 'COMMENT';
 
 export interface PullReviewDto {
@@ -58,7 +58,7 @@ export interface IssueWithLabelsDto {
   readonly number: number;
   readonly state: 'open' | 'closed';
 }
-/** Query params for listing PRs: state (open | closed | all), optional base branch, optional merged filter. */
+/** @description Query params for listing PRs: state (open | closed | all), optional base branch, optional merged filter. */
 export interface ListPullsOptions {
   readonly base?: string;
   /** Head branch, as `owner:branch` or a bare branch (same-repo PRs; GitHub needs the owner). */
@@ -67,12 +67,12 @@ export interface ListPullsOptions {
   readonly state: 'all' | 'closed' | 'open';
 }
 
-/** Options for listing issues (includes PRs; filter to PRs client-side for label counts). */
+/** @description Options for listing issues (includes PRs; filter to PRs client-side for label counts). */
 export interface ListIssuesOptions {
   readonly state: 'all' | 'closed' | 'open';
 }
 
-/** Rate-limit telemetry parsed from `X-RateLimit-*` response headers. */
+/** @description Rate-limit telemetry parsed from `X-RateLimit-*` response headers. */
 export interface GitHubRateLimitInfo {
   /** Remaining requests in the current window, or null if not advertised. */
   readonly remaining: number | null;
@@ -80,10 +80,10 @@ export interface GitHubRateLimitInfo {
   readonly resetEpochSeconds: number | null;
 }
 
-/** GitHub compare status of `head` relative to `base` (GET .../compare/{base}...{head}). */
+/** @description GitHub compare status of `head` relative to `base` (GET .../compare/{base}...{head}). */
 export type GitHubCompareStatus = 'ahead' | 'behind' | 'diverged' | 'identical';
 
-/** One changed file of a commit (patch present only when GitHub inlines it). */
+/** @description One changed file of a commit (patch present only when GitHub inlines it). */
 export interface CommitFileDto {
   readonly additions: number;
   readonly deletions: number;
@@ -92,7 +92,7 @@ export interface CommitFileDto {
   readonly status: string;
 }
 
-/** A commit as the list endpoint returns it: identity, message, and GitHub's author login. */
+/** @description A commit as the list endpoint returns it: identity, message, and GitHub's author login. */
 export interface CommitSummaryDto {
   /** GitHub account login of the commit author; null when GitHub cannot attribute it. */
   readonly authorLogin: string | null;
@@ -101,7 +101,7 @@ export interface CommitSummaryDto {
   readonly sha: string;
 }
 
-/** Commit detail for diff-driven classification (refine-tagging). */
+/** @description Commit detail for diff-driven classification (refine-tagging). */
 export interface CommitDetailDto {
   readonly additions: number;
   readonly deletions: number;

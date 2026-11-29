@@ -21,7 +21,7 @@ import type { ClaudeAuthStatus } from './claude-auth-status.ts';
 import { probeClaudeAuthStatus } from './claude-auth-status.ts';
 
 /**
- * A supported agent CLI in the allowlist, projected from a registry driver.
+ * @description A supported agent CLI in the allowlist, projected from a registry driver.
  */
 export interface AgentCliDescriptor {
   /**
@@ -53,7 +53,7 @@ export interface AgentCliDescriptor {
 }
 
 /**
- * Generic authentication status of an agent CLI, independent of the backend.
+ * @description Generic authentication status of an agent CLI, independent of the backend.
  *
  * @public
  */
@@ -71,7 +71,7 @@ export type AgentCliAuthStatusesValue =
   (typeof AGENT_CLI_AUTH_STATUSES)[AgentCliAuthStatusesKey];
 
 /**
- * Whether an agent CLI is logged in, with a short human-readable detail when
+ * @description Whether an agent CLI is logged in, with a short human-readable detail when
  * the probe has one. No credential contents are ever read.
  *
  * @public
@@ -84,7 +84,7 @@ export interface AgentCliAuthState {
 }
 
 /**
- * Outcome of probing one allowlisted CLI.
+ * @description Outcome of probing one allowlisted CLI.
  */
 export interface AgentCliAvailability {
   /** True when the CLI resolves the workspace's committed MCP config (see {@link AgentCliDescriptor}). */
@@ -121,7 +121,7 @@ export interface AgentCliAvailability {
 }
 
 /**
- * Result of one agent-CLI discovery scan.
+ * @description Result of one agent-CLI discovery scan.
  */
 export interface AgentCliDiscoveryResult {
   /** Every allowlisted CLI with its probed availability. */
@@ -131,7 +131,7 @@ export interface AgentCliDiscoveryResult {
 }
 
 /**
- * Options for {@link discoverAgentClis}.
+ * @description Options for {@link discoverAgentClis}.
  */
 export interface DiscoverAgentClisOptions {
   /** Environment used to resolve binary overrides (defaults to process.env). */
@@ -145,7 +145,7 @@ export interface DiscoverAgentClisOptions {
 }
 
 /**
- * Allowlist of supported agent CLIs, projected from the drivers registry. Only
+ * @description Allowlist of supported agent CLIs, projected from the drivers registry. Only
  * these binaries are ever probed or spawned. Each `driver` is the driver id;
  * probing is uniform (`<binary> <versionArgs>`). Derived from `ALL_DRIVERS`, so
  * adding a driver automatically adds it to discovery.
@@ -165,7 +165,7 @@ export const AGENT_CLI_ALLOWLIST: readonly AgentCliDescriptor[] =
     versionArgs: driver.versionArgs,
   }));
 
-/** A model listing, flagged when it was cut short by its timeout. */
+/** @description A model listing, flagged when it was cut short by its timeout. */
 interface ModelListing {
   readonly models: readonly string[];
   readonly timedOut: boolean;
@@ -174,7 +174,7 @@ interface ModelListing {
 const NO_MODELS: ModelListing = { models: [], timedOut: false };
 
 /**
- * Enumerate a driver's models. Static descriptors resolve without spawning;
+ * @description Enumerate a driver's models. Static descriptors resolve without spawning;
  * command descriptors spawn `<binary> <argv>` and map stdout through the pure
  * `parse`. Tolerant: any failure (missing binary, non-zero exit, timeout, parse
  * throw) degrades to `[]` and never rejects; a timeout is flagged so the caller
@@ -351,7 +351,7 @@ function claudeAuthState(auth: ClaudeAuthStatus | null): AgentCliAuthState {
 }
 
 /**
- * Run `<binary> <args>` with the same scrubbed env and timeout as the version
+ * @description Run `<binary> <args>` with the same scrubbed env and timeout as the version
  * probe. Resolves the exit code and stdout; never rejects (a spawn error or a
  * timeout resolves `code: null`).
  */
@@ -390,7 +390,7 @@ function runProbe(
   });
 }
 
-/** `cursor-agent status`: "Not logged in" or a non-zero exit is unauthenticated; unrecognised output is unknown. */
+/** @description `cursor-agent status`: "Not logged in" or a non-zero exit is unauthenticated; unrecognised output is unknown. */
 async function probeCursorAuthState(
   descriptor: AgentCliDescriptor,
   env: NodeJS.ProcessEnv,
@@ -419,7 +419,7 @@ async function probeCursorAuthState(
 }
 
 /**
- * Probe one CLI. The claude `auth status` and cursor `status`
+ * @description Probe one CLI. The claude `auth status` and cursor `status`
  * checks run concurrently with the version probe; their results are
  * kept only when the binary is available. Every other entry has an unknown
  * `authState` and `auth: null`. The auth probes never reject.
@@ -467,7 +467,7 @@ async function probeWithAuth(
 }
 
 /**
- * Probe every allowlisted agent CLI for availability + per-driver models. For
+ * @description Probe every allowlisted agent CLI for availability + per-driver models. For
  * claude it also reports the account, plan and active credential via
  * `claude auth status` (never reading tokens); claude and cursor report
  * a generic `authState`, and every entry reports its chat `capabilities`.

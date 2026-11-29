@@ -4,7 +4,7 @@ export type StartResult =
   | { readonly ok: false; readonly reason: string }
   | { readonly ok: true; readonly origin: string };
 
-/** The slice of a utility process the supervisor depends on. */
+/** @description The slice of a utility process the supervisor depends on. */
 export interface ServerChild {
   readonly kill: () => void;
   readonly onExit: (listener: (code: number | undefined) => void) => void;

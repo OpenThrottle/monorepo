@@ -1,5 +1,5 @@
 /**
- * Incremental newline-delimited-JSON line buffer. A subprocess's stdout arrives
+ * @description Incremental newline-delimited-JSON line buffer. A subprocess's stdout arrives
  * in arbitrary chunks that split lines anywhere; this accumulates bytes and
  * emits only complete lines, holding any partial trailing line until the next
  * chunk. Blank lines are dropped. Call {@link NdjsonBuffer.flush} once the

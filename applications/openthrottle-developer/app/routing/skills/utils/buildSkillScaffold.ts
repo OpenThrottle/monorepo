@@ -21,12 +21,12 @@
  * this on the client, and the server re-derives nothing from it.
  */
 
-/** A plain YAML scalar is only safe when none of this is true. */
+/** @description A plain YAML scalar is only safe when none of this is true. */
 const YAML_PLAIN_UNSAFE_PATTERN =
   /^$|^[-?:,[\]{}#&*!|>'"%@`]|^\s|\s$|:\s|\s#|[\n\r\t]/;
 
 /**
- * Values YAML 1.2 core would resolve to a non-string type. Quoting these keeps
+ * @description Values YAML 1.2 core would resolve to a non-string type. Quoting these keeps
  * `description: true` a string rather than a boolean the schema then rejects.
  */
 const YAML_NON_STRING_PATTERN = /^(?:true|false|null|~|[-+]?\d+(?:\.\d+)?)$/i;

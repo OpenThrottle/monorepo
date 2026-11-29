@@ -8,7 +8,7 @@
 import type { SkillDetailUsageFragment } from '~/__generated__/graphql';
 import type { SkillDetailUsageData } from '~/routing/skills/types';
 
-/** Map the deferred usage query → the component's discriminated prop. */
+/** @description Map the deferred usage query → the component's discriminated prop. */
 export const toSkillDetailUsageData = (
   skillUsage: SkillDetailUsageFragment,
 ): SkillDetailUsageData => {

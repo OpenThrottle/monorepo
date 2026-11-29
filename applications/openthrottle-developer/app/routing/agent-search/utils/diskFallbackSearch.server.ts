@@ -16,7 +16,7 @@ import { discoverRepoSkills } from '~/routing/agents/utils/discoverRepoSkills.se
 
 const SNIPPET_LENGTH = 240;
 
-/** A candidate asset gathered from disk before ranking. */
+/** @description A candidate asset gathered from disk before ranking. */
 interface DiskCandidate {
   readonly filePath: string;
   readonly promptType: AgentAssetPromptType;
@@ -60,7 +60,7 @@ const COLLECTORS: Readonly<
   skills: collectSkillCandidates,
 };
 
-/** Counts how many query terms appear in the haystack (case-insensitive). */
+/** @description Counts how many query terms appear in the haystack (case-insensitive). */
 const scoreCandidate = (terms: readonly string[], haystack: string): number => {
   const lower = haystack.toLowerCase();
   let score = 0;

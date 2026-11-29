@@ -38,7 +38,7 @@ const logger = createLogger();
  * falls back to the host pg_dump rather than another project's container.
  */
 
-/** Where `database`'s archives go: `databases/<db>/backups` under `root`. */
+/** @description Where `database`'s archives go: `databases/<db>/backups` under `root`. */
 export function backupsDirFor(
   database: DatabaseDefinition,
   root: string = process.cwd(),
@@ -47,16 +47,16 @@ export function backupsDirFor(
 }
 
 /**
- * The docker-compose *service* name. The running *container* is named by
+ * @description The docker-compose *service* name. The running *container* is named by
  * compose (`<project>-postgres-1`), so we resolve it via the service label
  * rather than assuming `docker exec postgres` works.
  */
 const POSTGRES_SERVICE = 'postgres';
 
-/** Default number of scheduled backups to retain when the env var is unset. */
+/** @description Default number of scheduled backups to retain when the env var is unset. */
 const DEFAULT_BACKUP_RETENTION_COUNT = 14;
 
-/** Matches only `database`'s generated backup archives — never seed*.sql or other files. */
+/** @description Matches only `database`'s generated backup archives — never seed*.sql or other files. */
 function backupArchivePattern(database: string): RegExp {
   return new RegExp(`^${database}-\\d{8}-\\d{6}\\.zip$`);
 }
@@ -139,13 +139,13 @@ function timestamp(): string {
   return `${y}${m}${day}-${h}${min}${s}`;
 }
 
-/** What {@link selectPostgresContainerId} needs from `docker ps`. */
+/** @description What {@link selectPostgresContainerId} needs from `docker ps`. */
 export interface DockerPsResult {
   readonly status: number | null;
   readonly stdout: string;
 }
 
-/** Runs `docker <args>` and returns its exit status and stdout. Injected so the selection is testable. */
+/** @description Runs `docker <args>` and returns its exit status and stdout. Injected so the selection is testable. */
 export type RunDockerPs = (args: readonly string[]) => DockerPsResult;
 
 const runDockerPs: RunDockerPs = (args) => {
@@ -154,7 +154,7 @@ const runDockerPs: RunDockerPs = (args) => {
   return { status: ps.status, stdout: ps.stdout ?? '' };
 };
 
-/** Which compose project's `postgres` to look for: its name and the checkout it runs from. */
+/** @description Which compose project's `postgres` to look for: its name and the checkout it runs from. */
 export interface ComposeProjectRef {
   readonly name: string;
   /** Absolute checkout root — compose stamps it on every container as `com.docker.compose.project.working_dir`. */
@@ -222,7 +222,7 @@ export function resolveComposeProject(
 }
 
 /**
- * `pg_dump` inside the container. `databaseName` undefined means the
+ * @description `pg_dump` inside the container. `databaseName` undefined means the
  * container's own `$POSTGRES_DB` (the primary); any other database is passed
  * as a positional argument so the shell never interpolates it.
  */
@@ -266,7 +266,7 @@ function dumpViaHost(connectionString: string, sqlPath: string): number | null {
   return pgDump.status;
 }
 
-/** Dump, zip and prune one database. Throws when pg_dump or zip fails. */
+/** @description Dump, zip and prune one database. Throws when pg_dump or zip fails. */
 async function backupDatabase(
   database: DatabaseDefinition,
   primaryUrl: string,

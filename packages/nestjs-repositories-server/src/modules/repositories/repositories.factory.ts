@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { Repository } from './repository.entity.ts';
 
 /**
- * Factory for building Repository-shaped objects (plain data for mocks / tests): a live
+ * @description Factory for building Repository-shaped objects (plain data for mocks / tests): a live
  * repository with a canonical remote by default.
  * Override any field via .build({ normalizedRemoteUrl: null }) or .buildList(3, { name: '...' }).
  * @public

@@ -8,7 +8,7 @@ import { installTestEnv } from './env';
 import type { InstallPolyfillsOptions } from './polyfills';
 import { installPolyfills } from './polyfills';
 
-/** Options for {@link setupReactRouterTest}. */
+/** @description Options for {@link setupReactRouterTest}. */
 export type SetupReactRouterTestOptions = {
   /** Overrides merged over the realistic localhost test env defaults. */
   env?: Partial<OpenThrottleEnv>;
@@ -32,7 +32,7 @@ export type SetupReactRouterTestOptions = {
 };
 
 /**
- * One-call Vitest setup for OpenThrottle React Router apps. Registers the
+ * @description One-call Vitest setup for OpenThrottle React Router apps. Registers the
  * jest-dom matchers, bakes in `afterEach(cleanup)` so rendered DOM never leaks
  * between tests, installs the jsdom polyfills (unless `polyfills: false`), and
  * populates `window.env` from the shared fixture (merged with `options.env`).

@@ -17,7 +17,7 @@ import { usePlanCheckoutSelection } from '../usePlanCheckoutSelection';
 const CHECKOUT_ID = '11111111-1111-4111-8111-111111111111';
 const OTHER_CHECKOUT_ID = '22222222-2222-4222-8222-222222222222';
 
-/** Overloaded identity helper to launder a loose seed as the generated type. */
+/** @description Overloaded identity helper to launder a loose seed as the generated type. */
 function asRepositories(
   value: unknown,
 ): Awaited<UsePlanCheckoutSelectionOptions['repositories']>;
@@ -101,7 +101,7 @@ const renderSelection = (
 };
 
 /**
- * `usePlanDeferredValue` resolves through an effect + state, so the repositories
+ * @description `usePlanDeferredValue` resolves through an effect + state, so the repositories
  * are absent for the first commit. Every test picks a checkout only after this
  * flush — a pick before the list lands is not a case the UI can produce, since
  * the selector itself renders behind the same boundary.

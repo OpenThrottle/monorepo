@@ -32,7 +32,7 @@ const logger = createLogger();
 
 const USAGE = `Usage: pnpm run user-env:write -- [--url <graphql-url>] [--token <ot_sa_token>]`;
 
-/** Exit code for a run: 0 written or already current, 1 otherwise. */
+/** @description Exit code for a run: 0 written or already current, 1 otherwise. */
 export const runUserEnvWrite = (
   argv: readonly string[],
   env: Record<string, string | undefined>,

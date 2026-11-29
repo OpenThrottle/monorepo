@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { AgentConversationGroup } from './agent-conversation-group.entity.ts';
 
 /**
- * Builds a group with a random name. Override any field via `.build({ ... })`.
+ * @description Builds a group with a random name. Override any field via `.build({ ... })`.
  * @public
  */
 export const agentConversationGroupsFactory = Factory.define<

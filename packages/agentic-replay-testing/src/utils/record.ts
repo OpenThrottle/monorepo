@@ -65,7 +65,7 @@ export type RecordScenarioResult =
   | { readonly error: string; readonly ok: false }
   | { readonly files: readonly string[]; readonly ok: true };
 
-/** The caller-owned session id, minted against the real CLI when needed. */
+/** @description The caller-owned session id, minted against the real CLI when needed. */
 async function callerSessionId(
   profile: RecordingProfile,
   cwd: string,
@@ -80,7 +80,7 @@ async function callerSessionId(
 }
 
 /**
- * Record every turn of a scenario and write one transcript per turn.
+ * @description Record every turn of a scenario and write one transcript per turn.
  *
  * @public
  */

@@ -129,7 +129,7 @@ function writeJson(
   res.end(JSON.stringify(body));
 }
 
-/** Resolve the CORS origin header value for a request, or null when CORS is disabled. */
+/** @description Resolve the CORS origin header value for a request, or null when CORS is disabled. */
 function resolveCorsOrigin(req: http.IncomingMessage): string | null {
   const origin = req.headers['origin'];
   if (typeof origin !== 'string' || !ALLOWED_ORIGINS.includes(origin)) {
@@ -139,7 +139,7 @@ function resolveCorsOrigin(req: http.IncomingMessage): string | null {
   return origin;
 }
 
-/** Wait for a backpressured response to drain before resuming writes. */
+/** @description Wait for a backpressured response to drain before resuming writes. */
 function waitForDrain(res: http.ServerResponse): Promise<void> {
   return new Promise<void>((resolve) => {
     res.once('drain', resolve);
@@ -147,7 +147,7 @@ function waitForDrain(res: http.ServerResponse): Promise<void> {
 }
 
 /**
- * Pipe an upstream fetch body to the client response, honoring `res.write`
+ * @description Pipe an upstream fetch body to the client response, honoring `res.write`
  * backpressure and cancelling the upstream reader when the client disconnects.
  */
 async function pipeStreamToResponse(
@@ -188,7 +188,7 @@ async function pipeStreamToResponse(
 }
 
 /**
- * Build a fetch signal that aborts on either the upstream timeout or the client
+ * @description Build a fetch signal that aborts on either the upstream timeout or the client
  * disconnecting, and wire the disconnect listener on the request/response.
  */
 function createUpstreamSignal(
@@ -206,7 +206,7 @@ function createUpstreamSignal(
   return AbortSignal.any([controller.signal, AbortSignal.timeout(TIMEOUT_MS)]);
 }
 
-/** Map an upstream fetch error onto a client response without leaking internals. */
+/** @description Map an upstream fetch error onto a client response without leaking internals. */
 function writeUpstreamFetchError(
   res: http.ServerResponse,
   error: unknown,
@@ -421,7 +421,7 @@ export const requestHandler = async (
   });
 };
 
-/** Create and start the proxy HTTP server. Separated so tests can import the
+/** @description Create and start the proxy HTTP server. Separated so tests can import the
  *  request handler/helpers without binding a port. */
 export function startServer(): http.Server {
   const server = http.createServer(requestHandler);

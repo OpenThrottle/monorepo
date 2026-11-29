@@ -9,7 +9,7 @@ import type { GraphqlWsClient } from '../createGraphqlWsClient';
 import { useSubscription } from '../useSubscription';
 
 /**
- * Present a structural test double as its real type. The public overload hands
+ * @description Present a structural test double as its real type. The public overload hands
  * the caller `T`; the implementation stays `unknown`-typed, so the mock
  * boundary needs no `as` cast. (graphql-ws' `Client` is a wide third-party
  * interface we only partially implement here.)

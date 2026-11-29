@@ -1,4 +1,4 @@
-/** Length of the rolling window every Usage route reports on. */
+/** @description Length of the rolling window every Usage route reports on. */
 const USAGE_RANGE_DAYS = 30;
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;

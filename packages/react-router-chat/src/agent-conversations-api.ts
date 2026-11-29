@@ -22,7 +22,7 @@ import type {
  * actions / the root action, stripped from the client bundle.
  */
 
-/** A persisted conversation row (GraphQL) reduced to the sidebar list-item shape. @public */
+/** @description A persisted conversation row (GraphQL) reduced to the sidebar list-item shape. @public */
 export interface AgentConversationRow {
   /** Absent when an app's document does not select it (the admin app); read as null. */
   readonly groupId?: string | null;
@@ -34,7 +34,7 @@ export interface AgentConversationRow {
   readonly updatedAt: unknown;
 }
 
-/** An image attached to a persisted message, as a GraphQL selection may type it. @public */
+/** @description An image attached to a persisted message, as a GraphQL selection may type it. @public */
 export interface PersistedAgentAttachmentRow {
   readonly byteSize: number;
   readonly height?: number | null;
@@ -44,7 +44,7 @@ export interface PersistedAgentAttachmentRow {
   readonly width?: number | null;
 }
 
-/** A persisted agent message row the loader maps into the chat thread. @public */
+/** @description A persisted agent message row the loader maps into the chat thread. @public */
 export interface PersistedAgentMessageRow {
   /** Absent when an app's document does not select it (the admin app). */
   readonly attachments?: readonly PersistedAgentAttachmentRow[];
@@ -95,7 +95,7 @@ export const emptyMutateAgentConversationResult = (
 };
 
 /**
- * Map a persisted conversation row (GraphQL) to the sidebar list-item shape.
+ * @description Map a persisted conversation row (GraphQL) to the sidebar list-item shape.
  * @public
  */
 export const toAgentConversationListItem = (
@@ -111,7 +111,7 @@ export const toAgentConversationListItem = (
   };
 };
 
-/** Reduce a GraphQL active-turn row to its JSON-safe chat shape. */
+/** @description Reduce a GraphQL active-turn row to its JSON-safe chat shape. */
 const toChatActiveTurn = (
   row: {
     readonly assistantMessageId: string;
@@ -128,7 +128,7 @@ const toChatActiveTurn = (
   };
 };
 
-/** Parse a non-empty trimmed string form field, or null. @public */
+/** @description Parse a non-empty trimmed string form field, or null. @public */
 export const trimStringFormField = (
   value: FormDataEntryValue | null,
 ): string | null => {
@@ -141,7 +141,7 @@ export const trimStringFormField = (
   return trimmed.length > 0 ? trimmed : null;
 };
 
-/** Parse a finite integer form field, or undefined. */
+/** @description Parse a finite integer form field, or undefined. */
 const parseIntFormField = (
   value: FormDataEntryValue | null,
 ): number | undefined => {
@@ -154,7 +154,7 @@ const parseIntFormField = (
   return Number.isFinite(parsed) ? parsed : undefined;
 };
 
-/** Rows per load-messages page: a restore, and each Load earlier after it. */
+/** @description Rows per load-messages page: a restore, and each Load earlier after it. */
 const DEFAULT_MESSAGES_PAGE_SIZE = 100;
 
 /** @public */
@@ -197,7 +197,7 @@ const resolveMessagesPage = (
 };
 
 /**
- * The app-generated conversation-CRUD documents the shared API executes. Kept
+ * @description The app-generated conversation-CRUD documents the shared API executes. Kept
  * structural so each app's generated documents are assignable.
  * @public
  */
@@ -246,7 +246,7 @@ export interface AgentConversationsDocuments {
   >;
 }
 
-/** The persisted-conversation CRUD callers + root/resource intent handlers. @public */
+/** @description The persisted-conversation CRUD callers + root/resource intent handlers. @public */
 export interface AgentConversationsApi {
   callDeleteAgentConversation(
     request: Request,
@@ -291,7 +291,7 @@ export interface AgentConversationsApi {
 }
 
 /**
- * Build the persisted-conversation CRUD API from an app's generated documents.
+ * @description Build the persisted-conversation CRUD API from an app's generated documents.
  * @public
  */
 export function createAgentConversationsApi(

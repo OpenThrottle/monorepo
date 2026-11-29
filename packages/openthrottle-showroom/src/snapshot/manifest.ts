@@ -63,7 +63,7 @@ export interface NonExportedTableManifest {
 export type TableManifestEntry =
   ExportedTableManifest | NonExportedTableManifest;
 
-/** table name → classification. */
+/** @description table name → classification. */
 export type SnapshotManifest = Record<string, TableManifestEntry>;
 
 const MANIFEST_PATH = `packages/openthrottle-showroom/src/snapshot/manifest.data.ts`;
@@ -71,7 +71,7 @@ const MANIFEST_PATH = `packages/openthrottle-showroom/src/snapshot/manifest.data
 const VECTOR_TYPE_PATTERN = /^vector\((\d+)\)$/;
 
 /**
- * Compare the live schema against the committed manifest and throw on any
+ * @description Compare the live schema against the committed manifest and throw on any
  * drift. Every message names the table/column and says what to do about it.
  */
 export const assertManifestMatchesSchema = (
@@ -199,7 +199,7 @@ export const exportableSchema = (
 };
 
 /**
- * Guard the write path: a table the FK closure reached must be classified
+ * @description Guard the write path: a table the FK closure reached must be classified
  * `exported` before its rows may land in the snapshot.
  */
 export const assertTableExportable = (

@@ -5,7 +5,7 @@ import {
   REPOSITORIES_VIEW_PARAMS,
 } from '~/routing/settings/repositories/config/repositories.defaults';
 
-/** Every search-param key that differs between two URLs, in either direction. */
+/** @description Every search-param key that differs between two URLs, in either direction. */
 const changedParamKeys = (current: URL, next: URL): Set<string> => {
   const keys = new Set([
     ...current.searchParams.keys(),

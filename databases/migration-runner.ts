@@ -35,13 +35,13 @@ import {
  * workspace. Logging is injected for the same reason.
  */
 
-/** Absolute path to the primary (openthrottle) database's migration files. */
+/** @description Absolute path to the primary (openthrottle) database's migration files. */
 export function defaultMigrationsDir(): string {
   return migrationsDirFor(primaryDatabase());
 }
 
 /**
- * fs-backed {@link MigrationSource} reading `.sql` files from `dir` (default
+ * @description fs-backed {@link MigrationSource} reading `.sql` files from `dir` (default
  * {@link defaultMigrationsDir}). A missing directory lists as empty: a database
  * with no migrations yet still gets created and gets its ledger.
  */
@@ -61,14 +61,14 @@ export function createFsMigrationSource(
   };
 }
 
-/** Ledger table recording which migration files have been applied. */
+/** @description Ledger table recording which migration files have been applied. */
 export const LEDGER_TABLE = 'schema_migrations';
 
-/** Tables whose presence proves a DB already carries the openthrottle schema (gates the cut-over log). */
+/** @description Tables whose presence proves a DB already carries the openthrottle schema (gates the cut-over log). */
 export const CORE_TABLES: readonly string[] = primaryDatabase().coreTables;
 
 /**
- * Migrations whose body was deliberately replaced with a no-op after release.
+ * @description Migrations whose body was deliberately replaced with a no-op after release.
  * They keep their filename (the ledger key) so nothing re-runs or orphans, and
  * are exempt from drift warnings: a ledger that recorded the original body
  * would otherwise warn on every run about an edit that is intended.
@@ -80,7 +80,7 @@ export const RETIRED_MIGRATIONS: ReadonlySet<string> =
   primaryDatabase().retiredMigrations;
 
 /**
- * A migration recorded in the ledger. `checksum` is null for rows seeded by the
+ * @description A migration recorded in the ledger. `checksum` is null for rows seeded by the
  * retired mark-only bootstrap, which some existing ledgers still carry.
  */
 export interface AppliedMigration {
@@ -88,14 +88,14 @@ export interface AppliedMigration {
   filename: string;
 }
 
-/** A previously-applied migration whose file content has since changed. */
+/** @description A previously-applied migration whose file content has since changed. */
 export interface ChecksumDrift {
   applied: string;
   current: string;
   filename: string;
 }
 
-/** Persistence port for the migration runner; see {@link PgMigrationStore} for the pg impl. */
+/** @description Persistence port for the migration runner; see {@link PgMigrationStore} for the pg impl. */
 export interface MigrationStore {
   /** Apply one migration and record it, atomically. Rejects (recording nothing) on failure. */
   apply(filename: string, sql: string, checksum: string): Promise<void>;
@@ -107,7 +107,7 @@ export interface MigrationStore {
   readApplied(): Promise<AppliedMigration[]>;
 }
 
-/** Lists and reads migration files; abstracted so the runner is unit-testable. */
+/** @description Lists and reads migration files; abstracted so the runner is unit-testable. */
 export interface MigrationSource {
   list(): Promise<string[]>;
   read(filename: string): Promise<string>;
@@ -120,17 +120,17 @@ export interface MigrationRunResult {
   skipped: string[];
 }
 
-/** Content hash used to detect edited-in-place migrations (drift detection is warn-only). */
+/** @description Content hash used to detect edited-in-place migrations (drift detection is warn-only). */
 export function createChecksum(sql: string): string {
   return createHash('sha256').update(sql, 'utf-8').digest('hex');
 }
 
-/** Keep only `.sql` files, in lexical order — the canonical migration application order. */
+/** @description Keep only `.sql` files, in lexical order — the canonical migration application order. */
 export function filterSortSqlFiles(entries: readonly string[]): string[] {
   return entries.filter((f) => f.endsWith('.sql')).sort();
 }
 
-/** Migration files not yet present in the ledger, preserving sorted order. */
+/** @description Migration files not yet present in the ledger, preserving sorted order. */
 export function selectPendingMigrations(
   sqlFiles: readonly string[],
   applied: Iterable<string>,
@@ -140,7 +140,7 @@ export function selectPendingMigrations(
 }
 
 /**
- * Already-applied migrations whose current file checksum differs from the one
+ * @description Already-applied migrations whose current file checksum differs from the one
  * recorded when they were applied (edited-in-place). Legacy bootstrap-seeded
  * rows (null checksum) and files no longer present are ignored — nothing to compare.
  */
@@ -160,7 +160,7 @@ export function findChecksumDrift(
 }
 
 /**
- * Ledger rows naming a file that is not on disk, in sorted order — the inverse
+ * @description Ledger rows naming a file that is not on disk, in sorted order — the inverse
  * of {@link selectPendingMigrations}.
  *
  * The usual cause is a migration renumbered on its branch after a shared
@@ -178,7 +178,7 @@ export function findLedgerOrphans(
 }
 
 /**
- * A cut-over is an empty ledger on a DB that already carries the core schema:
+ * @description A cut-over is an empty ledger on a DB that already carries the core schema:
  * one migrated before the ledger existed, by a runner that re-applied every file
  * on every run (the container image did, until it adopted this ledger).
  *
@@ -196,7 +196,7 @@ export function isLedgerCutOver(
 }
 
 /**
- * Orchestrates a migration run against an injected store/source.
+ * @description Orchestrates a migration run against an injected store/source.
  * Pure of pg/fs so it can be exercised with in-memory fakes.
  */
 export async function runMigrations(
@@ -270,7 +270,7 @@ export async function runMigrations(
 }
 
 /**
- * Read the current content of already-applied files and warn (never fail, never
+ * @description Read the current content of already-applied files and warn (never fail, never
  * re-apply) if any no longer matches its recorded checksum. Files with no stored
  * checksum (legacy bootstrap-seeded), no longer on disk, or in {@link RETIRED_MIGRATIONS}
  * are skipped.
@@ -309,7 +309,7 @@ async function warnOnChecksumDrift(
   }
 }
 
-/** pg-backed {@link MigrationStore}. Each apply() is one transaction. */
+/** @description pg-backed {@link MigrationStore}. Each apply() is one transaction. */
 export class PgMigrationStore implements MigrationStore {
   // An explicit field rather than a parameter property: parameter properties
   // are not erasable, so Node's native type stripping rejects them.
@@ -363,7 +363,7 @@ export class PgMigrationStore implements MigrationStore {
   }
 }
 
-/** The slice of a pg client {@link ensureDatabaseExists} needs; `pg.Client` satisfies it. */
+/** @description The slice of a pg client {@link ensureDatabaseExists} needs; `pg.Client` satisfies it. */
 export interface DatabaseAdminClient {
   query(
     text: string,
@@ -371,10 +371,10 @@ export interface DatabaseAdminClient {
   ): Promise<{ readonly rowCount: number | null }>;
 }
 
-/** Postgres `duplicate_database`: a concurrent runner created it between our check and CREATE. */
+/** @description Postgres `duplicate_database`: a concurrent runner created it between our check and CREATE. */
 const DUPLICATE_DATABASE = '42P04';
 
-/** Whether `error` carries `code` (a pg SQLSTATE or a Node errno code). */
+/** @description Whether `error` carries `code` (a pg SQLSTATE or a Node errno code). */
 function hasErrorCode(error: unknown, code: string): boolean {
   return (
     typeof error === 'object' &&
@@ -385,7 +385,7 @@ function hasErrorCode(error: unknown, code: string): boolean {
 }
 
 /**
- * Create database `name` on the server `admin` is connected to, unless it
+ * @description Create database `name` on the server `admin` is connected to, unless it
  * already exists. Returns whether this call created it.
  *
  * `/docker-entrypoint-initdb.d` only runs against an EMPTY volume, so an init
@@ -420,7 +420,7 @@ export async function ensureDatabaseExists(
   }
 }
 
-/** What happened to one database in a {@link migrateDatabases} run. */
+/** @description What happened to one database in a {@link migrateDatabases} run. */
 export interface DatabaseMigrationOutcome {
   /** Whether the run created the database before migrating it. */
   readonly created: boolean;
@@ -428,7 +428,7 @@ export interface DatabaseMigrationOutcome {
   readonly result: MigrationRunResult;
 }
 
-/** Side effects {@link migrateDatabases} needs; {@link createPgDatabaseMigrator} is the pg impl. */
+/** @description Side effects {@link migrateDatabases} needs; {@link createPgDatabaseMigrator} is the pg impl. */
 export interface DatabaseMigrator {
   /** Create the database at `url` if missing, connecting through `adminUrl`. Returns whether it was created. */
   ensureDatabase(adminUrl: string, url: string): Promise<boolean>;
@@ -439,7 +439,7 @@ export interface DatabaseMigrator {
   ): Promise<MigrationRunResult>;
 }
 
-/** Inputs to {@link migrateDatabases}. */
+/** @description Inputs to {@link migrateDatabases}. */
 export interface MigrateDatabasesInput {
   readonly databases: readonly DatabaseDefinition[];
   readonly env: NodeJS.ProcessEnv;
@@ -450,7 +450,7 @@ export interface MigrateDatabasesInput {
 }
 
 /**
- * Migrate each database in order, each against its own ledger. A non-primary
+ * @description Migrate each database in order, each against its own ledger. A non-primary
  * database is created first when it does not exist yet.
  *
  * Fail-fast: the first database that throws stops the run and the error
@@ -482,7 +482,7 @@ export async function migrateDatabases(
 }
 
 /**
- * pg-backed {@link DatabaseMigrator}. `connect` is injected so the workspace and
+ * @description pg-backed {@link DatabaseMigrator}. `connect` is injected so the workspace and
  * the container image can each supply their own `pg.Client` construction.
  */
 export function createPgDatabaseMigrator(

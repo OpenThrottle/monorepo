@@ -21,7 +21,7 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** The six keys `.bootstrap-secrets.local` must always contain after setup. */
+/** @description The six keys `.bootstrap-secrets.local` must always contain after setup. */
 export const REQUIRED_BOOTSTRAP_KEYS = [
   'OPENTHROTTLE_ADMIN_URL',
   'OPENTHROTTLE_BOOTSTRAP_USER_EMAIL',
@@ -31,14 +31,14 @@ export const REQUIRED_BOOTSTRAP_KEYS = [
   'OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN',
 ] as const;
 
-/** The token keys, whose remediation is revoke + re-run bootstrap. */
+/** @description The token keys, whose remediation is revoke + re-run bootstrap. */
 const TOKEN_KEYS: ReadonlySet<string> = new Set([
   'OPENTHROTTLE_MCP_AUTH_TOKEN',
   'OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN',
 ]);
 
 /**
- * The required keys that are absent or empty in `entries`, in the canonical
+ * @description The required keys that are absent or empty in `entries`, in the canonical
  * {@link REQUIRED_BOOTSTRAP_KEYS} order. Empty result means the file is
  * complete.
  */

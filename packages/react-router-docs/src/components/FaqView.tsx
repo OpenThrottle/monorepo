@@ -20,7 +20,7 @@ export interface FaqViewProps {
 }
 
 /**
- * Render FAQ entries as grouped accordions: each entry's `title` is the question
+ * @description Render FAQ entries as grouped accordions: each entry's `title` is the question
  * (trigger) and its Markdown body is the answer. Items carry `id={slug}` so they
  * are deep-linkable via `#<slug>`.
  *

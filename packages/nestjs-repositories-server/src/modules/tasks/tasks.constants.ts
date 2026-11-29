@@ -17,7 +17,7 @@ export const TASKS_SORT_ORDER_SCOPE: SortOrderScope = {
   tiebreakColumn: 'created_at',
 };
 
-/** Canonical order for plan-scoped task list queries. */
+/** @description Canonical order for plan-scoped task list queries. */
 export const PLAN_TASK_LIST_ORDER = {
   createdAt: 'ASC',
   sortOrder: 'ASC',
@@ -27,7 +27,7 @@ export type PlanTaskListOrderKey = keyof typeof PLAN_TASK_LIST_ORDER;
 export type PlanTaskListOrderValue =
   (typeof PLAN_TASK_LIST_ORDER)[PlanTaskListOrderKey];
 
-/** Canonical order for cross-plan task list queries (within each plan). */
+/** @description Canonical order for cross-plan task list queries (within each plan). */
 export const CROSS_PLAN_TASK_LIST_ORDER = {
   createdAt: 'ASC',
   planId: 'ASC',

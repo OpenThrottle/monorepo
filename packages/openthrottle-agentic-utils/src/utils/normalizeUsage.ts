@@ -44,7 +44,7 @@ const numberAt = (
   return 0;
 };
 
-/** opencode nests cache counts: `tokens.cache.{read,write}`; flatten them for the shared lookup. */
+/** @description opencode nests cache counts: `tokens.cache.{read,write}`; flatten them for the shared lookup. */
 const flattenUsage = (usage: unknown): Readonly<Record<string, unknown>> => {
   if (!isRecord(usage)) {
     return {};

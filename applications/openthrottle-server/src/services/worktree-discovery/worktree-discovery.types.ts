@@ -5,7 +5,7 @@ import type {
   WORKTREE_DISCOVERY_SOURCE,
 } from './worktree-discovery.constants.ts';
 
-/** One linked git worktree that exists on disk right now. */
+/** @description One linked git worktree that exists on disk right now. */
 export interface DiscoveredWorktree {
   /**
    * Number of commits the branch is ahead of its upstream, or null when there is no upstream (or
@@ -34,11 +34,11 @@ export interface DiscoveredWorktree {
 
 export type WorktreeDiscoverySource =
   (typeof WORKTREE_DISCOVERY_SOURCE)[keyof typeof WORKTREE_DISCOVERY_SOURCE];
-/** The union of {@link WORKTREE_DISCOVERY_PROBLEM} values. */
+/** @description The union of {@link WORKTREE_DISCOVERY_PROBLEM} values. */
 export type WorktreeDiscoveryProblemKind =
   (typeof WORKTREE_DISCOVERY_PROBLEM)[keyof typeof WORKTREE_DISCOVERY_PROBLEM];
 
-/** One classified, non-fatal thing that happened during a scan. */
+/** @description One classified, non-fatal thing that happened during a scan. */
 export interface WorktreeDiscoveryProblem {
   /**
    * The raw underlying message (errno text, git stderr). Kept for debugging and shown only behind a
@@ -52,12 +52,12 @@ export interface WorktreeDiscoveryProblem {
   readonly repositoryId: string | null;
 }
 
-/** The union of {@link MISSING_CHECKOUT_REASON} values. */
+/** @description The union of {@link MISSING_CHECKOUT_REASON} values. */
 export type MissingCheckoutReason =
   (typeof MISSING_CHECKOUT_REASON)[keyof typeof MISSING_CHECKOUT_REASON];
 
 /**
- * A registered worktree checkout that discovery could not match to a live worktree. Reported, never
+ * @description A registered worktree checkout that discovery could not match to a live worktree. Reported, never
  * acted on: removing the row is a separate, explicit mutation.
  */
 export interface MissingWorktreeCheckout {
@@ -68,7 +68,7 @@ export interface MissingWorktreeCheckout {
   readonly repositoryId: string;
 }
 
-/** One resolved worktree root and what the depth-1 scan of it found. */
+/** @description One resolved worktree root and what the depth-1 scan of it found. */
 export interface ScannedWorktreeRoot {
   /**
    * The configured root this directory sits under, before OpenThrottle joins `<org>/<repo>` onto

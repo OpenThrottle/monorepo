@@ -34,13 +34,13 @@ import { join } from 'node:path';
 import { isPathInsideRoot } from '~/routing/agents/utils/skill-path-allowlist.server';
 import { SKILL_CREATE_COPY } from '~/routing/skills/data/copy';
 
-/** Fixed, repo-relative. Never built from client input. */
+/** @description Fixed, repo-relative. Never built from client input. */
 const SYNC_SCRIPT_RELATIVE_PATH = 'skills/ot-skill-sync/scripts/sync.sh';
 
-/** Sync links a whole catalog; generous, but never unbounded. */
+/** @description Sync links a whole catalog; generous, but never unbounded. */
 const SYNC_TIMEOUT_MS = 60_000;
 
-/** Sync's stdout is a short report — a runaway is a bug, not a big report. */
+/** @description Sync's stdout is a short report — a runaway is a bug, not a big report. */
 const SYNC_MAX_BUFFER_BYTES = 4 * 1024 * 1024;
 
 export type SyncSkillLinksResult =

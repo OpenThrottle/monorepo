@@ -8,7 +8,7 @@
  * the source text, so that is what we read.
  */
 
-/** One `cva` variant group, e.g. `size` with `['default', 'lg', …]`. */
+/** @description One `cva` variant group, e.g. `size` with `['default', 'lg', …]`. */
 export interface CvaVariantGroup {
   readonly options: readonly string[];
   readonly propName: string;
@@ -17,7 +17,7 @@ export interface CvaVariantGroup {
 const QUOTES = new Set(['"', "'", '`']);
 
 /**
- * Returns the index just past the string literal starting at `start`, honouring
+ * @description Returns the index just past the string literal starting at `start`, honouring
  * backslash escapes. Template-literal `${…}` interpolations are not traversed —
  * a cva class string never opens a brace-bearing expression, and treating the
  * literal as opaque is what keeps brace counting honest.
@@ -45,7 +45,7 @@ const skipStringLiteral = (source: string, start: number): number => {
 };
 
 /**
- * Removes line and block comments, leaving string literals untouched.
+ * @description Removes line and block comments, leaving string literals untouched.
  *
  * Not cosmetic: `Badge.tsx` keeps a commented-out copy of its whole `variant`
  * map beneath the live one, and without this every option is extracted twice.
@@ -86,7 +86,7 @@ const stripComments = (source: string): string => {
 };
 
 /**
- * Given the index of an opening `{`, returns the index of its matching `}`,
+ * @description Given the index of an opening `{`, returns the index of its matching `}`,
  * skipping over string literals so braces inside class strings (or inside a
  * Tailwind arbitrary-variant selector) cannot unbalance the count. Returns -1
  * when unbalanced.
@@ -120,7 +120,7 @@ const findMatchingBrace = (source: string, open: number): number => {
 };
 
 /**
- * Collects the keys declared directly inside an object-literal body — bare
+ * @description Collects the keys declared directly inside an object-literal body — bare
  * identifiers and quoted keys alike (`icon-lg` must be quoted, `lg` need not
  * be). Nested objects are stepped over so only depth-1 keys are returned.
  */
@@ -179,7 +179,7 @@ const readTopLevelKeys = (body: string): string[] => {
 };
 
 /**
- * Returns the body (brace-exclusive) of the object literal assigned to `key`
+ * @description Returns the body (brace-exclusive) of the object literal assigned to `key`
  * within `source`, or undefined when absent.
  */
 const readObjectValue = (source: string, key: string): string | undefined => {
@@ -197,14 +197,14 @@ const readObjectValue = (source: string, key: string): string | undefined => {
 };
 
 /**
- * Prop types that carry `children`, so a generated matrix can label each cell
+ * @description Prop types that carry `children`, so a generated matrix can label each cell
  * instead of rendering a row of empty boxes.
  */
 const CHILDREN_BEARING_TYPES =
   /\bchildren\b|ComponentPropsWithoutRef|ComponentProps\b|PropsWithChildren|[A-Za-z]*HTMLAttributes/;
 
 /**
- * HTML void elements take no children — `<input>{'x'}</input>` is a React
+ * @description HTML void elements take no children — `<input>{'x'}</input>` is a React
  * runtime error, not merely a type error. A component whose props are declared
  * off one of these (`React.ComponentProps<'input'>`) is therefore childless no
  * matter what the generic prop-type match above suggests.

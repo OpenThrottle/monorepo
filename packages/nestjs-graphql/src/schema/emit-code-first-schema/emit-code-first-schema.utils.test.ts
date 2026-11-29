@@ -32,7 +32,7 @@ class EmitSchemaOrphan {
 let constructed = 0;
 
 /**
- * Counts constructions. Standing in for a database pool or Redis client: if the
+ * @description Counts constructions. Standing in for a database pool or Redis client: if the
  * emitter ever instantiated app providers, this count would move.
  */
 @Injectable()

@@ -24,7 +24,7 @@ import type { ConversationStreamChunk } from '../types/conversation-backend.ts';
 import { CONVERSATION_STREAM_CHUNK_KINDS } from '../types/conversation-backend.ts';
 
 /**
- * The single liveness chunk a backend emits when a stdout read produced no
+ * @description The single liveness chunk a backend emits when a stdout read produced no
  * mapped chunk. Frozen and shared: it is stateless and dropped by the
  * orchestrator, so one instance is safe to reuse across every backend and read.
  *
@@ -38,7 +38,7 @@ export const CONVERSATION_KEEPALIVE_CHUNK: ConversationStreamChunk =
   });
 
 /**
- * Yield every chunk produced for one stdout read; if that read produced none,
+ * @description Yield every chunk produced for one stdout read; if that read produced none,
  * yield a single {@link CONVERSATION_KEEPALIVE_CHUNK} instead so the read still
  * registers as activity on the server's idle backstop. Wrap the per-read emitter
  * with this — never the end-of-stream flush, which needs no liveness signal.

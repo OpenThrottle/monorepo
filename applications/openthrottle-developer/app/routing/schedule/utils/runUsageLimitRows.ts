@@ -1,14 +1,14 @@
 import { RUN_DETAIL_COPY } from '~/routing/schedule/data/run-detail';
 import { formatWhen } from '~/routing/schedule/utils/formatWhen';
 
-/** The usage-limit fields of a scheduled run — a structural subset of the run fragments. */
+/** @description The usage-limit fields of a scheduled run — a structural subset of the run fragments. */
 export interface RunUsageLimit {
   readonly resumeOfRunId?: string | null;
   readonly status: string;
   readonly usageLimitResetsAt?: string | null;
 }
 
-/** A labeled line of the run-detail field grid. */
+/** @description A labeled line of the run-detail field grid. */
 export interface RunUsageLimitRow {
   readonly label: string;
   readonly mono: boolean;

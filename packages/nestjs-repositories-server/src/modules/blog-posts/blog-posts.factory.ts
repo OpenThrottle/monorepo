@@ -10,7 +10,7 @@ import { BLOG_POST_STATUS } from './blog-posts.constants.ts';
 import type { BlogPostData } from './blog-posts.types.ts';
 
 /**
- * Factory for building BlogPost-shaped objects (plain data for mocks / tests).
+ * @description Factory for building BlogPost-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ status: 'DRAFT', publishedAt: null }) or .buildList(3).
  * @public
  */

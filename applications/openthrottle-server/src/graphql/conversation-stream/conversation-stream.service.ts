@@ -60,7 +60,7 @@ import {
 } from './conversation-stream.utils.ts';
 
 /**
- * CLI backends (spawned agent adapters) keyed by the driver-id discriminator,
+ * @description CLI backends (spawned agent adapters) keyed by the driver-id discriminator,
  * derived from the single `CONVERSATION_CLI_BACKENDS` registry so a new driver's
  * backend is wired in one place (agentic-utils) with no edit here. openai is the
  * default HTTP path when a backend is not in this map.
@@ -68,18 +68,18 @@ import {
 const CLI_BACKENDS: Readonly<Record<string, ConversationBackend>> =
   CONVERSATION_CLI_BACKENDS;
 
-/** Conversation-metadata key holding a backend's persisted session id. */
+/** @description Conversation-metadata key holding a backend's persisted session id. */
 const sessionMetadataKey = (backend: string): string => {
   return `${backend}SessionId`;
 };
 
-/** Conversation-metadata key holding the highest message sortOrder a backend has seen. */
+/** @description Conversation-metadata key holding the highest message sortOrder a backend has seen. */
 const seenThroughMetadataKey = (backend: string): string => {
   return `${backend}SeenThroughSortOrder`;
 };
 
 /**
- * Serialized `metadataJson` for a turn's terminal chunk: the retryable timeout
+ * @description Serialized `metadataJson` for a turn's terminal chunk: the retryable timeout
  * marker, else the non-retryable usage-limit marker, else none.
  */
 const terminalMetadataJson = (
@@ -108,7 +108,7 @@ const terminalMetadataJson = (
 };
 
 /**
- * Narrow a terminal chunk's `metadata.usageLimit` (untyped backend payload) to a
+ * @description Narrow a terminal chunk's `metadata.usageLimit` (untyped backend payload) to a
  * {@link UsageLimit}, or null when the turn was not usage-limited.
  */
 const readUsageLimit = (value: unknown): UsageLimit | null => {
@@ -131,7 +131,7 @@ const readUsageLimit = (value: unknown): UsageLimit | null => {
  * never blocks the start mutation.
  */
 /**
- * Metadata key of a persisted `text` marker: the offset in the message body
+ * @description Metadata key of a persisted `text` marker: the offset in the message body
  * where that text segment (its paragraph break included) starts. Mirrored by `TEXT_SEGMENT_OFFSET_KEY` in
  * `@openthrottle/react-router-chat`, whose replay slices the body at these
  * offsets so narration lands between tool blocks, as it did live.
@@ -139,7 +139,7 @@ const readUsageLimit = (value: unknown): UsageLimit | null => {
 const TEXT_SEGMENT_OFFSET_KEY = 'bodyOffset';
 
 /**
- * What to put between the body so far and a new text segment: nothing for the
+ * @description What to put between the body so far and a new text segment: nothing for the
  * first one, otherwise enough newlines to make it a paragraph. Backends end a
  * segment mid-line before a tool call ("…now." then "Retrying…"), and glued
  * together they run on — `call.1.` broke a numbered list's markdown.
@@ -155,7 +155,7 @@ const paragraphBreakBefore = (body: string): string => {
 const CURSOR_BACKEND = 'cursor';
 
 /**
- * Attempts allowed when minting a cursor chat session. A cold cursor start
+ * @description Attempts allowed when minting a cursor chat session. A cold cursor start
  * fails transiently often enough that one stumble should not kill the turn;
  * bounded at two so a persistently broken cursor cannot become a retry storm.
  * Only retryable failures consume a second attempt — see
@@ -164,14 +164,14 @@ const CURSOR_BACKEND = 'cursor';
 const CURSOR_MINT_MAX_ATTEMPTS = 2;
 
 /**
- * Pause between mint attempts. Short on purpose: the user is watching a
+ * @description Pause between mint attempts. Short on purpose: the user is watching a
  * "Waiting for {model}…" keepalive, and the cold-start conditions this retries
  * resolve on the order of a spawn, not of a backoff schedule.
  */
 const CURSOR_MINT_RETRY_DELAY_MS = 500;
 
 /**
- * How long a finished turn's chunk buffer is retained after its terminal chunk,
+ * @description How long a finished turn's chunk buffer is retained after its terminal chunk,
  * so a subscriber that attaches late still replays it in full: the home route
  * only subscribes once the start mutation has returned the conversation id, a
  * turn can complete before the client subscribed, and someone who left the
@@ -181,17 +181,17 @@ const CURSOR_MINT_RETRY_DELAY_MS = 500;
 const BUFFER_GRACE_MS = 5 * 60_000;
 
 /**
- * Buffered chunks per conversation that trigger a compaction. Compaction folds
+ * @description Buffered chunks per conversation that trigger a compaction. Compaction folds
  * consecutive text deltas into one chunk (see `compactReplayChunks`), so a long
  * reply still replays from its first word instead of dropping its head.
  */
 const BUFFER_COMPACT_AT_CHUNKS = 5_000;
 
-/** Newest chunks a compaction leaves as they are, for the replay/live overlap. */
+/** @description Newest chunks a compaction leaves as they are, for the replay/live overlap. */
 const BUFFER_COMPACT_KEEP_TAIL = 500;
 
 /**
- * Last-resort cap once compaction cannot shrink the buffer further (a turn of
+ * @description Last-resort cap once compaction cannot shrink the buffer further (a turn of
  * thousands of tool calls). Only past this are the oldest chunks dropped.
  */
 const BUFFER_HARD_MAX_CHUNKS = 20_000;

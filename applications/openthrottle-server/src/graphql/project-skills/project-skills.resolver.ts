@@ -35,7 +35,7 @@ import {
   RemoveProjectSkillTagInput,
 } from './project-skills.input.ts';
 
-/** nx_project_name of the dogfood project the monorepo's own skills reconcile into. */
+/** @description nx_project_name of the dogfood project the monorepo's own skills reconcile into. */
 const DOGFOOD_NX_PROJECT_NAME = 'OpenThrottle/monorepo';
 
 function toObject(view: ProjectSkillView): ProjectSkillObject {

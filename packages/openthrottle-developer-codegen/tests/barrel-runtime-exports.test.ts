@@ -4,7 +4,7 @@ import * as codegen from '../src/index';
 import { CustomPromptType } from '../src/index';
 
 /**
- * This package exists to emit GraphQL enums as *runtime* objects (no
+ * @description This package exists to emit GraphQL enums as *runtime* objects (no
  * `enumsAsTypes`) so the openthrottle-developer app can consume them as values.
  * If the codegen config ever regressed to `enumsAsTypes: true`, these symbols
  * would erase to type-only declarations and vanish from the JS barrel, breaking

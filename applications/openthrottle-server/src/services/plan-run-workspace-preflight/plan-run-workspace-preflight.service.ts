@@ -25,7 +25,7 @@ import type { PlanRunWorkspacePreflightParams } from './plan-run-workspace-prefl
 import { findWorktreeProvisioner } from './plan-run-workspace-preflight.utils.ts';
 
 /**
- * Workspace MCP config each driver reads, relative to the run directory. Only the two drivers a
+ * @description Workspace MCP config each driver reads, relative to the run directory. Only the two drivers a
  * queued run can use are listed: cursor parses `.cursor/mcp.json` (and needs `--approve-mcps`, which
  * the driver emits via its `mcpAutoApprove` capability), claude attaches `.mcp.json` on its own. The
  * remaining CLIs read user-scope config the checkout cannot influence, so there is nothing here to
@@ -36,7 +36,7 @@ const MCP_CONFIG_BY_DRIVER: Partial<Record<WorkflowConfigRunner, string>> = {
   cursor: '.cursor/mcp.json',
 };
 
-/** The MCP server whose absence makes a plan run pointless: it is how the agent reads/writes OT. */
+/** @description The MCP server whose absence makes a plan run pointless: it is how the agent reads/writes OT. */
 const REQUIRED_MCP_SERVER = 'openthrottle-mcp';
 
 @Injectable()

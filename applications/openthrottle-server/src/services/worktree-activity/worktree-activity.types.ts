@@ -63,7 +63,7 @@ export interface DiscoverAndClassifyOptions {
   readonly fresh: boolean;
 }
 
-/** One user's cached discovery: the scan (shared by concurrent readers while it runs) and its start. */
+/** @description One user's cached discovery: the scan (shared by concurrent readers while it runs) and its start. */
 export interface CachedDiscovery {
   readonly result: Promise<WorktreeDiscoveryResult>;
   readonly startedAt: number;

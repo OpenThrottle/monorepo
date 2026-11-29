@@ -6,7 +6,7 @@ import type { ServiceAccount } from './service-account.entity.ts';
 import type { ServiceAccountsRepository } from './service-accounts.repository.ts';
 
 /**
- * Scalar/column fields of ServiceAccount (no relations, no `deletedAt`).
+ * @description Scalar/column fields of ServiceAccount (no relations, no `deletedAt`).
  * @public
  */
 export type ServiceAccountData = Pick<

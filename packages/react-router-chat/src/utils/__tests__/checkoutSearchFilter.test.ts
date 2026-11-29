@@ -5,7 +5,7 @@ import { checkoutSearchTerms } from '../checkout-groups';
 import { checkoutSearchFilter } from '../checkoutSearchFilter';
 
 /**
- * The reported bug's list: personal checkouts alongside an org's, every one of
+ * @description The reported bug's list: personal checkouts alongside an org's, every one of
  * them under `/Users/matt/…` so the old fuzzy scoring matched them all.
  */
 const CHECKOUTS: readonly [
@@ -40,7 +40,7 @@ const CHECKOUTS: readonly [
   },
 ];
 
-/** Ids of the checkouts a query keeps visible, in list order. */
+/** @description Ids of the checkouts a query keeps visible, in list order. */
 const matching = (search: string): readonly string[] => {
   return CHECKOUTS.filter(
     (checkout) =>

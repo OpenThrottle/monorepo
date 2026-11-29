@@ -8,7 +8,7 @@ import {
 import type { CheckoutDiffResourceData } from '~/routing/home/types';
 
 /**
- * Resource route (loader-only) backing the home session drawer's Changes
+ * @description Resource route (loader-only) backing the home session drawer's Changes
  * section — `/resources/checkout-diff?checkoutId=<id>` for the checkout's diff
  * against its base branch, plus `&path=<relative path>` for one file's patch.
  * The server resolves the checkout by id and owner and validates the path; this

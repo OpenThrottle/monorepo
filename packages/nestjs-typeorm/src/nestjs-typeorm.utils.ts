@@ -2,7 +2,7 @@ import type { ConfigService } from '@nestjs/config';
 
 import type { Schema } from './nestjs-typeorm.types.ts';
 /**
- * Reads the TypeORM/Postgres config from the validated Nest `ConfigService`.
+ * @description Reads the TypeORM/Postgres config from the validated Nest `ConfigService`.
  *
  * `ConfigModule.forRoot({ validationSchema: schema })` runs the Joi schema
  * above against `process.env` at bootstrap: required keys must be present and

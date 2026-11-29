@@ -24,7 +24,7 @@ const logger = createLogger();
 
 export const SCHEMA_PATH = 'applications/openthrottle-server/schema.gql';
 
-/** `type!:` or `type(scope)!:` at the start of a conventional title. */
+/** @description `type!:` or `type(scope)!:` at the start of a conventional title. */
 const BREAKING_TITLE_PATTERN = /^[a-z]+(\([^)]*\))?!:/i;
 
 export interface BreakingChange {
@@ -44,13 +44,13 @@ export type SchemaCheckResult =
     }
   | { readonly kind: 'ok' };
 
-/** Whether a PR title carries the conventional `!` breaking marker. */
+/** @description Whether a PR title carries the conventional `!` breaking marker. */
 export const hasBreakingMarker = (title: string): boolean => {
   return BREAKING_TITLE_PATTERN.test(title.trim());
 };
 
 /**
- * Diff two SDL strings and decide whether the change may land under `title`.
+ * @description Diff two SDL strings and decide whether the change may land under `title`.
  * Returns a result instead of throwing on an unparseable schema.
  */
 export const checkSchemaBreakingChanges = async (

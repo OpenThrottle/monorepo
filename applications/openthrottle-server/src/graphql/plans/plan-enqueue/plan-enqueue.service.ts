@@ -94,7 +94,7 @@ import {
 import { ENQUEUE_TASK_STATUSES_TO_RESET } from './runnable-tasks/runnable-tasks.constants.ts';
 import { countRunnablePlanTasks } from './runnable-tasks/runnable-tasks.utils.ts';
 
-/** Task statuses a usage-limit continuation re-queues: only the limited run's in-flight work. */
+/** @description Task statuses a usage-limit continuation re-queues: only the limited run's in-flight work. */
 const USAGE_LIMIT_RESUME_TASK_STATUSES_TO_RESET = [
   'PENDING',
   'IN_PROGRESS',

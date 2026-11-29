@@ -17,11 +17,11 @@ import {
   terminateChild,
 } from './cursor-agent-teardown.ts';
 
-/** Bytes of stderr kept for error messages; older output is discarded. */
+/** @description Bytes of stderr kept for error messages; older output is discarded. */
 const STDERR_TAIL_BYTES = 4096;
 
 /**
- * A running ACP agent: connect a client app to it once, and dispose it to tear
+ * @description A running ACP agent: connect a client app to it once, and dispose it to tear
  * the process (group) down.
  *
  * @public
@@ -34,7 +34,7 @@ export interface AcpAgentProcess {
 }
 
 /**
- * Starts the agent for a run. The default spawns the spec's binary; tests pass
+ * @description Starts the agent for a run. The default spawns the spec's binary; tests pass
  * one backed by an in-process `AgentApp`.
  *
  * @public
@@ -44,7 +44,7 @@ export type AcpLauncher = (
   run: ConversationBackendRun,
 ) => AcpAgentProcess;
 
-/** Resolve the binary: explicit env override, else the spec's default off PATH. */
+/** @description Resolve the binary: explicit env override, else the spec's default off PATH. */
 function resolveBin(spec: AcpAgentSpec, env: NodeJS.ProcessEnv): string {
   const override = env[spec.binEnv]?.trim();
   if (override !== undefined && override !== '') {
@@ -55,7 +55,7 @@ function resolveBin(spec: AcpAgentSpec, env: NodeJS.ProcessEnv): string {
 }
 
 /**
- * Spawn the spec's CLI in ACP mode in the run's working directory.
+ * @description Spawn the spec's CLI in ACP mode in the run's working directory.
  *
  * @public
  */

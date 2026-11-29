@@ -19,7 +19,7 @@ import {
 } from '../utils/cursor-heartbeat.ts';
 import { readCursorPayloadCwd } from '../utils/cursor-payload.ts';
 
-/** The payload's working directory, or null when stdin is empty or not JSON. */
+/** @description The payload's working directory, or null when stdin is empty or not JSON. */
 const readPayloadCwd = (): string | null => {
   try {
     return readCursorPayloadCwd(JSON.parse(readHookStdin()));

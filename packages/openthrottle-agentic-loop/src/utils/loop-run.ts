@@ -30,7 +30,7 @@ export const narrate = async (
   }
 };
 
-/** Appends the messages not yet in the guidance list; returns the bodies it added. */
+/** @description Appends the messages not yet in the guidance list; returns the bodies it added. */
 const adoptGuidance = (
   ctx: LoopRunContext,
   messages: readonly LoopInboxMessage[],
@@ -52,7 +52,7 @@ const adoptGuidance = (
   return bodies;
 };
 
-/** Messages delivered to this run so far; a read failure is narrated and reads as none. */
+/** @description Messages delivered to this run so far; a read failure is narrated and reads as none. */
 const readRunDelivered = async (
   ctx: LoopRunContext,
   taskId: string,

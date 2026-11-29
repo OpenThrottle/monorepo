@@ -31,7 +31,7 @@ function config(): SelfHostedEmbeddingConfig {
   return result.config;
 }
 
-/** A worker double that answers each request with `reply(request)`. */
+/** @description A worker double that answers each request with `reply(request)`. */
 function fakeWorker(reply: (request: LocalEmbeddingRequest) => unknown): {
   readonly crash: (code: number) => void;
   readonly handle: EmbeddingWorkerHandle;
@@ -83,7 +83,7 @@ function fakeWorker(reply: (request: LocalEmbeddingRequest) => unknown): {
 }
 
 /**
- * A worker double the test answers by hand: `answer()` replies to the oldest posted request with
+ * @description A worker double the test answers by hand: `answer()` replies to the oldest posted request with
  * one vector per text, so a test controls exactly when each message finishes.
  */
 function manualWorker(): {

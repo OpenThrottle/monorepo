@@ -24,7 +24,7 @@ const REPO_ROOT = join(import.meta.dirname, '../../../../..');
 const WORKTREE_ENV_PATTERN = /OPENTHROTTLE_WORKTREE_[A-Z0-9_]+/g;
 
 /**
- * The files that state what a reader may configure. A name appearing here is a promise.
+ * @description The files that state what a reader may configure. A name appearing here is a promise.
  */
 const DOCUMENTING_FILES = [
   'docs/monorepo/environment-variables.md',
@@ -32,7 +32,7 @@ const DOCUMENTING_FILES = [
 ];
 
 /**
- * Where that promise has to be kept. `root.sh` resolves the root ladder, its sibling scripts
+ * @description Where that promise has to be kept. `root.sh` resolves the root ladder, its sibling scripts
  * (create/heal/destroy and the provisioning helpers) read the rest, and the server mirrors the
  * ladder in TypeScript. A name absent from all of them is implemented nowhere.
  */

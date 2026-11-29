@@ -1,6 +1,6 @@
 import type { MediaCatalog } from '@openthrottle/openthrottle-social';
 
-/** A string longer than this is written as a template literal, so Prettier never wraps it. */
+/** @description A string longer than this is written as a template literal, so Prettier never wraps it. */
 const LONG_STRING = 40;
 
 const renderString = (value: string): string => {

@@ -24,7 +24,7 @@ import { parseJson } from './utils/json';
  * Server-only: the intent handlers run in resource-route actions.
  */
 
-/** A conversation group row (GraphQL) reduced to the sidebar shape. @public */
+/** @description A conversation group row (GraphQL) reduced to the sidebar shape. @public */
 export interface AgentConversationGroupRow {
   readonly id: string;
   readonly name: string;
@@ -32,7 +32,7 @@ export interface AgentConversationGroupRow {
 }
 
 /**
- * The app-generated pin/group documents the shared API executes. Kept
+ * @description The app-generated pin/group documents the shared API executes. Kept
  * structural so each app's generated documents are assignable.
  * @public
  */
@@ -67,7 +67,7 @@ export interface AgentConversationGroupsDocuments {
   >;
 }
 
-/** The pin/group resource-route intent handlers. @public */
+/** @description The pin/group resource-route intent handlers. @public */
 export interface AgentConversationGroupsApi {
   handleCreateGroupIntent(
     request: Request,
@@ -127,7 +127,7 @@ const toAgentConversationGroup = (
 };
 
 /**
- * Build the pin/group API from an app's generated documents.
+ * @description Build the pin/group API from an app's generated documents.
  * @public
  */
 export function createAgentConversationGroupsApi(

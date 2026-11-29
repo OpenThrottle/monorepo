@@ -2,7 +2,7 @@ import type { RolloutBooleanFlagKey, RolloutFlagCatalog } from '../types';
 import { useRequiredRolloutContext } from './useRequiredRolloutContext';
 
 /**
- * Returns whether a **boolean** catalog flag is enabled.
+ * @description Returns whether a **boolean** catalog flag is enabled.
  *
  * Non-boolean keys are rejected at the type level:
  *

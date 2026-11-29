@@ -27,7 +27,7 @@ import {
 } from './conversation-stream.constants.ts';
 import type { ConversationStreamChunkPayload } from './conversation-stream.types.ts';
 
-/** True for a plain text/thinking delta that can fold into its predecessor. */
+/** @description True for a plain text/thinking delta that can fold into its predecessor. */
 const isFoldableDelta = (chunk: ConversationStreamChunkPayload): boolean => {
   return (
     !chunk.done &&
@@ -77,7 +77,7 @@ export function compactReplayChunks(
 }
 
 /**
- * One sentence naming what happened, then one naming what to do about it.
+ * @description One sentence naming what happened, then one naming what to do about it.
  * Every entry has a concrete next step — "try again" is only acceptable where
  * trying again is genuinely the right move.
  */
@@ -91,13 +91,13 @@ const CURSOR_STARTUP_ERROR_COPY: Readonly<
 };
 
 /**
- * How much of the raw failure to keep alongside the copy. Enough to recognize
+ * @description How much of the raw failure to keep alongside the copy. Enough to recognize
  * the failure at a glance; the untruncated text is already in the server log.
  */
 const MAX_RAW_DETAIL_CHARS = 300;
 
 /**
- * Compose the terminal-chunk text for a cursor startup failure: actionable copy
+ * @description Compose the terminal-chunk text for a cursor startup failure: actionable copy
  * for the classified kind, plus the raw message so a misclassification never
  * costs the user their only diagnostic.
  *

@@ -18,10 +18,10 @@ import {
   readWorkflowDebugLevelFromEnv,
 } from '../workflow.ts';
 
-/** Marker file that identifies the OpenThrottle monorepo root. */
+/** @description Marker file that identifies the OpenThrottle monorepo root. */
 const OPENTHROTTLE_WORKSPACE_MARKER = '.openthrottle.mjs';
 
-/** Narrows an optional resolved root to a string, failing the test when undefined. */
+/** @description Narrows an optional resolved root to a string, failing the test when undefined. */
 function assertResolvedRoot(
   value: string | undefined,
 ): asserts value is string {
@@ -30,9 +30,9 @@ function assertResolvedRoot(
   }
 }
 
-/** Temp dir without a workspace marker. */
+/** @description Temp dir without a workspace marker. */
 let emptyRoot: string;
-/** Temp dir with the OpenThrottle marker to simulate the monorepo root. */
+/** @description Temp dir with the OpenThrottle marker to simulate the monorepo root. */
 let otRoot: string;
 
 beforeAll(() => {

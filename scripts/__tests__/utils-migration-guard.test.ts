@@ -92,7 +92,7 @@ const git = (cwd: string, ...args: string[]): void => {
   execFileSync('git', args, { cwd, stdio: 'ignore' });
 };
 
-/** A throwaway repo whose `refs/remotes/origin/main` holds `onMain` under databases/openthrottle/migrations. */
+/** @description A throwaway repo whose `refs/remotes/origin/main` holds `onMain` under databases/openthrottle/migrations. */
 const makeRepo = (onMain: readonly string[], withRef = true): string => {
   const dir = mkdtempSync(join(tmpdir(), 'ot-migration-guard-'));
   git(dir, 'init', '-q', '-b', 'main');

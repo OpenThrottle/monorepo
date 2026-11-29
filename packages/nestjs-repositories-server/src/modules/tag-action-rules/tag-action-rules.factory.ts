@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { TagActionRule } from './tag-action-rule.entity.ts';
 
 /**
- * Factory for building TagActionRule-shaped objects (plain data for mocks / tests): a live,
+ * @description Factory for building TagActionRule-shaped objects (plain data for mocks / tests): a live,
  * enabled `inject-task` rule with no project, status or environment scope by default. Override
  * any field via .build({ enabled: false }) or .buildList(3, { userId: '...' }).
  * @public

@@ -23,7 +23,7 @@ const planId = 'd37426aa-3d3e-469e-9d27-9f9bbbd1f13e';
 const serviceAccountToken = '***REMOVED-OT-TOKEN***';
 
 /**
- * The handler tests below mock the GraphQL transport, so they can only prove that
+ * @description The handler tests below mock the GraphQL transport, so they can only prove that
  * whatever the server returns is passed through — never that the document actually
  * asked for a field. `taskId` was stored but never returned precisely because it was
  * missing from these selection sets, and no mocked test could see that. These assert

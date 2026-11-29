@@ -17,7 +17,7 @@ import type {
 const DEFAULT_MAX_REPLAY_BYTES = 256 * 1024;
 
 /**
- * Parses complete UTF-8 lines from a byte slice; skips a leading partial line when {@link skipLeadingPartial} is true.
+ * @description Parses complete UTF-8 lines from a byte slice; skips a leading partial line when {@link skipLeadingPartial} is true.
  */
 const parseCompleteLinesFromBuffer = (
   buf: Buffer,
@@ -57,7 +57,7 @@ const parseCompleteLinesFromBuffer = (
 };
 
 /**
- * Next file byte offset after the last complete newline
+ * @description Next file byte offset after the last complete newline
  * consumed within {@link buf} when scanning from {@link startIndex} (0-based index in buf).
  */
 const nextOffsetAfterCompleteLines = (

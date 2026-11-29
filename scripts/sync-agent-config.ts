@@ -67,7 +67,7 @@ export interface McpServerRule {
 
 export type PermissionRule = McpServerRule | ShellRule;
 
-/** The validated source of truth. Servers are sorted by name; rules keep SSOT order. */
+/** @description The validated source of truth. Servers are sorted by name; rules keep SSOT order. */
 export interface AgentConfig {
   readonly mcpServers: readonly McpServer[];
   readonly permissions: {
@@ -263,7 +263,7 @@ const parseRuleList = (
   };
 };
 
-/** Validate the parsed source file into a typed model. */
+/** @description Validate the parsed source file into a typed model. */
 export const parseAgentConfig = (raw: unknown): ParseResult => {
   if (!isObject(raw) || !isObject(raw['mcpServers'])) {
     return { errors: ['mcpServers: must be an object'], ok: false };
@@ -305,7 +305,7 @@ const defaultOnServers = (config: AgentConfig): readonly McpServer[] => {
   return config.mcpServers.filter((server) => server.defaultOn);
 };
 
-/** Pretty-print JSON (Prettier then normalises it to the repo's style). */
+/** @description Pretty-print JSON (Prettier then normalises it to the repo's style). */
 const toJson = (value: unknown): string => {
   return `${JSON.stringify(value, null, 2)}\n`;
 };
@@ -328,7 +328,7 @@ const claudeServerEntry = (server: McpServer): JsonObject => {
 
 // Renderers: each returns the file text (pre-Prettier for JSON)
 
-/** `.mcp.json` and `.cursor/mcp.json` (identical, whole file). */
+/** @description `.mcp.json` and `.cursor/mcp.json` (identical, whole file). */
 export const renderClaudeMcpJson = (config: AgentConfig): string => {
   const mcpServers: JsonObject = {};
 
@@ -347,7 +347,7 @@ const vscodeServerEntry = (server: McpServer): JsonObject => {
   return { type: 'http', url: server.url };
 };
 
-/** `.vscode/mcp.json` (whole file, no descriptions). */
+/** @description `.vscode/mcp.json` (whole file, no descriptions). */
 export const renderVscodeMcpJson = (config: AgentConfig): string => {
   const servers: JsonObject = {};
 
@@ -370,7 +370,7 @@ const opencodeServerEntry = (server: McpServer): JsonObject => {
   return { enabled: server.defaultOn, type: 'remote', url: server.url };
 };
 
-/** The `mcp` block of `opencode.json` (all servers). */
+/** @description The `mcp` block of `opencode.json` (all servers). */
 export const renderOpencodeMcp = (config: AgentConfig): JsonObject => {
   const mcp: JsonObject = {};
 
@@ -381,7 +381,7 @@ export const renderOpencodeMcp = (config: AgentConfig): JsonObject => {
   return mcp;
 };
 
-/** Replace only the top-level key `key` of an existing JSON file's text. */
+/** @description Replace only the top-level key `key` of an existing JSON file's text. */
 export const mergeTopLevelKey = (
   existing: string,
   key: string,
@@ -422,7 +422,7 @@ const shellRules = (rules: readonly PermissionRule[]): readonly ShellRule[] => {
 };
 
 /**
- * OpenCode resolves `permission.bash` with last-match-wins, so every allow must
+ * @description OpenCode resolves `permission.bash` with last-match-wins, so every allow must
  * come before every deny. Do NOT alphabetize this object.
  */
 export const renderOpencodeBash = (config: AgentConfig): JsonObject => {
@@ -439,7 +439,7 @@ export const renderOpencodeBash = (config: AgentConfig): JsonObject => {
   return bash;
 };
 
-/** `opencode.json`: only `mcp` and `permission.bash` are generated. */
+/** @description `opencode.json`: only `mcp` and `permission.bash` are generated. */
 export const renderOpencodeJson = (
   config: AgentConfig,
   existing: string,
@@ -460,7 +460,7 @@ const claudeRule = (rule: PermissionRule): string => {
     : `mcp__${rule.mcpServer}__*`;
 };
 
-/** `.claude/settings.json`: `enabledMcpjsonServers` and `permissions.{allow,deny}`. */
+/** @description `.claude/settings.json`: `enabledMcpjsonServers` and `permissions.{allow,deny}`. */
 export const renderClaudeSettings = (
   config: AgentConfig,
   existing: string,
@@ -479,7 +479,7 @@ export const renderClaudeSettings = (
   return toJson(merged);
 };
 
-/** Cursor splits a shell glob at its first space: `git push*main*` -> `Shell(git:push*main*)`. */
+/** @description Cursor splits a shell glob at its first space: `git push*main*` -> `Shell(git:push*main*)`. */
 const cursorRule = (rule: PermissionRule): string => {
   if (rule.kind === 'mcpServer') {
     return `Mcp(${rule.mcpServer}:*)`;
@@ -494,7 +494,7 @@ const cursorRule = (rule: PermissionRule): string => {
   return `Shell(${rule.shell.slice(0, space)}:${rule.shell.slice(space + 1)})`;
 };
 
-/** `.cursor/cli.json`: permissions ONLY; any other key fails cursor-agent's schema. */
+/** @description `.cursor/cli.json`: permissions ONLY; any other key fails cursor-agent's schema. */
 export const renderCursorCli = (config: AgentConfig): string => {
   return toJson({
     permissions: {
@@ -504,7 +504,7 @@ export const renderCursorCli = (config: AgentConfig): string => {
   });
 };
 
-/** `.codex/rules/default.rules`: one forbidden prefix_rule per deny codexPrefixes entry. */
+/** @description `.codex/rules/default.rules`: one forbidden prefix_rule per deny codexPrefixes entry. */
 export const renderCodexRules = (config: AgentConfig): string => {
   const header = [
     '# GENERATED — DO NOT EDIT',
@@ -523,7 +523,7 @@ export const renderCodexRules = (config: AgentConfig): string => {
   return `${[header.join('\n'), ...rules].join('\n\n')}\n`;
 };
 
-/** Errors when `.claude/settings.json` does not switch agent attribution off. */
+/** @description Errors when `.claude/settings.json` does not switch agent attribution off. */
 export const checkClaudeAttribution = (settings: string): string[] => {
   const attribution = objectOrEmpty(parseJsonObject(settings)['attribution']);
   const errors: string[] = [];
@@ -587,7 +587,7 @@ const renderCodexServer = (server: McpServer): string[] => {
   ];
 };
 
-/** `.codex/config.toml` (whole file, all servers). */
+/** @description `.codex/config.toml` (whole file, all servers). */
 export const renderCodexConfig = (config: AgentConfig): string => {
   const header = [
     '# GENERATED — DO NOT EDIT',
@@ -608,11 +608,11 @@ export const renderCodexConfig = (config: AgentConfig): string => {
 
 // Antigravity: a workspace plugin
 
-/** Folder of the generated Antigravity plugin (agy loads `<workspace>/.agents/plugins/*`). */
+/** @description Folder of the generated Antigravity plugin (agy loads `<workspace>/.agents/plugins/*`). */
 export const ANTIGRAVITY_PLUGIN_DIR = '.agents/plugins/openthrottle';
 
 /**
- * agy starts a plugin's stdio servers with cwd = the plugin folder, so a
+ * @description agy starts a plugin's stdio servers with cwd = the plugin folder, so a
  * repo-relative `./x` argument is rewritten to climb back to the repo root.
  */
 const fromAntigravityPlugin = (arg: string): string => {
@@ -636,7 +636,7 @@ const antigravityServerEntry = (server: McpServer): JsonObject => {
   return { url: server.url };
 };
 
-/** `.agents/plugins/openthrottle/plugin.json` — the marker agy needs to load the folder. */
+/** @description `.agents/plugins/openthrottle/plugin.json` — the marker agy needs to load the folder. */
 export const renderAntigravityPluginManifest = (): string => {
   return toJson({
     description: `GENERATED — DO NOT EDIT. The default MCP servers and the shell deny hook from ${SOURCE_PATH}, plus the telemetry heartbeat hook; edit that file, then run ${REGENERATE_COMMAND}.`,
@@ -646,7 +646,7 @@ export const renderAntigravityPluginManifest = (): string => {
 };
 
 /**
- * `.agents/plugins/openthrottle/mcp_config.json` (whole file, default-on
+ * @description `.agents/plugins/openthrottle/mcp_config.json` (whole file, default-on
  * servers only: agy has no committable off switch). agy namespaces plugin
  * servers as `<plugin>_<server>`, e.g. `openthrottle_openthrottle-mcp`.
  */
@@ -660,18 +660,18 @@ export const renderAntigravityMcpConfig = (config: AgentConfig): string => {
   return toJson({ mcpServers });
 };
 
-/** The hand-authored hook that `hooks.json` runs, relative to the repo root. */
+/** @description The hand-authored hook that `hooks.json` runs, relative to the repo root. */
 export const ANTIGRAVITY_DENY_HOOK = './scripts/antigravity-deny-hook.ts';
 
 /**
- * The coverage-heartbeat bundle, relative to the plugin folder. Generated
+ * @description The coverage-heartbeat bundle, relative to the plugin folder. Generated
  * into the plugin by `@openthrottle/agentic-hooks:bundle-hooks`, not by this
  * script, so the plugin folder carries it wherever it is copied.
  */
 export const ANTIGRAVITY_HEARTBEAT_HOOK = './hooks/skill-usage-heartbeat.cjs';
 
 /**
- * `.agents/plugins/openthrottle/hooks.json` — a PreToolUse hook on
+ * @description `.agents/plugins/openthrottle/hooks.json` — a PreToolUse hook on
  * `run_command` that enforces the shell deny rules, and a SessionStart hook
  * that sends the telemetry coverage heartbeat. agy runs hook commands with
  * cwd = the plugin folder, so the deny script path climbs to the repo root
@@ -704,7 +704,7 @@ export const renderAntigravityHooks = (): string => {
 };
 
 /**
- * `.agents/plugins/openthrottle/deny-rules.json` — the shell deny globs the
+ * @description `.agents/plugins/openthrottle/deny-rules.json` — the shell deny globs the
  * hook reads. Globs, not agy `command(...)` rules: agy's own rules are token
  * prefixes and cannot express `git push*--force`.
  */
@@ -717,7 +717,7 @@ export const renderAntigravityDenyRules = (config: AgentConfig): string => {
 
 // Output registry
 
-/** One file this generator owns. `render` gets the file's current text ('' if absent). */
+/** @description One file this generator owns. `render` gets the file's current text ('' if absent). */
 export interface AgentConfigOutput {
   readonly path: string;
   readonly render: (config: AgentConfig, existing: string) => string;
@@ -766,7 +766,7 @@ const readSource = (cwd: string): unknown => {
   }
 };
 
-/** Compute every output's expected text from the source file. */
+/** @description Compute every output's expected text from the source file. */
 export const computeOutputs = async (
   cwd: string,
 ): Promise<

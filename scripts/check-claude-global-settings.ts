@@ -24,18 +24,18 @@ import { hasFlag } from './utils/args.ts';
 import type { Logger } from './utils/logger.ts';
 import { createLogger } from './utils/logger.ts';
 
-/** The `instructionFiles` value that makes Claude Code load AGENTS.md files. */
+/** @description The `instructionFiles` value that makes Claude Code load AGENTS.md files. */
 export const REQUIRED_INSTRUCTION_FILES = 'claude-md-and-agents-md';
 
-/** The built-in plugin whose options control AGENTS.md loading. */
+/** @description The built-in plugin whose options control AGENTS.md loading. */
 export const AGENTS_MD_PLUGIN_KEY = 'agents-md@builtin';
 
-/** The option on {@link AGENTS_MD_PLUGIN_KEY} that selects instruction files. */
+/** @description The option on {@link AGENTS_MD_PLUGIN_KEY} that selects instruction files. */
 const INSTRUCTION_FILES_OPTION = 'instructionFiles';
 
 const SETTINGS_FILENAME = 'settings.json';
 
-/** What the settings file says about AGENTS.md loading. */
+/** @description What the settings file says about AGENTS.md loading. */
 export type AgentsMdOutcome =
   | { readonly kind: 'invalid-json'; readonly message: string }
   | { readonly kind: 'missing-file' }
@@ -45,13 +45,13 @@ export type AgentsMdOutcome =
   | { readonly kind: 'wrong-shape'; readonly message: string }
   | { readonly kind: 'wrong-value'; readonly value: string };
 
-/** The result of trying to read the settings file; never a throw. */
+/** @description The result of trying to read the settings file; never a throw. */
 export type SettingsReadResult =
   | { readonly contents: string; readonly kind: 'contents' }
   | { readonly kind: 'missing-file' }
   | { readonly kind: 'unreadable'; readonly message: string };
 
-/** The outcome plus the settings path it was evaluated from. */
+/** @description The outcome plus the settings path it was evaluated from. */
 export interface ClaudeGlobalSettingsCheck {
   readonly outcome: AgentsMdOutcome;
   readonly settingsPath: string;
@@ -71,7 +71,7 @@ const describeJsonType = (value: unknown): string => {
 };
 
 /**
- * `$CLAUDE_CONFIG_DIR/settings.json` when the env var is set and non-empty,
+ * @description `$CLAUDE_CONFIG_DIR/settings.json` when the env var is set and non-empty,
  * else `<home>/.claude/settings.json`.
  */
 export function resolveClaudeSettingsPath(
@@ -88,7 +88,7 @@ export function resolveClaudeSettingsPath(
 }
 
 /**
- * Classify the raw contents of the settings file. `undefined` means the file
+ * @description Classify the raw contents of the settings file. `undefined` means the file
  * does not exist. Never throws: malformed JSON and wrong-typed shapes become
  * outcomes.
  */
@@ -170,7 +170,7 @@ export function evaluateAgentsMdSetting(
 }
 
 /**
- * Read the settings file, classifying failures instead of throwing: ENOENT and
+ * @description Read the settings file, classifying failures instead of throwing: ENOENT and
  * ENOTDIR mean "missing"; anything else (EACCES, EISDIR, ...) is "unreadable".
  */
 export function readClaudeSettingsFile(path: string): SettingsReadResult {
@@ -191,7 +191,7 @@ export function readClaudeSettingsFile(path: string): SettingsReadResult {
   }
 }
 
-/** The `pluginConfigs` JSON block to merge into the user-global settings. */
+/** @description The `pluginConfigs` JSON block to merge into the user-global settings. */
 export function remediationSnippet(): string {
   return JSON.stringify(
     {
@@ -208,7 +208,7 @@ export function remediationSnippet(): string {
   );
 }
 
-/** A one-line human description of a non-ok outcome. */
+/** @description A one-line human description of a non-ok outcome. */
 export function describeOutcome(outcome: AgentsMdOutcome): string {
   switch (outcome.kind) {
     case 'invalid-json':
@@ -229,7 +229,7 @@ export function describeOutcome(outcome: AgentsMdOutcome): string {
 }
 
 /**
- * Resolve, read, evaluate and report. Shared by `main()` and `setup.ts` so
+ * @description Resolve, read, evaluate and report. Shared by `main()` and `setup.ts` so
  * there is one code path. Logs a success line on ok, otherwise a warning block
  * with the remediation. Never writes to the settings file and never throws.
  */

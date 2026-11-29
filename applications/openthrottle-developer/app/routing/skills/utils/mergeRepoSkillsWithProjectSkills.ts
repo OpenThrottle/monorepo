@@ -15,7 +15,7 @@ import type { SkillOutcomeTelemetry } from '@openthrottle/openthrottle-skills';
 import type { RepoSkillEntry } from '~/routing/agents/data/repo-skills-registry';
 
 /**
- * A per-project skill row from the `projectSkills` query, narrowed to the fields
+ * @description A per-project skill row from the `projectSkills` query, narrowed to the fields
  * the merge overlays. `staticDisableModelInvocation` is the server's tri-state
  * (`null` = frontmatter omits the key).
  */

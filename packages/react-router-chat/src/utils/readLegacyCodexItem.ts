@@ -1,6 +1,6 @@
 import { isRecord } from '@openthrottle/nodejs-utils';
 
-/** What a legacy codex `tool_result` chunk means for its tool card. */
+/** @description What a legacy codex `tool_result` chunk means for its tool card. */
 export interface LegacyCodexItem {
   /** The card's Arguments as display text, or null when the kind has none. */
   readonly argsJson: string | null;

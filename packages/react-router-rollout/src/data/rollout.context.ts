@@ -4,7 +4,7 @@ import type { RolloutFlagCatalog, RolloutHydrationState } from '../types';
 import type { RolloutResolvedValues } from '../utils';
 
 /**
- * Context value exposed under {@link RolloutProvider}.
+ * @description Context value exposed under {@link RolloutProvider}.
  *
  * @public
  */
@@ -19,7 +19,7 @@ export type RolloutContextValue<
 };
 
 /**
- * React context for rollout hydration. Prefer {@link useRolloutContext}.
+ * @description React context for rollout hydration. Prefer {@link useRolloutContext}.
  *
  * @public
  */

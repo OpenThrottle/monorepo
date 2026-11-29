@@ -28,7 +28,7 @@ const GLOBAL_METRICS_CHART_MAX_SAMPLES = 25;
  */
 const GLOBAL_METRICS_CHART_HISTORY_DEFAULT_MAX_AGE_MS = 1000 * 60 * 60 * 24;
 
-/** One sample in the metrics history for the time-series chart. */
+/** @description One sample in the metrics history for the time-series chart. */
 export interface MetricsChartDatum extends RootMetricsFragment {
   readonly i: number;
 }

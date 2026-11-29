@@ -19,7 +19,7 @@ import type {
  * slower. The caller gets `source` back so the report can say which path ran.
  */
 
-/** What {@link countInWindow} needs to know to run either strategy. */
+/** @description What {@link countInWindow} needs to know to run either strategy. */
 export interface WindowCountQuery {
   /** The `daily_stats` column holding this metric's per-day total. */
   readonly dailyStatsColumn: string;
@@ -75,7 +75,7 @@ async function liveWindowCount(
   };
 }
 
-/** Sums `query.dailyStatsColumn` over the window, falling back to a live count. See module doc. */
+/** @description Sums `query.dailyStatsColumn` over the window, falling back to a live count. See module doc. */
 export async function countInWindow(
   client: pg.Pool,
   probe: CapabilityProbe,

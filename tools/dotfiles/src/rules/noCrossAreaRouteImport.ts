@@ -22,10 +22,10 @@ const createRule = ESLintUtils.RuleCreator(
     `https://github.com/OpenThrottle/monorepo/blob/main/skills/ot-folders/SKILL.md#${name}`,
 );
 
-/** `<appRoot>/app/routing/<area>/…` → the app root and the area. */
+/** @description `<appRoot>/app/routing/<area>/…` → the app root and the area. */
 const ROUTING_PATH = /^(.*\/app)\/routing\/([^/]+)\//;
 
-/** `~/routing/<area>` or `~/routing/<area>/…`. */
+/** @description `~/routing/<area>` or `~/routing/<area>/…`. */
 const ALIASED_ROUTING = /^~\/routing\/([^/]+)(?:\/|$)/;
 
 interface AreaLocation {

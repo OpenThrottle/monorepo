@@ -1,7 +1,7 @@
 import type { Theme } from '../types/theme';
 
 /**
- * Ported popular Cursor/VS Code themes, each a light + dark pair mapped onto the
+ * @description Ported popular Cursor/VS Code themes, each a light + dark pair mapped onto the
  * token contract. Follows the OPENTHROTTLE_THEME template in `themes.ts`.
  */
 export const CURSOR_THEMES: readonly Theme[] = [

@@ -6,13 +6,13 @@ import type { ChatContextWindowUsage } from './chat-context-window';
 import { resolveContextWindowUsage } from './chat-context-window';
 import { resolveTotalTokens } from './resolveTotalTokens';
 
-/** One label/value row in the Context section, keyed for stable test ids. */
+/** @description One label/value row in the Context section, keyed for stable test ids. */
 export interface SessionContextRow {
   readonly key: SessionContextRowKey;
   readonly value: string;
 }
 
-/** Rows the Context section can show, in display order. */
+/** @description Rows the Context section can show, in display order. */
 export type SessionContextRowKey =
   | 'cacheRead'
   | 'cacheWrite'
@@ -22,7 +22,7 @@ export type SessionContextRowKey =
   | 'reasoning'
   | 'total';
 
-/** Everything the Context section shows, derived from the thread. */
+/** @description Everything the Context section shows, derived from the thread. */
 export interface SessionContextSummary {
   /** True when no turn has reported any usage. */
   readonly isEmpty: boolean;

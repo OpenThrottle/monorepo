@@ -11,7 +11,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 
 import type { ConversationBackendRun } from '../types/conversation-backend.ts';
 
-/** String entries of an untyped record, dropping non-string values. */
+/** @description String entries of an untyped record, dropping non-string values. */
 function stringEntries(value: unknown): Array<[string, string]> {
   if (!isRecord(value)) {
     return [];
@@ -27,7 +27,7 @@ function stringEntries(value: unknown): Array<[string, string]> {
   return entries;
 }
 
-/** String items of an untyped array, dropping non-strings. */
+/** @description String items of an untyped array, dropping non-strings. */
 function stringItems(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return [];
@@ -36,7 +36,7 @@ function stringItems(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === 'string');
 }
 
-/** One canonical entry → an ACP server, or null when it is neither stdio nor http. */
+/** @description One canonical entry → an ACP server, or null when it is neither stdio nor http. */
 function toAcpMcpServer(
   name: string,
   config: Readonly<Record<string, unknown>>,
@@ -77,7 +77,7 @@ function toAcpMcpServer(
 }
 
 /**
- * Build the ACP `mcpServers` list for a run. Empty when the run injects none.
+ * @description Build the ACP `mcpServers` list for a run. Empty when the run injects none.
  *
  * @public
  */

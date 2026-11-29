@@ -9,7 +9,7 @@ import {
 import type { DiscoveryEnv } from '../types/model-discovery.ts';
 
 /**
- * A pluggable source of candidate hosts, derived from an env-like object.
+ * @description A pluggable source of candidate hosts, derived from an env-like object.
  *
  * This is the seam left for a future Tailscale (or other multi-host) source:
  * register an extra source via {@link ResolveHostsOptions.extraSources} without
@@ -20,7 +20,7 @@ import type { DiscoveryEnv } from '../types/model-discovery.ts';
 export type HostSource = (env: DiscoveryEnv) => readonly string[];
 
 /**
- * Options for {@link resolveHosts}.
+ * @description Options for {@link resolveHosts}.
  *
  * @public
  */
@@ -33,7 +33,7 @@ export interface ResolveHostsOptions {
   readonly extraSources?: readonly HostSource[];
 }
 
-/** Split a comma/whitespace-separated env value into trimmed, non-empty parts. */
+/** @description Split a comma/whitespace-separated env value into trimmed, non-empty parts. */
 function splitList(value: string | undefined): string[] {
   if (!value) {
     return [];
@@ -45,7 +45,7 @@ function splitList(value: string | undefined): string[] {
 }
 
 /**
- * Parse a provider URL env value into its hostname (and port, when present).
+ * @description Parse a provider URL env value into its hostname (and port, when present).
  * Tolerates bare `host:port` values that are not valid absolute URLs.
  */
 function parseProviderUrl(value: string): { host?: string; port?: number } {
@@ -74,7 +74,7 @@ function parseProviderUrl(value: string): { host?: string; port?: number } {
   }
 }
 
-/** Hosts parsed from the provider URL env vars, in declaration order. */
+/** @description Hosts parsed from the provider URL env vars, in declaration order. */
 function providerUrlHosts(env: DiscoveryEnv): string[] {
   const hosts: string[] = [];
   for (const key of PROVIDER_URL_ENVS) {
@@ -90,7 +90,7 @@ function providerUrlHosts(env: DiscoveryEnv): string[] {
   return hosts;
 }
 
-/** Ports parsed from the provider URL env vars, in declaration order. */
+/** @description Ports parsed from the provider URL env vars, in declaration order. */
 function providerUrlPorts(env: DiscoveryEnv): number[] {
   const ports: number[] = [];
   for (const key of PROVIDER_URL_ENVS) {
@@ -106,7 +106,7 @@ function providerUrlPorts(env: DiscoveryEnv): number[] {
   return ports;
 }
 
-/** De-duplicate while preserving first-seen order. */
+/** @description De-duplicate while preserving first-seen order. */
 function uniqueInOrder<T>(values: readonly T[]): T[] {
   const seen = new Set<T>();
   const result: T[] = [];
@@ -120,7 +120,7 @@ function uniqueInOrder<T>(values: readonly T[]): T[] {
 }
 
 /**
- * Resolve the set of hosts to probe from an env-like object.
+ * @description Resolve the set of hosts to probe from an env-like object.
  *
  * Two-tier: an explicit `LLM_HOSTS` override replaces the default base set;
  * otherwise the base set is `localhost` + `host.docker.internal`. Either way,
@@ -146,7 +146,7 @@ export function resolveHosts(
 }
 
 /**
- * Resolve the set of ports to probe from an env-like object.
+ * @description Resolve the set of ports to probe from an env-like object.
  *
  * An explicit `LLM_PORTS` override replaces the default port set; otherwise the
  * default set is used. Ports parsed from the provider URL env vars are always

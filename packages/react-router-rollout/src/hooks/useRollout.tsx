@@ -3,7 +3,7 @@ import type { RolloutResolvedValues } from '../utils';
 import { useRequiredRolloutContext } from './useRequiredRolloutContext';
 
 /**
- * Full resolved flag map plus hydration status / application key (debugging).
+ * @description Full resolved flag map plus hydration status / application key (debugging).
  *
  * Prefer {@link useRolloutFlag} / {@link useIsRolloutEnabled} in nested UI.
  *

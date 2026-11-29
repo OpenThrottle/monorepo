@@ -1,9 +1,9 @@
 import type { ChartConfig } from '@openthrottle/react-router-shadcn';
 
-/** Recharts data keys for open vs closed PR counts per author. */
+/** @description Recharts data keys for open vs closed PR counts per author. */
 export const PRS_BY_AUTHOR_CHART_SERIES = ['closed', 'open'] as const;
 
-/** One row per author: name plus open and closed counts for grouped bar charts. */
+/** @description One row per author: name plus open and closed counts for grouped bar charts. */
 interface PrsByAuthorChartDatum {
   readonly author: string;
   readonly closed: number;

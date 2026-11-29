@@ -142,7 +142,7 @@ export function pullRequestTitleFor(
   return conventionalHeader(commitTypeFor(plan.category), scope, plan.title);
 }
 
-/** The plan's PR summary: its summary (else first description paragraph) plus a line per task. */
+/** @description The plan's PR summary: its summary (else first description paragraph) plus a line per task. */
 function summaryFor(plan: GitTextPlan, tasks: readonly GitTextTask[]): string {
   const intro = (plan.summary ?? plan.description ?? '')
     .trim()
@@ -209,7 +209,7 @@ export function pullRequestBodyFor(
   return stripAttributionLines(`${filled}\n\nPlan-Id: ${plan.id}`);
 }
 
-/** The body on {@link PULL_REQUEST_TEMPLATE_HEADINGS}, for a caller that sends no template. */
+/** @description The body on {@link PULL_REQUEST_TEMPLATE_HEADINGS}, for a caller that sends no template. */
 function defaultBody(summary: string): string {
   return [
     '# Summary',

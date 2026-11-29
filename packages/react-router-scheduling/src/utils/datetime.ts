@@ -8,7 +8,7 @@
 import 'temporal-polyfill/global';
 
 /**
- * Schedule-X v4 models event start/end as `Temporal.ZonedDateTime` (timed) or
+ * @description Schedule-X v4 models event start/end as `Temporal.ZonedDateTime` (timed) or
  * `Temporal.PlainDate` (all-day). These helpers bridge between that engine shape
  * and the engine-agnostic `Date | string` (ISO 8601) used by CalendarEvent, and
  * are otherwise pure functions.
@@ -20,7 +20,7 @@ function toEpochMilliseconds(value: Date | string): number {
 }
 
 /**
- * `epochMilliseconds` exists only on ZonedDateTime; this structural check is
+ * @description `epochMilliseconds` exists only on ZonedDateTime; this structural check is
  * robust across distinct Temporal class identities (named import vs global).
  */
 function isZonedDateTime(
@@ -30,7 +30,7 @@ function isZonedDateTime(
 }
 
 /**
- * The system's IANA timezone id (e.g. `America/Los_Angeles`), used as the
+ * @description The system's IANA timezone id (e.g. `America/Los_Angeles`), used as the
  * default zone when converting wall-clock-free `Date`/ISO values to Temporal.
  *
  * @public
@@ -40,7 +40,7 @@ export function systemTimeZone(): string {
 }
 
 /**
- * Convert a `Date` or ISO 8601 string to a `Temporal.ZonedDateTime` in the given
+ * @description Convert a `Date` or ISO 8601 string to a `Temporal.ZonedDateTime` in the given
  * timezone (defaults to the system zone). Use for timed events.
  *
  * @public
@@ -55,7 +55,7 @@ export function toZonedDateTime(
 }
 
 /**
- * Convert a `Date` or ISO 8601 string to a `Temporal.PlainDate` (calendar date,
+ * @description Convert a `Date` or ISO 8601 string to a `Temporal.PlainDate` (calendar date,
  * no time). A date-only string (`YYYY-MM-DD`) is taken verbatim; any other value
  * uses its **host-local** calendar date (`getFullYear/getMonth/getDate`). Use for
  * all-day events.
@@ -85,7 +85,7 @@ export function toPlainDate(value: Date | string): Temporal.PlainDate {
 }
 
 /**
- * Convert a `Temporal.ZonedDateTime` or `Temporal.PlainDate` to a JS `Date`.
+ * @description Convert a `Temporal.ZonedDateTime` or `Temporal.PlainDate` to a JS `Date`.
  * A ZonedDateTime maps to its exact instant; a PlainDate maps to local midnight.
  *
  * @public
@@ -101,7 +101,7 @@ export function temporalToDate(
 }
 
 /**
- * Convert a `Temporal.ZonedDateTime` (as a UTC instant) or `Temporal.PlainDate`
+ * @description Convert a `Temporal.ZonedDateTime` (as a UTC instant) or `Temporal.PlainDate`
  * (as `YYYY-MM-DD`) to an ISO 8601 string.
  *
  * @public

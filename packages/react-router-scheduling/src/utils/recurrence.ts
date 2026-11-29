@@ -13,7 +13,7 @@
 import type { RecurrenceRule } from '../types';
 
 /**
- * Supported recurrence frequencies (RRULE `FREQ`). Modeled as an `as const`
+ * @description Supported recurrence frequencies (RRULE `FREQ`). Modeled as an `as const`
  * object rather than a TypeScript enum.
  *
  * @public
@@ -27,7 +27,7 @@ export const RECURRENCE_FREQUENCY = {
 
 export type RecurrenceFrequencyKey = keyof typeof RECURRENCE_FREQUENCY;
 /**
- * Union of the supported {@link RECURRENCE_FREQUENCY} values.
+ * @description Union of the supported {@link RECURRENCE_FREQUENCY} values.
  *
  * @public
  */
@@ -35,7 +35,7 @@ export type RecurrenceFrequencyValue =
   (typeof RECURRENCE_FREQUENCY)[RecurrenceFrequencyKey];
 
 /**
- * Two-letter weekday codes used by RRULE `BYDAY` / `WKST`.
+ * @description Two-letter weekday codes used by RRULE `BYDAY` / `WKST`.
  *
  * @public
  */
@@ -51,7 +51,7 @@ export const RECURRENCE_WEEKDAY = {
 
 export type RecurrenceWeekdayKey = keyof typeof RECURRENCE_WEEKDAY;
 /**
- * Union of the supported {@link RECURRENCE_WEEKDAY} values.
+ * @description Union of the supported {@link RECURRENCE_WEEKDAY} values.
  *
  * @public
  */
@@ -59,7 +59,7 @@ export type RecurrenceWeekdayValue =
   (typeof RECURRENCE_WEEKDAY)[RecurrenceWeekdayKey];
 
 /**
- * A structured recurrence specification covering the engine-supported RRULE
+ * @description A structured recurrence specification covering the engine-supported RRULE
  * subset. {@link buildRRule} turns it into a {@link RecurrenceRule}; the only
  * required field is {@link RecurrenceSpec.frequency}.
  *
@@ -115,7 +115,7 @@ function parseIntegers(value: string): number[] {
 }
 
 /**
- * Build an RFC 5545 {@link RecurrenceRule} from a structured {@link RecurrenceSpec}.
+ * @description Build an RFC 5545 {@link RecurrenceRule} from a structured {@link RecurrenceSpec}.
  * Parts are emitted in a stable order (`FREQ` first), and empty list fields are
  * omitted.
  *
@@ -141,7 +141,7 @@ export function buildRRule(spec: RecurrenceSpec): RecurrenceRule {
 }
 
 /**
- * Parse an RFC 5545 RRULE string (with or without a leading `RRULE:`) into a
+ * @description Parse an RFC 5545 RRULE string (with or without a leading `RRULE:`) into a
  * structured {@link RecurrenceSpec}. Throws on a missing/invalid `FREQ` or an
  * unsupported `BYDAY`/`WKST` weekday; unknown parts are ignored.
  *

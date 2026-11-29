@@ -1,5 +1,5 @@
 /**
- * Static copy for {@link ChatConversationSidebar}. Kept out of the component per
+ * @description Static copy for {@link ChatConversationSidebar}. Kept out of the component per
  * the repo's component/data split so wording lives in one place.
  * @public
  */

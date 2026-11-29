@@ -23,7 +23,7 @@ import { GlobalMetricsInfoTrigger } from './GlobalMetricsInfoTrigger';
 import { GlobalMetricsStatCards } from './GlobalMetricsStatCards';
 
 /**
- * `recharts` is ~350 KB of client JS and the chart only renders once the panel
+ * @description `recharts` is ~350 KB of client JS and the chart only renders once the panel
  * is expanded *and* has samples — but a static import put it in the root
  * shell's graph, so every route paid for it. Deferring it here keeps the
  * collapsed panel (the default) free of charting code.

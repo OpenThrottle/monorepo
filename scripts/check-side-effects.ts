@@ -82,20 +82,20 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** The workspace folders that hold one project per child directory. */
+/** @description The workspace folders that hold one project per child directory. */
 export const PROJECT_ROOTS: readonly string[] = [
   'applications',
   'packages',
   'tools',
 ];
 
-/** Folders inside a project whose modules a consumer can reach. */
+/** @description Folders inside a project whose modules a consumer can reach. */
 export const SOURCE_FOLDERS: readonly string[] = ['app', 'src'];
 
 const SCRIPT_EXTENSION = /\.(?:[cm]?[jt]sx?)$/;
 const STYLE_EXTENSION = /\.(?:css|less|sass|scss)$/;
 
-/** Files no consumer ever imports: tests, stories, mocks, declarations. */
+/** @description Files no consumer ever imports: tests, stories, mocks, declarations. */
 const EXCLUDED_FILE =
   /(?:\.(?:test|spec|stories)\.[cm]?[jt]sx?$)|(?:\.d\.[cm]?ts$)|(?:\/__(?:tests|mocks|fixtures)__\/)|(?:\/generators\/.+\/files\/)/;
 
@@ -110,20 +110,20 @@ export const SIDE_EFFECT_KIND = {
 export type SideEffectKindKey = keyof typeof SIDE_EFFECT_KIND;
 export type SideEffectKindValue = (typeof SIDE_EFFECT_KIND)[SideEffectKindKey];
 
-/** One module-level statement that does something when evaluated. */
+/** @description One module-level statement that does something when evaluated. */
 export interface SideEffectFinding {
   readonly kind: SideEffectKindValue;
   readonly line: number;
   readonly text: string;
 }
 
-/** A bare import of a module in the same project: `import './x.ts'`. */
+/** @description A bare import of a module in the same project: `import './x.ts'`. */
 export interface EffectImport {
   readonly line: number;
   readonly specifier: string;
 }
 
-/** What one module does on evaluation. */
+/** @description What one module does on evaluation. */
 export interface ModuleScan {
   readonly decoratedClasses: number;
   readonly effectImports: readonly EffectImport[];
@@ -131,7 +131,7 @@ export interface ModuleScan {
   readonly styleImports: readonly string[];
 }
 
-/** A project's `sideEffects` value as declared in its `package.json`. */
+/** @description A project's `sideEffects` value as declared in its `package.json`. */
 export type DeclaredSideEffects = boolean | readonly string[] | undefined;
 
 export const VERDICT = {
@@ -145,7 +145,7 @@ export const VERDICT = {
 export type VerdictKey = keyof typeof VERDICT;
 export type VerdictValue = (typeof VERDICT)[VerdictKey];
 
-/** The scan of one project, with its recommendation and verdict. */
+/** @description The scan of one project, with its recommendation and verdict. */
 export interface ProjectReport {
   readonly declared: DeclaredSideEffects;
   readonly decoratedClasses: number;
@@ -244,7 +244,7 @@ const isDeclaration = (statement: ts.Statement): boolean => {
   );
 };
 
-/** Names this module declares at its top level (imports excluded). */
+/** @description Names this module declares at its top level (imports excluded). */
 const collectLocalNames = (source: ts.SourceFile): Set<string> => {
   const names = new Set<string>();
   for (const statement of source.statements) {
@@ -285,7 +285,7 @@ const rootIdentifierOf = (expression: ts.Expression): string | undefined => {
 };
 
 /**
- * `Button.displayName = 'Button'` — an assignment to a property of something
+ * @description `Button.displayName = 'Button'` — an assignment to a property of something
  * this module declared. It only changes a value the module owns, and nothing
  * outside can observe it without importing that value, which keeps the module.
  */
@@ -326,7 +326,7 @@ const countDecoratedClass = (statement: ts.Statement): number => {
 };
 
 /**
- * Classify one module-level statement. Returns the finding it produces, or
+ * @description Classify one module-level statement. Returns the finding it produces, or
  * `undefined` when evaluating it does nothing beyond binding names.
  */
 const classifyStatement = (
@@ -377,7 +377,7 @@ const classifyStatement = (
   return finding(SIDE_EFFECT_KIND.CONTROL_FLOW);
 };
 
-/** Scan one module's text for what it does when evaluated. */
+/** @description Scan one module's text for what it does when evaluated. */
 export const scanModule = (fileName: string, text: string): ModuleScan => {
   const source = ts.createSourceFile(
     fileName,
@@ -424,7 +424,7 @@ export const scanModule = (fileName: string, text: string): ModuleScan => {
 };
 
 /**
- * Normalize a `sideEffects` glob to the semantics every bundler shares: an
+ * @description Normalize a `sideEffects` glob to the semantics every bundler shares: an
  * entry with no `/` matches a basename anywhere (`*.css` is `**\/*.css`), and a
  * leading `./` is relative to the package root.
  */
@@ -436,7 +436,7 @@ export const normalizeGlob = (glob: string): string => {
   return glob.startsWith('./') ? glob.slice(2) : glob;
 };
 
-/** True when a package-relative path matches any of the declared globs. */
+/** @description True when a package-relative path matches any of the declared globs. */
 export const matchesAnyGlob = (
   path: string,
   globs: readonly string[],
@@ -451,7 +451,7 @@ const extensionOf = (path: string): string => {
 };
 
 /**
- * Where tsc emits a source module: `src/a/b.ts` → `dist/src/a/b.js`.
+ * @description Where tsc emits a source module: `src/a/b.ts` → `dist/src/a/b.js`.
  */
 export const emittedPathOf = (
   sourcePath: string,
@@ -476,7 +476,7 @@ const withEmittedPaths = (
 };
 
 /**
- * The directory a package's `main` points into when it is consumed as built
+ * @description The directory a package's `main` points into when it is consumed as built
  * output — `dist` for `./dist/src/index.js` — or `undefined` when `main`
  * names source (or is absent).
  */
@@ -490,7 +490,7 @@ export const buildDirectoryOf = (
 };
 
 /**
- * The recommendation for a project: `false` when nothing it ships has a side
+ * @description The recommendation for a project: `false` when nothing it ships has a side
  * effect, otherwise `**\/*.<ext>` per stylesheet extension in use followed by
  * the exact path of each flagged module.
  */
@@ -564,7 +564,7 @@ const RESOLVE_SUFFIXES: readonly string[] = [
 ];
 
 /**
- * Resolve a relative specifier from `importer` to one of the project's files,
+ * @description Resolve a relative specifier from `importer` to one of the project's files,
  * the way TypeScript does: as written, with an extension added, as a folder
  * index, or with a `.js` specifier standing for its `.ts` source.
  */
@@ -587,7 +587,7 @@ export const resolveRelativeImport = (
 };
 
 /**
- * Turn every bare relative import into a finding on the module it targets —
+ * @description Turn every bare relative import into a finding on the module it targets —
  * that module is imported for its effect, so it is the one that must stay. A
  * target that cannot be resolved inside the project is charged to the
  * importer instead, because then the importer is the only file we can name.
@@ -628,7 +628,7 @@ const attributeEffectImports = (
   return findings;
 };
 
-/** Inputs to {@link judgeProject}: everything read from disk, already scanned. */
+/** @description Inputs to {@link judgeProject}: everything read from disk, already scanned. */
 export interface ProjectScanInput {
   readonly buildDirectory: string | undefined;
   readonly declared: DeclaredSideEffects;
@@ -639,7 +639,7 @@ export interface ProjectScanInput {
   readonly styleFiles: readonly string[];
 }
 
-/** Compare what a project declares with what its modules do. */
+/** @description Compare what a project declares with what its modules do. */
 export const judgeProject = (input: ProjectScanInput): ProjectReport => {
   const { buildDirectory, declared, files, name, path, scans, styleFiles } =
     input;
@@ -708,7 +708,7 @@ export const judgeProject = (input: ProjectScanInput): ProjectReport => {
   };
 };
 
-/** Every tracked project directory under {@link PROJECT_ROOTS}. */
+/** @description Every tracked project directory under {@link PROJECT_ROOTS}. */
 export const listProjects = (cwd: string): string[] => {
   const result = run(
     'git',
@@ -727,7 +727,7 @@ export const listProjects = (cwd: string): string[] => {
     .sort();
 };
 
-/** Tracked source and stylesheet paths of a project, relative to it. */
+/** @description Tracked source and stylesheet paths of a project, relative to it. */
 export const listProjectFiles = (
   cwd: string,
   projectPath: string,
@@ -756,7 +756,7 @@ export const listProjectFiles = (
   };
 };
 
-/** Scan one project on disk and judge it. */
+/** @description Scan one project on disk and judge it. */
 export const scanProject = (
   cwd: string,
   projectPath: string,

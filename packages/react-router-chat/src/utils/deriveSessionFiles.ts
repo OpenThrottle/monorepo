@@ -10,14 +10,14 @@ import { CHAT_TOOL_STATUS } from '../types';
 import { parseJson } from './json';
 
 /**
- * What happened to a file in the conversation. `Write`-style tools are
+ * @description What happened to a file in the conversation. `Write`-style tools are
  * `modified`: the tool cannot say whether the file pre-existed, so only an
  * explicit create (patch `Add File`, Codex `add`, Cursor `create_file`) is
  * `added`.
  */
 export type SessionFileOp = Exclude<ChatSessionDiffFileStatus, 'renamed'>;
 
-/** One file the agent touched, deduped across the whole conversation. */
+/** @description One file the agent touched, deduped across the whole conversation. */
 export interface SessionFile {
   /** Lines added across every touch; undefined when any touch was not exact. */
   readonly added: number | undefined;
@@ -144,7 +144,7 @@ const readWrite = (
     : { added: undefined, removed: undefined };
 };
 
-/** Touches described by `*** Add/Update/Delete File:` patch headers. */
+/** @description Touches described by `*** Add/Update/Delete File:` patch headers. */
 const readPatchText = (patch: string): readonly Touch[] => {
   const touches: Touch[] = [];
   let current: { added: number; op: SessionFileOp; path: string } | undefined;
@@ -294,7 +294,7 @@ const parsePatchHeader = (
   return path === '' ? undefined : { kind, path };
 };
 
-/** Drop a trailing run of `/` with a linear scan instead of `/\/+$/`. */
+/** @description Drop a trailing run of `/` with a linear scan instead of `/\/+$/`. */
 const trimTrailingSlashes = (value: string): string => {
   let end = value.length;
   while (end > 0 && value[end - 1] === '/') {
@@ -305,7 +305,7 @@ const trimTrailingSlashes = (value: string): string => {
 };
 
 /**
- * Strip a trailing slash run from a root, and `./` or the root itself from a
+ * @description Strip a trailing slash run from a root, and `./` or the root itself from a
  * path, so the same file reads one way however each driver spelled it.
  */
 const relativize = (path: string, rootPath: string | undefined): string => {

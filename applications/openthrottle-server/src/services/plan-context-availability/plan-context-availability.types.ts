@@ -14,7 +14,7 @@ export interface PlanContextResolvedSkill {
   readonly staticDisableModelInvocation: boolean | null;
 }
 
-/** The attachment facts an 'applied' attach-prompt ledger row records in `details`. */
+/** @description The attachment facts an 'applied' attach-prompt ledger row records in `details`. */
 export interface AttachedPromptDetails {
   readonly placement: (typeof ATTACH_PROMPT_PLACEMENTS)[number];
   readonly promptId: string;
@@ -22,7 +22,7 @@ export interface AttachedPromptDetails {
 }
 
 /**
- * A custom prompt an attach-prompt rule attached to the plan, as an agent composes it: `start`
+ * @description A custom prompt an attach-prompt rule attached to the plan, as an agent composes it: `start`
  * prompts go before the plan context, `end` prompts after it.
  *
  * @public

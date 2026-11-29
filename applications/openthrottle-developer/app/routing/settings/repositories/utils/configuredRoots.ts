@@ -2,14 +2,14 @@ import type { DiscoveredWorktreeScannedRootFragment } from '~/__generated__/grap
 import { WorktreeRootSource } from '~/__generated__/graphql';
 import { WORKTREE_DISCOVERY_COPY } from '~/routing/settings/repositories/data/copy';
 
-/** One configured worktree root, as a person set it, plus where the value came from. */
+/** @description One configured worktree root, as a person set it, plus where the value came from. */
 export interface ConfiguredWorktreeRoot {
   readonly baseRoot: string;
   /** Every rung that produced this root, in scan order, as one readable label. */
   readonly sourceLabel: string;
 }
 
-/** The short label for one rung of the server's worktree-root ladder. */
+/** @description The short label for one rung of the server's worktree-root ladder. */
 const sourceLabel = (source: WorktreeRootSource): string => {
   switch (source) {
     case WorktreeRootSource.CheckoutEnv:

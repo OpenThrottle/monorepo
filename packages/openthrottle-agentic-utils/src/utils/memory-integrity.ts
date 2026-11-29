@@ -26,7 +26,7 @@
  * Pure, and local: no network, so this runs even when everything else is down.
  */
 
-/** A markdown link target inside an index or archive: `[Title](file.md)`. */
+/** @description A markdown link target inside an index or archive: `[Title](file.md)`. */
 const LINK_PATTERN = /\[([^\]]*)\]\(([^)]+\.md)\)/g;
 
 export interface IntegrityIssue {

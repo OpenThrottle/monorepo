@@ -49,7 +49,7 @@ const makeRecords = (count: number): TokenUsageRecord[] => {
   return Array.from({ length: count }, (_, index) => makeRecord(index));
 };
 
-/** A row the size of a real transcript-derived one (~1.2 KB on the wire). */
+/** @description A row the size of a real transcript-derived one (~1.2 KB on the wire). */
 const makeRealisticRecord = (n: number): TokenUsageRecord => {
   return {
     ...makeRecord(n),
@@ -62,7 +62,7 @@ const rowsPerBatch = (records: readonly TokenUsageRecord[]): number[] => {
   return chunkTokenUsage(records).map((batch) => batch.length);
 };
 
-/** Bytes of the GraphQL envelope around the rows (query + wrapper keys). */
+/** @description Bytes of the GraphQL envelope around the rows (query + wrapper keys). */
 const ENVELOPE_BYTES = 512;
 
 interface FakeServer {
@@ -70,7 +70,7 @@ interface FakeServer {
   readonly fetchImpl: HookFetch;
 }
 
-/** Row count of a request body's `variables.input.rows`, or -1 when absent. */
+/** @description Row count of a request body's `variables.input.rows`, or -1 when absent. */
 const countRows = (parsed: unknown): number => {
   if (
     typeof parsed === 'object' &&
@@ -89,7 +89,7 @@ const countRows = (parsed: unknown): number => {
   return -1;
 };
 
-/** A fetch that answers each call from `respond`, recording row counts. */
+/** @description A fetch that answers each call from `respond`, recording row counts. */
 const fakeServer = (
   respond: (
     call: number,

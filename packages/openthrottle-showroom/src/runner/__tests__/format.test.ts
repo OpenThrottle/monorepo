@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { loadFormat } from '../format.ts';
 
 /**
- * The app's mobile breakpoint, mirrored from `MOBILE_BREAKPOINT` in
+ * @description The app's mobile breakpoint, mirrored from `MOBILE_BREAKPOINT` in
  * `packages/react-router-shadcn/src/hooks/useIsMobile.tsx`. Duplicated rather than
  * imported on purpose: the point of this test is to catch the two drifting apart,
  * and importing the constant would make the assertion vacuous.

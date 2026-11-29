@@ -26,7 +26,7 @@ import type { FormatSpec } from '../runner/format.ts';
 import { loadFormat } from '../runner/format.ts';
 
 /**
- * One addressable run of output.
+ * @description One addressable run of output.
  *
  * Output is split into parts so a beat can `highlight` the ONE line the narration is
  * talking about. `pnpm run setup:mcp-instructions` prints instructions for two
@@ -100,7 +100,7 @@ const escapeHtml = (value: string): string => {
 };
 
 /**
- * The window chrome and type scale.
+ * @description The window chrome and type scale.
  *
  * Sized for a 1920x1080 capture at `deviceScaleFactor: 2`, and deliberately larger
  * than a real terminal's default: a 9:16 crop of this is the constraint, and text
@@ -191,7 +191,7 @@ const renderBlock = (block: ShellBlock, cwd: string): string => {
 };
 
 /**
- * A shell window with one block per command.
+ * @description A shell window with one block per command.
  *
  * `contenteditable` on the command span rather than an `<input>`: the `type` verb
  * clicks its target and then types with per-character jitter, and an input would

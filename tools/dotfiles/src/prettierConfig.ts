@@ -1,7 +1,7 @@
 import type { Config } from 'prettier';
 
 /**
- * Shared Prettier configuration for the monorepo — the single source of truth.
+ * @description Shared Prettier configuration for the monorepo — the single source of truth.
  *
  * Every `.prettierrc.mjs` in the workspace imports this instead of redefining
  * the options object, so formatting stays identical everywhere.

@@ -21,7 +21,7 @@ export interface QueueDetailControlsProps {
   queueName: string;
 }
 
-/** Action-result payload from the queue detail route, surfaced as a toast. */
+/** @description Action-result payload from the queue detail route, surfaced as a toast. */
 export interface QueueDetailControlsActionData {
   cleaned?: { queueName: string; removedCount: number };
   error?: string;

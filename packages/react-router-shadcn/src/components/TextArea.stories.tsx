@@ -21,7 +21,7 @@ export const Default: Story = {
   ),
 };
 
-/** Like `Input`, the states come from native attributes and ARIA, not props. */
+/** @description Like `Input`, the states come from native attributes and ARIA, not props. */
 export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

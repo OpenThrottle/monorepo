@@ -19,7 +19,7 @@ import type { EmitNotificationMetadataValue } from './emit-notification.decorato
 import { EMIT_NOTIFICATION_KEY } from './emit-notification.decorator.ts';
 
 /**
- * Injection token for the emitter used by {@link EmitNotificationInterceptor}.
+ * @description Injection token for the emitter used by {@link EmitNotificationInterceptor}.
  */
 export const EMIT_NOTIFICATION_EMITTER = 'EMIT_NOTIFICATION_EMITTER';
 

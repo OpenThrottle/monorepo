@@ -15,7 +15,7 @@ import {
 
 import { BlogPostState } from '~/__generated__/graphql';
 
-/** Page chrome, toolbar, table and pagination wording for `/blog`. */
+/** @description Page chrome, toolbar, table and pagination wording for `/blog`. */
 export const BLOG_COPY = {
   agentBadge: `Agent`,
   agentBadgeHint: `Last edited by an agent`,
@@ -40,7 +40,7 @@ export const BLOG_COPY = {
   tabsLabel: `Post state`,
 } as const;
 
-/** Tab label for each post state. */
+/** @description Tab label for each post state. */
 export const BLOG_STATE_LABELS: Record<BlogPostState, string> = {
   [BlogPostState.Archived]: `Archived`,
   [BlogPostState.Draft]: `Drafts`,
@@ -48,7 +48,7 @@ export const BLOG_STATE_LABELS: Record<BlogPostState, string> = {
   [BlogPostState.Scheduled]: `Scheduled`,
 };
 
-/** Singular state name for the per-row badge. */
+/** @description Singular state name for the per-row badge. */
 export const BLOG_STATE_BADGE_LABELS: Record<BlogPostState, string> = {
   [BlogPostState.Archived]: `Archived`,
   [BlogPostState.Draft]: `Draft`,
@@ -57,7 +57,7 @@ export const BLOG_STATE_BADGE_LABELS: Record<BlogPostState, string> = {
 };
 
 /**
- * Empty-state copy for the tabs that have no onboarding pitch. Drafts is absent
+ * @description Empty-state copy for the tabs that have no onboarding pitch. Drafts is absent
  * on purpose: an empty Drafts tab renders {@link BLOG_ONBOARDING} instead.
  */
 export const BLOG_EMPTY_COPY: Record<
@@ -85,7 +85,7 @@ export const BLOG_EMPTY_COPY: Record<
   },
 };
 
-/** Shown when a search matches nothing in the active tab. */
+/** @description Shown when a search matches nothing in the active tab. */
 export const BLOG_SEARCH_EMPTY_COPY = {
   clear: `Clear search`,
   description: `Try a different title or slug, or clear the search to see every post in this tab.`,
@@ -116,7 +116,7 @@ export const BLOG_ONBOARDING = {
   whatItIs: `The authoring surface for the public blog. Posts move through Draft, Scheduled, Live and Archived, and only a person can publish.`,
 } satisfies GlobalFeatureOnboardingContent;
 
-/** `/blog/new`: the page reached by a plain link, and the create action's errors. */
+/** @description `/blog/new`: the page reached by a plain link, and the create action's errors. */
 export const BLOG_NEW_COPY = {
   createDraft: `Create draft`,
   creating: `Creating…`,
@@ -127,7 +127,7 @@ export const BLOG_NEW_COPY = {
   untitledTitle: `Untitled post`,
 } as const;
 
-/** Labels, hints and messages for the `/blog/:postId` editor. */
+/** @description Labels, hints and messages for the `/blog/:postId` editor. */
 export const BLOG_EDITOR_COPY = {
   authorLabel: `Author`,
   bodyLabel: `Body (Markdown)`,
@@ -172,7 +172,7 @@ export const BLOG_EDITOR_COPY = {
   unsaved: `Unsaved changes`,
 } as const;
 
-/** The stale-write dialog: the post changed on the server after it was loaded. */
+/** @description The stale-write dialog: the post changed on the server after it was loaded. */
 export const BLOG_STALE_WRITE_COPY = {
   description: `Someone saved this post after you opened it. Reload to see their version and lose your edits, or overwrite their changes with yours.`,
   overwrite: `Overwrite`,
@@ -181,7 +181,7 @@ export const BLOG_STALE_WRITE_COPY = {
   title: `This post changed since you opened it`,
 } as const;
 
-/** The leave-page guard shown when navigating away with unsaved edits. */
+/** @description The leave-page guard shown when navigating away with unsaved edits. */
 export const BLOG_UNSAVED_COPY = {
   description: `Your edits to this post have not been saved. Leave anyway and lose them?`,
   leave: `Leave without saving`,
@@ -189,7 +189,7 @@ export const BLOG_UNSAVED_COPY = {
   title: `Discard unsaved changes?`,
 } as const;
 
-/** Publish, schedule, unpublish and archive controls of the editor header. */
+/** @description Publish, schedule, unpublish and archive controls of the editor header. */
 export const BLOG_LIFECYCLE_COPY = {
   actions: {
     archive: `Archive`,

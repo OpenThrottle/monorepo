@@ -37,7 +37,7 @@ const DEFAULT_ALLOWED_FILES: readonly string[] = [
 ];
 
 /**
- * The `binary` of every driver in openthrottle-drivers (`src/utils/*Driver.ts`),
+ * @description The `binary` of every driver in openthrottle-drivers (`src/utils/*Driver.ts`),
  * plus the long name Antigravity also installs under. Duplicated rather than
  * imported: every project's lint config loads this package, so it cannot
  * depend on a workspace package.
@@ -53,7 +53,7 @@ const AGENT_CLI_BINARIES: ReadonlySet<string> = new Set([
   'opencode',
 ]);
 
-/** Module → the exports that start a process. `default` is a default import. */
+/** @description Module → the exports that start a process. `default` is a default import. */
 const SPAWN_EXPORTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   [
     'child_process',

@@ -13,7 +13,7 @@ const MCP_SERVERS = {
   },
 } as const;
 
-/** The value after a flag, or undefined when the flag is absent. */
+/** @description The value after a flag, or undefined when the flag is absent. */
 const valueAfter = (
   argv: readonly string[],
   flag: string,

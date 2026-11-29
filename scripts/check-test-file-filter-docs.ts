@@ -18,22 +18,22 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** `--testFile` or `--testFiles`, as a flag (followed by `=` or a space). */
+/** @description `--testFile` or `--testFiles`, as a flag (followed by `=` or a space). */
 export const RETIRED_FLAG_PATTERN = String.raw`--testFiles?[= ]`;
 
-/** Paths whose matches are not documentation anyone follows. */
+/** @description Paths whose matches are not documentation anyone follows. */
 export const EXCLUDED_PATHSPECS: readonly string[] = [
   ':!*.jsonl',
   ':!scripts/check-test-file-filter-docs.ts',
   ':!scripts/__tests__/check-test-file-filter-docs.test.ts',
 ];
 
-/** One offending line: `path:line:text`, as `git grep -n` prints it. */
+/** @description One offending line: `path:line:text`, as `git grep -n` prints it. */
 export interface RetiredFlagHit {
   readonly line: string;
 }
 
-/** Every tracked line that documents the retired `--testFile` flag. */
+/** @description Every tracked line that documents the retired `--testFile` flag. */
 export const findRetiredFlagHits = (cwd: string): RetiredFlagHit[] => {
   const result = run(
     'git',

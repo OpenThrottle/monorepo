@@ -17,7 +17,7 @@ import { ChatToolCall } from '../components/ChatToolCall';
 import { foldPersistedTurnEvents } from '../turn-events';
 import type { ChatTurnEvent, ChatTurnToolEvent } from '../types';
 
-/** A persisted `toolMetadata` blob holding the server's saved event array. */
+/** @description A persisted `toolMetadata` blob holding the server's saved event array. */
 const persisted = (events: ReadonlyArray<Record<string, unknown>>): string => {
   return JSON.stringify({ events });
 };
@@ -26,14 +26,14 @@ const isToolEvent = (event: ChatTurnEvent): event is ChatTurnToolEvent => {
   return event.kind === 'tool';
 };
 
-/** Replay a persisted turn and keep only its tool cards, in timeline order. */
+/** @description Replay a persisted turn and keep only its tool cards, in timeline order. */
 const replayToolEvents = (
   toolMetadataJson: string,
 ): readonly ChatTurnToolEvent[] => {
   return foldPersistedTurnEvents(toolMetadataJson, '').filter(isToolEvent);
 };
 
-/** The text a single card renders when fully expanded. */
+/** @description The text a single card renders when fully expanded. */
 const cardText = (event: ChatTurnToolEvent): string => {
   return (
     render(<ChatToolCall defaultOpen={true} event={event} />).container
@@ -43,7 +43,7 @@ const cardText = (event: ChatTurnToolEvent): string => {
 
 // --- The shape the claude mapper emits today -------------------------------
 
-/** `content_block_start` opens the card: a callId and a name, but no input. */
+/** @description `content_block_start` opens the card: a callId and a name, but no input. */
 const toolCallStart = (
   callId: string,
   toolName: string,
@@ -56,7 +56,7 @@ const toolCallStart = (
   };
 };
 
-/** The consolidated `assistant` event carries the complete arguments. */
+/** @description The consolidated `assistant` event carries the complete arguments. */
 const toolCallArgs = (
   callId: string,
   toolName: string,
@@ -69,7 +69,7 @@ const toolCallArgs = (
   };
 };
 
-/** One `tool_result` block, correlated to its call by `tool_use_id`. */
+/** @description One `tool_result` block, correlated to its call by `tool_use_id`. */
 const toolResult = (
   callId: string,
   content: string,

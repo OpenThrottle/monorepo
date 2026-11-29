@@ -26,7 +26,7 @@ const REDIS_ENV_KEYS = [
 ] as const;
 
 /**
- * Pull the real BullMQ root `useFactory` out of the module's `@Module({ imports })`
+ * @description Pull the real BullMQ root `useFactory` out of the module's `@Module({ imports })`
  * metadata so the mapping assertion exercises the actual decorator wiring rather
  * than a re-implementation. The forRootAsync DynamicModule is the only import that
  * contributes a factory provider.

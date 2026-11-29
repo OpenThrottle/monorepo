@@ -8,7 +8,7 @@ export interface FormatLocationLabelOptions {
 }
 
 /**
- * Format a `path:line` or `path:line:column` location label. Omits the column
+ * @description Format a `path:line` or `path:line:column` location label. Omits the column
  * segment when `column` is undefined.
  *
  * @public

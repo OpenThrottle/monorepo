@@ -6,7 +6,7 @@ import {
 } from '../../types/conversation-backend.ts';
 import { buildGrokArgv } from '../grok-argv.ts';
 
-/** The value after a flag, or undefined when the flag is absent. */
+/** @description The value after a flag, or undefined when the flag is absent. */
 const valueAfter = (
   argv: readonly string[],
   flag: string,

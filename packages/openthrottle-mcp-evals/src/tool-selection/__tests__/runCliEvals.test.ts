@@ -12,7 +12,7 @@ import type { ToolSelectionCase } from '../eval-case.ts';
 import { runCliEvals } from '../runCliEvals.ts';
 
 /**
- * A stand-in for `claude`: refuses to run unless the wrapper passed the strict sandbox flags, records its argv,
+ * @description A stand-in for `claude`: refuses to run unless the wrapper passed the strict sandbox flags, records its argv,
  * "calls" create_plan by appending to the sandbox call log named in the --mcp-config file (only when it is
  * talking to the sandbox server), and prints the stream-json a real run would.
  */

@@ -1,4 +1,4 @@
-/** Inputs to {@link nextSelfScheduledSlot}. */
+/** @description Inputs to {@link nextSelfScheduledSlot}. */
 export interface NextSelfScheduledSlotInput {
   /**
    * When the previous fire finished, for an interval schedule. Null means none is known (a new

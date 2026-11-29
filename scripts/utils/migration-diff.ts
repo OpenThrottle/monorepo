@@ -12,7 +12,7 @@
  * Deletions are dropped too: there is no file left to read.
  */
 
-/** One line of `git diff --name-status -M`, split on tabs. */
+/** @description One line of `git diff --name-status -M`, split on tabs. */
 const parseNameStatusLine = (line: string): string | undefined => {
   const [status, ...paths] = line.split('\t');
   if (!status || paths.length === 0) return undefined;
@@ -27,7 +27,7 @@ const parseNameStatusLine = (line: string): string | undefined => {
 };
 
 /**
- * Repo-relative `.sql` paths named by `git diff --name-status -M` output,
+ * @description Repo-relative `.sql` paths named by `git diff --name-status -M` output,
  * excluding deletions and byte-identical renames or copies.
  */
 export const changedMigrationPaths = (nameStatus: string): string[] => {
@@ -40,7 +40,7 @@ export const changedMigrationPaths = (nameStatus: string): string[] => {
     .filter((file) => file.endsWith('.sql'));
 };
 
-/** The `git diff` argv that {@link changedMigrationPaths} parses, scoped to `dirs`. */
+/** @description The `git diff` argv that {@link changedMigrationPaths} parses, scoped to `dirs`. */
 export const migrationDiffArgs = (
   range: string,
   dirs: readonly string[],

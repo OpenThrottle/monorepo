@@ -5,7 +5,7 @@
  */
 
 /**
- * What a plan inbox message is for. STEER and QUEUE are delivered to a live run at its next task
+ * @description What a plan inbox message is for. STEER and QUEUE are delivered to a live run at its next task
  * boundary (STEERs first); FEEDBACK is post-run reflection that is recorded and never delivered.
  * @public
  */
@@ -20,7 +20,7 @@ export type PlanMessageKindValue =
   (typeof PLAN_MESSAGE_KIND)[PlanMessageKindKey];
 
 /**
- * Lifecycle of a plan inbox message. PENDING → DELIVERED (claimed by a run; immutable) or
+ * @description Lifecycle of a plan inbox message. PENDING → DELIVERED (claimed by a run; immutable) or
  * WITHDRAWN (retracted before delivery). RECORDED is the only status a FEEDBACK row takes.
  * @public
  */
@@ -36,7 +36,7 @@ export type PlanMessageStatusValue =
   (typeof PLAN_MESSAGE_STATUS)[PlanMessageStatusKey];
 
 /**
- * The kinds a run claims, in delivery order: every STEER before any QUEUE.
+ * @description The kinds a run claims, in delivery order: every STEER before any QUEUE.
  * @public
  */
 export const PLAN_MESSAGE_DELIVERABLE_KINDS = [

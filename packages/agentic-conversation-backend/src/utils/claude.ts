@@ -47,7 +47,7 @@ import { withKeepalive } from './keepalive.ts';
 import { NdjsonBuffer } from './NdjsonBuffer.ts';
 
 /**
- * Resolve the binary: explicit env override, else `claude` off PATH.
+ * @description Resolve the binary: explicit env override, else `claude` off PATH.
  */
 function resolveClaudeBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[CLAUDE_BIN_ENV]?.trim();
@@ -57,7 +57,7 @@ function resolveClaudeBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Build a minimal allowlisted environment for the spawned child. `extra` (the
+ * @description Build a minimal allowlisted environment for the spawned child. `extra` (the
  * run's `mcpEnv` — OT MCP token + API URLs) is merged on top: the host env stays
  * allowlisted, and only the explicit server-provided keys are admitted, so the
  * MCP server the child spawns can authenticate and reach the OT API.
@@ -70,7 +70,7 @@ function buildScrubbedEnv(
 }
 
 /**
- * The latest user message in the run. Persona is injected via
+ * @description The latest user message in the run. Persona is injected via
  * `--append-system-prompt` (argv), not the prompt, so no prefixing here.
  */
 function latestUserMessage(run: ConversationBackendRun): string {
@@ -84,7 +84,7 @@ function latestUserMessage(run: ConversationBackendRun): string {
 }
 
 /**
- * Parse one NDJSON line, tolerating non-JSON lines (`undefined`).
+ * @description Parse one NDJSON line, tolerating non-JSON lines (`undefined`).
  */
 function parseLine(line: string): unknown {
   try {
@@ -95,7 +95,7 @@ function parseLine(line: string): unknown {
 }
 
 /**
- * The terminal chunk with `metadata.contextTokens` set to the last main-thread
+ * @description The terminal chunk with `metadata.contextTokens` set to the last main-thread
  * model call's context occupancy, when one was seen. Unchanged otherwise.
  */
 function withContextTokens(
@@ -110,7 +110,7 @@ function withContextTokens(
 }
 
 /**
- * Reduce a `usage_limit` chunk's metadata to the `{ rateLimitType, resetsAt }`
+ * @description Reduce a `usage_limit` chunk's metadata to the `{ rateLimitType, resetsAt }`
  * payload carried on the terminal chunk.
  */
 function toUsageLimit(
@@ -123,7 +123,7 @@ function toUsageLimit(
 }
 
 /**
- * The terminal chunk, with `metadata.usageLimit` replaced by the details from
+ * @description The terminal chunk, with `metadata.usageLimit` replaced by the details from
  * the last `usage_limit` chunk when the turn ended in a limit. A 429 `result`
  * carries no reset time, so this is how `resetsAt` survives to the terminal. A
  * limit is either the result's own `usageLimit` marker, or an earlier
@@ -355,7 +355,7 @@ async function* streamClaudeChild(
 }
 
 /**
- * Backend for the claude (Claude Code) CLI.
+ * @description Backend for the claude (Claude Code) CLI.
  *
  * @public
  */

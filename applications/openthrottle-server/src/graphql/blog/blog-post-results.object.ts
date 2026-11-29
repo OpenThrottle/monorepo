@@ -15,7 +15,7 @@ import { BlogPostStaleWriteError } from './blog-post-stale-write-error.object.ts
 import { BlogReferenceNotFoundError } from './blog-reference-not-found-error.object.ts';
 import { BlogSlugConflictError } from './blog-slug-conflict-error.object.ts';
 
-/** Every concrete type any of the unions can hold. */
+/** @description Every concrete type any of the unions can hold. */
 type BlogPostResultMember =
   | typeof BlogCoverAltRequiredError
   | typeof BlogPostAdminObject

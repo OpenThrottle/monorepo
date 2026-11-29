@@ -31,7 +31,7 @@ export function newPoolWithMockQuery(): {
   return { pool, query };
 }
 
-/** Shape returned by every fake `.query` call in these tests — the fields `pg.QueryResult` requires. */
+/** @description Shape returned by every fake `.query` call in these tests — the fields `pg.QueryResult` requires. */
 export function queryResult<T>(rows: readonly T[]): {
   command: string;
   fields: readonly never[];

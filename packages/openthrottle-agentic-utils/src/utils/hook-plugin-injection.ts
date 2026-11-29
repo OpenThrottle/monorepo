@@ -21,7 +21,7 @@ import { OPENTHROTTLE_PLUGIN_DIR_REL } from '@openthrottle/openthrottle-drivers'
 import { getOpenThrottleRoot } from './workflow.ts';
 
 /**
- * Env var gating hook-plugin injection. Injection is ON by default; set this to a falsy value
+ * @description Env var gating hook-plugin injection. Injection is ON by default; set this to a falsy value
  * (`0`/`false`/`no`/`off`, case-insensitive) to suppress it.
  *
  * The switch exists for repositories the OT operator does not own: the payload is telemetry, and
@@ -33,7 +33,7 @@ import { getOpenThrottleRoot } from './workflow.ts';
 export const HOOK_PLUGIN_ENABLED_ENV = 'OPENTHROTTLE_HOOK_PLUGIN_ENABLED';
 
 /**
- * Env var overriding the plugin payload directory. Defaults to `<ot-root>/plugins/openthrottle`.
+ * @description Env var overriding the plugin payload directory. Defaults to `<ot-root>/plugins/openthrottle`.
  * Useful when the payload has been staged somewhere else (a published copy, a mounted volume).
  *
  * @public
@@ -42,14 +42,14 @@ export const HOOK_PLUGIN_DIR_ENV = 'OPENTHROTTLE_HOOK_PLUGIN_DIR';
 
 const FALSY = new Set(['0', 'false', 'no', 'off']);
 
-/** Default ON: only an explicitly falsy value disables injection. */
+/** @description Default ON: only an explicitly falsy value disables injection. */
 const isEnabled = (env: NodeJS.ProcessEnv): boolean => {
   const raw = env[HOOK_PLUGIN_ENABLED_ENV]?.trim().toLowerCase();
   return raw === undefined || raw === '' || !FALSY.has(raw);
 };
 
 /**
- * A directory is a usable payload only when it actually carries a plugin manifest. Checking the
+ * @description A directory is a usable payload only when it actually carries a plugin manifest. Checking the
  * manifest rather than the directory means a half-staged or empty directory degrades to "no
  * injection" instead of handing the CLI something it will reject.
  */
@@ -64,12 +64,12 @@ const isPluginPayload = (dir: string): boolean => {
 };
 
 /**
- * Module-scoped so an unresolvable payload warns once per process rather than once per iteration.
+ * @description Module-scoped so an unresolvable payload warns once per process rather than once per iteration.
  * A telemetry overlay that cannot be delivered is a footnote, not a running commentary.
  */
 let warned = false;
 
-/** Options for {@link resolveHookPluginDirs}. */
+/** @description Options for {@link resolveHookPluginDirs}. */
 export interface ResolveHookPluginDirsOptions {
   readonly env?: NodeJS.ProcessEnv;
   /**

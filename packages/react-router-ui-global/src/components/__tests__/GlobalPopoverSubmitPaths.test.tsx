@@ -8,7 +8,7 @@ import type { GlobalPopoverAction } from '../GlobalPopover';
 import { GlobalPopover } from '../GlobalPopover';
 
 /**
- * Both `kind: 'submit'` paths must actually reach the route action. A menu
+ * @description Both `kind: 'submit'` paths must actually reach the route action. A menu
  * action that silently sends no request is indistinguishable from one that
  * worked, which is the failure class OT plan d29174ff exists to close.
  *

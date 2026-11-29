@@ -30,7 +30,7 @@ import { stripCommandPrefixes } from './shell-words.ts';
 export const STALE_PR_WRITE_RULE_ID = 'stale-pr-write';
 
 /**
- * Flags that take a value, per guarded subcommand, as listed by `gh pr <sub>
+ * @description Flags that take a value, per guarded subcommand, as listed by `gh pr <sub>
  * --help` (gh 2.102). `-R/--repo` is inherited by all of them.
  */
 const VALUE_FLAGS: Readonly<Record<string, ReadonlySet<string>>> = {
@@ -72,7 +72,7 @@ const VALUE_FLAGS: Readonly<Record<string, ReadonlySet<string>>> = {
   review: new Set(['-b', '--body', '-F', '--body-file']),
 };
 
-/** Flags that take no value, per guarded subcommand (same source). */
+/** @description Flags that take no value, per guarded subcommand (same source). */
 const BOOLEAN_FLAGS: Readonly<Record<string, ReadonlySet<string>>> = {
   close: new Set(['-d', '--delete-branch']),
   comment: new Set([
@@ -115,7 +115,7 @@ const REPO_FLAGS: ReadonlySet<string> = new Set(['-R', '--repo']);
 const TERMINAL_STATES: ReadonlySet<string> = new Set(['CLOSED', 'MERGED']);
 
 /**
- * What one simple command is, as far as this rule cares: not a guarded write,
+ * @description What one simple command is, as far as this rule cares: not a guarded write,
  * a guarded write this rule could not read with confidence, or a guarded write
  * with its target.
  *
@@ -143,7 +143,7 @@ const isDynamic = (word: string): boolean => {
 };
 
 /**
- * Read one simple command's words as a guarded `gh pr` write.
+ * @description Read one simple command's words as a guarded `gh pr` write.
  *
  * @public
  */
@@ -198,7 +198,7 @@ export const parseGhPrWrite = (rawWords: readonly string[]): GhPrWrite => {
 const UNKNOWN: PullRequestState = { kind: 'unknown' };
 
 /**
- * Run a lookup with a ceiling: a throw, a rejection or running out of time are
+ * @description Run a lookup with a ceiling: a throw, a rejection or running out of time are
  * all `unknown`, so the rule fails open.
  */
 const lookupWithin = async (

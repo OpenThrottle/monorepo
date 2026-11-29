@@ -17,7 +17,7 @@ import {
 } from '~/__generated__/schemas';
 
 /**
- * Intent handler backing the `users.$userId` route action. Dispatches the
+ * @description Intent handler backing the `users.$userId` route action. Dispatches the
  * assign/remove-role, enable/disable, and update-user mutations by `intent`,
  * returning `{ ok }` on success or `{ error }` on failure; throws on an
  * unrecognized intent.

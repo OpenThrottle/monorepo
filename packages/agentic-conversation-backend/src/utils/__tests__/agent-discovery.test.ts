@@ -18,7 +18,7 @@ const OPENCODE_BIN_ENV = 'OPENTHROTTLE_OPENCODE_BIN';
 let dir: string;
 
 /**
- * Write a fake CLI that branches on argv: `<bin> models` prints `modelsOut`,
+ * @description Write a fake CLI that branches on argv: `<bin> models` prints `modelsOut`,
  * anything else (the `--version` probe) prints `versionOut`.
  */
 function writeFakeBin(
@@ -38,7 +38,7 @@ function writeFakeBin(
 }
 
 /**
- * Write a fake claude: `auth status --json` prints `auth`; anything else
+ * @description Write a fake claude: `auth status --json` prints `auth`; anything else
  * (the `--version` probe) prints a version.
  */
 function writeAuthBin(name: string, auth: Record<string, unknown>): string {
@@ -53,7 +53,7 @@ function writeAuthBin(name: string, auth: Record<string, unknown>): string {
   return path;
 }
 
-/** A fake claude whose auth output echoes the env it was spawned with. */
+/** @description A fake claude whose auth output echoes the env it was spawned with. */
 function writeEnvEchoBin(name: string): string {
   const path = join(dir, name);
   const body = [
@@ -70,7 +70,7 @@ function writeEnvEchoBin(name: string): string {
   return path;
 }
 
-/** Point every driver's bin-env at a missing path so PATH lookups can't leak. */
+/** @description Point every driver's bin-env at a missing path so PATH lookups can't leak. */
 function hermeticEnv(overrides: Record<string, string>): NodeJS.ProcessEnv {
   return {
     [ANTIGRAVITY_BIN_ENV]: join(dir, 'missing-antigravity'),
@@ -324,7 +324,7 @@ describe('discoverAgentClis', () => {
   });
 });
 
-/** Write a fake grok that sleeps before answering `sleepOn` (`version` or `models`). */
+/** @description Write a fake grok that sleeps before answering `sleepOn` (`version` or `models`). */
 function writeSlowBin(name: string, sleepOn: 'models' | 'version'): string {
   const path = join(dir, name);
   const body = [
@@ -389,7 +389,7 @@ describe('discoverAgentClis timeouts', () => {
   });
 });
 
-/** A fake cursor-agent: `status` prints `statusOut` and exits `statusCode`. */
+/** @description A fake cursor-agent: `status` prints `statusOut` and exits `statusCode`. */
 function writeCursorBin(statusOut: string, statusCode: number): string {
   const path = join(dir, `cursor-${statusCode}-${statusOut.length}`);
   const body = [

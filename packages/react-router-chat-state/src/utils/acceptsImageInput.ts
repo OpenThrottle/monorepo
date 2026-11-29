@@ -3,7 +3,7 @@ import type { ChatModelOption } from '@openthrottle/react-router-chat';
 import type { ChatAgentRuntime } from '../types';
 import type { DecodedChatOption } from './chat-model-option';
 
-/** Input to {@link acceptsImageInput}. @public */
+/** @description Input to {@link acceptsImageInput}. @public */
 export interface AcceptsImageInputOptions {
   readonly agentRuntimes: Readonly<Record<string, ChatAgentRuntime>>;
   readonly decodedOption: DecodedChatOption | null;

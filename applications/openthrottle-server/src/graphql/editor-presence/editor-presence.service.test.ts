@@ -26,7 +26,7 @@ vi.mock(
 
 const detectEditorPresenceMock = vi.mocked(detectEditorPresence);
 
-/** The real mixed case on the author's machine: Cursor present, VS Code absent. */
+/** @description The real mixed case on the author's machine: Cursor present, VS Code absent. */
 const SNAPSHOT: EditorPresenceResult = {
   editors: [
     { editor: 'cursor', presence: 'installed' },
@@ -36,13 +36,13 @@ const SNAPSHOT: EditorPresenceResult = {
   trusted: true,
 };
 
-/** A distinct snapshot so a background refresh is observable by identity. */
+/** @description A distinct snapshot so a background refresh is observable by identity. */
 const REFRESHED: EditorPresenceResult = {
   ...SNAPSHOT,
   scannedAt: '2026-08-27T01:00:00.000Z',
 };
 
-/** What a containerized server produces — nothing claimed either way. */
+/** @description What a containerized server produces — nothing claimed either way. */
 const UNTRUSTED: EditorPresenceResult = {
   editors: [
     { editor: 'cursor', presence: 'unknown' },
@@ -52,7 +52,7 @@ const UNTRUSTED: EditorPresenceResult = {
   trusted: false,
 };
 
-/** Flush pending microtasks so a background refresh's stamping runs. */
+/** @description Flush pending microtasks so a background refresh's stamping runs. */
 async function flush(): Promise<void> {
   await Promise.resolve();
   await Promise.resolve();

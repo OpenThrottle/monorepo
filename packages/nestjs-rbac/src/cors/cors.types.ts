@@ -3,7 +3,7 @@
  * @see https://docs.nestjs.com/security/cors
  */
 
-/** Options shape accepted by NestJS enableCors(); supports env-based origin allowlist. */
+/** @description Options shape accepted by NestJS enableCors(); supports env-based origin allowlist. */
 export interface CorsOptions {
   readonly credentials?: boolean;
   readonly methods?: string | string[];

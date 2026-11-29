@@ -23,7 +23,7 @@ export interface DatabaseBackupJobResult {
   readonly workspaceRoot: string;
 }
 
-/** BullMQ job type for the database-backup queue. */
+/** @description BullMQ job type for the database-backup queue. */
 export type DatabaseBackupJob = Job<
   DatabaseBackupJobPayload,
   DatabaseBackupJobResult

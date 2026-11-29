@@ -13,7 +13,7 @@ import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron';
 import { isAppSender } from '../security/isAppSender.ts';
 import { toExternalUrl } from '../security/toExternalUrl.ts';
 
-/** The two `ipcMain` methods used; a narrow shape so tests need no Electron. */
+/** @description The two `ipcMain` methods used; a narrow shape so tests need no Electron. */
 export interface DesktopIpcMain {
   readonly handle: (
     channel: string,

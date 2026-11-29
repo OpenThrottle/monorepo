@@ -24,7 +24,7 @@ import {
 
 const START = 1_700_000_000_000;
 
-/** Samples every `stepMs`, `perStep` units apart. */
+/** @description Samples every `stepMs`, `perStep` units apart. */
 const steadySamples = (
   count: number,
   stepMs: number,

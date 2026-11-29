@@ -6,7 +6,7 @@
  */
 
 /**
- * Module-scoped kinds: at most one per folder, and the stem IS the folder name
+ * @description Module-scoped kinds: at most one per folder, and the stem IS the folder name
  * (`queues/usage-limit/usage-limit.service.ts`). A second module or service in
  * a folder is a second unit and gets its own sub-folder.
  */
@@ -23,7 +23,7 @@ export const FOLDER_KINDS: readonly string[] = [
 ];
 
 /**
- * Subject-named kinds: many per folder, each named for what it describes
+ * @description Subject-named kinds: many per folder, each named for what it describes
  * (`graphql/queues/job.object.ts`, `guards/global-auth.guard.ts`,
  * `nest/mcp-toolset-pruner.provider.ts`). `error` is a custom `Error` subclass and
  * `interceptor` a Nest `NestInterceptor`.
@@ -48,10 +48,10 @@ export const SUBJECT_KINDS: readonly string[] = [
   'token',
 ];
 
-/** Basenames that are never a NestJS unit and carry no kind. */
+/** @description Basenames that are never a NestJS unit and carry no kind. */
 const EXEMPT_BASENAMES: ReadonlySet<string> = new Set(['index.ts', 'main.ts']);
 
-/** Test-file suffixes, stripped so a test is checked as its source name. */
+/** @description Test-file suffixes, stripped so a test is checked as its source name. */
 const TEST_SUFFIX = /\.(?:integration\.)?(?:spec|test)\.ts$/;
 
 export interface ParsedNestFile {
@@ -76,7 +76,7 @@ export interface ParsedNestFile {
 }
 
 /**
- * Parses an absolute or relative `.ts` path into the parts the NestJS rules
+ * @description Parses an absolute or relative `.ts` path into the parts the NestJS rules
  * check. Returns `null` for files the contract does not cover: `index.ts`,
  * `main.ts`, declaration files and anything that is not `.ts`.
  */

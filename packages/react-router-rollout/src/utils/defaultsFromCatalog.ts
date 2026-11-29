@@ -7,7 +7,7 @@ import type {
 } from '../types';
 
 /**
- * Resolved values map for a catalog (defaults only).
+ * @description Resolved values map for a catalog (defaults only).
  *
  * @public
  */
@@ -21,7 +21,7 @@ type MutableResolvedValues = Record<
 >;
 
 /**
- * Build a values map from catalog defaults.
+ * @description Build a values map from catalog defaults.
  *
  * @public
  */
@@ -69,7 +69,7 @@ const isResolvedValuesFor = <TCatalog extends RolloutFlagCatalog>(
 };
 
 /**
- * Seal a mutable values bag as the catalog-resolved map.
+ * @description Seal a mutable values bag as the catalog-resolved map.
  * `Object.entries` erases key→value correlation, so the bag is re-checked
  * against the catalog rather than asserted.
  */

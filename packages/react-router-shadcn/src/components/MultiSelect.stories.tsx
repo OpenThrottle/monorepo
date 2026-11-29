@@ -11,7 +11,7 @@ const LABELS = [
 ];
 
 /**
- * `MultiSelect` is fully controlled — `value` and `onChange` are both required —
+ * @description `MultiSelect` is fully controlled — `value` and `onChange` are both required —
  * so the stories hold state rather than passing a static array. Without this the
  * component would render but never respond to a click.
  */
@@ -46,7 +46,7 @@ const ControlledMultiSelect = (
 };
 
 /**
- * `value` and `onChange` are required props, so `meta.args` has to satisfy them
+ * @description `value` and `onChange` are required props, so `meta.args` has to satisfy them
  * even though every story drives real state through the wrapper above and
  * ignores these. Without them each story would fail to typecheck.
  */

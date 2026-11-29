@@ -5,7 +5,7 @@ import type {
   AttachmentExtensionValue,
 } from './attachment-store.constants.ts';
 
-/** Success or a reasoned failure; validation problems are values, never throws. */
+/** @description Success or a reasoned failure; validation problems are values, never throws. */
 export type AttachmentResult<TValue, TReason extends string> =
   | { readonly ok: true; readonly value: TValue }
   | {

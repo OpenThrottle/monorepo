@@ -7,7 +7,7 @@ import { Profile } from '../../modules/profiles/profile.entity.ts';
 import { CMS_PROFILE_PLACEHOLDER_EMAIL_DOMAIN } from '../cms-write-access/cms-write-access.constants.ts';
 import type { CmsUserWriter } from '../cms-write-access/cms-write-access.types.ts';
 
-/** Postgres SQLSTATE for a unique-constraint violation. */
+/** @description Postgres SQLSTATE for a unique-constraint violation. */
 const UNIQUE_VIOLATION = '23505';
 
 /**

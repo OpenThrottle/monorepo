@@ -22,7 +22,7 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** The frontmatter declaration for a skill that deliberately does not report. */
+/** @description The frontmatter declaration for a skill that deliberately does not report. */
 export const OPT_OUT_LINE = `outcome-telemetry: 'none'`;
 
 const REPORTER = 'skill-usage-outcome.cjs';
@@ -52,7 +52,7 @@ const frontmatterOf = (text: string): string => {
   return match?.[1] ?? '';
 };
 
-/** Classify one skill's SKILL.md text. */
+/** @description Classify one skill's SKILL.md text. */
 export const classifySkill = (
   name: string,
   text: string,
@@ -72,7 +72,7 @@ export const classifySkill = (
   return { name, status: SKILL_OUTCOME_STATUS.REPORTS };
 };
 
-/** Classify every `skills/<name>/SKILL.md` under `repoRoot`, sorted by name. */
+/** @description Classify every `skills/<name>/SKILL.md` under `repoRoot`, sorted by name. */
 export const classifySkills = (repoRoot: string): SkillOutcomeReport[] => {
   const skillsDir = join(repoRoot, 'skills');
   if (!existsSync(skillsDir)) {

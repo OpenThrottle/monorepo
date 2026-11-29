@@ -26,7 +26,7 @@ interface PrTimeInStateSummary {
   readonly state: string;
 }
 
-/** Period bucket: week "YYYY-Www" or month "YYYY-MM" (UTC). */
+/** @description Period bucket: week "YYYY-Www" or month "YYYY-MM" (UTC). */
 type LinesAddedDeletedPeriod = 'month' | 'week';
 
 /**

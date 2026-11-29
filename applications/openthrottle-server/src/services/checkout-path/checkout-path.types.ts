@@ -1,4 +1,4 @@
-/** A checkout to resolve, scoped to the user who owns the row referencing it. */
+/** @description A checkout to resolve, scoped to the user who owns the row referencing it. */
 export interface ResolveCheckoutPathInput {
   readonly checkoutId: string;
   /**
@@ -10,7 +10,7 @@ export interface ResolveCheckoutPathInput {
 }
 
 /**
- * Either the resolved directory (this process's view, see `toContainerPath`), or `not-found` when
+ * @description Either the resolved directory (this process's view, see `toContainerPath`), or `not-found` when
  * the checkout does not exist or is not the owner's. Deliberately a result union rather than a
  * throw: the schedule write path turns it into a BadRequestException, the worker degrades to the
  * payload fallback, and the chat resolver answers with its own message.
@@ -18,7 +18,7 @@ export interface ResolveCheckoutPathInput {
 export type ResolveCheckoutPathResult =
   { readonly error: 'not-found' } | { readonly path: string };
 
-/** A run's workspace reference, as a launcher receives it from its caller. */
+/** @description A run's workspace reference, as a launcher receives it from its caller. */
 export interface ResolveRunWorkspaceInput {
   /**
    * The user enqueuing the run. A checkout or repository reference is resolved only for an
@@ -30,7 +30,7 @@ export interface ResolveRunWorkspaceInput {
   readonly repositoryId: string | null | undefined;
 }
 
-/** A workspace reference resolved to one owned checkout. */
+/** @description A workspace reference resolved to one owned checkout. */
 export interface ResolvedRunWorkspace {
   readonly checkoutId: string;
   /**
@@ -44,12 +44,12 @@ export interface ResolvedRunWorkspace {
   readonly repositoryId: string;
 }
 
-/** Neither a checkoutId nor a repositoryId was given; the caller falls back to its raw path. */
+/** @description Neither a checkoutId nor a repositoryId was given; the caller falls back to its raw path. */
 export interface NoRunWorkspaceReference {
   readonly kind: 'no-reference';
 }
 
-/** The reference was given but cannot be used. `message` is user-facing; surface it verbatim. */
+/** @description The reference was given but cannot be used. `message` is user-facing; surface it verbatim. */
 export interface RunWorkspaceRejected {
   readonly kind: 'rejected';
   readonly message: string;

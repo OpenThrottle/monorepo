@@ -4,7 +4,7 @@ import type { GraphQLResolveInfo } from 'graphql';
 import { CACHE_HINT_EXTENSION_KEY } from './cache-hint.constants.ts';
 import type { CacheHint, ResolveInfoCacheControl } from './cache-hint.types.ts';
 
-/** Structural guard for Apollo's `info.cacheControl` (absent without the plugin). */
+/** @description Structural guard for Apollo's `info.cacheControl` (absent without the plugin). */
 function isResolveInfoCacheControl(
   value: unknown,
 ): value is ResolveInfoCacheControl {
@@ -16,7 +16,7 @@ function isResolveInfoCacheControl(
   );
 }
 
-/** Structural guard for a hint read back out of field `extensions`. */
+/** @description Structural guard for a hint read back out of field `extensions`. */
 function isCacheHint(value: unknown): value is CacheHint {
   return (
     typeof value === 'object' &&
@@ -28,7 +28,7 @@ function isCacheHint(value: unknown): value is CacheHint {
   );
 }
 
-/** The hint `@CacheHint` stored on the field being resolved, if any. */
+/** @description The hint `@CacheHint` stored on the field being resolved, if any. */
 function readCacheHintExtension(
   info: GraphQLResolveInfo,
 ): CacheHint | undefined {

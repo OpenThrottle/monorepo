@@ -4,11 +4,11 @@
  * @public
  */
 
-/** Privacy seam levels (plan 91679bbf extends this). */
+/** @description Privacy seam levels (plan 91679bbf extends this). */
 export type PrivacyLevel = 'full' | 'name-only' | 'truncated';
 
 /**
- * Who a captured invocation belongs to: authored in this repo (`ours`),
+ * @description Who a captured invocation belongs to: authored in this repo (`ours`),
  * authored by the invoking user under their personal skills root outside the
  * repo (`personal`), authored in ANOTHER repository and linked into this one
  * by foreign skill injection (`injected`), or installed/plugin-namespaced
@@ -21,7 +21,7 @@ export type PrivacyLevel = 'full' | 'name-only' | 'truncated';
 export type Scope = 'injected' | 'ours' | 'personal' | 'third-party';
 
 /**
- * Outcome classifiers, split by who can honestly emit them.
+ * @description Outcome classifiers, split by who can honestly emit them.
  *
  * The AUTOMATIC session-end path can only ever produce `session_ended` or
  * `abandoned`: a harness Stop payload carries a session id and nothing else, so
@@ -37,7 +37,7 @@ export type SkillUsageOutcome =
   'abandoned' | 'error' | 'session_ended' | 'success';
 
 /**
- * The producer contract — what a per-tool adapter must supply. Everything
+ * @description The producer contract — what a per-tool adapter must supply. Everything
  * downstream (scope, privacy, build, persist) is tool-neutral.
  *
  * @public
@@ -57,7 +57,7 @@ export interface NormalizedInvocation {
 }
 
 /**
- * One usage event — one JSONL line / GraphQL input source.
+ * @description One usage event — one JSONL line / GraphQL input source.
  *
  * @public
  */
@@ -86,7 +86,7 @@ export interface UsageEvent {
 }
 
 /**
- * One outcome enrichment event (Phase 4).
+ * @description One outcome enrichment event (Phase 4).
  *
  * @public
  */
@@ -112,7 +112,7 @@ export interface OutcomeEvent {
   tool_use_id: string | null;
 }
 
-/** A failed GraphQL post attempt. */
+/** @description A failed GraphQL post attempt. */
 export interface PostFailure {
   ok: false;
   /**
@@ -123,7 +123,7 @@ export interface PostFailure {
   reason: string;
 }
 
-/** Result of a single GraphQL post attempt. */
+/** @description Result of a single GraphQL post attempt. */
 export type PostResult = PostFailure | { id: string; ok: true };
 
 /**
@@ -135,7 +135,7 @@ export type PostResult = PostFailure | { id: string; ok: true };
  * @public
  */
 /**
- * The agent account (login) a producer saw its turns billed to, as the
+ * @description The agent account (login) a producer saw its turns billed to, as the
  * producer's own CLI reported it. No credential value is ever carried.
  *
  * @public
@@ -187,7 +187,7 @@ export interface TokenUsageRecord {
 }
 
 /**
- * What `recordTokenUsage` reports back for one accepted batch.
+ * @description What `recordTokenUsage` reports back for one accepted batch.
  *
  * @public
  */
@@ -197,7 +197,7 @@ export interface TokenUsageBatchCounts {
 }
 
 /**
- * Result of posting one token-usage batch.
+ * @description Result of posting one token-usage batch.
  *
  * @public
  */
@@ -205,7 +205,7 @@ export type TokenUsageBatchResult =
   PostFailure | (TokenUsageBatchCounts & { ok: true });
 
 /**
- * Result of persisting token-usage records (server → JSONL fallback). Counts
+ * @description Result of persisting token-usage records (server → JSONL fallback). Counts
  * are rows: `buffered` went to the retry buffer, `deadLettered` to the
  * dead-letter file because the server rejected them.
  *
@@ -220,17 +220,17 @@ export interface PersistTokenUsageResult {
   readonly skipped: number;
 }
 
-/** Where an event ultimately landed. */
+/** @description Where an event ultimately landed. */
 export type PersistSink = 'jsonl' | 'server';
 
-/** Result of a persist attempt (server → JSONL fallback). */
+/** @description Result of a persist attempt (server → JSONL fallback). */
 export interface PersistResult {
   detail?: string;
   id?: string;
   sink: PersistSink;
 }
 
-/** Per-file drain tally. */
+/** @description Per-file drain tally. */
 export interface DrainFileResult {
   /** Lines moved to the dead-letter file: the server rejected the payload. */
   deadLettered: number;
@@ -242,7 +242,7 @@ export interface DrainFileResult {
 }
 
 /**
- * The minimal `fetch` surface the persistence layer relies on. Narrower than
+ * @description The minimal `fetch` surface the persistence layer relies on. Narrower than
  * the DOM `fetch` so a plain object mock satisfies it in tests, while the real
  * `globalThis.fetch` remains assignable.
  *

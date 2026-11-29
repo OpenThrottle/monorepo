@@ -5,7 +5,7 @@
 import { Field, ObjectType } from '@nestjs/graphql';
 import type { UserData } from '@openthrottle/nestjs-repositories-server';
 
-/** Public user fields (excludes passwordHash). */
+/** @description Public user fields (excludes passwordHash). */
 type PublicUserData = Omit<UserData, 'passwordHash'>;
 
 @ObjectType()

@@ -6,7 +6,7 @@ import {
 import { executeGraphql } from '@openthrottle/react-router-graphql';
 
 /**
- * Call login GraphQL mutation on openthrottle-server. Uses API_URL (same as executeGraphql).
+ * @description Call login GraphQL mutation on openthrottle-server. Uses API_URL (same as executeGraphql).
  */
 export async function callRegisterMutation(
   email: string,
@@ -20,7 +20,7 @@ export async function callRegisterMutation(
 }
 
 /**
- * Call login GraphQL mutation on openthrottle-server.
+ * @description Call login GraphQL mutation on openthrottle-server.
  * Uses API_URL (same as executeGraphql).
  */
 export async function callLoginMutation(
@@ -35,7 +35,7 @@ export async function callLoginMutation(
 }
 
 /**
- * Call logout GraphQL mutation on openthrottle-server.
+ * @description Call logout GraphQL mutation on openthrottle-server.
  */
 export async function callLogoutMutation(): Promise<boolean | null> {
   const data = await executeGraphql(LogoutDocument, {});

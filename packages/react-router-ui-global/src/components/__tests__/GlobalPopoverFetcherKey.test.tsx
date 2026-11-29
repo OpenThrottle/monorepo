@@ -10,7 +10,7 @@ import { GlobalPopover } from '../GlobalPopover';
 const FETCHER_KEY = 'cancelThing:thing-1';
 
 /**
- * The contract behind `GlobalPopoverAction.fetcherKey`: a call site that holds
+ * @description The contract behind `GlobalPopoverAction.fetcherKey`: a call site that holds
  * `useFetcher({ key })` observes both halves of the submission the confirm
  * dialog dispatches — `state` (pending labels) and `data` (result toasts).
  *

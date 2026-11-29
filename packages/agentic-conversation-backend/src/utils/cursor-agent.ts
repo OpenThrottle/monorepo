@@ -60,7 +60,7 @@ import { mapCursorEvent } from './mapCursorEvent.ts';
 import { NdjsonBuffer } from './NdjsonBuffer.ts';
 
 /**
- * Values forced on the child regardless of the host environment.
+ * @description Values forced on the child regardless of the host environment.
  *
  * `NO_COLOR` suppresses decorated output at the source — defense in depth for
  * the stdout parsing, since the cheapest ANSI escape to handle is one that was
@@ -75,7 +75,7 @@ const FORCED_ENV: Readonly<Record<string, string>> = {
 };
 
 /**
- * Resolve the binary: explicit env override, else `cursor-agent` off PATH.
+ * @description Resolve the binary: explicit env override, else `cursor-agent` off PATH.
  */
 function resolveCursorAgentBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[CURSOR_AGENT_BIN_ENV]?.trim();
@@ -85,7 +85,7 @@ function resolveCursorAgentBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Build a minimal allowlisted environment for the spawned child. Shared with the
+ * @description Build a minimal allowlisted environment for the spawned child. Shared with the
  * ACP backend (`conversation-backend/acp`), which spawns the same binary.
  *
  * @public
@@ -101,7 +101,7 @@ export function buildCursorAgentEnv(
 }
 
 /**
- * Latest user message in the run, persona-prefixed when a system prompt is set.
+ * @description Latest user message in the run, persona-prefixed when a system prompt is set.
  */
 function composePrompt(run: ConversationBackendRun): string {
   let latestUser = '';
@@ -118,7 +118,7 @@ function composePrompt(run: ConversationBackendRun): string {
 }
 
 /**
- * Parse one NDJSON line into a chunk, tolerating non-JSON lines (skipped).
+ * @description Parse one NDJSON line into a chunk, tolerating non-JSON lines (skipped).
  */
 function lineToChunk(line: string): ConversationStreamChunk | null {
   try {
@@ -129,7 +129,7 @@ function lineToChunk(line: string): ConversationStreamChunk | null {
 }
 
 /**
- * Options for {@link createCursorAgentSession}.
+ * @description Options for {@link createCursorAgentSession}.
  */
 export interface CreateCursorAgentSessionOptions {
   /** Workspace directory to create the chat in. */
@@ -139,7 +139,7 @@ export interface CreateCursorAgentSessionOptions {
 }
 
 /**
- * Mint a new cursor-agent chat and return its id. Run this once per OT
+ * @description Mint a new cursor-agent chat and return its id. Run this once per OT
  * conversation, persist the id, then resume it on every turn.
  *
  * The id is parsed and validated out of stdout (see {@link parseCursorChatId}),
@@ -405,7 +405,7 @@ async function* streamCursorAgent(
 }
 
 /**
- * Backend for the cursor-agent CLI.
+ * @description Backend for the cursor-agent CLI.
  *
  * @public
  */

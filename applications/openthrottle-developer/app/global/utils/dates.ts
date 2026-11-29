@@ -1,6 +1,6 @@
 import type { FormatDateTimeOptions } from '~/global/types';
 
-/** What an unparseable or missing date renders as. */
+/** @description What an unparseable or missing date renders as. */
 const NO_DATE = '—';
 
 const pad = (value: number): string => {

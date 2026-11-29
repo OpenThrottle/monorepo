@@ -33,7 +33,7 @@ import type { TaggingEnqueueService } from '../tagging/enqueue/enqueue.service.t
 import { WorkLedgerVerifyProcessor } from './work-ledger-verify.processor.ts';
 import type { WorkLedgerVerifyJob } from './work-ledger-verify.types.ts';
 
-/** The two sweeps are told apart by the `type` in their where clause. */
+/** @description The two sweeps are told apart by the `type` in their where clause. */
 function findTypeOf(options?: FindManyOptions<WorkArtifact>): unknown {
   const where = options?.where;
   if (where == null || Array.isArray(where)) return undefined;

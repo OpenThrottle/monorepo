@@ -23,14 +23,14 @@ import {
   resolveDriverBinary,
 } from '@openthrottle/openthrottle-drivers';
 
-/** Default per-run wall-clock budget (10 minutes) before the child is force-killed. */
+/** @description Default per-run wall-clock budget (10 minutes) before the child is force-killed. */
 export const DEFAULT_AGENT_SETUP_TIMEOUT_MS = 600_000;
 
-/** Grace period between SIGTERM and SIGKILL when a run is timed out or aborted. */
+/** @description Grace period between SIGTERM and SIGKILL when a run is timed out or aborted. */
 const KILL_GRACE_MS = 5_000;
 
 /**
- * Per-user directories the curl|shell installers drop binaries into. Prepended to the child PATH so
+ * @description Per-user directories the curl|shell installers drop binaries into. Prepended to the child PATH so
  * post-install discovery resolves the new binary even if the server process started without them.
  */
 const INSTALL_BIN_DIRS = [
@@ -46,7 +46,7 @@ const INSTALL_BIN_DIRS = [
 ] as const;
 
 /**
- * Host env vars an installer may read. The child runs a script fetched from the internet
+ * @description Host env vars an installer may read. The child runs a script fetched from the internet
  * (`curl | shell`), so it gets an allowlist rather than the server's whole environment — database
  * URLs, API keys and session secrets never reach it.
  */
@@ -83,7 +83,7 @@ const ALLOWED_ENV_KEYS = [
 ] as const;
 
 /**
- * Prefixes passed through wholesale: the package managers' own configuration (install prefix,
+ * @description Prefixes passed through wholesale: the package managers' own configuration (install prefix,
  * registry, tap). Dropping them would make `npm install --global` or `brew upgrade` behave
  * differently from the user's own terminal.
  */
@@ -97,7 +97,7 @@ const ALLOWED_ENV_PREFIXES = [
 ] as const;
 
 /**
- * Values forced on the child regardless of the host environment. Installers stream into a log the
+ * @description Values forced on the child regardless of the host environment. Installers stream into a log the
  * user reads in the browser, so ask them for plain text: `NO_COLOR` is the cross-tool convention,
  * `FORCE_COLOR=0` covers the Node (chalk/supports-color) installers that ignore it. Not every
  * installer honors either, so the client still strips ANSI.
@@ -107,10 +107,10 @@ const FORCED_ENV: Readonly<Record<string, string>> = {
   NO_COLOR: '1',
 };
 
-/** Whether a run installs a missing CLI or updates an existing one. */
+/** @description Whether a run installs a missing CLI or updates an existing one. */
 export type AgentSetupMode = 'install' | 'update';
 
-/** Why a run failed (absent on success). */
+/** @description Why a run failed (absent on success). */
 export type AgentSetupFailureReason =
   | 'aborted'
   | 'non-zero-exit'
@@ -119,13 +119,13 @@ export type AgentSetupFailureReason =
   | 'timeout'
   | 'unknown-driver';
 
-/** One chunk of subprocess output streamed while a run is in flight. */
+/** @description One chunk of subprocess output streamed while a run is in flight. */
 export interface AgentSetupChunk {
   readonly data: string;
   readonly stream: 'stderr' | 'stdout';
 }
 
-/** Terminal outcome of an install/update run. */
+/** @description Terminal outcome of an install/update run. */
 export interface AgentSetupResult {
   /** The (validated) driver id this run targeted. */
   readonly driver: string;
@@ -141,13 +141,13 @@ export interface AgentSetupResult {
   readonly reason?: AgentSetupFailureReason;
 }
 
-/** One stdout/stderr stream of a spawned child (the subset this executor consumes). */
+/** @description One stdout/stderr stream of a spawned child (the subset this executor consumes). */
 interface AgentSetupChildStream {
   on(event: 'data', listener: (chunk: Buffer) => void): void;
 }
 
 /**
- * The narrow slice of a spawned child process this executor uses. A real `ChildProcess` satisfies it
+ * @description The narrow slice of a spawned child process this executor uses. A real `ChildProcess` satisfies it
  * structurally; tests supply a lightweight fake (no casts, no network installer).
  */
 export interface AgentSetupChildProcess {
@@ -159,7 +159,7 @@ export interface AgentSetupChildProcess {
 }
 
 /**
- * Minimal spawn seam so tests can inject a fake child without executing a network installer. Matches
+ * @description Minimal spawn seam so tests can inject a fake child without executing a network installer. Matches
  * the shape {@link spawn} returns for the options this executor uses.
  */
 export type AgentSetupSpawn = (
@@ -168,7 +168,7 @@ export type AgentSetupSpawn = (
   options: { readonly env: NodeJS.ProcessEnv },
 ) => AgentSetupChildProcess;
 
-/** Options for {@link runAgentSetup}. */
+/** @description Options for {@link runAgentSetup}. */
 export interface RunAgentSetupOptions {
   /** Driver id — validated against the drivers registry; anything else fails closed. */
   readonly driver: string;
@@ -186,14 +186,14 @@ export interface RunAgentSetupOptions {
   readonly timeoutMs?: number;
 }
 
-/** A fixed, registry-derived command to execute (no caller input flows into this). */
+/** @description A fixed, registry-derived command to execute (no caller input flows into this). */
 interface ResolvedCommand {
   readonly args: readonly string[];
   readonly file: string;
 }
 
 /**
- * PATH with the common per-user install dirs prepended (deduped, order-preserving) so a binary a
+ * @description PATH with the common per-user install dirs prepended (deduped, order-preserving) so a binary a
  * `curl|shell` installer just wrote is discoverable without restarting the server.
  */
 export function augmentPathForInstall(env: NodeJS.ProcessEnv): string {
@@ -219,7 +219,7 @@ export function augmentPathForInstall(env: NodeJS.ProcessEnv): string {
 }
 
 /**
- * The child env: the allowlisted host vars, the install-augmented PATH, then {@link FORCED_ENV}
+ * @description The child env: the allowlisted host vars, the install-augmented PATH, then {@link FORCED_ENV}
  * last so the host can never re-enable color.
  */
 function buildAgentSetupEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
@@ -237,7 +237,7 @@ function buildAgentSetupEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 /**
- * Build the fixed command for a run from the driver's registry descriptors. A `curl-shell` install
+ * @description Build the fixed command for a run from the driver's registry descriptors. A `curl-shell` install
  * (and `update` that falls back to re-running the installer) becomes `sh -c 'curl -fsSL <url> |
  * <shell>'`; an `npm` install becomes `npm install --global <packageName>`; a `command`-method
  * update becomes `<binary> <argv...>`. Returns null when the driver cannot be installed (no
@@ -277,7 +277,7 @@ const defaultSpawn: AgentSetupSpawn = (file, args, options) => {
 };
 
 /**
- * Run an install/update for an allowlisted agent CLI, streaming output via `onChunk`. Fails closed
+ * @description Run an install/update for an allowlisted agent CLI, streaming output via `onChunk`. Fails closed
  * on unknown/non-installable drivers and always resolves a typed {@link AgentSetupResult}.
  *
  * @public

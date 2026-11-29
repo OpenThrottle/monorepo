@@ -22,7 +22,7 @@ import { parseTranscript } from '../transcript.ts';
 let dir: string;
 
 /**
- * A stand-in for the real claude CLI: answers --version, otherwise reports its
+ * @description A stand-in for the real claude CLI: answers --version, otherwise reports its
  * cwd in an init event, emits a hook event the profile must drop, and writes
  * a file named by an env-free marker in its prompt.
  */

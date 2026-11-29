@@ -32,7 +32,7 @@ const toMillis = (value: Date | number | string): number => {
 };
 
 /**
- * Build the scale for a window and a drawable width.
+ * @description Build the scale for a window and a drawable width.
  *
  * A zero or inverted window would divide by zero, and a zero width happens for
  * real on the first render before layout settles, so both degrade to a scale
@@ -77,7 +77,7 @@ export type TimelineTick = {
 };
 
 /**
- * Candidate tick intervals, coarsest last. The first one that yields at most
+ * @description Candidate tick intervals, coarsest last. The first one that yields at most
  * `maxTicks` wins, so a narrow chart thins its own axis instead of overprinting.
  */
 const TICK_INTERVALS: readonly { ms: number; scale: 'day' | 'hour' }[] = [
@@ -91,7 +91,7 @@ const TICK_INTERVALS: readonly { ms: number; scale: 'day' | 'hour' }[] = [
 ];
 
 /**
- * Ticks aligned to the interval boundary rather than to the window start, so
+ * @description Ticks aligned to the interval boundary rather than to the window start, so
  * a 24h window reads 09:00, 12:00, 15:00 rather than 09:37, 12:37, 15:37.
  *
  * Alignment uses the viewer's local offset: a UTC-aligned tick lands mid-hour
@@ -124,7 +124,7 @@ export function buildTimelineTicks(
 }
 
 /**
- * The now line's x, or null when the present is outside the window.
+ * @description The now line's x, or null when the present is outside the window.
  *
  * `clampPast` exists because a live window is built as `to = now` in the
  * loader, so by the time the chart paints — and for every second the viewer

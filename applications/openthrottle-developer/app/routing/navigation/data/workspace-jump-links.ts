@@ -6,7 +6,7 @@ interface WorkspaceJumpLink {
   readonly to: string;
 }
 
-/** Core entities called out in discovery: dashboard, semantic search, plans, projects, notes. */
+/** @description Core entities called out in discovery: dashboard, semantic search, plans, projects, notes. */
 export const WORKSPACE_CORE_ENTITY_LINKS: readonly WorkspaceJumpLink[] = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Search', to: '/search' },
@@ -15,7 +15,7 @@ export const WORKSPACE_CORE_ENTITY_LINKS: readonly WorkspaceJumpLink[] = [
   { label: 'Notes', to: '/notes' },
 ];
 
-/** Full palette aligned with command-palette-style navigation on the dashboard. */
+/** @description Full palette aligned with command-palette-style navigation on the dashboard. */
 export const WORKSPACE_FULL_JUMP_LINKS: readonly WorkspaceJumpLink[] = [
   { label: 'Search', to: '/search' },
   { label: 'Calendar', to: '/calendar' },

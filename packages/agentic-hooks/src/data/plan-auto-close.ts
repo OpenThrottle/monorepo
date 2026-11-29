@@ -23,7 +23,7 @@ query PlanAutoCloseLookup($id: ID!) {
 `;
 
 /**
- * The task and the current state of its plan, as OT reports them.
+ * @description The task and the current state of its plan, as OT reports them.
  *
  * @public
  */
@@ -38,13 +38,13 @@ export type TaskPlanLookupFn = (
   taskId: string,
 ) => Promise<TaskPlanLookup | null>;
 
-/** True when a status value (any case) is COMPLETED. */
+/** @description True when a status value (any case) is COMPLETED. */
 export const isCompletedStatus = (status: unknown): boolean => {
   return typeof status === 'string' && status.toUpperCase() === 'COMPLETED';
 };
 
 /**
- * Ask OT for a task's title and its plan's status. Anything short of a clean
+ * @description Ask OT for a task's title and its plan's status. Anything short of a clean
  * answer — no endpoint, a network failure, a timeout, an error, a missing task
  * — is null.
  *
@@ -97,7 +97,7 @@ export const lookupTaskPlan = async ({
 };
 
 /**
- * The note to show after a task update, or null when there is nothing to say.
+ * @description The note to show after a task update, or null when there is nothing to say.
  * Only a COMPLETED status triggers a lookup, and only a plan that is now
  * COMPLETED produces a message.
  *

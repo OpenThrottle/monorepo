@@ -30,7 +30,7 @@ export const links: Route.LinksFunction = () => {
 };
 
 /**
- * We only need to revalidate when we login or logout which is already taken
+ * @description We only need to revalidate when we login or logout which is already taken
  * care of by the auth routes. So we don't need to revalidate (refetch) to data
  * at this level.
  *

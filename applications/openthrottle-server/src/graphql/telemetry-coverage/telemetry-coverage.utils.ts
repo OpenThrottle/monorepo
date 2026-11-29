@@ -106,7 +106,7 @@ export function isPluginOutdated(
   return result !== null && result < 0;
 }
 
-/** Strictly older than the threshold: exactly 24h is not stale. */
+/** @description Strictly older than the threshold: exactly 24h is not stale. */
 export function isBufferStale(
   oldestBufferedAt: Date | null,
   now: Date,

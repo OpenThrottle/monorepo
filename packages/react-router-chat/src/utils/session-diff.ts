@@ -7,7 +7,7 @@ import type {
   ChatSessionDiffPullRequest,
 } from '../types';
 
-/** "1 file" / "N files". */
+/** @description "1 file" / "N files". */
 export const formatFileCount = (count: number): string => {
   return fillTemplate(
     count === 1
@@ -17,12 +17,12 @@ export const formatFileCount = (count: number): string => {
   );
 };
 
-/** The base ref's label, or a plain fallback when the host reported none. */
+/** @description The base ref's label, or a plain fallback when the host reported none. */
 export const formatBaseRef = (diff: ChatSessionDiffAvailable): string => {
   return diff.baseRef ?? CHAT_SESSION_DRAWER_COPY.changes.baseFallback;
 };
 
-/** The pull request's state as a label; an unknown state is shown as the forge sent it. */
+/** @description The pull request's state as a label; an unknown state is shown as the forge sent it. */
 export const formatPullRequestState = (
   pullRequest: ChatSessionDiffPullRequest,
 ): string => {
@@ -45,7 +45,7 @@ export const formatDiffSummary = (diff: ChatSessionDiffAvailable): string => {
   });
 };
 
-/** Tooltip for a file row: its path, or where a renamed file came from. */
+/** @description Tooltip for a file row: its path, or where a renamed file came from. */
 export const describeDiffFileTitle = (file: ChatSessionDiffFile): string => {
   if (file.previousPath === undefined) {
     return file.path;

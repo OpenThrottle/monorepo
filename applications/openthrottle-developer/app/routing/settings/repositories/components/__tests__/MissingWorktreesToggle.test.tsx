@@ -8,7 +8,7 @@ import { describe, expect, test } from 'vitest';
 import type { MissingWorktreesToggleProps } from '../MissingWorktreesToggle';
 import { MissingWorktreesToggle } from '../MissingWorktreesToggle';
 
-/** Renders the toggle beside a probe that exposes the current query string. */
+/** @description Renders the toggle beside a probe that exposes the current query string. */
 const renderToggle = (
   props: MissingWorktreesToggleProps,
   initialEntry = '/?page=3',

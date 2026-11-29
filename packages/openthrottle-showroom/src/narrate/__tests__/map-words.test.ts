@@ -10,7 +10,7 @@ import {
 } from '../map-words.ts';
 import type { WordTiming } from '../types.ts';
 
-/** Words on the 80 ms grid, `gap` seconds apart (0 = contiguous). */
+/** @description Words on the 80 ms grid, `gap` seconds apart (0 = contiguous). */
 const timed = (texts: readonly string[], gap = 0): WordTiming[] => {
   let cursor = 0;
 

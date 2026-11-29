@@ -1,13 +1,13 @@
 import type { ChatCheckoutKindValue } from '../types';
 import { CHAT_CHECKOUT_KIND } from '../types';
 
-/** Marks text that was shortened. One glyph, so it costs one column. */
+/** @description Marks text that was shortened. One glyph, so it costs one column. */
 const ELLIPSIS = '…';
 
 const PATH_SEPARATOR = '/';
 
 /**
- * A macOS (`/Users/<name>`) or Linux (`/home/<name>`) home directory prefix.
+ * @description A macOS (`/Users/<name>`) or Linux (`/home/<name>`) home directory prefix.
  * The client cannot ask the host for `$HOME`, but these two layouts cover every
  * checkout a developer registers by hand, and the ones they don't fall through
  * to plain tail-fitting.
@@ -15,7 +15,7 @@ const PATH_SEPARATOR = '/';
 const HOME_PREFIX = /^\/(?:Users|home)\/[^/]+(?=\/|$)/;
 
 /**
- * Narrow the server's free-text checkout `kind` onto {@link CHAT_CHECKOUT_KIND}.
+ * @description Narrow the server's free-text checkout `kind` onto {@link CHAT_CHECKOUT_KIND}.
  * Anything unrecognized is `undefined`, which the picker reads as primary —
  * it only nests a row as a worktree when it positively knows it is one.
  *

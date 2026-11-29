@@ -28,7 +28,7 @@ const logger = createLogger();
  * that is the CI freshness guard. Deterministic output (sorted) so the guard is stable.
  */
 
-/** One third-party package's attribution row. */
+/** @description One third-party package's attribution row. */
 export interface Attribution {
   author?: string;
   homepage?: string;
@@ -37,14 +37,14 @@ export interface Attribution {
   versions: string[];
 }
 
-/** Full license text embedded for a `notice: true` waiver. */
+/** @description Full license text embedded for a `notice: true` waiver. */
 export interface EmbeddedNotice {
   license: string;
   package: string;
   text: string;
 }
 
-/** First-party scopes to exclude from the third-party manifest. */
+/** @description First-party scopes to exclude from the third-party manifest. */
 export const FIRST_PARTY_SCOPES = ['@openthrottle/', '@tools/'] as const;
 
 /**
@@ -291,7 +291,7 @@ export const collectEmbeddedNotices = async (
 
 const OUTPUT_FILENAME = 'THIRD-PARTY-LICENSES.md';
 
-/** Matches a package row (`| \`name\` | …`) so the drift diff can name packages. */
+/** @description Matches a package row (`| \`name\` | …`) so the drift diff can name packages. */
 const PACKAGE_ROW = /^\| `([^`]+)` \|/;
 
 /**
@@ -314,7 +314,7 @@ export const diffManifestLines = (
   };
 };
 
-/** Pull the package names out of any package-table rows in a set of diff lines. */
+/** @description Pull the package names out of any package-table rows in a set of diff lines. */
 export const packageNamesFromLines = (lines: readonly string[]): string[] => {
   return lines
     .map((line) => line.match(PACKAGE_ROW)?.[1])

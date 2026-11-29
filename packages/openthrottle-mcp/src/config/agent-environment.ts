@@ -14,7 +14,7 @@
  * environment it has a positive signal for.
  */
 
-/** The environments plan rules accept, mirroring `SKILL_AVAILABILITY_ENVIRONMENTS`. */
+/** @description The environments plan rules accept, mirroring `SKILL_AVAILABILITY_ENVIRONMENTS`. */
 export type AgentEnvironment = 'ci' | 'headless' | 'interactive';
 
 const AGENT_ENVIRONMENTS: readonly AgentEnvironment[] = [
@@ -23,17 +23,17 @@ const AGENT_ENVIRONMENTS: readonly AgentEnvironment[] = [
   'interactive',
 ];
 
-/** Request header the server's global CLS setup reads (`x-ot-environment`). */
+/** @description Request header the server's global CLS setup reads (`x-ot-environment`). */
 export const AGENT_ENVIRONMENT_HEADER = 'X-OT-Environment';
 
 /**
- * Env var an orchestrator sets on the agent CLI it spawns (`RUN_IDENTITY_ENV.planId` in
+ * @description Env var an orchestrator sets on the agent CLI it spawns (`RUN_IDENTITY_ENV.planId` in
  * `@openthrottle/openthrottle-agentic-utils`). Read by name rather than imported, so the MCP's
  * startup does not evaluate that package's whole entry point for one string.
  */
 const RUN_IDENTITY_PLAN_ID_ENV = 'OPENTHROTTLE_PLAN_ID';
 
-/** Harness markers, the same set `./driver.ts` detects a backend from. */
+/** @description Harness markers, the same set `./driver.ts` detects a backend from. */
 const AGENT_HARNESS_ENV_MARKERS: readonly string[] = [
   'ANTIGRAVITY_AGENT',
   'CLAUDECODE',

@@ -9,7 +9,7 @@ import type {
 
 import type { RunSystemCpuMetrics } from '../system-metrics/system-metrics.types.ts';
 
-/** Process memory and CPU snapshot (units: MB for memory, ms for CPU). */
+/** @description Process memory and CPU snapshot (units: MB for memory, ms for CPU). */
 export interface ProcessMetricsSnapshot {
   readonly cpuSystemMs: number;
   readonly cpuUserMs: number;

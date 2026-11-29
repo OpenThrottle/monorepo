@@ -9,7 +9,7 @@ import type { ScheduledAgentJob } from './scheduled-agent-job.entity.ts';
 import { schedulerKeyForJob } from './scheduler-key/scheduler-key.utils.ts';
 
 /**
- * Factory for building ScheduledAgentJob-shaped objects: a live, enabled hourly cron schedule by
+ * @description Factory for building ScheduledAgentJob-shaped objects: a live, enabled hourly cron schedule by
  * default. Override any field via .build({ scheduleKind: 'once' }).
  * @public
  */

@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Hover-triggered like `Tooltip`, but it holds rich content rather than a
+ * @description Hover-triggered like `Tooltip`, but it holds rich content rather than a
  * string — and unlike a popover it is not click-activated, so it should never
  * be the only route to an action.
  */

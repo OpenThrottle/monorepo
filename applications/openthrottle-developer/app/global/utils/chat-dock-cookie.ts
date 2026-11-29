@@ -2,7 +2,7 @@ import { isRecord, isStringArray } from '@openthrottle/nodejs-utils';
 
 import { readJsonCookie, serializeJsonCookie } from './json-cookie';
 
-/** What the docked conversations column remembers across a refresh. */
+/** @description What the docked conversations column remembers across a refresh. */
 export interface ChatDockState {
   /** Conversation groups shown collapsed. */
   readonly collapsedGroupIds: readonly string[];

@@ -1,20 +1,20 @@
 import type { BadgeProps } from '@openthrottle/react-router-shadcn';
 
 /**
- * Queue health rolls the raw BullMQ counts up into one green/amber/red signal
+ * @description Queue health rolls the raw BullMQ counts up into one green/amber/red signal
  * an operator can scan. Failures are the strongest signal; a large backlog
  * (waiting + delayed) is the secondary one. Thresholds are deliberate,
  * named constants so the meaning of each band is explicit and testable.
  */
 export type QueueHealthLevel = 'critical' | 'degraded' | 'healthy';
 
-/** A single failed job is enough to leave the healthy band. */
+/** @description A single failed job is enough to leave the healthy band. */
 const FAILED_DEGRADED_THRESHOLD = 1;
-/** Sustained failures escalate to critical. */
+/** @description Sustained failures escalate to critical. */
 const FAILED_CRITICAL_THRESHOLD = 25;
-/** Backlog (waiting + delayed) that warrants attention. */
+/** @description Backlog (waiting + delayed) that warrants attention. */
 const BACKLOG_DEGRADED_THRESHOLD = 100;
-/** Backlog that indicates workers are not keeping up. */
+/** @description Backlog that indicates workers are not keeping up. */
 const BACKLOG_CRITICAL_THRESHOLD = 500;
 
 export interface QueueHealthCounts {

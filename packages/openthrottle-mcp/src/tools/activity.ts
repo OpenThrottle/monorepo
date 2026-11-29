@@ -50,7 +50,7 @@ function toLinesOrNone<TItem>(
 export const getActivityByDateToolParameters =
   ActivityByDateInputSchema().strict();
 
-/** Exactly one of date (YYYY-MM-DD) or daysBack (1–365); enforced in the handler. */
+/** @description Exactly one of date (YYYY-MM-DD) or daysBack (1–365); enforced in the handler. */
 const getActivityByDateArgs = getActivityByDateToolParameters.refine(
   (data) => {
     const hasDate = data.date != null && data.date !== '';

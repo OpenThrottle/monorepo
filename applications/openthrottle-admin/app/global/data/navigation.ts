@@ -6,7 +6,7 @@ import {
   UserIcon,
 } from 'lucide-react';
 
-/** Canonical paths for admin areas. Use these for Link `to` and comparisons. */
+/** @description Canonical paths for admin areas. Use these for Link `to` and comparisons. */
 export const ADMIN_PATHS = {
   dashboard: `/dashboard`,
   home: `/`,

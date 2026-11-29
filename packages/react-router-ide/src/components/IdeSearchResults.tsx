@@ -22,7 +22,7 @@ export interface IdeSearchResultsProps {
 }
 
 /**
- * Renders text-search results: a `Skeleton` while loading, an `Empty` state when a
+ * @description Renders text-search results: a `Skeleton` while loading, an `Empty` state when a
  * query returned nothing, otherwise the list of {@link IdeSearchResultRow}s with a
  * truncation note when matches were capped. Presentational; data arrives via props.
  *

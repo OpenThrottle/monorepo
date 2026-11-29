@@ -12,7 +12,7 @@ import { MAX_SKILL_SUGGESTIONS } from '~/routing/home/config/composer-suggestion
 import type { SkillsAutocompleteResponse } from '~/routing/skills/utils/autocomplete-entries';
 
 /**
- * Build the composer's `/`-command {@link ChatSlashCommandProvider}. Unlike the
+ * @description Build the composer's `/`-command {@link ChatSlashCommandProvider}. Unlike the
  * `@`-mention provider (keyed per repository), skills are global to the running
  * checkout, so the provider is always returned — the composer surfaces the `/`
  * trigger regardless of the selected model/repository.

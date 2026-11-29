@@ -42,7 +42,7 @@ vi.mock('@openthrottle/react-router-shadcn', async (importOriginal) => {
 const JOB_ID = 'job-1';
 const RUN_ID = 'run-9';
 
-/** Mounts the button on `/schedule/:jobId` alongside the run-detail route it links to. */
+/** @description Mounts the button on `/schedule/:jobId` alongside the run-detail route it links to. */
 const renderButton = (
   actionResult: Record<string, unknown>,
 ): { intents: (FormDataEntryValue | null)[]; view: RenderResult } => {

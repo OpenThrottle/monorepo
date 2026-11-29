@@ -11,7 +11,7 @@ import {
   AGENT_CONVERSATION_TOOL_METADATA_MAX_BYTES,
 } from '../agent-conversations.constants.ts';
 
-/** Marks UTF-8 continuation bytes (0b10xxxxxx) when backing off to a code-point boundary. */
+/** @description Marks UTF-8 continuation bytes (0b10xxxxxx) when backing off to a code-point boundary. */
 const UTF8_CONTINUATION_MASK = 0b1100_0000;
 const UTF8_CONTINUATION_VALUE = 0b1000_0000;
 
@@ -63,10 +63,10 @@ export const capAgentConversationContent = (
   return { content: value, contentTruncated: truncated };
 };
 
-/** Event-level keys whose value is a payload that may be clipped. */
+/** @description Event-level keys whose value is a payload that may be clipped. */
 const CLIPPABLE_EVENT_KEYS: readonly string[] = ['delta'];
 
-/** `metadata` keys whose value is a payload that may be clipped. */
+/** @description `metadata` keys whose value is a payload that may be clipped. */
 const CLIPPABLE_METADATA_KEYS: readonly string[] = [
   'partialJson',
   'result',
@@ -87,7 +87,7 @@ const utf8ByteLength = (value: string): number => {
   return Buffer.byteLength(value, 'utf8');
 };
 
-/** A payload as text: strings verbatim, records/arrays as JSON, else null. */
+/** @description A payload as text: strings verbatim, records/arrays as JSON, else null. */
 const payloadText = (value: unknown): string | null => {
   if (typeof value === 'string') {
     return value;
@@ -100,7 +100,7 @@ const payloadText = (value: unknown): string | null => {
   return null;
 };
 
-/** Clip one payload to `limit` bytes; an object payload becomes its clipped JSON text. */
+/** @description Clip one payload to `limit` bytes; an object payload becomes its clipped JSON text. */
 const clipPayload = (value: unknown, limit: number): ClippedValue => {
   const text = payloadText(value);
   if (text === null) {
@@ -115,7 +115,7 @@ const clipPayload = (value: unknown, limit: number): ClippedValue => {
   return { clipped: true, value: result.value };
 };
 
-/** Clip the listed keys of `record` to `limit` bytes each, leaving every other key intact. */
+/** @description Clip the listed keys of `record` to `limit` bytes each, leaving every other key intact. */
 const clipKeys = (
   record: Record<string, unknown>,
   keys: readonly string[],
@@ -135,7 +135,7 @@ const clipKeys = (
   return { clipped, value };
 };
 
-/** Clip one persisted event's payloads, flagging its metadata when anything was cut. */
+/** @description Clip one persisted event's payloads, flagging its metadata when anything was cut. */
 const clipEvent = (event: unknown, limit: number): unknown => {
   if (!isRecord(event)) {
     return event;
@@ -168,7 +168,7 @@ const clipEvents = (
   return events.map((event) => clipEvent(event, limit));
 };
 
-/** Every clippable payload of one event, as text. */
+/** @description Every clippable payload of one event, as text. */
 const eventPayloadTexts = (event: unknown): readonly string[] => {
   if (!isRecord(event)) {
     return [];
@@ -185,7 +185,7 @@ const eventPayloadTexts = (event: unknown): readonly string[] => {
     .filter((text): text is string => text !== null);
 };
 
-/** The byte size of the largest clippable payload across every event. */
+/** @description The byte size of the largest clippable payload across every event. */
 const largestPayloadBytes = (events: readonly unknown[]): number => {
   return events
     .flatMap(eventPayloadTexts)

@@ -142,7 +142,7 @@ export const AGENT_ASSET_INGEST_PATH_PREFIXES = [
 ] as const;
 
 /**
- * A single skill's server-queryable projection, derived from an ingest record.
+ * @description A single skill's server-queryable projection, derived from an ingest record.
  * The unit a per-project skill row is reconciled from: the slug plus its static
  * frontmatter `tags` and `disable-model-invocation` flag, and the SSOT path the
  * skill was ingested from.

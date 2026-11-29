@@ -68,7 +68,7 @@ const DEFAULTS: readonly string[] = [
 ];
 
 /**
- * `FacetedFilter` is fully controlled, so the stories hold state and wire the
+ * @description `FacetedFilter` is fully controlled, so the stories hold state and wire the
  * Reset / All footer actions the way a consuming toolbar would.
  */
 const ControlledFacetedFilter = (props: {

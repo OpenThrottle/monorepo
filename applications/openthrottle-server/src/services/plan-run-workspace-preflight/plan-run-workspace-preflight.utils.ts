@@ -5,14 +5,14 @@
 import { existsSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 
-/** Repo-relative provisioner locations, in the script's discovery order after the env override. */
+/** @description Repo-relative provisioner locations, in the script's discovery order after the env override. */
 const PROVISIONER_CANDIDATES = [
   '.worktree/provision.sh',
   'scripts/setup_worktree.ts',
   'scripts/setup_worktree.sh',
 ] as const;
 
-/** The env var a caller sets to point at a provisioner outside the repo's conventional paths. */
+/** @description The env var a caller sets to point at a provisioner outside the repo's conventional paths. */
 const PROVISION_OVERRIDE_ENV = 'OPENTHROTTLE_WORKTREE_PROVISION';
 
 /**

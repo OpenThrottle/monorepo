@@ -60,7 +60,7 @@ const splitValues = (raw: string): string[] => {
     .filter((value) => value !== '');
 };
 
-/** One filter row, or an error message. A row with a blank path is an empty row and is skipped. */
+/** @description One filter row, or an error message. A row with a blank path is an empty row and is skipped. */
 const parseFilter = (
   path: string,
   op: string,

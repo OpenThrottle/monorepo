@@ -8,7 +8,7 @@ import {
   readSafeClientEnvironmentTags,
 } from './client-error-diagnostics';
 
-/** Rollbar instance reused for the lifetime of the browser tab. */
+/** @description Rollbar instance reused for the lifetime of the browser tab. */
 let rollbarSingleton: InstanceType<
   (typeof import('rollbar'))['default']
 > | null = null;

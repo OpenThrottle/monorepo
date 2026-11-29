@@ -8,7 +8,7 @@ export const PLANS_QUEUE_NAME = 'Plans';
 export const RUN_PLAN_ORCHESTRATOR_JOB_NAME = 'Plan Run';
 
 /**
- * Worker options for stalled-job recovery after server restart.
+ * @description Worker options for stalled-job recovery after server restart.
  * Plan runs can be long; lock is renewed every lockDuration/2. After restart, the lock expires
  * and the job becomes stalled, then is moved back to waiting within ~lockDuration + stalledInterval.
  */
@@ -67,7 +67,7 @@ export const SCHEDULED_PLAN_RUN_GRACE_MS = 60 * 60 * 1_000;
  */
 export const SCHEDULED_PLAN_RUN_RECONCILE_LIMIT = 500;
 
-/** The limit a limit-stopped run used up, as its finished-run notification names it. */
+/** @description The limit a limit-stopped run used up, as its finished-run notification names it. */
 export const PLAN_RUN_LIMIT_LABEL_BY_REASON: ReadonlyMap<
   WorkflowFinishedReason,
   string

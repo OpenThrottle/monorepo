@@ -25,7 +25,7 @@ import {
 import { resolveTimelineLane } from './timeline.utils.ts';
 
 /**
- * Rows read per kind. The chart buckets markers past a density threshold, so
+ * @description Rows read per kind. The chart buckets markers past a density threshold, so
  * more rows than this buy nothing a viewer can read — they only cost memory and
  * DOM. Truncation is reported per kind so the UI can say "showing first N"
  * rather than implying the lane is complete.
@@ -33,7 +33,7 @@ import { resolveTimelineLane } from './timeline.utils.ts';
 const TIMELINE_ROWS_PER_KIND = 500;
 
 /**
- * Widest window the query will serve, in days.
+ * @description Widest window the query will serve, in days.
  *
  * The plan cited `activity-range-bounds.test.ts` as precedent here; it is not —
  * that covers per-leg row-depth capping, and `activityByDateRange` validates no

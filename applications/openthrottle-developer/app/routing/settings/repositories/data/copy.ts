@@ -78,7 +78,7 @@ export const REPOSITORIES_ROW_ACTIONS_COPY = {
 } as const;
 
 /**
- * Why the server kept a removed worktree's record, keyed by the reported
+ * @description Why the server kept a removed worktree's record, keyed by the reported
  * `WorktreeRemovalObject.outcome`. An outcome not listed here is shown verbatim.
  */
 export const WORKTREE_REMOVAL_OUTCOME_COPY: Readonly<Record<string, string>> = {
@@ -260,7 +260,7 @@ export const REMOVE_PLAN_RUN_WORKTREE_COPY = {
   title: `Remove this worktree?`,
 } as const;
 
-/** Copy for the repository detail's agent-config trust card. */
+/** @description Copy for the repository detail's agent-config trust card. */
 export const REPOSITORY_AGENT_CONFIG_TRUST_COPY = {
   alwaysTrusted: `Always trusted`,
   alwaysTrustedHelp: `This is OpenThrottle's own repository, so plan runs always load its hooks and MCP servers.`,

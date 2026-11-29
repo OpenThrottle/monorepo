@@ -33,7 +33,7 @@ const COMMAND_ARGS = /<command-args>([\s\S]*?)<\/command-args>/;
 const LOCAL_STDOUT = '<local-command-stdout>';
 
 /**
- * One skill invocation read off a transcript.
+ * @description One skill invocation read off a transcript.
  *
  * @public
  */
@@ -54,7 +54,7 @@ interface PendingCommand {
 }
 
 /**
- * Accumulator for one transcript file. A command is only confirmed once its
+ * @description Accumulator for one transcript file. A command is only confirmed once its
  * reply (or the lack of one) is known, so slash candidates wait here until
  * `finishSkillScan`.
  *
@@ -68,7 +68,7 @@ export interface SkillScanState {
 }
 
 /**
- * A fresh accumulator for one transcript file.
+ * @description A fresh accumulator for one transcript file.
  *
  * @public
  */
@@ -93,7 +93,7 @@ const parseJsonRecord = (line: string): Record<string, unknown> | null => {
   }
 };
 
-/** The text of a user line: a string, or the joined `text` blocks of an array. */
+/** @description The text of a user line: a string, or the joined `text` blocks of an array. */
 const userText = (entry: Record<string, unknown>): string => {
   const { message } = entry;
   if (!isRecord(message)) {
@@ -222,7 +222,7 @@ const fromSlashCommand = (
 };
 
 /**
- * Fold complete transcript lines into `state`. Malformed lines and lines that
+ * @description Fold complete transcript lines into `state`. Malformed lines and lines that
  * are not skill invocations are skipped silently.
  *
  * A cheap substring test runs before `JSON.parse`, so the great majority of
@@ -277,7 +277,7 @@ export const scanSkillLines = ({
 };
 
 /**
- * Close a file's scan: keep the slash commands no local reply claimed (so
+ * @description Close a file's scan: keep the slash commands no local reply claimed (so
  * built-ins are dropped) and return every candidate in transcript order, tool
  * calls before commands.
  *

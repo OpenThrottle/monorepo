@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Select` is Radix's `Select.Root` re-exported directly — it renders nothing
+ * @description `Select` is Radix's `Select.Root` re-exported directly — it renders nothing
  * on its own. The trigger and the portalled content are separate exports, so
  * every story here composes the family rather than showing a part in
  * isolation.
@@ -39,7 +39,7 @@ export const Default: Story = {
   ),
 };
 
-/** `SelectGroup` + `SelectLabel` + `SelectSeparator` for a longer list. */
+/** @description `SelectGroup` + `SelectLabel` + `SelectSeparator` for a longer list. */
 export const Grouped: Story = {
   render: () => (
     <Select defaultValue="us-east-1">

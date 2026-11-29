@@ -47,7 +47,7 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
-/** Runs one statement on the server's admin connection. */
+/** @description Runs one statement on the server's admin connection. */
 const adminQuery = async (
   text: string,
   values: readonly unknown[] = [],
@@ -63,7 +63,7 @@ const adminQuery = async (
   }
 };
 
-/** Whether a database of this exact name exists on the server right now. */
+/** @description Whether a database of this exact name exists on the server right now. */
 const databaseExists = async (name: string): Promise<boolean> => {
   const result = await adminQuery(
     'SELECT 1 FROM pg_database WHERE datname = $1',
@@ -72,7 +72,7 @@ const databaseExists = async (name: string): Promise<boolean> => {
   return result.rowCount === 1;
 };
 
-/** A unique hex suffix, so planted names never collide with a real run's. */
+/** @description A unique hex suffix, so planted names never collide with a real run's. */
 const hexSuffix = (): string => {
   return randomBytes(6).toString('hex');
 };
@@ -88,14 +88,14 @@ const unixSecondsAgo = (secondsAgo: number): number => {
   return Math.floor(Date.now() / 1000) - secondsAgo;
 };
 
-/** The admin connection string, pointed at another database on the same server. */
+/** @description The admin connection string, pointed at another database on the same server. */
 const databaseUrl = (name: string): string => {
   const url = new URL(getPostgresUrl(process.env));
   url.pathname = `/${name}`;
   return url.toString();
 };
 
-/** The database name a recorded connection string points at. */
+/** @description The database name a recorded connection string points at. */
 const databaseNameOf = (connectionString: string): string => {
   return new URL(connectionString).pathname.slice(1);
 };

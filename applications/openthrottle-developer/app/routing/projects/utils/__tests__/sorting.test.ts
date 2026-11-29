@@ -5,7 +5,7 @@ import type { ProjectWithStats } from '~/routing/projects/types';
 
 import { sortProjects } from '../sorting';
 
-/** Coerces a value to a target type without a type assertion (for invalid-input branch coverage). */
+/** @description Coerces a value to a target type without a type assertion (for invalid-input branch coverage). */
 function asMock<T>(value: unknown): T;
 function asMock(value: unknown): unknown {
   return value;

@@ -21,11 +21,11 @@ import {
   UNKNOWN_MARKETPLACE_INSTALL,
 } from '../data/heartbeat.ts';
 
-/** The directory `agy plugin import claude` gives this repository's plugin. */
+/** @description The directory `agy plugin import claude` gives this repository's plugin. */
 const PLUGIN_DIR_NAME = 'openthrottle';
 
 /**
- * agy's user plugin directory.
+ * @description agy's user plugin directory.
  *
  * @public
  */
@@ -34,7 +34,7 @@ export const resolveAntigravityPluginsDir = (homeDir: string): string => {
 };
 
 /**
- * Whether `config.json`'s text leaves the OpenThrottle plugin enabled. agy writes the key only once
+ * @description Whether `config.json`'s text leaves the OpenThrottle plugin enabled. agy writes the key only once
  * a plugin is toggled, so anything short of an explicit `enabled: false` is enabled.
  *
  * @public
@@ -58,7 +58,7 @@ export const parseAntigravityPluginEnabled = (
 };
 
 /**
- * The OpenThrottle plugin as agy records it. Unknown when neither the plugins directory nor its
+ * @description The OpenThrottle plugin as agy records it. Unknown when neither the plugins directory nor its
  * parent can be listed; a disabled install reads as not installed, because it runs nothing.
  *
  * @public

@@ -32,7 +32,7 @@ import { StaleWhileRevalidateCache } from '@openthrottle/openthrottle-agentic-ut
 const DEFAULT_CACHE_TTL_MS = 60_000;
 const DEFAULT_HARD_TTL_MS = 600_000;
 
-/** Parse a non-negative integer env value, falling back when unset/invalid. */
+/** @description Parse a non-negative integer env value, falling back when unset/invalid. */
 function intFromEnv(value: string | undefined, fallback: number): number {
   const parsed = value === undefined ? Number.NaN : Number.parseInt(value, 10);
   return Number.isInteger(parsed) && parsed >= 0 ? parsed : fallback;
@@ -41,7 +41,7 @@ function intFromEnv(value: string | undefined, fallback: number): number {
 const FALSY_ENV_VALUES = ['0', 'false', 'no', 'off'];
 
 /**
- * Whether to warm the cache on boot. An explicit value wins; unset (or blank)
+ * @description Whether to warm the cache on boot. An explicit value wins; unset (or blank)
  * means on, except under a test runner.
  */
 function warmOnBootFromEnv(env: NodeJS.ProcessEnv): boolean {

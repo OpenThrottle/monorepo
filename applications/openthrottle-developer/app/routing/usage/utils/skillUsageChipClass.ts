@@ -4,7 +4,7 @@ import { cn } from '@openthrottle/react-router-shadcn';
  * shared so active/inactive chip styling stays consistent across filter groups.
  */
 
-/** Filter-chip classes, toggling the active (selected) treatment. */
+/** @description Filter-chip classes, toggling the active (selected) treatment. */
 export const skillUsageChipClass = (active: boolean): string => {
   return cn(
     'rounded-full border px-3 py-1 text-xs transition-colors',

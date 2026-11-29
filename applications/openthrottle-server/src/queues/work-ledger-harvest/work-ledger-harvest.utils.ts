@@ -1,7 +1,7 @@
 import type { PlanTrailerRef } from './work-ledger-harvest.types.ts';
 
 /**
- * Trailers are `Key: value` on their own line. Matched case-insensitively and anywhere in the
+ * @description Trailers are `Key: value` on their own line. Matched case-insensitively and anywhere in the
  * message rather than strictly in a trailer block, because these are written by hand and by several
  * different agents — being strict here would silently drop real links.
  */

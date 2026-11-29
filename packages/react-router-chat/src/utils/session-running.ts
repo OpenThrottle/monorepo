@@ -4,17 +4,17 @@ import type { ChatMessage, ChatTurnToolEvent } from '../types';
 import { CHAT_TOOL_STATUS } from '../types';
 import { parseJson } from './json';
 
-/** Tool names Claude uses to launch a subagent. */
+/** @description Tool names Claude uses to launch a subagent. */
 const AGENT_TOOL_NAMES: readonly string[] = ['agent', 'task'];
 
-/** What the Running section shows for one in-flight tool call. */
+/** @description What the Running section shows for one in-flight tool call. */
 export interface RunningToolItem {
   /** Subagent description (or type) for an agent call; the tool name otherwise. */
   readonly key: string;
   readonly label: string;
 }
 
-/** The in-flight turn split into plain tools and subagents. */
+/** @description The in-flight turn split into plain tools and subagents. */
 export interface SessionRunningSummary {
   readonly agents: readonly RunningToolItem[];
   readonly message: ChatMessage | undefined;
@@ -32,7 +32,7 @@ export const findInFlightMessage = (
   return messages.findLast((message) => message.role === 'assistant');
 };
 
-/** Whether a tool call launches a subagent (Claude's `Task` / `Agent`). */
+/** @description Whether a tool call launches a subagent (Claude's `Task` / `Agent`). */
 export const isAgentTool = (event: ChatTurnToolEvent): boolean => {
   return AGENT_TOOL_NAMES.includes(event.name.toLowerCase());
 };

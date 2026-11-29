@@ -22,7 +22,7 @@ import { parseQueueJobDataString } from '~/routing/queues/utils/parseQueueJobDat
 
 const CANCELLABLE_STATES = new Set(['active', 'delayed', 'waiting']);
 
-/** Action payload from `queues.$queueId.$jobId` route for mutation feedback. */
+/** @description Action payload from `queues.$queueId.$jobId` route for mutation feedback. */
 type QueueJobDetailActionData =
   | { cancelPlanRunError: string }
   | { retryJobError: string }

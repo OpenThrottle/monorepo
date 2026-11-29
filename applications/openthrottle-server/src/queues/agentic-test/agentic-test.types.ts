@@ -14,7 +14,7 @@ export interface AgenticTestJobResult {
   readonly timestamps: readonly string[];
 }
 
-/** BullMQ job type for the agentic-test queue. */
+/** @description BullMQ job type for the agentic-test queue. */
 export type AgenticTestJob = Job<AgenticTestJobPayload, AgenticTestJobResult>;
 export interface RunAgenticTestEchoLoopOptions {
   readonly echoCount?: number;

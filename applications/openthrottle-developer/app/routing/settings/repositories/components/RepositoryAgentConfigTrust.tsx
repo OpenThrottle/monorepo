@@ -14,7 +14,7 @@ import { REPOSITORY_AGENT_CONFIG_TRUST_COPY } from '~/routing/settings/repositor
 import { deriveAgentConfigTrust } from '~/routing/settings/repositories/utils/deriveAgentConfigTrust';
 import { pluralSuffix } from '~/routing/settings/repositories/utils/pluralSuffix';
 
-/** Resource-route action path backing the one-click trust action. */
+/** @description Resource-route action path backing the one-click trust action. */
 const AGENT_CONFIG_TRUST_ACTION = '/resources/repository-agent-config-trust';
 
 export interface RepositoryAgentConfigTrustProps {

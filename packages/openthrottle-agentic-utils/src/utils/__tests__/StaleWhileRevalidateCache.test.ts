@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { StaleWhileRevalidateCache } from '../StaleWhileRevalidateCache.ts';
 
-/** Flush pending microtasks so a background refresh's stamping runs. */
+/** @description Flush pending microtasks so a background refresh's stamping runs. */
 async function flush(): Promise<void> {
   await Promise.resolve();
   await Promise.resolve();
@@ -10,7 +10,7 @@ async function flush(): Promise<void> {
 
 const TTLS = { hardTtlMs: 600, softTtlMs: 60 } as const;
 
-/** Build a cache with a controllable clock and a call-counting loader. */
+/** @description Build a cache with a controllable clock and a call-counting loader. */
 function build(values: string[] = ['v0', 'v1', 'v2']) {
   let clock = 1_000;
   const cache = new StaleWhileRevalidateCache<string>(() => clock);

@@ -2,7 +2,7 @@ import type { ComboboxOption } from '@openthrottle/react-router-shadcn';
 import { cn, Combobox } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
-/** A selectable workspace repository, kept domain-agnostic (no GraphQL types). */
+/** @description A selectable workspace repository, kept domain-agnostic (no GraphQL types). */
 export interface IdeRepositoryOption {
   /** Stable repository id (drives the `?repositoryId=` param). */
   id: string;
@@ -21,7 +21,7 @@ export interface IdeRepositorySelectorProps {
 }
 
 /**
- * Presentational selector for the active workspace repository. Wraps the shadcn
+ * @description Presentational selector for the active workspace repository. Wraps the shadcn
  * `Combobox`; the developer app maps registered local repositories to plain
  * `{ id, label }` options and reacts to `onSelect` (typically by setting the
  * `?repositoryId=` search param).

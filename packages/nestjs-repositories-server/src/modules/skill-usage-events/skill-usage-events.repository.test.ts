@@ -14,7 +14,7 @@ import { SkillUsageEventsRepository } from './skill-usage-events.repository.ts';
 
 const FIXED_NOW = new Date('2026-01-15T12:00:00.000Z');
 
-/** INSERT … ON CONFLICT DO NOTHING RETURNING id; `raw` is what Postgres returns. */
+/** @description INSERT … ON CONFLICT DO NOTHING RETURNING id; `raw` is what Postgres returns. */
 const insertBuilderMock = (raw: unknown[]) => {
   const execute = vi.fn().mockResolvedValue({ raw });
   const builder = {

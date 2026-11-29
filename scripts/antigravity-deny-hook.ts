@@ -17,7 +17,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-/** The generated rules file, next to `hooks.json` (the hook's cwd). */
+/** @description The generated rules file, next to `hooks.json` (the hook's cwd). */
 const RULES_FILE = 'deny-rules.json';
 
 export interface HookDecision {
@@ -31,7 +31,7 @@ const isObject = (value: unknown): value is JsonObject => {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 };
 
-/** Split a shell line into the commands it chains (`&&`, `||`, `;`, `|`, newline). */
+/** @description Split a shell line into the commands it chains (`&&`, `||`, `;`, `|`, newline). */
 export const splitCommandSegments = (commandLine: string): string[] => {
   return commandLine
     .split(/&&|\|\||[;|\n]/)
@@ -39,7 +39,7 @@ export const splitCommandSegments = (commandLine: string): string[] => {
     .filter((segment) => segment !== '');
 };
 
-/** `*` matches any run of characters (spaces included); everything else is literal. */
+/** @description `*` matches any run of characters (spaces included); everything else is literal. */
 export const globToRegExp = (glob: string): RegExp => {
   const body = glob
     .split('*')
@@ -49,7 +49,7 @@ export const globToRegExp = (glob: string): RegExp => {
   return new RegExp(`^${body}$`);
 };
 
-/** Deny when any chained command matches any deny glob; otherwise defer to agy. */
+/** @description Deny when any chained command matches any deny glob; otherwise defer to agy. */
 export const decide = (
   commandLine: string,
   denyGlobs: readonly string[],
@@ -70,7 +70,7 @@ export const decide = (
   return { decision: 'ask', reason: undefined };
 };
 
-/** `toolCall.args.CommandLine` from the hook payload, or undefined. */
+/** @description `toolCall.args.CommandLine` from the hook payload, or undefined. */
 export const commandLineOf = (payload: unknown): string | undefined => {
   if (!isObject(payload) || !isObject(payload['toolCall'])) {
     return undefined;
@@ -82,7 +82,7 @@ export const commandLineOf = (payload: unknown): string | undefined => {
   return typeof commandLine === 'string' ? commandLine : undefined;
 };
 
-/** The `deny` globs from the generated rules file text. */
+/** @description The `deny` globs from the generated rules file text. */
 export const parseDenyRules = (text: string): string[] | undefined => {
   const parsed: unknown = JSON.parse(text);
 

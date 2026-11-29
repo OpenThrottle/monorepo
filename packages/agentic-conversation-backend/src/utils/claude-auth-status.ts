@@ -21,7 +21,7 @@ import {
 } from './claude-config-dir.ts';
 
 /**
- * Which credential Claude runs will bill.
+ * @description Which credential Claude runs will bill.
  *
  * @public
  */
@@ -39,7 +39,7 @@ export type ClaudeActiveCredentialsValue =
   (typeof CLAUDE_ACTIVE_CREDENTIALS)[ClaudeActiveCredentialsKey];
 
 /**
- * The logged-in account, plan and active credential as reported by
+ * @description The logged-in account, plan and active credential as reported by
  * `claude auth status --json`.
  *
  * @public
@@ -66,7 +66,7 @@ export interface ClaudeAuthStatus {
 }
 
 /**
- * What the caller knows about the server environment the chat child inherits.
+ * @description What the caller knows about the server environment the chat child inherits.
  *
  * @public
  */
@@ -76,7 +76,7 @@ export interface ClaudeAuthStatusEnv {
 }
 
 /**
- * Options for {@link probeClaudeAuthStatus}.
+ * @description Options for {@link probeClaudeAuthStatus}.
  *
  * @public
  */
@@ -109,7 +109,7 @@ function readString(
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 }
 
-/** An active API key always wins over a subscription in `-p` mode. */
+/** @description An active API key always wins over a subscription in `-p` mode. */
 function resolveActiveCredential(
   apiKeyActive: boolean,
   hasSubscription: boolean,
@@ -126,7 +126,7 @@ function resolveActiveCredential(
 }
 
 /**
- * Pure projection of `claude auth status --json` stdout. Every field is
+ * @description Pure projection of `claude auth status --json` stdout. Every field is
  * treated as optional/untrusted; garbage input yields a not-logged-in status.
  *
  * @public
@@ -176,7 +176,7 @@ export function parseClaudeAuthStatus(
 }
 
 /**
- * Spawn `claude auth status --json` (arg array, no shell) and project it.
+ * @description Spawn `claude auth status --json` (arg array, no shell) and project it.
  * The child env is the chat spawn's host allowlist ({@link CLAUDE_HOST_ENV_KEYS})
  * plus the resolved config dir, so it sees the same login a chat turn would —
  * `ANTHROPIC_API_KEY` is deliberately NOT forwarded. Resolves null on spawn

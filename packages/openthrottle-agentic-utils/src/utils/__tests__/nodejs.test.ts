@@ -12,13 +12,13 @@ import {
   resolveOpenThrottleBinDir,
 } from '../nodejs.ts';
 
-/** Temp dir without a node_modules/.bin so OT bin resolution is a no-op. */
+/** @description Temp dir without a node_modules/.bin so OT bin resolution is a no-op. */
 let emptyRoot: string;
-/** Temp dir with node_modules/.bin to simulate the OpenThrottle monorepo root. */
+/** @description Temp dir with node_modules/.bin to simulate the OpenThrottle monorepo root. */
 let otRoot: string;
 let otBinDir: string;
 
-/** The cached Nx workspace root before any test pins it. */
+/** @description The cached Nx workspace root before any test pins it. */
 const initialWorkspaceRoot = workspaceRoot;
 
 beforeAll(() => {

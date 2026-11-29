@@ -31,7 +31,7 @@ function isNullableString(value: unknown): value is string | null {
 }
 
 /**
- * Narrow one decoded JSON value to a {@link TranscriptLine}, or null.
+ * @description Narrow one decoded JSON value to a {@link TranscriptLine}, or null.
  */
 function toTranscriptLine(value: unknown): TranscriptLine | null {
   if (!isRecord(value)) {
@@ -111,7 +111,7 @@ function decodeLine(raw: string): unknown {
 }
 
 /**
- * Parse NDJSON transcript text. The header must come first and the exit last;
+ * @description Parse NDJSON transcript text. The header must come first and the exit last;
  * exactly one argv line is required.
  *
  * @public
@@ -181,7 +181,7 @@ export function parseTranscript(text: string): TranscriptParseResult {
 }
 
 /**
- * Serialize a transcript back to NDJSON, one line per record, newline-ended.
+ * @description Serialize a transcript back to NDJSON, one line per record, newline-ended.
  * Empty stdin and stderr are omitted so a fixture carries only what happened.
  *
  * @public

@@ -10,7 +10,7 @@ import {
 } from '~/routing/prompts/config/types';
 
 /**
- * Maps API project to ProjectWithStats so loader always returns the same shape; when API adds planCount/lastActivityAt, use them here.
+ * @description Maps API project to ProjectWithStats so loader always returns the same shape; when API adds planCount/lastActivityAt, use them here.
  */
 export function parseProjectWithStats(
   p: ProjectCardFragment,

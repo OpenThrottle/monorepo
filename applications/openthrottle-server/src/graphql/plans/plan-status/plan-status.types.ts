@@ -55,13 +55,13 @@ export interface StatusChangeActor {
   readonly actorSub: string | undefined;
 }
 
-/** Parameters for {@link PlanStatusService.releaseScheduledPlan}. */
+/** @description Parameters for {@link PlanStatusService.releaseScheduledPlan}. */
 export interface ReleaseScheduledPlanParams extends StatusChangeActor {
   readonly captureFailureIsFatal: boolean;
   readonly planId: string;
 }
 
-/** Parameters for {@link PlanStatusService.writeGuardedStatus}. */
+/** @description Parameters for {@link PlanStatusService.writeGuardedStatus}. */
 export interface WriteGuardedStatusParams {
   readonly actorKind: string | undefined;
   readonly actorSub: string | undefined;

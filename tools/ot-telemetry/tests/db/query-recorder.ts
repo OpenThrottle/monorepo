@@ -40,7 +40,7 @@ export function recordQueries(pool: pg.Pool): {
   };
 }
 
-/** True when `sql` reads as a read-only statement: a bare `SELECT`, or a `WITH ... SELECT` CTE. */
+/** @description True when `sql` reads as a read-only statement: a bare `SELECT`, or a `WITH ... SELECT` CTE. */
 export function isSelectOnly(sql: string): boolean {
   const normalized = sql.trim();
   const startsAsRead = /^(WITH\b[\s\S]*?\bSELECT\b|SELECT\b)/i.test(normalized);

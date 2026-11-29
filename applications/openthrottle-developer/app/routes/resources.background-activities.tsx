@@ -5,7 +5,7 @@ import type { Route } from '@/app/routes/+types/resources.background-activities'
 import { GetBackgroundActivitiesDocument } from '~/__generated__/graphql';
 
 /**
- * Resource route (loader-only) behind the sidebar footer's progress bar —
+ * @description Resource route (loader-only) behind the sidebar footer's progress bar —
  * `/resources/background-activities`. The root loader seeds the list; while it
  * is non-empty, {@link useBackgroundActivities} re-loads it here through a
  * fetcher, which runs only this loader, so a poll never re-runs the root's.

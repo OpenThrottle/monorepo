@@ -3,7 +3,7 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import type { Route } from '@/app/routes/+types/resources.repository-skill-injection';
 import { UpdateRepositoryDocument } from '~/__generated__/graphql';
 
-/** JSON shape returned by the inline repositories-table skill-injection toggle. */
+/** @description JSON shape returned by the inline repositories-table skill-injection toggle. */
 export interface RepositorySkillInjectionActionResult {
   readonly enabled: boolean;
   readonly errorMessage: string | null;
@@ -11,7 +11,7 @@ export interface RepositorySkillInjectionActionResult {
 }
 
 /**
- * Resource route action backing the /settings/repositories inline skill-injection toggle —
+ * @description Resource route action backing the /settings/repositories inline skill-injection toggle —
  * `POST /resources/repository-skill-injection` with `repositoryId` + `enabled` fields.
  *
  * The mutation sends ONLY `foreignSkillInjectionEnabled` and `id`: every other field on

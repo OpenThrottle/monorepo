@@ -17,7 +17,7 @@ import type { SkillPresence } from '~/routing/usage/data/skill-presence';
 import { SKILL_PRESENCE } from '~/routing/usage/data/skill-presence';
 import { classifySkillUsagePresence } from '~/routing/usage/utils/classifySkillUsagePresence';
 
-/** A leaderboard row with its presence already resolved by the caller. */
+/** @description A leaderboard row with its presence already resolved by the caller. */
 export interface SkillUsageRowWithPresence extends UsageSkillUsageBySkillFragment {
   /**
    * The skill declares `metadata.outcome-telemetry: 'none'`: it reports no
@@ -28,7 +28,7 @@ export interface SkillUsageRowWithPresence extends UsageSkillUsageBySkillFragmen
   readonly presence: SkillPresence;
 }
 
-/** The two buckets the leaderboard renders as separate tables. */
+/** @description The two buckets the leaderboard renders as separate tables. */
 export interface PartitionedSkillUsage {
   /** Rows still invokable in this checkout: `installed`, `personal`, `external`. */
   readonly active: readonly SkillUsageRowWithPresence[];
@@ -37,7 +37,7 @@ export interface PartitionedSkillUsage {
 }
 
 /**
- * Partition `bySkill` by presence, preserving the input order within each
+ * @description Partition `bySkill` by presence, preserving the input order within each
  * bucket — the server's ranking is the ranking, so nothing is re-sorted here.
  * Every returned row carries its `presence` and its outcome-telemetry opt-out,
  * so the table component renders exactly what it is given and never re-derives

@@ -28,10 +28,10 @@ import { resolveWorktreeDbMode, WORKTREE_DB_ENV_FILES, WORKTREE_DB_ENV_KEY } fro
 import type { WorktreeDbPorts } from './worktree-ports.ts';
 import { resolveWorktreeDbPorts, resolveWorktreePorts } from './worktree-ports.ts'; // prettier-ignore
 
-/** Set (by `worktree:new --own-db`) to ask the provisioner for an isolated database. */
+/** @description Set (by `worktree:new --own-db`) to ask the provisioner for an isolated database. */
 export const OWN_DB_ENV_KEY = 'OPENTHROTTLE_WORKTREE_OWN_DB';
 
-/** True when the provisioner was asked for an isolated database. */
+/** @description True when the provisioner was asked for an isolated database. */
 export const wantsOwnDb = (
   env: Readonly<Record<string, string | undefined>>,
 ): boolean => {
@@ -40,13 +40,13 @@ export const wantsOwnDb = (
   return value === '1' || value === 'true';
 };
 
-/** URL-valued keys that embed a database host port and so must follow it. */
+/** @description URL-valued keys that embed a database host port and so must follow it. */
 const DB_URL_KEYS = ['OPENTHROTTLE_POSTGRES_URL', 'POSTGRES_URL', 'REDIS_URL'] as const; // prettier-ignore
 
-/** Rewrite the port of a `scheme://[user:pw@]host[:port]/...` URL. */
+/** @description Rewrite the port of a `scheme://[user:pw@]host[:port]/...` URL. */
 export const withUrlPort = (url: string, port: number): string => { return url.replace(/^(\w+:\/\/(?:[^/?#]*@)?[^/?#:@]*)(?::\d+)?(?=[/?#]|$)/, `$1:${port}`); }; // prettier-ignore
 
-/** What to write into one `.env` file. */
+/** @description What to write into one `.env` file. */
 export interface IsolateEnvInput {
   /** The compose project / container prefix to add when the file has none (root `.env` only). */
   readonly compose:
@@ -57,7 +57,7 @@ export interface IsolateEnvInput {
 }
 
 /**
- * Pure: the `.env` contents of an isolated worktree. Existing quoting and
+ * @description Pure: the `.env` contents of an isolated worktree. Existing quoting and
  * trailing comments survive. Port keys are rewritten wherever they exist (and
  * added to the owning files), derived URLs follow the port, and the marker flips
  * to `isolated`. Idempotent.
@@ -102,12 +102,12 @@ export const isolateEnvContents = (
   return result;
 };
 
-/** The compose project `teardown_worktree.ts` expects for this directory. */
+/** @description The compose project `teardown_worktree.ts` expects for this directory. */
 export const composeProjectFor = (root: string): string => {
   return `openthrottle-${basename(root).toLowerCase()}`;
 };
 
-/** Outcome of the configure phase. */
+/** @description Outcome of the configure phase. */
 export type IsolateConfigResult =
   | { readonly kind: 'already-isolated'; readonly ports: WorktreeDbPorts }
   | {
@@ -131,7 +131,7 @@ const parsePort = (value: string | undefined): number | undefined => {
   return Number.isInteger(port) && port > 0 && port < 65536 ? port : undefined;
 };
 
-/** Every `.env` this worktree owns: the root one plus each application's. */
+/** @description Every `.env` this worktree owns: the root one plus each application's. */
 const worktreeEnvFiles = (root: string): string[] => {
   return [
     join(root, '.env'),
@@ -140,7 +140,7 @@ const worktreeEnvFiles = (root: string): string[] => {
 };
 
 /**
- * Phase 1: switch the worktree at `root` to its own database configuration.
+ * @description Phase 1: switch the worktree at `root` to its own database configuration.
  * Refuses (changing nothing) on the primary checkout / an unmarked worktree.
  */
 export const configureIsolatedDb = (
@@ -202,7 +202,7 @@ export const configureIsolatedDb = (
   return { base, files, kind: 'configured', ports };
 };
 
-/** Run a command streaming to the terminal; false on a non-zero exit or spawn failure. */
+/** @description Run a command streaming to the terminal; false on a non-zero exit or spawn failure. */
 const stream = (
   root: string,
   env: Record<string, string>,
@@ -222,7 +222,7 @@ const sleepSync = (ms: number): void => {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 };
 
-/** Wait until the worktree's own Postgres accepts TCP connections (not just its init socket). */
+/** @description Wait until the worktree's own Postgres accepts TCP connections (not just its init socket). */
 const waitForPostgres = (
   root: string,
   env: Record<string, string>,
@@ -246,7 +246,7 @@ const waitForPostgres = (
 };
 
 /**
- * The seed steps run once the worktree's own Postgres answers, in order. The
+ * @description The seed steps run once the worktree's own Postgres answers, in order. The
  * service accounts come last: the worktree's `.env` carries the source
  * checkout's `OPENTHROTTLE_MCP_AUTH_TOKEN` / `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN`,
  * and without matching credentials in the fresh database that bearer is
@@ -260,7 +260,7 @@ export const ISOLATED_SEED_STEPS: readonly (readonly [string, string])[] = [
   ['seeding the sample CMS content', 'database:seed:cms'],
 ];
 
-/** The recovery commands printed when seeding fails part-way. */
+/** @description The recovery commands printed when seeding fails part-way. */
 export const SEED_RECOVERY = [
   'database:start',
   ...ISOLATED_SEED_STEPS.map(([, script]) => script),
@@ -269,7 +269,7 @@ export const SEED_RECOVERY = [
   .join(' && ');
 
 /**
- * Phase 2: start this worktree's own containers, apply every migration,
+ * @description Phase 2: start this worktree's own containers, apply every migration,
  * bootstrap the default login user (developer@openthrottle.ai, with admin) and
  * the service-account credentials matching the worktree's bearer tokens, then
  * load the synthetic CMS seed.

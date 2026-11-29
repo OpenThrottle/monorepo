@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { Calendar } from './Calendar';
 
-/** Fixed so the story renders the same month every time. */
+/** @description Fixed so the story renders the same month every time. */
 const SAMPLE_MONTH = new Date('2026-08-01T00:00:00Z');
 const SAMPLE_DATE = new Date('2026-08-16T00:00:00Z');
 
@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Calendar` wraps `react-day-picker`, so its API is that library's — `mode`,
+ * @description `Calendar` wraps `react-day-picker`, so its API is that library's — `mode`,
  * `selected`, `onSelect`, `defaultMonth` — plus `buttonVariant` for the nav
  * buttons.
  */
@@ -43,7 +43,7 @@ export const WithSelection: Story = {
   ),
 };
 
-/** `mode="range"` selects a span rather than a single day. */
+/** @description `mode="range"` selects a span rather than a single day. */
 export const RangeMode: Story = {
   render: () => (
     <Calendar
@@ -58,7 +58,7 @@ export const RangeMode: Story = {
   ),
 };
 
-/** Two months side by side — the shape a range picker usually ships in. */
+/** @description Two months side by side — the shape a range picker usually ships in. */
 export const TwoMonths: Story = {
   render: () => (
     <Calendar

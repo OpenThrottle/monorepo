@@ -1,6 +1,6 @@
 import { defaultFilter } from 'cmdk';
 
-/** Signature of a cmdk `filter`: a score in [0, 1] for one row; 0 hides it. */
+/** @description Signature of a cmdk `filter`: a score in [0, 1] for one row; 0 hides it. */
 export type CommandFilter = typeof defaultFilter;
 
 /**

@@ -1,7 +1,7 @@
 import type { DocEntry } from './buildDocsManifest';
 
 /**
- * One FAQ category: its raw group label and the entries that belong to it.
+ * @description One FAQ category: its raw group label and the entries that belong to it.
  *
  * @public
  */
@@ -11,7 +11,7 @@ export interface FaqGroup {
 }
 
 /**
- * Group FAQ entries by their manifest `group`, sorted by label. Entry order
+ * @description Group FAQ entries by their manifest `group`, sorted by label. Entry order
  * within a group preserves the manifest order. Kept here (not inline in a
  * component) so it is discoverable and independently testable
  * (component-primitive-shape R4).

@@ -36,13 +36,13 @@ import { applyPlanRunProgrammaticDefaults } from '../enqueue-plan-run-defaults/e
 import type { PlanRunTuningInput } from '../plan.input.ts';
 
 /**
- * RFC 4122 UUID — aligned with developer `isOpenThrottleUuid`.
+ * @description RFC 4122 UUID — aligned with developer `isOpenThrottleUuid`.
  */
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /**
- * Returns true when `value` is a plausible OpenThrottle plan/task UUID.
+ * @description Returns true when `value` is a plausible OpenThrottle plan/task UUID.
  */
 const isOpenThrottlePlanTaskUuid = (value: string): boolean => {
   return UUID_REGEX.test(value.trim());
@@ -51,17 +51,17 @@ const isOpenThrottlePlanTaskUuid = (value: string): boolean => {
 const MAX_TUNING_STRING_LEN = 8192;
 
 /**
- * Max path length for workingDirectory (prevents abuse).
+ * @description Max path length for workingDirectory (prevents abuse).
  */
 const MAX_WORKING_DIRECTORY_LEN = 4096;
 
 /**
- * One week in seconds — generous cap for the per-attempt agent timeout.
+ * @description One week in seconds — generous cap for the per-attempt agent timeout.
  */
 const MAX_ITERATION_TIMEOUT_SECONDS = 7 * 24 * 3600;
 
 /**
- * Optional allowlist of directory prefixes from `OPENTHROTTLE_ALLOWED_WORKING_DIRS`.
+ * @description Optional allowlist of directory prefixes from `OPENTHROTTLE_ALLOWED_WORKING_DIRS`.
  * Comma-separated absolute paths; when set, workingDirectory must start with one of them.
  * When unset (default), any existing directory is accepted (local-only trust boundary).
  */
@@ -82,7 +82,7 @@ const getAllowedWorkingDirPrefixes = (): readonly string[] => {
 };
 
 /**
- * Validates and normalizes an optional workingDirectory from GraphQL input.
+ * @description Validates and normalizes an optional workingDirectory from GraphQL input.
  * Returns the trimmed path or `undefined` when omitted. Throws on invalid input.
  */
 export const validateWorkingDirectory = (
@@ -142,7 +142,7 @@ export const validateWorkingDirectory = (
 };
 
 /**
- * Trims and caps string tuning fields; returns undefined if empty after trim.
+ * @description Trims and caps string tuning fields; returns undefined if empty after trim.
  */
 const normalizeOptionalString = (
   value: string | null | undefined,
@@ -159,7 +159,7 @@ const normalizeOptionalString = (
 };
 
 /**
- * Validates the optional `tuning.effort` level against the chat path's vocabulary
+ * @description Validates the optional `tuning.effort` level against the chat path's vocabulary
  * ({@link CONVERSATION_REASONING_EFFORTS}). Omitted / blank → `undefined` (a strict no-op); a
  * present but unrecognized level throws, naming the accepted set. Unlike the chat resolver, which
  * drops an unknown level, a plan run fails fast so a typo is never silently run at the default.
@@ -179,7 +179,7 @@ export const validatePlanRunEffort = (
 };
 
 /**
- * Normalizes a raw debug level while KEEPING an explicit `'omit'`. Programmatic runs default to
+ * @description Normalizes a raw debug level while KEEPING an explicit `'omit'`. Programmatic runs default to
  * `'verbose'` (see {@link applyPlanRunProgrammaticDefaults}), so a caller's deliberate `'omit'`
  * has to survive parsing — dropping it would make "no verbose" indistinguishable from "unset"
  * and hand the run the default back.
@@ -196,7 +196,7 @@ const normalizeNestedDebugPreservingOmit = (
 };
 
 /**
- * Maps GraphQL {@link PlanRunTuningInput} to worker job tuning, or `undefined` when nothing effective was provided.
+ * @description Maps GraphQL {@link PlanRunTuningInput} to worker job tuning, or `undefined` when nothing effective was provided.
  * @throws Error when values are out of range or driver is unknown.
  */
 export const parseEnqueuePlanRunTuning = (
@@ -251,7 +251,7 @@ export const parseEnqueuePlanRunTuning = (
 };
 
 /**
- * Resolves the driver persisted for the plan run. GraphQL omission falls back to the default driver.
+ * @description Resolves the driver persisted for the plan run. GraphQL omission falls back to the default driver.
  */
 const resolvePlanRunDriver = (
   tuning: PlanRunTuningSettings | undefined,
@@ -260,7 +260,7 @@ const resolvePlanRunDriver = (
 };
 
 /**
- * Builds {@link RunPlanOrchestratorJobData} for the OT Loop runner (plans queue, `run-plan-orchestrator`).
+ * @description Builds {@link RunPlanOrchestratorJobData} for the OT Loop runner (plans queue, `run-plan-orchestrator`).
  * @throws Error when ids are invalid or task mode constraints fail.
  */
 export const buildRunPlanOrchestratorJobData = (input: {

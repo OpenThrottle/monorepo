@@ -26,7 +26,7 @@ export interface ExportsListProps {
 }
 
 /**
- * Renders a workspace's exported symbols grouped by file. A `Skeleton` while the
+ * @description Renders a workspace's exported symbols grouped by file. A `Skeleton` while the
  * fetcher runs, an `Empty` state when there are none, otherwise {@link SymbolRow}s
  * per file. Selecting a symbol is reported via `onSelectSymbol`.
  *

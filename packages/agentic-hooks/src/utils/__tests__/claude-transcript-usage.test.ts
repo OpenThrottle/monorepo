@@ -34,7 +34,7 @@ const readFixture = (name: string): string => {
   return fs.readFileSync(path.join(fixturesDir, name), 'utf8');
 };
 
-/** The main fixture up to its last COMPLETE line (its tail is a partial write). */
+/** @description The main fixture up to its last COMPLETE line (its tail is a partial write). */
 const completeTranscript = (): string => {
   const raw = readFixture('transcript.jsonl');
   return raw.slice(0, raw.lastIndexOf('\n') + 1);

@@ -19,7 +19,7 @@ import type {
 } from './scheduled-agent-jobs.types.ts';
 import { schedulerKeyForJob } from './scheduler-key/scheduler-key.utils.ts';
 
-/** First key of the per-owner cap advisory lock, so it cannot collide with another lock user. */
+/** @description First key of the per-owner cap advisory lock, so it cannot collide with another lock user. */
 const OWNER_CAP_LOCK_NAMESPACE = 'scheduled_agent_jobs.owner_caps';
 
 /**

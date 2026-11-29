@@ -6,12 +6,12 @@ import { setWorkspaceRoot, workspaceRoot } from 'nx/src/utils/workspace-root';
 import { getOpenThrottleRoot } from './workflow.ts';
 
 /**
- * Nx env var that overrides workspace-root detection (read before the cwd walk-up).
+ * @description Nx env var that overrides workspace-root detection (read before the cwd walk-up).
  */
 export const NX_WORKSPACE_ROOT_PATH_ENV = `NX_WORKSPACE_ROOT_PATH`;
 
 /**
- * Result of {@link pinNxWorkspaceRootToOpenThrottle}.
+ * @description Result of {@link pinNxWorkspaceRootToOpenThrottle}.
  */
 export interface PinNxWorkspaceRootResult {
   /** Restores the env + cached workspace root to their pre-pin values. */
@@ -21,7 +21,7 @@ export interface PinNxWorkspaceRootResult {
 }
 
 /**
- * Pins Nx project-graph resolution to the OpenThrottle monorepo root so `--project`
+ * @description Pins Nx project-graph resolution to the OpenThrottle monorepo root so `--project`
  * validation uses the OpenThrottle graph regardless of a foreign `cwd` (a `workingDirectory` outside
  * this monorepo). Without this, Nx resolves the graph from `process.cwd()` and yields the target repo's
  * graph (or none), breaking validation and polluting logs with bare/incomplete nx invocations.
@@ -69,7 +69,7 @@ export function pinNxWorkspaceRootToOpenThrottle(
 }
 
 /**
- * Returns true when `dir` exists and is a directory. Never throws.
+ * @description Returns true when `dir` exists and is a directory. Never throws.
  */
 const isDirectory = (dir: string): boolean => {
   try {
@@ -80,7 +80,7 @@ const isDirectory = (dir: string): boolean => {
 };
 
 /**
- * Resolves the OpenThrottle `node_modules/.bin` directory using {@link getOpenThrottleRoot}.
+ * @description Resolves the OpenThrottle `node_modules/.bin` directory using {@link getOpenThrottleRoot}.
  * Returns undefined when the root or bin directory cannot be found, so callers can
  * leave PATH untouched.
  */
@@ -98,7 +98,7 @@ export function resolveOpenThrottleBinDir(
 }
 
 /**
- * Returns a copy of `env` with `dir` prepended to PATH. Returns `env`
+ * @description Returns a copy of `env` with `dir` prepended to PATH. Returns `env`
  * unchanged when `dir` is already on PATH so resolution stays idempotent.
  */
 const prependDirToPath = (
@@ -118,7 +118,7 @@ const prependDirToPath = (
 };
 
 /**
- * Prepends the OpenThrottle `node_modules/.bin` directory ({@link resolveOpenThrottleBinDir}) to PATH
+ * @description Prepends the OpenThrottle `node_modules/.bin` directory ({@link resolveOpenThrottleBinDir}) to PATH
  * so `pnpm exec <bin>` resolves the binary from the OpenThrottle
  * monorepo regardless of `cwd`, without relying on the dev shell PATH bleeding in.
  * No-op when the bin directory cannot be resolved or is already on PATH.

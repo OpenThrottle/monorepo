@@ -7,7 +7,7 @@ import type { SkillTagsRepository } from './skill-tags.repository.ts';
 import type { UserSkillTag } from './user-skill-tag.entity.ts';
 
 /**
- * The add or rename was written; `value` is the stored row.
+ * @description The add or rename was written; `value` is the stored row.
  * @public
  */
 export interface SkillTagWriteOk {
@@ -16,7 +16,7 @@ export interface SkillTagWriteOk {
 }
 
 /**
- * The user already has `tag` (unique on `user_id, tag`), so nothing was written.
+ * @description The user already has `tag` (unique on `user_id, tag`), so nothing was written.
  * @public
  */
 export interface SkillTagWriteConflict {
@@ -25,14 +25,14 @@ export interface SkillTagWriteConflict {
 }
 
 /**
- * Outcome of a skill-tag add or rename. A duplicate is a value rather than an exception, so the
+ * @description Outcome of a skill-tag add or rename. A duplicate is a value rather than an exception, so the
  * caller decides how to surface it (the GraphQL resolver turns it into a coded error).
  * @public
  */
 export type SkillTagWriteResult = SkillTagWriteConflict | SkillTagWriteOk;
 
 /**
- * Scalar/column fields of {@link UserSkillTag} (no relations).
+ * @description Scalar/column fields of {@link UserSkillTag} (no relations).
  * @public
  */
 export type UserSkillTagData = Pick<

@@ -13,7 +13,7 @@
  */
 
 /**
- * Default flag values. All default `true`: the refresh ships the improved
+ * @description Default flag values. All default `true`: the refresh ships the improved
  * experience out of the box, and a `false` flag is the comparison baseline
  * (the previous thin behavior). Keys are alphabetized (code-style rule).
  */
@@ -25,15 +25,15 @@ export const DOCS_FEATURE_FLAG_DEFAULTS = {
   toc: true,
 } as const;
 
-/** A single docs feature-flag key. @public */
+/** @description A single docs feature-flag key. @public */
 export type DocsFeatureFlagKey = keyof typeof DOCS_FEATURE_FLAG_DEFAULTS;
 
-/** The full set of docs feature flags. @public */
+/** @description The full set of docs feature flags. @public */
 export type DocsFeatureFlags = {
   readonly [K in DocsFeatureFlagKey]: boolean;
 };
 
-/** All flag keys, alphabetized. @public */
+/** @description All flag keys, alphabetized. @public */
 export const DOCS_FEATURE_FLAG_KEYS = [
   'codeCopy',
   'landing',
@@ -43,7 +43,7 @@ export const DOCS_FEATURE_FLAG_KEYS = [
 ] as const satisfies readonly DocsFeatureFlagKey[];
 
 /**
- * Type guard for a persisted flags payload: an object carrying a boolean for
+ * @description Type guard for a persisted flags payload: an object carrying a boolean for
  * every known flag key. A malformed value (wrong type, missing key, non-boolean)
  * fails the guard so the caller falls back to {@link DOCS_FEATURE_FLAG_DEFAULTS}
  * rather than throwing. Unknown extra keys are ignored (forward-compatible).
@@ -63,5 +63,5 @@ export const isDocsFeatureFlags = (
   );
 };
 
-/** Namespaced persistent-setting key for the docs feature flags. */
+/** @description Namespaced persistent-setting key for the docs feature flags. */
 export const DOCS_FEATURE_FLAGS_SETTING = 'docs.featureFlags';

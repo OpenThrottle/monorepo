@@ -27,11 +27,11 @@ import { isEmbeddingModelName } from './isEmbeddingModelName';
  * The pure encode/group id helpers this builds on live in `./chat-model-option`.
  */
 
-/** Docker-only host: reachable from a containerized server, not always from the driver process. */
+/** @description Docker-only host: reachable from a containerized server, not always from the driver process. */
 const DOCKER_INTERNAL_HOST = 'host.docker.internal';
 
 /**
- * A discovered local OpenAI-compatible endpoint and the models it serves.
+ * @description A discovered local OpenAI-compatible endpoint and the models it serves.
  * Structural subset of the app-generated `discoverLocalModels` endpoint.
  * @public
  */
@@ -48,13 +48,13 @@ export interface DiscoveredLocalEndpoint {
   readonly visionModels?: readonly string[];
 }
 
-/** The `discoverLocalModels` payload the mappers read. @public */
+/** @description The `discoverLocalModels` payload the mappers read. @public */
 export interface DiscoveredLocalModels {
   readonly endpoints: readonly DiscoveredLocalEndpoint[];
 }
 
 /**
- * A discovered agent CLI model with the current user's per-model preferences.
+ * @description A discovered agent CLI model with the current user's per-model preferences.
  * Structural subset of the app-generated `discoverAgentClis` `modelOptions` row.
  * @public
  */
@@ -70,7 +70,7 @@ export interface DiscoveredAgentCliModelOption {
 }
 
 /**
- * A discovered agent CLI backend. Structural subset of the app-generated
+ * @description A discovered agent CLI backend. Structural subset of the app-generated
  * `discoverAgentClis` agent.
  * @public
  */
@@ -120,13 +120,13 @@ export interface DiscoveredAgentCli {
   readonly supportsCustomBaseUrl?: boolean;
 }
 
-/** The `discoverAgentClis` payload the mappers read. @public */
+/** @description The `discoverAgentClis` payload the mappers read. @public */
 export interface DiscoveredAgentClis {
   readonly agents: readonly DiscoveredAgentCli[];
 }
 
 /**
- * A registry persona (custom_prompts, promptType=PERSONAS). Structural subset of
+ * @description A registry persona (custom_prompts, promptType=PERSONAS). Structural subset of
  * the app-generated `customPrompts` row.
  * @public
  */
@@ -137,7 +137,7 @@ export interface DiscoveredPersonaPrompt {
 }
 
 /**
- * A registered local checkout selectable as the working directory for a CLI
+ * @description A registered local checkout selectable as the working directory for a CLI
  * agent. Shared so both apps' `models.server` and the composer surfaces agree on
  * the shape.
  * @public
@@ -175,7 +175,7 @@ export interface RepositoryOption {
 }
 
 /**
- * JSON shape returned by the `/resources/chat-options` resource route to the
+ * @description JSON shape returned by the `/resources/chat-options` resource route to the
  * global header chat's option-data fetcher. Single-sourced so the developer and
  * admin routes cannot drift.
  * @public
@@ -189,13 +189,13 @@ export interface ChatOptionsResponse {
   readonly repositories: readonly RepositoryOption[];
 }
 
-/** An endpoint's chat-capable models: embedding-only models cannot chat. */
+/** @description An endpoint's chat-capable models: embedding-only models cannot chat. */
 function chatModelsOf(endpoint: DiscoveredLocalEndpoint): readonly string[] {
   return endpoint.models.filter((model) => !isEmbeddingModelName(model));
 }
 
 /**
- * Flatten discovered endpoints × models into composer toolbar options, grouped
+ * @description Flatten discovered endpoints × models into composer toolbar options, grouped
  * (for the model picker) by provider/endpoint.
  * @public
  */
@@ -215,7 +215,7 @@ export function toChatModelOptions(
 }
 
 /**
- * Project each discovered agent's live runtime facts (ACP approvals, auth
+ * @description Project each discovered agent's live runtime facts (ACP approvals, auth
  * status), keyed by backend id. Missing fields degrade to `approvals: false`,
  * `editApprovals: false`, `imageInput: false`, `authStatus: 'unknown'`.
  * @public
@@ -255,7 +255,7 @@ function resolveAgentModelEntries(
 }
 
 /**
- * The user-facing models of an agent, resolved to `{ model, favorite }` pairs.
+ * @description The user-facing models of an agent, resolved to `{ model, favorite }` pairs.
  * Prefers the per-model `modelOptions` (dropping user-disabled models and
  * carrying the favorite flag); falls back to the flat `models` list (all shown,
  * none favorited) when the discovery query did not select `modelOptions`.
@@ -279,7 +279,7 @@ function resolveAgentModels(
 }
 
 /**
- * Map discovered agent CLIs into composer toolbar options. Only chat-capable
+ * @description Map discovered agent CLIs into composer toolbar options. Only chat-capable
  * drivers the user has NOT disabled are offered (a driver without a streaming
  * chat adapter — none today — would be discoverable but not offered; a disabled
  * agent is hidden here and its models drop out transitively). Each of a driver's
@@ -342,7 +342,7 @@ function describeDriverEndpoint(
 }
 
 /**
- * Join discovered agent CLIs with discovered local endpoints into "driver ×
+ * @description Join discovered agent CLIs with discovered local endpoints into "driver ×
  * local endpoint/model" composer options. Only base-URL-capable, chat-capable
  * drivers the user has NOT disabled are offered (claude/cursor can't consume a
  * raw OpenAI-compatible endpoint; a disabled agent drops out here too); each
@@ -386,7 +386,7 @@ export function toDriverEndpointChatOptions(
 }
 
 /**
- * Derive all three composer model lists from the two (independently nullable)
+ * @description Derive all three composer model lists from the two (independently nullable)
  * discovery payloads: local models, agent CLIs, and the driver×local-endpoint
  * join. Each list degrades to `[]` independently on a discovery gap; the
  * driver×endpoint join needs both payloads. Concatenation order is
@@ -407,7 +407,7 @@ export function composeModelOptions(
 }
 
 /**
- * Map registry personas into the composer's persona selector options, so a
+ * @description Map registry personas into the composer's persona selector options, so a
  * selected personaId is a real registry id the server resolves to a system
  * prompt.
  * @public
@@ -423,7 +423,7 @@ export function toPersonaOptions(
 }
 
 /**
- * Map registered local checkouts into the composer's checkout-selector options,
+ * @description Map registered local checkouts into the composer's checkout-selector options,
  * carrying the identity fields through so the picker can group, search and
  * disambiguate. Shared because BOTH composer controllers (the developer app's
  * `useHomeComposer` and this package's `useHeaderChatController`) need the same
@@ -446,7 +446,7 @@ export function toCheckoutOptions(
 }
 
 /**
- * The four per-app discovery loaders (each already bound to the request and
+ * @description The four per-app discovery loaders (each already bound to the request and
  * degrading to `[]` on failure) that {@link buildChatOptionsResponse} orchestrates
  * into a {@link ChatOptionsResponse}.
  * @public
@@ -462,7 +462,7 @@ export interface ChatDiscoveryLoaders {
 }
 
 /**
- * Orchestrate the four discovery loaders into the `/resources/chat-options`
+ * @description Orchestrate the four discovery loaders into the `/resources/chat-options`
  * response (local models followed by agent CLIs, personas and repositories
  * passed through). Shared so the developer and admin resource routes cannot
  * drift in how they shape the response.

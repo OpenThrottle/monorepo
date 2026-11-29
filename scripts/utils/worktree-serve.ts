@@ -17,24 +17,24 @@ import type { WorktreeDbMode } from './worktree-db.ts';
 import { readWorktreeDbMode } from './worktree-db.ts';
 import { PORT_BLOCK_SIZE } from './worktree-ports.ts';
 
-/** The servers the helper can run. */
+/** @description The servers the helper can run. */
 export const SERVE_TARGETS = ['developer', 'server'] as const;
 
 export type ServeTarget = (typeof SERVE_TARGETS)[number];
 
-/** How long a start waits for the port to bind (a cold worktree builds first). */
+/** @description How long a start waits for the port to bind (a cold worktree builds first). */
 export const DEFAULT_TIMEOUT_SECONDS = 300;
 
-/** Worktree-relative directory holding every target's log and pidfile (git-ignored). */
+/** @description Worktree-relative directory holding every target's log and pidfile (git-ignored). */
 export const SERVE_STATE_DIR = '.worktree/logs';
 
-/** Worktree-relative server .env, where the service-account bearer lives. */
+/** @description Worktree-relative server .env, where the service-account bearer lives. */
 export const SERVER_ENV_FILE = 'applications/openthrottle-server/.env';
 
-/** The env key of the service-account token the probe authenticates with. */
+/** @description The env key of the service-account token the probe authenticates with. */
 export const PROBE_TOKEN_ENV_KEY = 'OPENTHROTTLE_MCP_AUTH_TOKEN';
 
-/** The worktree-relative file pinning the worktree's port block. */
+/** @description The worktree-relative file pinning the worktree's port block. */
 export const WORKTREE_PORTS_FILE = '.worktree-ports';
 
 export interface ServeTargetSpec {
@@ -55,7 +55,7 @@ export const isServeTarget = (
   return value === 'developer' || value === 'server';
 };
 
-/** What the command line asked for. */
+/** @description What the command line asked for. */
 export type ServeCommand =
   | { readonly kind: 'start'; readonly apiOnly: boolean; readonly target: ServeTarget; readonly timeoutSeconds: number } // prettier-ignore
   | { readonly kind: 'orphans' }
@@ -71,7 +71,7 @@ const usage = (message: string): ServeCommand => {
   return { kind: 'usage', message };
 };
 
-/** Parse `--timeout=<seconds>`; undefined when absent, NaN-safe. */
+/** @description Parse `--timeout=<seconds>`; undefined when absent, NaN-safe. */
 const parseTimeout = (
   args: readonly string[],
 ): number | 'invalid' | undefined => {
@@ -86,7 +86,7 @@ const parseTimeout = (
   return Number.isInteger(seconds) && seconds > 0 ? seconds : 'invalid';
 };
 
-/** Turn the script's own arguments into a command. Never throws. */
+/** @description Turn the script's own arguments into a command. Never throws. */
 export const parseServeArgs = (args: readonly string[]): ServeCommand => {
   const known = (arg: string): boolean => {
     return (
@@ -151,7 +151,7 @@ export const parseServeArgs = (args: readonly string[]): ServeCommand => {
 };
 
 /**
- * The Nx task a target runs. The server runs `dev` (PROCESS_ROLE=all) by
+ * @description The Nx task a target runs. The server runs `dev` (PROCESS_ROLE=all) by
  * default; that is safe in a shared-DB worktree because repeatables are gated
  * and the queue prefix is the worktree's own. `--api-only` runs `dev-api`.
  */
@@ -163,14 +163,14 @@ export const nxTaskId = (target: ServeTarget, apiOnly: boolean): string => {
   return apiOnly ? 'openthrottle-server:dev-api' : 'openthrottle-server:dev';
 };
 
-/** Every Nx task id the helper may start for a target (for stale-lock sweeps). */
+/** @description Every Nx task id the helper may start for a target (for stale-lock sweeps). */
 export const nxTaskIds = (target: ServeTarget): readonly string[] => {
   return target === 'developer'
     ? [nxTaskId('developer', false)]
     : [nxTaskId('server', false), nxTaskId('server', true)];
 };
 
-/** The argv that runs a task: always through Nx, prefixed with pnpm. */
+/** @description The argv that runs a task: always through Nx, prefixed with pnpm. */
 export const nxArgv = (
   taskId: string,
 ): { readonly args: string[]; readonly command: string } => {
@@ -189,7 +189,7 @@ export const pidfilePath = (root: string, target: ServeTarget): string => {
   return join(root, SERVE_STATE_DIR, `${target}.pid`);
 };
 
-/** What the pidfile records about a launched target. */
+/** @description What the pidfile records about a launched target. */
 export interface PidRecord {
   readonly apiOnly: boolean;
   /** The process-group leader: the detached `pnpm`, whose pid is also the pgid. */
@@ -211,7 +211,7 @@ const isPositiveInteger = (value: unknown): value is number => {
   return typeof value === 'number' && Number.isInteger(value) && value > 0;
 };
 
-/** Parse a pidfile; undefined for anything that is not a complete record. */
+/** @description Parse a pidfile; undefined for anything that is not a complete record. */
 export const parsePidRecord = (contents: string): PidRecord | undefined => {
   let parsed: unknown;
 
@@ -244,7 +244,7 @@ export const parsePidRecord = (contents: string): PidRecord | undefined => {
   return undefined;
 };
 
-/** The worktree's pinned port block base from `.worktree-ports` contents. */
+/** @description The worktree's pinned port block base from `.worktree-ports` contents. */
 export const parsePortBase = (contents: string): number | undefined => {
   const match = /^OT_PORT_BASE=(\d+)$/m.exec(contents);
 
@@ -256,7 +256,7 @@ export type PortResolution =
   | { readonly kind: 'ok'; readonly port: number };
 
 /**
- * Resolve the port a target binds for the worktree at `root` from the root
+ * @description Resolve the port a target binds for the worktree at `root` from the root
  * `.env` (`OPENTHROTTLE_SERVER_PORT` / `OPENTHROTTLE_DEVELOPER_PORT`). The port
  * must sit inside the worktree's own pinned block (`.worktree-ports`): `--stop`
  * falls back to killing the listener on this port, so a port that is not
@@ -296,7 +296,7 @@ const readOptionalFile = (path: string): string | undefined => {
   }
 };
 
-/** Read `.env` and `.worktree-ports` under `root` and resolve a target's port. */
+/** @description Read `.env` and `.worktree-ports` under `root` and resolve a target's port. */
 export const readServePort = (
   root: string,
   target: ServeTarget,
@@ -309,7 +309,7 @@ export const readServePort = (
 };
 
 /**
- * The reason the helper refuses to run in the checkout at `root`, or undefined
+ * @description The reason the helper refuses to run in the checkout at `root`, or undefined
  * when it may. Only the `.env` marker counts (never an inherited environment
  * variable): the primary checkout has no `OT_WORKTREE_DB`, and it owns the
  * processes the user's MCP depends on.
@@ -323,16 +323,16 @@ export const primaryRefusal = (
     : undefined;
 };
 
-/** The refusal for the checkout at `root`, reading only its own `.env`. */
+/** @description The refusal for the checkout at `root`, reading only its own `.env`. */
 export const refusalForRoot = (root: string): string | undefined => {
   return primaryRefusal(readWorktreeDbMode(root, {}), root);
 };
 
-/** The shell fragment that reads the worktree's bearer without printing it. */
+/** @description The shell fragment that reads the worktree's bearer without printing it. */
 const bearerExpression = (root: string): string => { return `$(sed -n 's/^${PROBE_TOKEN_ENV_KEY}=//p' '${join(root, SERVER_ENV_FILE)}' | tail -n 1 | tr -d '"')`; }; // prettier-ignore
 
 /**
- * The probe printed once a target is listening. The server probe queries
+ * @description The probe printed once a target is listening. The server probe queries
  * `listSources` with the worktree's own service-account bearer, which the shell
  * reads from the server `.env` at run time, so the token is never echoed.
  * `hasToken` false degrades to an unauthenticated `__typename` check.
@@ -355,7 +355,7 @@ export const buildProbe = (
   return `curl -sS -X POST http://localhost:${port}/graphql -H 'Content-Type: application/json'${auth} --data '${query}'`; // prettier-ignore
 };
 
-/** The header line the helper writes into a target's log at every launch. */
+/** @description The header line the helper writes into a target's log at every launch. */
 export const launchHeader = (
   target: ServeTarget,
   commandLine: string,
@@ -365,7 +365,7 @@ export const launchHeader = (
 };
 
 /**
- * The part of an append-only target log written by the latest launch (from its
+ * @description The part of an append-only target log written by the latest launch (from its
  * header on), so lines left by earlier runs are never mistaken for this one's.
  */
 export const currentLaunchLog = (log: string): string => {
@@ -374,7 +374,7 @@ export const currentLaunchLog = (log: string): string => {
   return index < 0 ? log : log.slice(index);
 };
 
-/** Nx task ids a log says another Nx process is already running. */
+/** @description Nx task ids a log says another Nx process is already running. */
 export const nxLockWaits = (log: string): string[] => {
   const waits = new Set<string>();
 
@@ -389,12 +389,12 @@ export const nxLockWaits = (log: string): string[] => {
   return [...waits];
 };
 
-/** The last `count` lines of `text`, trailing blank lines dropped. */
+/** @description The last `count` lines of `text`, trailing blank lines dropped. */
 export const tailLines = (text: string, count: number): string => {
   return text.trimEnd().split('\n').slice(-count).join('\n');
 };
 
-/** `lsof -ti` output (one pid per line) as pids. */
+/** @description `lsof -ti` output (one pid per line) as pids. */
 export const parsePids = (output: string): number[] => {
   return output
     .split('\n')
@@ -409,7 +409,7 @@ export interface ProcessRow {
   readonly ppid: number;
 }
 
-/** Rows of `ps -axo pid=,ppid=,pgid=,command=`. */
+/** @description Rows of `ps -axo pid=,ppid=,pgid=,command=`. */
 export const parseProcessTable = (output: string): ProcessRow[] => {
   const rows: ProcessRow[] = [];
 
@@ -428,7 +428,7 @@ export const parseProcessTable = (output: string): ProcessRow[] => {
   return rows;
 };
 
-/** `pid` and every process descended from it, in the process table. */
+/** @description `pid` and every process descended from it, in the process table. */
 export const descendantPids = (
   table: readonly ProcessRow[],
   pid: number,
@@ -450,12 +450,12 @@ export const descendantPids = (
   return [...found];
 };
 
-/** True when `path` is the worktree at `root` or inside it. */
+/** @description True when `path` is the worktree at `root` or inside it. */
 export const isInsideWorktree = (path: string, root: string): boolean => {
   return path === root || path.startsWith(`${root}/`);
 };
 
-/** The directory `lsof -a -p <pid> -d cwd -Fn` printed, if any. */
+/** @description The directory `lsof -a -p <pid> -d cwd -Fn` printed, if any. */
 export const parseLsofCwd = (output: string): string | undefined => {
   for (const line of output.split('\n')) {
     if (line.startsWith('n')) {

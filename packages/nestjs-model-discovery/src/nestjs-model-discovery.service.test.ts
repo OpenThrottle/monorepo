@@ -24,7 +24,7 @@ vi.mock('@openthrottle/openthrottle-agentic-utils', async (importOriginal) => {
 
 const discoverModelsMock = vi.mocked(discoverModels);
 
-/** Small config so each scan is a single probe we can count. */
+/** @description Small config so each scan is a single probe we can count. */
 const baseConfig: ModelDiscoveryConfig = {
   cacheTtlMs: 60_000,
   fingerprintTimeoutMs: 1500,

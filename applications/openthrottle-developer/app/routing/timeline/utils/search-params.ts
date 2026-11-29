@@ -59,7 +59,7 @@ export function withTimelineBranch(
 }
 
 /**
- * Write a kind allowlist.
+ * @description Write a kind allowlist.
  *
  * The three states are distinct and all reachable: absent means every kind
  * (the default), a list means those kinds, and the empty string means *none* —
@@ -82,7 +82,7 @@ export function withTimelineKinds(
   return next;
 }
 
-/** Toggle one kind in an allowlist, resolving `null` to "everything" first. */
+/** @description Toggle one kind in an allowlist, resolving `null` to "everything" first. */
 export function toggleTimelineKind<TKind extends string>(
   selected: readonly TKind[] | null,
   allKinds: readonly TKind[],

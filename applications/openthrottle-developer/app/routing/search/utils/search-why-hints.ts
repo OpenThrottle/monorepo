@@ -12,7 +12,7 @@ const joinPresent = (parts: readonly (string | null)[]): string => {
   return parts.filter(Boolean).join(' · ');
 };
 
-/** Explains where the similarity score came from, or why there is none. */
+/** @description Explains where the similarity score came from, or why there is none. */
 export const describeSimilarity = (
   similarity: number | null | undefined,
 ): string => {
@@ -23,7 +23,7 @@ export const describeSimilarity = (
   return 'Ranked by semantic similarity between your query and indexed chunks.';
 };
 
-/** Explains which kind of chunk a hit came from. */
+/** @description Explains which kind of chunk a hit came from. */
 export const describeSource = (source: string): string => {
   if (source === 'documentation') {
     return 'This hit came from ingested documentation.';
@@ -35,7 +35,7 @@ export const describeSource = (source: string): string => {
   return 'This hit matches text from a plan chunk.';
 };
 
-/** `Plan id: … · Task id: …`, skipping whichever id is missing. */
+/** @description `Plan id: … · Task id: …`, skipping whichever id is missing. */
 export const formatEntityIds = (
   planId: MaybeText,
   taskId: MaybeText,
@@ -46,7 +46,7 @@ export const formatEntityIds = (
   ]);
 };
 
-/** `Repo: … · Path: … · SHA: …` (short SHA), skipping whatever is missing. */
+/** @description `Repo: … · Path: … · SHA: …` (short SHA), skipping whatever is missing. */
 export const formatDocSourceMeta = (
   repo: MaybeText,
   path: MaybeText,

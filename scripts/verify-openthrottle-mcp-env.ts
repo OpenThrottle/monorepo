@@ -17,7 +17,7 @@ export interface EmbeddingsStatus {
 }
 
 /**
- * Read `serverHealth.embeddings` out of a GraphQL response body. Undefined when
+ * @description Read `serverHealth.embeddings` out of a GraphQL response body. Undefined when
  * the body is not JSON or the server predates the field — the caller warns
  * rather than guessing from env keys, because only the server knows whether its
  * model weights loaded.
@@ -58,7 +58,7 @@ export const readEmbeddingsStatus = (
 export type AuthSmokeVerdict = 'inconclusive' | 'ok' | 'rejected';
 
 /**
- * Classify the authenticated GraphQL smoke response. The server answers auth
+ * @description Classify the authenticated GraphQL smoke response. The server answers auth
  * failures with HTTP 200 + an "errors" array (data:null), and the error's
  * "path":["listSources"] makes a naive substring check for "listSources"
  * false-pass. Decide on the body: any "errors" ⇒ rejected; otherwise a real

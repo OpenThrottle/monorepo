@@ -55,7 +55,7 @@ const SERVER_ENV_CONTENTS = [
   '',
 ].join('\n');
 
-/** A provisioned-looking shared worktree named `probe`. */
+/** @description A provisioned-looking shared worktree named `probe`. */
 const makeWorktree = (): string => {
   const parent = mkdtempSync(join(tmpdir(), 'ot-isolate-'));
   const root = join(parent, 'probe');
@@ -211,7 +211,7 @@ interface ComposeServicesResult {
   readonly stderr: string;
 }
 
-/** `docker compose config --services` for the real compose file plus a generated override. */
+/** @description `docker compose config --services` for the real compose file plus a generated override. */
 const composeServices = (
   db: WorktreeComposeDb,
   profile: string,

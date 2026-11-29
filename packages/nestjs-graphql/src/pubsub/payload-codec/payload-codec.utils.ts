@@ -1,5 +1,5 @@
 /**
- * Marker key that wraps a `Date` on the wire. Plain JSON turns a `Date` into an
+ * @description Marker key that wraps a `Date` on the wire. Plain JSON turns a `Date` into an
  * ISO string, and Nest's `DateTime` scalar serializes a string to `null`, so a
  * published entity's `createdAt` would arrive as `null` without the tag.
  */

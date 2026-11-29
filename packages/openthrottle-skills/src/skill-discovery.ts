@@ -8,7 +8,7 @@ import { parseSkillFrontmatterForValidation } from './agent-asset-frontmatter.ts
 import { skillFrontmatterSchema } from './utils/agent-asset-frontmatter-schemas.ts';
 
 /**
- * A single skill directory discovered under a source root — the on-disk unit
+ * @description A single skill directory discovered under a source root — the on-disk unit
  * the materializer projects into a foreign repo. `name` is the directory
  * basename (the key every agent CLI uses to address a skill); `path` is its
  * absolute location.
@@ -31,7 +31,7 @@ export interface DiscoverSkillDirsResult {
 const SKILL_FILENAME = 'SKILL.md';
 
 /**
- * True when `dirent` is a directory, or a symlink whose target resolves to a
+ * @description True when `dirent` is a directory, or a symlink whose target resolves to a
  * directory. Skill folders may be authored symlinks (the ot-skill-sync layout) as
  * well as real directories, so both are accepted.
  */
@@ -126,7 +126,7 @@ export const discoverSkillDirs = (rootDir: string): DiscoverSkillDirsResult => {
 };
 
 /**
- * Source layer a resolved skill came from. The target repo is never a layer in
+ * @description Source layer a resolved skill came from. The target repo is never a layer in
  * the manifest — its skills are the exclusion set, not injected content — so
  * only the two injected layers appear here.
  *
@@ -143,7 +143,7 @@ export type ForeignSkillLayerValue =
   (typeof FOREIGN_SKILL_LAYER)[ForeignSkillLayerKey];
 
 /**
- * One entry in the resolved manifest: a skill that should be projected into the
+ * @description One entry in the resolved manifest: a skill that should be projected into the
  * foreign repo, tagged with the layer that won its name.
  *
  * @public

@@ -41,13 +41,13 @@ import { postGraphqlMutation } from './graphql.ts';
 import { resolveTelemetryDir, sanitizeSessionId } from './jsonl.ts';
 
 /**
- * The prefix of every hook-written chunk.
+ * @description The prefix of every hook-written chunk.
  *
  * @public
  */
 export const PLAN_NARRATION_LABEL = '[hook:narration]';
 
-/** The output-stream `kind` hook chunks carry: loop bookkeeping. */
+/** @description The output-stream `kind` hook chunks carry: loop bookkeeping. */
 const CHUNK_KIND = 'loop';
 
 const APPEND_OUTPUT_SUFFIX = '__append_plan_output';
@@ -68,7 +68,7 @@ mutation AppendPlanOutputFromHook($input: AppendPlanOutputInput!) {
 `;
 
 /**
- * A tool call with the harness's id for it, so the call that fired the hook
+ * @description A tool call with the harness's id for it, so the call that fired the hook
  * can be told apart from earlier ones.
  *
  * @public
@@ -78,7 +78,7 @@ export interface NarrationToolUse extends PlanRunToolUse {
 }
 
 /**
- * The binding adapter plus line timestamps and tool-call ids.
+ * @description The binding adapter plus line timestamps and tool-call ids.
  *
  * @public
  */
@@ -88,7 +88,7 @@ export interface PlanNarrationTranscriptAdapter extends PlanRunTranscriptAdapter
 }
 
 /**
- * One chunk to append, and the key recorded once it is posted.
+ * @description One chunk to append, and the key recorded once it is posted.
  *
  * @public
  */
@@ -99,7 +99,7 @@ export interface PlanNarrationChunk {
   readonly taskId: string;
 }
 
-/** What the transcript says about one task since the register. */
+/** @description What the transcript says about one task since the register. */
 interface TaskHistory {
   inProgressAtMs: number | null;
   lastNarrationIndex: number;
@@ -121,7 +121,7 @@ const newHistory = (): TaskHistory => {
 };
 
 /**
- * Per task id, its transitions and narration from `fromIndex` on, skipping
+ * @description Per task id, its transitions and narration from `fromIndex` on, skipping
  * the call whose id is `skipToolUseId` (the one that fired the hook).
  */
 const readTaskHistories = (
@@ -162,7 +162,7 @@ const readTaskHistories = (
   return histories;
 };
 
-/** ` after 12m 30s` for a task leaving IN_PROGRESS at a known time, else empty. */
+/** @description ` after 12m 30s` for a task leaving IN_PROGRESS at a known time, else empty. */
 const elapsedSuffixOf = (
   status: string,
   startedAtMs: number | null,
@@ -188,7 +188,7 @@ const suffixOf = (branch: string | null, planRunId: string | null): string => {
   return parts.length === 0 ? '' : ` · ${parts.join(' · ')}`;
 };
 
-/** The inputs of {@link decideTransitionNarration}. */
+/** @description The inputs of {@link decideTransitionNarration}. */
 export interface TransitionNarrationInput {
   readonly adapter: PlanNarrationTranscriptAdapter;
   readonly events: readonly unknown[];
@@ -295,7 +295,7 @@ export const decideStopNarration = ({
 };
 
 /**
- * Default directory of per-session narration state.
+ * @description Default directory of per-session narration state.
  *
  * @public
  */
@@ -308,7 +308,7 @@ const stateFileOf = (stateDir: string, sessionId: string): string => {
 };
 
 /**
- * The narration keys this session already posted. Any read problem is an
+ * @description The narration keys this session already posted. Any read problem is an
  * empty set.
  *
  * @public
@@ -331,7 +331,7 @@ export const readNarratedKeys = (
 };
 
 /**
- * Add keys to this session's narration state. A write problem is logged and
+ * @description Add keys to this session's narration state. A write problem is logged and
  * otherwise ignored.
  *
  * @public
@@ -355,7 +355,7 @@ export const recordNarratedKeys = (
 };
 
 /**
- * The append call as the decision layer sees it: true once the chunk is
+ * @description The append call as the decision layer sees it: true once the chunk is
  * stored.
  *
  * @public
@@ -365,7 +365,7 @@ export type PlanNarrationAppendFn = (
 ) => Promise<boolean>;
 
 /**
- * Append one chunk to a plan's output stream. Anything short of a stored
+ * @description Append one chunk to a plan's output stream. Anything short of a stored
  * chunk (no endpoint, network failure, timeout, server error) is false.
  * Never throws.
  *

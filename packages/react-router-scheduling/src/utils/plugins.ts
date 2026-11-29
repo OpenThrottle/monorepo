@@ -16,16 +16,16 @@ import type { SchedulePluginsConfig } from '../types';
 // hooks build on them — useSchedule drives event CRUD through events-service and
 // useCalendar drives view/navigation through calendar-controls.
 
-/** Type of the events-service plugin instance (event CRUD store). */
+/** @description Type of the events-service plugin instance (event CRUD store). */
 export type EventsServicePlugin = ReturnType<typeof createEventsServicePlugin>;
 
-/** Type of the calendar-controls plugin instance (view/date navigation). */
+/** @description Type of the calendar-controls plugin instance (view/date navigation). */
 export type CalendarControlsPlugin = ReturnType<
   typeof createCalendarControlsPlugin
 >;
 
 /**
- * The plugin instances created for a schedule: the full `list` to hand to
+ * @description The plugin instances created for a schedule: the full `list` to hand to
  * Schedule-X's `createCalendar`, plus typed handles to the two plugins the hooks
  * depend on (present only when their flag is enabled).
  *
@@ -38,7 +38,7 @@ export interface SchedulingPlugins {
 }
 
 /**
- * Build the Schedule-X plugin set for v1 from the given feature flags (defaults
+ * @description Build the Schedule-X plugin set for v1 from the given feature flags (defaults
  * to {@link DEFAULT_PLUGINS} — all enabled). Returns the plugin `list` for
  * `createCalendar` plus handles to the events-service and calendar-controls
  * instances.

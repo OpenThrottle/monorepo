@@ -39,7 +39,7 @@ const textOf = (chunks: readonly ConversationStreamChunk[]): string => {
     .join('');
 };
 
-/** Tool names from the consolidated (argument-carrying) tool_call chunks. */
+/** @description Tool names from the consolidated (argument-carrying) tool_call chunks. */
 const toolCalls = (chunks: readonly ConversationStreamChunk[]): unknown[] => {
   return ofKind(chunks, CONVERSATION_STREAM_CHUNK_KINDS.toolCall)
     .filter((chunk) => chunk.metadata?.toolCall !== undefined)

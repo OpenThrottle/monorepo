@@ -5,14 +5,14 @@ import { SCHEDULE_REPOSITORY_NONE_VALUE } from '~/routing/schedule/data/reposito
 
 import type { ParsedScheduleForm } from './missingScheduleTiming';
 
-/** {@link ParsedScheduleForm} with the three always-required fields guaranteed. */
+/** @description {@link ParsedScheduleForm} with the three always-required fields guaranteed. */
 export interface ValidatedScheduleForm extends ParsedScheduleForm {
   readonly driverId: string;
   readonly name: string;
   readonly prompt: string;
 }
 
-/** A minutes string as whole milliseconds; blank or non-numeric becomes undefined. */
+/** @description A minutes string as whole milliseconds; blank or non-numeric becomes undefined. */
 const minutesToMs = (value: string | undefined): number | undefined => {
   if (value === undefined) {
     return undefined;
@@ -22,7 +22,7 @@ const minutesToMs = (value: string | undefined): number | undefined => {
   return Number.isFinite(minutes) ? Math.round(minutes * 60_000) : undefined;
 };
 
-/** A numeric string as a finite number; blank or non-numeric becomes undefined. */
+/** @description A numeric string as a finite number; blank or non-numeric becomes undefined. */
 const toFiniteNumber = (value: string | undefined): number | undefined => {
   if (value === undefined) {
     return undefined;

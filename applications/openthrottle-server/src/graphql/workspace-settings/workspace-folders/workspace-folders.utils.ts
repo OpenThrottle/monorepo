@@ -8,7 +8,7 @@ import {
   WORKSPACE_ROOTS_ENV,
 } from './workspace-folders.constants.ts';
 /**
- * Workspace roots in this process's view. Empty when unset — proactive
+ * @description Workspace roots in this process's view. Empty when unset — proactive
  * discovery is opt-in, unlike targeted enqueue validation (design doc §6).
  */
 export const getWorkspaceRoots = (

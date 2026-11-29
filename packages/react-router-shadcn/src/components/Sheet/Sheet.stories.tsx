@@ -29,7 +29,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A `Dialog` that slides in from an edge rather than centring. */
+/** @description A `Dialog` that slides in from an edge rather than centring. */
 export const Default: Story = {
   render: () => (
     <Sheet>
@@ -54,7 +54,7 @@ export const Default: Story = {
 };
 
 /**
- * The `side` variant lives on `SheetContent`, not on the root — the root is
+ * @description The `side` variant lives on `SheetContent`, not on the root — the root is
  * Radix's Dialog re-exported directly.
  */
 export const Sides: Story = {

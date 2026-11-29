@@ -4,14 +4,14 @@
  * provider set live here (nearest `data/` folder).
  */
 
-/** A selectable token-usage provider (driver id) + its display label. */
+/** @description A selectable token-usage provider (driver id) + its display label. */
 export interface TokenUsageProviderOption {
   readonly id: string;
   readonly label: string;
 }
 
 /**
- * The providers the token-usage surface can filter by, mirroring the server's
+ * @description The providers the token-usage surface can filter by, mirroring the server's
  * CONVERSATION_CLI_BACKENDS keys plus the openai HTTP backend. Rendered as the
  * provider selector; a provider with no usage in range shows an empty state.
  */
@@ -24,7 +24,7 @@ export const TOKEN_USAGE_PROVIDERS: readonly TokenUsageProviderOption[] = [
   { id: 'openai', label: 'OpenAI' },
 ];
 
-/** Which totals field a stat tile reads, and how to render it. */
+/** @description Which totals field a stat tile reads, and how to render it. */
 export interface TokenUsageStatDefinition {
   readonly field:
     | 'cacheReadTokens'
@@ -39,7 +39,7 @@ export interface TokenUsageStatDefinition {
   readonly label: string;
 }
 
-/** The headline stat tiles, in display order. */
+/** @description The headline stat tiles, in display order. */
 export const TOKEN_USAGE_STATS: readonly TokenUsageStatDefinition[] = [
   {
     field: `totalTokens`,
@@ -80,7 +80,7 @@ export const TOKEN_USAGE_STATS: readonly TokenUsageStatDefinition[] = [
 ];
 
 /**
- * Producer ids of `TokenUsageRowObject.source`, mirroring the server's
+ * @description Producer ids of `TokenUsageRowObject.source`, mirroring the server's
  * `AGENT_TOKEN_USAGE_SOURCES` (`@openthrottle/nestjs-repositories-server`; the client
  * cannot import that server package).
  */
@@ -93,20 +93,20 @@ export type TokenUsageSourcesKey = keyof typeof TOKEN_USAGE_SOURCES;
 export type TokenUsageSourcesValue =
   (typeof TOKEN_USAGE_SOURCES)[TokenUsageSourcesKey];
 
-/** Display labels for the known source ids. */
+/** @description Display labels for the known source ids. */
 export const TOKEN_USAGE_SOURCE_LABELS: Readonly<Record<string, string>> = {
   [TOKEN_USAGE_SOURCES.CHAT]: `OpenThrottle chat`,
   [TOKEN_USAGE_SOURCES.CLAUDE_CODE]: `Claude Code`,
 };
 
 /**
- * `?account=` value for rows no agent account was stamped on, mirroring the
+ * @description `?account=` value for rows no agent account was stamped on, mirroring the
  * server's `TOKEN_USAGE_UNATTRIBUTED_ACCOUNT_ID`.
  */
 export const TOKEN_USAGE_UNATTRIBUTED_ACCOUNT_ID = 'unattributed';
 
 /**
- * `TokenUsageAccountObject.credentialKind` values, mirroring the server's
+ * @description `TokenUsageAccountObject.credentialKind` values, mirroring the server's
  * `agent_accounts.credential_kind`.
  */
 export const TOKEN_USAGE_CREDENTIAL_KINDS = {
@@ -120,14 +120,14 @@ export type TokenUsageCredentialKindsKey =
 export type TokenUsageCredentialKindsValue =
   (typeof TOKEN_USAGE_CREDENTIAL_KINDS)[TokenUsageCredentialKindsKey];
 
-/** Display labels for the credential kinds. */
+/** @description Display labels for the credential kinds. */
 export const TOKEN_USAGE_CREDENTIAL_LABELS: Readonly<Record<string, string>> = {
   [TOKEN_USAGE_CREDENTIAL_KINDS.API_KEY]: `API key`,
   [TOKEN_USAGE_CREDENTIAL_KINDS.SUBSCRIPTION]: `Subscription`,
   [TOKEN_USAGE_CREDENTIAL_KINDS.UNKNOWN]: `Unknown`,
 };
 
-/** Badge hue per credential kind on the "By account" table. */
+/** @description Badge hue per credential kind on the "By account" table. */
 export const TOKEN_USAGE_CREDENTIAL_BADGE_COLORS: Readonly<
   Record<string, 'amber' | 'sky' | 'slate'>
 > = {

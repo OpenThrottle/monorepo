@@ -7,7 +7,7 @@ import { Tooltip as RechartsTooltip } from 'recharts';
 export interface ChartTooltipProps extends RechartsTooltipProps {}
 
 /**
- * Recharts Tooltip wired to ChartTooltipContent. Use inside a chart: <ChartTooltip content={<ChartTooltipContent />} />.
+ * @description Recharts Tooltip wired to ChartTooltipContent. Use inside a chart: <ChartTooltip content={<ChartTooltipContent />} />.
  */
 export const ChartTooltip = (props: ChartTooltipProps): React.ReactElement => {
   // Hooks

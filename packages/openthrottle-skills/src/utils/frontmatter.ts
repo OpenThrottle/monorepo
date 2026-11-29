@@ -72,7 +72,7 @@ export interface ParsedYamlFrontmatter {
 }
 
 /**
- * Placeholder for constructs outside this dialect (nested maps, sequences
+ * @description Placeholder for constructs outside this dialect (nested maps, sequences
  * containing a map/sequence element, …). Mirrors the retired hand-rolled
  * parser's behavior for the same inputs: a non-throwing but semantically
  * meaningless empty string, rather than the real (unsupported) shape.

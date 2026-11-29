@@ -118,7 +118,7 @@ export const logPostgresProfilingStartupOnce = (
   }
 };
 
-/** Test-only: clears the once-per-process flag. */
+/** @description Test-only: clears the once-per-process flag. */
 export const resetPostgresProfilingStartupLog = (): void => {
   hasLoggedStartup = false;
 };

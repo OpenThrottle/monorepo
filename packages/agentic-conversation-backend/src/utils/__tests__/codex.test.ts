@@ -11,7 +11,7 @@ import { AGENT_IDLE_TIMEOUT_MS_ENV } from '../cursor-agent-teardown.ts';
 
 let dir: string;
 
-/** Write an executable node script and return its path. */
+/** @description Write an executable node script and return its path. */
 function writeFakeBin(name: string, body: string): string {
   const path = join(dir, name);
   writeFileSync(path, `#!/usr/bin/env node\n${body}\n`, 'utf8');

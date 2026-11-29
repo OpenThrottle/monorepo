@@ -27,10 +27,10 @@ import {
 } from './cursor-marketplace-install.ts';
 import { CURSOR_SOURCE } from './cursor-payload.ts';
 
-/** The bundle name both the repo's and the plugin's registration point at. */
+/** @description The bundle name both the repo's and the plugin's registration point at. */
 const HEARTBEAT_BUNDLE = 'skill-usage-heartbeat';
 
-/** `CURSOR_PLUGIN_ROOT`, but only when the running script actually lives under it. */
+/** @description `CURSOR_PLUGIN_ROOT`, but only when the running script actually lives under it. */
 const resolveOwnPluginRoot = (
   env: NodeJS.ProcessEnv,
   scriptPath: string | undefined,
@@ -42,7 +42,7 @@ const resolveOwnPluginRoot = (
   return isPathInside(pluginRoot, scriptPath) ? pluginRoot : null;
 };
 
-/** The plugin's own version, in Cursor's manifest lookup order; null outside a plugin. */
+/** @description The plugin's own version, in Cursor's manifest lookup order; null outside a plugin. */
 const resolvePluginVersion = (pluginRoot: string | null): string | null => {
   if (pluginRoot === null) {
     return null;
@@ -55,7 +55,7 @@ const resolvePluginVersion = (pluginRoot: string | null): string | null => {
 };
 
 /**
- * The heartbeat commands the repository's own `.cursor/hooks.json` registers, resolved against the
+ * @description The heartbeat commands the repository's own `.cursor/hooks.json` registers, resolved against the
  * repository root. Empty when it registers none or the file is unreadable.
  */
 const repoHeartbeatRegistrations = (repoRoot: string): readonly string[] => {
@@ -82,7 +82,7 @@ const repoHeartbeatRegistrations = (repoRoot: string): readonly string[] => {
 };
 
 /**
- * Whether this is the plugin's copy of the heartbeat in a repository that registers its own, in
+ * @description Whether this is the plugin's copy of the heartbeat in a repository that registers its own, in
  * which case the repository's copy sends the one heartbeat. Any doubt means "not shadowed".
  *
  * @public
@@ -110,7 +110,7 @@ export const isCursorHeartbeatShadowed = ({
 };
 
 /**
- * Gather Cursor's facts, post one heartbeat, record the receipt. Never throws. Returns the receipt,
+ * @description Gather Cursor's facts, post one heartbeat, record the receipt. Never throws. Returns the receipt,
  * or null when no heartbeat could be built (no machine id).
  *
  * @public

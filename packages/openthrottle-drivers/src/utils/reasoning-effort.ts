@@ -103,7 +103,7 @@ export function opencodeVariant(
   }
 }
 
-/** The `low`/`medium`/`high` triple shared by codex and grok; everything above `high` clamps. */
+/** @description The `low`/`medium`/`high` triple shared by codex and grok; everything above `high` clamps. */
 function lowMediumHighEffort(
   reasoning: DriverReasoningEffortsValue | undefined,
 ): string | undefined {

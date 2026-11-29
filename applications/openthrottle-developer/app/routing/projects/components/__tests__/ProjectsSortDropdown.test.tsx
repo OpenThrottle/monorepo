@@ -11,7 +11,7 @@ import type {
 
 import { ProjectsSortDropdown } from '../ProjectsSortDropdown';
 
-/** Feeds an intentionally invalid sort value without a type assertion. */
+/** @description Feeds an intentionally invalid sort value without a type assertion. */
 function asSortBy(value: string): ProjectsSortBy;
 function asSortBy(value: string): unknown {
   return value;

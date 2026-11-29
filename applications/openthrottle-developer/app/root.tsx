@@ -377,14 +377,14 @@ export const meta = (_args: Route.MetaArgs) => {
  * App-level chrome lives in the default {@link App} export (canonical split for openthrottle-xxxx / openthrottle-admin).
  */
 /**
- * Theme-registry CSS (all palettes as `html[data-theme=…]` blocks) rendered
+ * @description Theme-registry CSS (all palettes as `html[data-theme=…]` blocks) rendered
  * once in the document head so a selected palette applies on first paint.
  * Static — computed at module load.
  */
 const THEME_STYLESHEET = buildThemeStylesheet(THEMES);
 
 /**
- * Pre-hydration script (system-aware): reads the persisted appearance config
+ * @description Pre-hydration script (system-aware): reads the persisted appearance config
  * and applies the palette (`data-theme`) plus the resolved light/dark class on
  * `<html>` before first paint, so there is no flash-of-wrong-theme. `system`
  * mode is resolved here via `matchMedia('(prefers-color-scheme: dark)')` since
@@ -542,7 +542,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * App-level composition: providers, route chrome ({@link GlobalLayout}, header/footer toggles),
+ * @description App-level composition: providers, route chrome ({@link GlobalLayout}, header/footer toggles),
  * {@link Outlet}, and overlays ({@link OpenThrottleCommander}). Nested routes render through {@link Outlet}, not duplicated shell markup.
  */
 export default function App(): React.ReactElement {

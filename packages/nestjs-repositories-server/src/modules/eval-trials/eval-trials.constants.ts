@@ -6,7 +6,7 @@
  */
 
 /**
- * How one attempt ended. `usage_limited` is excluded from pass rates.
+ * @description How one attempt ended. `usage_limited` is excluded from pass rates.
  * @public
  */
 export const EVAL_TRIAL_STATUS = {

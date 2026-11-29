@@ -11,7 +11,7 @@ import {
 } from './Avatar';
 
 /**
- * `size` is a plain prop rather than a `cva` map — it drives `data-size` and is
+ * @description `size` is a plain prop rather than a `cva` map — it drives `data-size` and is
  * styled with `data-[size=…]` selectors — so this list is written out rather
  * than derived.
  */
@@ -21,7 +21,7 @@ const SIZES: readonly NonNullable<AvatarProps['size']>[] = [
   'lg',
 ];
 
-/** An inline data URI keeps the story self-contained — no network fetch. */
+/** @description An inline data URI keeps the story self-contained — no network fetch. */
 const AVATAR_IMAGE =
   'data:image/svg+xml,' +
   encodeURIComponent(
@@ -47,7 +47,7 @@ export const Default: Story = {
   ),
 };
 
-/** The fallback renders whenever the image is missing or fails to load. */
+/** @description The fallback renders whenever the image is missing or fails to load. */
 export const Fallback: Story = {
   render: () => (
     <Avatar>
@@ -69,7 +69,7 @@ export const Sizes: Story = {
   ),
 };
 
-/** `AvatarBadge` is positioned by the group/avatar wrapper on the root. */
+/** @description `AvatarBadge` is positioned by the group/avatar wrapper on the root. */
 export const WithBadge: Story = {
   render: () => (
     <div className="flex items-center gap-4">
@@ -84,7 +84,7 @@ export const WithBadge: Story = {
   ),
 };
 
-/** `AvatarGroup` overlaps its children; `AvatarGroupCount` closes the stack. */
+/** @description `AvatarGroup` overlaps its children; `AvatarGroupCount` closes the stack. */
 export const Group: Story = {
   render: () => (
     <AvatarGroup>

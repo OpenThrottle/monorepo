@@ -14,14 +14,14 @@ export interface TranscriptionSnapshot {
   readonly transcript: string;
 }
 
-/** The checkout's diff, when the query resolved. */
+/** @description The checkout's diff, when the query resolved. */
 export interface CheckoutDiffResourceDiff {
   readonly checkoutId: string;
   readonly diff: CheckoutDiffSummaryFragment;
   readonly kind: 'diff';
 }
 
-/** One file's patch, when the query resolved. */
+/** @description One file's patch, when the query resolved. */
 export interface CheckoutDiffResourceFile {
   readonly checkoutId: string;
   readonly file: CheckoutFilePatchFragment;
@@ -29,7 +29,7 @@ export interface CheckoutDiffResourceFile {
   readonly path: string;
 }
 
-/** The request could not be answered (no checkout id, or the query threw). */
+/** @description The request could not be answered (no checkout id, or the query threw). */
 export interface CheckoutDiffResourceFailed {
   readonly checkoutId: string;
   readonly kind: 'failed';
@@ -38,7 +38,7 @@ export interface CheckoutDiffResourceFailed {
 }
 
 /**
- * What `/resources/checkout-diff` answers: the checkout's diff, one file's
+ * @description What `/resources/checkout-diff` answers: the checkout's diff, one file's
  * patch, or a failure. The request is echoed back so the hook can ignore a
  * response for a checkout or file that is no longer the one it asked for.
  */

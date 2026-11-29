@@ -23,7 +23,7 @@ import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import type { HookFetch, PostFailure, PostResult } from '../types.ts';
 
-/** Apollo / Nest codes meaning the payload itself was rejected. */
+/** @description Apollo / Nest codes meaning the payload itself was rejected. */
 const PERMANENT_GRAPHQL_CODES: readonly string[] = [
   'BAD_REQUEST',
   'BAD_USER_INPUT',
@@ -32,7 +32,7 @@ const PERMANENT_GRAPHQL_CODES: readonly string[] = [
 ];
 
 /**
- * graphql-js messages for a name the server's schema does not define yet:
+ * @description graphql-js messages for a name the server's schema does not define yet:
  * an unknown input field, output field, argument, type or enum value.
  */
 const SCHEMA_SKEW_MESSAGE_PATTERNS: readonly RegExp[] = [
@@ -44,7 +44,7 @@ const SCHEMA_SKEW_MESSAGE_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * True when a GraphQL error message says the server's schema lacks a name the
+ * @description True when a GraphQL error message says the server's schema lacks a name the
  * client sent — a server older than the hooks, not a bad payload.
  *
  * @public
@@ -53,11 +53,11 @@ export const isSchemaSkewMessage = (message: string): boolean => {
   return SCHEMA_SKEW_MESSAGE_PATTERNS.some((pattern) => pattern.test(message));
 };
 
-/** 4xx statuses that are about the environment, not the payload. */
+/** @description 4xx statuses that are about the environment, not the payload. */
 const TRANSIENT_CLIENT_STATUSES: readonly number[] = [401, 403, 408, 429];
 
 /**
- * True for a 4xx that re-sending cannot fix.
+ * @description True for a 4xx that re-sending cannot fix.
  *
  * @public
  */
@@ -76,7 +76,7 @@ const readStatusCode = (extensions: Record<string, unknown>): number | null => {
 };
 
 /**
- * Read GraphQL `errors` from a JSON payload: null when there are none, else the
+ * @description Read GraphQL `errors` from a JSON payload: null when there are none, else the
  * joined messages and whether ANY of them is a permanent rejection. A schema
  * skew error is never permanent, so a batch rejected only for skew is retried.
  *
@@ -118,7 +118,7 @@ export const readGraphqlErrors = (
   return { message: messages.join('; '), permanent };
 };
 
-/** Read `data.<field>` from a JSON payload (undefined when absent). */
+/** @description Read `data.<field>` from a JSON payload (undefined when absent). */
 const readMutationData = (payload: unknown, field: string): unknown => {
   return isRecord(payload) && isRecord(payload.data)
     ? payload.data[field]
@@ -134,7 +134,7 @@ const transient = (reason: string): PostFailure => {
 };
 
 /**
- * The arguments every mutation POST takes.
+ * @description The arguments every mutation POST takes.
  *
  * @public
  */
@@ -158,11 +158,11 @@ export interface PostMutationArgs {
   variables: Record<string, unknown>;
 }
 
-/** The validation message for an input field the server's schema lacks. */
+/** @description The validation message for an input field the server's schema lacks. */
 const UNKNOWN_INPUT_FIELD = /Field "[^"]+" is not defined by type/;
 
 /**
- * A shallow copy of `record` without `field`, for building `legacyVariables`.
+ * @description A shallow copy of `record` without `field`, for building `legacyVariables`.
  *
  * @public
  */
@@ -247,7 +247,7 @@ const postMutationOnce = async ({
 };
 
 /**
- * The mutation POST every stream shares: transport, timeout, and the one
+ * @description The mutation POST every stream shares: transport, timeout, and the one
  * failure classification. On success it hands back `data.<field>` unread, so a
  * caller picks the shape it needs (an id, a counts object).
  */
@@ -268,7 +268,7 @@ const postMutation = async (
 };
 
 /**
- * POST one mutation and read `data.<field>.id`. Never throws.
+ * @description POST one mutation and read `data.<field>.id`. Never throws.
  *
  * @public
  */
@@ -289,7 +289,7 @@ export const postGraphqlMutation = async (
 };
 
 /**
- * POST one mutation and return the parsed `data.<field>` object — for
+ * @description POST one mutation and return the parsed `data.<field>` object — for
  * mutations that report counts rather than an id. Same failure classification
  * as `postGraphqlMutation`; a success whose field is not an object is a
  * transient failure. Never throws.
@@ -312,7 +312,7 @@ export const postGraphqlMutationNode = async (
 };
 
 /**
- * POST a GraphQL operation and return `data.<field>` unread. Use this for
+ * @description POST a GraphQL operation and return `data.<field>` unread. Use this for
  * queries that return a list or a shape the caller wants to parse itself.
  * Never throws.
  *

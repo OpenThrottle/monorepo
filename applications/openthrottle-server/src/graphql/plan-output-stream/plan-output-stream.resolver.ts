@@ -38,7 +38,7 @@ import {
   PlanOutputStreamChunkObject,
 } from './plan-output-stream-chunk.object.ts';
 
-/** Default and hard ceiling for the unbounded list query (bounds API memory). */
+/** @description Default and hard ceiling for the unbounded list query (bounds API memory). */
 const DEFAULT_LIST_LIMIT = 1000;
 const MAX_LIST_LIMIT = 1000;
 

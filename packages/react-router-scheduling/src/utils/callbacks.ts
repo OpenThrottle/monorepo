@@ -9,11 +9,11 @@ import { fromEngineEvent } from './events';
 // CalendarEvents, so consumers (and the useCalendarSelection hook) never touch
 // Schedule-X / Temporal types.
 
-/** The Schedule-X `callbacks` config shape (engine type, not re-exported). */
+/** @description The Schedule-X `callbacks` config shape (engine type, not re-exported). */
 type EngineCallbacks = NonNullable<CalendarConfig['callbacks']>;
 
 /**
- * Build the Schedule-X `callbacks` config from {@link ScheduleCallbacks},
+ * @description Build the Schedule-X `callbacks` config from {@link ScheduleCallbacks},
  * adapting Temporal datetimes to ISO strings and engine events to domain
  * {@link CalendarEvent}s. Returns `undefined` when no callbacks are provided.
  */

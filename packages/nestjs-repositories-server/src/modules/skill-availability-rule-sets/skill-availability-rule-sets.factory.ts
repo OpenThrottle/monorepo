@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { SkillAvailabilityRuleSet } from './skill-availability-rule-set.entity.ts';
 
 /**
- * Factory for building SkillAvailabilityRuleSet-shaped objects (plain data for mocks / tests): a
+ * @description Factory for building SkillAvailabilityRuleSet-shaped objects (plain data for mocks / tests): a
  * live `allow` rule set by default. Override any field via .build({ posture: 'deny' }).
  * @public
  */

@@ -16,14 +16,14 @@ import { chmod, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** Basename of the root-level, git-ignored bootstrap-secrets file. */
+/** @description Basename of the root-level, git-ignored bootstrap-secrets file. */
 export const LOCAL_SECRETS_FILENAME = '.bootstrap-secrets.local';
 
-/** Owner read/write only. */
+/** @description Owner read/write only. */
 const FILE_MODE = 0o600;
 
 /**
- * Repo root resolved from this module's location (`scripts/` → `..`) rather
+ * @description Repo root resolved from this module's location (`scripts/` → `..`) rather
  * than `process.cwd()`, so the path is correct regardless of the caller's cwd.
  */
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +43,7 @@ function localSecretsPath(): string {
   return join(REPO_ROOT, LOCAL_SECRETS_FILENAME);
 }
 
-/** Parse existing `KEY=VALUE` lines; blanks and `#` comments are ignored. */
+/** @description Parse existing `KEY=VALUE` lines; blanks and `#` comments are ignored. */
 function parseEntries(contents: string): Record<string, string> {
   const entries: Record<string, string> = {};
 
@@ -82,7 +82,7 @@ async function readExistingEntries(
 }
 
 /**
- * Read the current `KEY=VALUE` entries from the git-ignored local secrets file,
+ * @description Read the current `KEY=VALUE` entries from the git-ignored local secrets file,
  * or an empty record when the file does not exist yet. Lets callers decide
  * whether a durable value is already recorded (e.g. the bootstrap scripts'
  * self-heal check) without re-implementing the parse.
@@ -100,7 +100,7 @@ function render(entries: Record<string, string>): string {
 }
 
 /**
- * Upsert the given `KEY=VALUE` pairs into the git-ignored local secrets file,
+ * @description Upsert the given `KEY=VALUE` pairs into the git-ignored local secrets file,
  * preserving any keys not present in `entries` (idempotent re-runs never
  * clobber still-valid values). Rewrites the file with a fresh header and
  * alphabetized keys, mode 0600.

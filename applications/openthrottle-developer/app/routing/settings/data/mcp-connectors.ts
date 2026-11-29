@@ -4,13 +4,13 @@
  * Keyed as Record<string, …> so lookups need no type assertions.
  */
 
-/** Display label + sort order for a catalog provider group. */
+/** @description Display label + sort order for a catalog provider group. */
 export interface McpProviderDisplay {
   label: string;
   order: number;
 }
 
-/** Display label + sort order for each catalog provider group. */
+/** @description Display label + sort order for each catalog provider group. */
 export const MCP_PROVIDER_DISPLAY: Record<string, McpProviderDisplay> = {
   'anthropic-directory': {
     label: `Anthropic connector directory`,
@@ -26,29 +26,29 @@ export const MCP_PROVIDER_DISPLAY: Record<string, McpProviderDisplay> = {
   },
 };
 
-/** Human label for a connector's auth type. */
+/** @description Human label for a connector's auth type. */
 export const MCP_AUTH_TYPE_LABEL: Record<string, string> = {
   api_token: 'API token',
   oauth: 'OAuth',
 };
 
-/** Human label for a connector's transport. */
+/** @description Human label for a connector's transport. */
 export const MCP_TRANSPORT_LABEL: Record<string, string> = {
   'local-stdio': 'Local (stdio)',
   'remote-http': 'Remote (HTTP)',
   'remote-sse': 'Remote (SSE)',
 };
 
-/** Fallback provider label for an unknown/unmapped provider key. */
+/** @description Fallback provider label for an unknown/unmapped provider key. */
 export const MCP_PROVIDER_FALLBACK_LABEL = 'Other';
 
-/** Sort order used for providers not present in {@link MCP_PROVIDER_DISPLAY}. */
+/** @description Sort order used for providers not present in {@link MCP_PROVIDER_DISPLAY}. */
 export const MCP_PROVIDER_FALLBACK_ORDER = Number.MAX_SAFE_INTEGER;
 
-/** Placeholder shown for a connection fact that has no value. */
+/** @description Placeholder shown for a connection fact that has no value. */
 export const MCP_FACT_EMPTY = '—';
 
-/** User-facing copy for the Connected / Available catalog. */
+/** @description User-facing copy for the Connected / Available catalog. */
 export const MCP_CATALOG_COPY = {
   addToken: 'Add API token',
   availableHeading: 'Available',

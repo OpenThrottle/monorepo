@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { Plan } from './plan.entity.ts';
 
 /**
- * Factory for building Plan-shaped objects (plain data for mocks / tests): a live plan by
+ * @description Factory for building Plan-shaped objects (plain data for mocks / tests): a live plan by
  * default.
  * Override any field via .build({ title: '...' }) or .buildList(3, { status: 'completed' }).
  * @public

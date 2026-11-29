@@ -6,7 +6,7 @@
  */
 
 /**
- * Telemetry streams that report a last-captured time. A stream is one ingest
+ * @description Telemetry streams that report a last-captured time. A stream is one ingest
  * path (a table), not a tool: the same tool can appear in several streams.
  * @public
  */
@@ -20,5 +20,5 @@ export type CaptureHealthStreamsKey = keyof typeof CAPTURE_HEALTH_STREAMS;
 export type CaptureHealthStreamsValue =
   (typeof CAPTURE_HEALTH_STREAMS)[CaptureHealthStreamsKey];
 
-/** Source label for rows captured without one (NULL or blank `source`). */
+/** @description Source label for rows captured without one (NULL or blank `source`). */
 export const CAPTURE_HEALTH_UNKNOWN_SOURCE = 'unknown';

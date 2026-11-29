@@ -20,14 +20,14 @@ import {
   writeStoredMetricsCollapsed,
 } from '../utils/storage';
 
-/** Options for {@link useGlobalMetrics}. */
+/** @description Options for {@link useGlobalMetrics}. */
 export interface UseGlobalMetricsOptions {
   /** Whether the metrics panel should be open by default. */
   readonly defaultOpen?: boolean;
   readonly pollIntervalMs?: number;
 }
 
-/** Return value of {@link useGlobalMetrics}. */
+/** @description Return value of {@link useGlobalMetrics}. */
 export interface UseGlobalMetricsResult {
   readonly chartLineData: MetricsChartDatum[];
   readonly error: Error | null;

@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The unstyled counterpart to `Accordion` — one disclosure, no item list and no
+ * @description The unstyled counterpart to `Accordion` — one disclosure, no item list and no
  * chrome of its own. Reach for it when you need show/hide without the accordion
  * look.
  */

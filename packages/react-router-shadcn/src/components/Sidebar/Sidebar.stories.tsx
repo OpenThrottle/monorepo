@@ -37,7 +37,7 @@ const NAV = [
 ];
 
 /**
- * The largest family in the package (~30 files). Two things make it different
+ * @description The largest family in the package (~30 files). Two things make it different
  * from every other component here:
  *
  * 1. `SidebarProvider` is REQUIRED — the parts read open/collapsed state from
@@ -131,7 +131,7 @@ export const Default: Story = {
   ),
 };
 
-/** `defaultOpen={false}` starts collapsed — the offcanvas default. */
+/** @description `defaultOpen={false}` starts collapsed — the offcanvas default. */
 export const Collapsed: Story = {
   render: () => (
     <SidebarProvider defaultOpen={false}>
@@ -160,7 +160,7 @@ export const Collapsed: Story = {
   ),
 };
 
-/** `collapsible="icon"` keeps a rail of icons instead of hiding entirely. */
+/** @description `collapsible="icon"` keeps a rail of icons instead of hiding entirely. */
 export const CollapsibleIcon: Story = {
   render: () => (
     <SidebarProvider defaultOpen={false}>
@@ -228,7 +228,7 @@ export const Variants: Story = {
   ),
 };
 
-/** `side="right"` mirrors the whole layout. */
+/** @description `side="right"` mirrors the whole layout. */
 export const RightSide: Story = {
   render: () => (
     <SidebarProvider>
@@ -257,7 +257,7 @@ export const RightSide: Story = {
   ),
 };
 
-/** The loading state — `SidebarMenuSkeleton` mirrors the menu button shape. */
+/** @description The loading state — `SidebarMenuSkeleton` mirrors the menu button shape. */
 export const Loading: Story = {
   render: () => (
     <SidebarProvider>

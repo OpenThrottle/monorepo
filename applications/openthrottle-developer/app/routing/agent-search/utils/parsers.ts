@@ -5,7 +5,7 @@
 import type { AgentSearchTab } from '~/routing/agent-search/types';
 import { AGENT_SEARCH_TABS } from '~/routing/agent-search/types';
 
-/** Parsed agent-search URL parameters. */
+/** @description Parsed agent-search URL parameters. */
 export interface ParsedAgentSearchParams {
   readonly projectId: string | null;
   readonly q: string;

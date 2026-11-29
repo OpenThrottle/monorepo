@@ -11,7 +11,7 @@ export interface ScheduleRepositoryOption {
 }
 
 /**
- * Sentinel for "no repository — use the workspace-root default". A Radix Select item cannot carry an
+ * @description Sentinel for "no repository — use the workspace-root default". A Radix Select item cannot carry an
  * empty string value, so the form posts this and the action maps it back to null.
  */
 export const SCHEDULE_REPOSITORY_NONE_VALUE = '__workspace_root__';

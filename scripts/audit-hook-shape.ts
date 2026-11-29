@@ -44,13 +44,13 @@ const IN_SCOPE_GLOBS = [
 const EXCLUDE =
   /(?:\/dist\/|\/node_modules\/|\/__generated__\/|\/__tests__\/|\.d\.ts$|\.test\.tsx?$|\.stories\.tsx$|^packages\/react-router-shadcn\/)/;
 
-/** A `/* hook-shape: opt-out — reason *\/` block comment on line 1. */
+/** @description A `/* hook-shape: opt-out — reason *\/` block comment on line 1. */
 const OPT_OUT = /^\s*\/\*\s*hook-shape:\s*opt-out/;
 const HOOK_NAME = /^use[A-Z]/;
 const HOOK_FILE_NAME = /^use[A-Z][A-Za-z0-9]*$/;
 const RESOLVE_SUFFIXES = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
 
-/** Marks an import that takes every export of the target (`export *`). */
+/** @description Marks an import that takes every export of the target (`export *`). */
 const ALL_EXPORTS = '*';
 
 export interface HookShapeViolation {
@@ -95,7 +95,7 @@ const parse = (file: string, content: string): ts.SourceFile => {
   );
 };
 
-/** Names a statement declares at module scope, as `[name, isType]` pairs. */
+/** @description Names a statement declares at module scope, as `[name, isType]` pairs. */
 const declaredNames = (
   statement: ts.Statement,
 ): readonly (readonly [string, boolean])[] => {
@@ -125,7 +125,7 @@ const declaredNames = (
 };
 
 /**
- * Parse one file into the facts the checks need. Pure and content-based so it
+ * @description Parse one file into the facts the checks need. Pure and content-based so it
  * is unit-testable without the filesystem.
  */
 export const analyzeHookFileSource = (
@@ -174,14 +174,14 @@ export const analyzeHookFileSource = (
   };
 };
 
-/** One import of `names` from the module `specifier` made by `importer`. */
+/** @description One import of `names` from the module `specifier` made by `importer`. */
 export interface ImportFact {
   readonly importer: string;
   readonly names: readonly string[];
   readonly specifier: string;
 }
 
-/** Every named import / re-export the file makes, as `ImportFact`s. */
+/** @description Every named import / re-export the file makes, as `ImportFact`s. */
 export const collectImports = (
   file: string,
   content: string,
@@ -248,7 +248,7 @@ export const collectImports = (
   return facts;
 };
 
-/** Application root of a repo-relative path, for the `~/` alias. */
+/** @description Application root of a repo-relative path, for the `~/` alias. */
 const appRootOf = (file: string): string | undefined => {
   const match = file.match(/^(applications\/[^/]+)\//);
 
@@ -256,7 +256,7 @@ const appRootOf = (file: string): string | undefined => {
 };
 
 /**
- * Resolve an import specifier to an in-scope file, or undefined for a package
+ * @description Resolve an import specifier to an in-scope file, or undefined for a package
  * import or anything outside the scope. Handles relative paths (with the ESM
  * `.js`→`.ts` convention) and the apps' `~/` alias.
  */
@@ -283,7 +283,7 @@ export const resolveSpecifier = (
 };
 
 /**
- * A "hook file" for the naming check: a file called `use*` that lives in a
+ * @description A "hook file" for the naming check: a file called `use*` that lives in a
  * `hooks/` folder (the ESLint rule's glob) or exports a `use*` hook. A file
  * that merely exports a hook next to other things (`chat-context.tsx`) is the
  * placement check's finding, not a bad name.
@@ -295,7 +295,7 @@ const isHookFile = (facts: HookFileFacts): boolean => {
   );
 };
 
-/** Compute every violation from the per-file facts and the import graph. */
+/** @description Compute every violation from the per-file facts and the import graph. */
 export const findViolations = (
   facts: readonly HookFileFacts[],
   imports: readonly ImportFact[],
@@ -386,7 +386,7 @@ export interface StrictResult {
   readonly unlisted: readonly HookShapeViolation[];
 }
 
-/** Compare the violations against the allowlist in both directions. */
+/** @description Compare the violations against the allowlist in both directions. */
 export const checkAllowlist = (
   violations: readonly HookShapeViolation[],
   allowlist: readonly HookShapeAllowlistEntry[],

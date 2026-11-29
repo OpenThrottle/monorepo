@@ -18,7 +18,7 @@ import { dirname, resolve } from 'node:path';
 import type { GitExcludeOwnerValue } from '../types/foreign-skill-injection.ts';
 
 /**
- * Marker text for an owner's block. The rendering for
+ * @description Marker text for an owner's block. The rendering for
  * {@link GIT_EXCLUDE_OWNER.FOREIGN_SKILL_INJECTION} is byte-identical to the markers shipped before
  * blocks became per-owner, so exclude files already on disk keep parsing and no repo needs
  * migrating.
@@ -56,7 +56,7 @@ export const resolveGitExcludePath = (repoPath: string): string | undefined => {
   }
 };
 
-/** Splits into lines, dropping a single trailing newline's empty tail. */
+/** @description Splits into lines, dropping a single trailing newline's empty tail. */
 const toLines = (content: string): string[] => {
   const lines = content.split('\n');
   if (lines.length > 0 && lines[lines.length - 1] === '') {
@@ -66,7 +66,7 @@ const toLines = (content: string): string[] => {
 };
 
 /**
- * Returns `lines` with any existing managed block removed, including a single
+ * @description Returns `lines` with any existing managed block removed, including a single
  * blank separator immediately preceding the begin marker. Tolerant of a legacy
  * block missing its end marker (falls back to the next blank line / EOF).
  */

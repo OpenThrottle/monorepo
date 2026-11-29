@@ -1,5 +1,5 @@
 /**
- * Character caps for the shortened branch and path lines in
+ * @description Character caps for the shortened branch and path lines in
  * {@link ChatCheckoutSelectorRow}. Coupled to the popover width in
  * {@link ChatCheckoutSelector} (`w-[26rem]`): at `text-xs` this app measures
  * ~7.2px per character, and the narrowest text column — a nested worktree row,

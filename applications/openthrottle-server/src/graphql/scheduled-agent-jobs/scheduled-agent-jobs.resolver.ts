@@ -50,7 +50,7 @@ import {
   resolveTargetRepository,
 } from './scheduled-agent-jobs.utils.ts';
 
-/** Default window for the run-stats query: the trailing 24 hours. */
+/** @description Default window for the run-stats query: the trailing 24 hours. */
 const RUN_STATS_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 @Resolver(() => ScheduledAgentJobObject)

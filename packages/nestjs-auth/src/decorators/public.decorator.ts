@@ -1,6 +1,6 @@
 import { SetMetadata } from '@nestjs/common';
 
-/** Metadata key for routes that skip JWT authentication. */
+/** @description Metadata key for routes that skip JWT authentication. */
 export const IS_PUBLIC_KEY = 'isPublic';
 
 /**

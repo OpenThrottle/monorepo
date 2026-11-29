@@ -10,7 +10,7 @@ import type {
 } from './data.types.ts';
 
 /**
- * Creates a DataLoader that batches loads and caches results per instance.
+ * @description Creates a DataLoader that batches loads and caches results per instance.
  * Create one instance per GraphQL request (e.g. request-scoped Nest provider) to avoid cross-request cache leakage.
  *
  * @public
@@ -29,7 +29,7 @@ export function createDataLoader<TKey, TValue>(
 }
 
 /**
- * Type guard: narrows an entity to one carrying a typed `id` field.
+ * @description Type guard: narrows an entity to one carrying a typed `id` field.
  * Used by the default key extractor so the field read is sound without a cast.
  */
 function hasId<TId, TEntity>(
@@ -39,7 +39,7 @@ function hasId<TId, TEntity>(
 }
 
 /**
- * Default key extractor used when {@link CreateLoaderFromFindByIdsOptions.keyFn}
+ * @description Default key extractor used when {@link CreateLoaderFromFindByIdsOptions.keyFn}
  * is omitted. The omit-options overload constrains the entity to `{ id: TId }`,
  * so this path only runs for id-keyed entities; the {@link hasId} guard reads
  * the field without a type assertion and throws a clear error for malformed
@@ -55,7 +55,7 @@ function defaultIdKeyFn<TId, TEntity>(entity: TEntity): TId {
 }
 
 /**
- * Creates a DataLoader from a find-by-ids style function (e.g. repository findByIds).
+ * @description Creates a DataLoader from a find-by-ids style function (e.g. repository findByIds).
  * The loader batches multiple load(key) calls into one findByIds(keys) call and maps results back to key order.
  *
  * When entities are keyed by a plain `id` field, the `options` argument may be

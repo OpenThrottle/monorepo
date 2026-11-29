@@ -28,7 +28,7 @@ const scriptsRoot = path.join(srcRoot, 'scripts');
 const utilsRoot = path.join(srcRoot, 'utils');
 
 /**
- * The agent prefixes a per-agent file starts with. Per-tool adapters are the
+ * @description The agent prefixes a per-agent file starts with. Per-tool adapters are the
  * ONE place a tool name belongs, and the prefix is what marks a file as one.
  */
 const AGENT_PREFIXES: readonly string[] = [
@@ -43,7 +43,7 @@ const isAgentFile = (name: string): boolean => {
 };
 
 /**
- * Identifiers that make a file tool-specific. Matched case-insensitively as
+ * @description Identifiers that make a file tool-specific. Matched case-insensitively as
  * plain substrings, so `CLAUDE_PROJECT_DIR`, `.claude/` and `claude-code` are
  * all covered by `claude`; the longer forms are listed anyway because the
  * violation message names the identifier it matched.
@@ -75,7 +75,7 @@ interface Allowance {
 }
 
 /**
- * The complete set of legitimate tool mentions in the neutral core.
+ * @description The complete set of legitimate tool mentions in the neutral core.
  *
  * Both entries below are prose naming which adapter consumes a neutral module —
  * they describe a caller, they do not couple the core to it. Encoding them here
@@ -90,7 +90,7 @@ const ALLOWLIST: readonly Allowance[] = [
   },
 ];
 
-/** Directories whose contents are exempt, with the reason for each. */
+/** @description Directories whose contents are exempt, with the reason for each. */
 const EXEMPT_DIRECTORIES: ReadonlyMap<string, string> = new Map([
   [
     '__tests__',

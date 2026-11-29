@@ -33,7 +33,7 @@ import { DEFAULT_POST_TIMEOUT_MS } from './persist.ts';
 import type { BufferStats } from './readBufferStats.ts';
 import { readBufferStats } from './readBufferStats.ts';
 
-/** The one mutation a heartbeat sends. */
+/** @description The one mutation a heartbeat sends. */
 export const RECORD_TELEMETRY_HEARTBEAT_MUTATION = `
 mutation RecordTelemetryHeartbeat($input: RecordTelemetryHeartbeatInput!) {
   recordTelemetryHeartbeat(input: $input) {
@@ -42,7 +42,7 @@ mutation RecordTelemetryHeartbeat($input: RecordTelemetryHeartbeatInput!) {
 }
 `;
 
-/** Longest machine label sent; the server column is bounded. */
+/** @description Longest machine label sent; the server column is bounded. */
 const MAX_MACHINE_LABEL_LENGTH = 64;
 
 const MACHINE_ID_BASENAME = 'machine-id';
@@ -52,11 +52,11 @@ export const LAST_HEARTBEAT_BASENAME = 'last-heartbeat.json';
 
 const SAFE_MACHINE_ID = /^[A-Za-z0-9-]{8,64}$/;
 
-/** The stamp a driver sets on a process it passed a plugin directory to. */
+/** @description The stamp a driver sets on a process it passed a plugin directory to. */
 const HOOK_DELIVERY_ENV = 'OPENTHROTTLE_HOOK_DELIVERY';
 
 /**
- * How the hooks reached the session.
+ * @description How the hooks reached the session.
  *
  * @public
  */
@@ -66,7 +66,7 @@ export const DELIVERY_LEGS = ['marketplace', 'plugin-dir', 'repo'] as const;
 export type DeliveryLeg = (typeof DELIVERY_LEGS)[number];
 
 /**
- * What the marketplace install looks like on this machine. `installed: null` means unknown.
+ * @description What the marketplace install looks like on this machine. `installed: null` means unknown.
  *
  * @public
  */
@@ -75,14 +75,14 @@ export interface MarketplaceInstall {
   readonly version: string | null;
 }
 
-/** "Nothing is known about a marketplace install" — for a tool with no readable install record. */
+/** @description "Nothing is known about a marketplace install" — for a tool with no readable install record. */
 export const UNKNOWN_MARKETPLACE_INSTALL: MarketplaceInstall = Object.freeze({
   installed: null,
   version: null,
 });
 
 /**
- * The `recordTelemetryHeartbeat` input. Counts, ids and timestamps only — no path, hostname, email,
+ * @description The `recordTelemetryHeartbeat` input. Counts, ids and timestamps only — no path, hostname, email,
  * username or token has a field to ride in.
  *
  * @public
@@ -106,7 +106,7 @@ export interface TelemetryHeartbeatInput {
 }
 
 /**
- * What the last attempt left in `last-heartbeat.json`.
+ * @description What the last attempt left in `last-heartbeat.json`.
  *
  * @public
  */
@@ -117,7 +117,7 @@ export interface HeartbeatReceipt {
   readonly payload: TelemetryHeartbeatInput;
 }
 
-/** True when `child` is strictly inside `parent`. */
+/** @description True when `child` is strictly inside `parent`. */
 export const isPathInside = (parent: string, child: string): boolean => {
   const relative = path.relative(path.resolve(parent), path.resolve(child));
   return (
@@ -126,7 +126,7 @@ export const isPathInside = (parent: string, child: string): boolean => {
 };
 
 /**
- * Which delivery leg a hook process is running under, first match wins: the driver's
+ * @description Which delivery leg a hook process is running under, first match wins: the driver's
  * `OPENTHROTTLE_HOOK_DELIVERY=plugin-dir` stamp; no plugin root (the repo's own registration); a
  * plugin root under the tool's marketplace cache directory; any other plugin root (a hand-passed
  * `--plugin-dir`). An adapter passes `pluginRoot: null` when it cannot show the running script
@@ -158,7 +158,7 @@ export const detectDeliveryLeg = ({
 };
 
 /**
- * The delivery leg for a tool with no plugin-root variable, read from where the running script
+ * @description The delivery leg for a tool with no plugin-root variable, read from where the running script
  * lives: the driver's `OPENTHROTTLE_HOOK_DELIVERY=plugin-dir` stamp wins; a script inside the
  * repository is that repository's own registration (`repo`); a script anywhere else was pointed at
  * by out-of-repo config the operator wrote by hand, which is leg B in shape (`plugin-dir`).
@@ -187,7 +187,7 @@ export const detectDeliveryLegFromScript = ({
 };
 
 /**
- * The `cwd` a hook payload's JSON text reports, or null when absent, empty or unparsable.
+ * @description The `cwd` a hook payload's JSON text reports, or null when absent, empty or unparsable.
  *
  * @public
  */
@@ -204,7 +204,7 @@ export const readHookPayloadCwd = (stdin: string): string | null => {
 };
 
 /**
- * Whole stdin, or '' when there is none to read.
+ * @description Whole stdin, or '' when there is none to read.
  *
  * @public
  */
@@ -217,7 +217,7 @@ export const readHookStdin = (): string => {
 };
 
 /**
- * The operator's opt-in machine label: trimmed, at most 64 characters, else null.
+ * @description The operator's opt-in machine label: trimmed, at most 64 characters, else null.
  *
  * @public
  */
@@ -226,7 +226,7 @@ export const sanitizeMachineLabel = (raw: string): string | null => {
   return trimmed === '' ? null : trimmed;
 };
 
-/** Read a manifest's `version` out of its JSON text. */
+/** @description Read a manifest's `version` out of its JSON text. */
 export const readVersionField = (rawJson: string): string | null => {
   try {
     const parsed: unknown = JSON.parse(rawJson);
@@ -239,7 +239,7 @@ export const readVersionField = (rawJson: string): string | null => {
   }
 };
 
-/** A file's text, or null when it cannot be read. */
+/** @description A file's text, or null when it cannot be read. */
 export const readTextOrNull = (filePath: string): string | null => {
   try {
     return fs.readFileSync(filePath, 'utf8');
@@ -249,7 +249,7 @@ export const readTextOrNull = (filePath: string): string | null => {
 };
 
 /**
- * The first readable `version` among a plugin's candidate manifests, or null.
+ * @description The first readable `version` among a plugin's candidate manifests, or null.
  *
  * @public
  */
@@ -267,7 +267,7 @@ export const readFirstManifestVersion = (
 };
 
 /**
- * True when `dirPath` is a directory this process can list.
+ * @description True when `dirPath` is a directory this process can list.
  *
  * @public
  */
@@ -281,7 +281,7 @@ export const isReadableDirectory = (dirPath: string): boolean => {
 };
 
 /**
- * The directories directly inside `dirPath`, most recently modified first; empty when `dirPath`
+ * @description The directories directly inside `dirPath`, most recently modified first; empty when `dirPath`
  * cannot be listed. A tool that keeps one directory per installed version or commit unpacks the
  * current one last, so the head of this list is the live install.
  *
@@ -314,7 +314,7 @@ export const listSubdirectoriesNewestFirst = (
 };
 
 /**
- * Assemble the heartbeat input from already-gathered facts.
+ * @description Assemble the heartbeat input from already-gathered facts.
  *
  * @public
  */
@@ -362,7 +362,7 @@ export const buildHeartbeatInput = ({
 };
 
 /**
- * The random per-machine id in `~/.openthrottle/machine-id`, created (0600) on first use. Null when
+ * @description The random per-machine id in `~/.openthrottle/machine-id`, created (0600) on first use. Null when
  * it can neither be read nor written, in which case the heartbeat is skipped.
  *
  * @public
@@ -397,7 +397,7 @@ const writeReceipt = (receipt: HeartbeatReceipt): void => {
 };
 
 /**
- * Gather the neutral facts, post one heartbeat, record the receipt. Never throws. Returns the
+ * @description Gather the neutral facts, post one heartbeat, record the receipt. Never throws. Returns the
  * receipt, or null when no heartbeat could be built (no machine id).
  *
  * @public

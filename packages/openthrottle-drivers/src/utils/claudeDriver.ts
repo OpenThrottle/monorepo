@@ -110,11 +110,11 @@ const buildClaudeAllowedToolsFlag = (
   return ` --allowedTools ${tools.join(' ')}`;
 };
 
-/** `--verbose` is required by the CLI for `stream-json` under `--print`. */
+/** @description `--verbose` is required by the CLI for `stream-json` under `--print`. */
 const STREAM_JSON_FLAGS = '--output-format stream-json --verbose';
 
 /**
- * Claude Code has no machine-listable models command (verified against 2.1.220: `--model` takes an
+ * @description Claude Code has no machine-listable models command (verified against 2.1.220: `--model` takes an
  * alias like `opus`/`sonnet` or a full name, and there is no `claude models` subcommand). Surface a
  * static list of the stable CLI aliases so the picker has options.
  */

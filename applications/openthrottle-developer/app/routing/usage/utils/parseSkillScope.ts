@@ -2,7 +2,7 @@ import type { SkillUsageScopeFilter } from '~/routing/usage/data/skill-usage-cop
 import { SKILL_USAGE_SCOPES } from '~/routing/usage/data/skill-usage-copy';
 
 /**
- * Narrow a raw `skillScope` search-param value to a valid
+ * @description Narrow a raw `skillScope` search-param value to a valid
  * {@link SkillUsageScopeFilter}, falling back to `null` (all scopes) for any
  * unrecognized value.
  */

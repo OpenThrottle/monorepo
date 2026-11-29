@@ -46,7 +46,7 @@ const makeTempDir = (): string => {
   return dir;
 };
 
-/** Write an executable `node` stub reporting `version` into `binDir`. */
+/** @description Write an executable `node` stub reporting `version` into `binDir`. */
 const installStubNode = (binDir: string, version: string): void => {
   mkdirSync(binDir, { recursive: true });
   const path = join(binDir, 'node');
@@ -68,7 +68,7 @@ interface Fixture {
 }
 
 /**
- * A git repo whose `.worktree/provision.sh` writes `node --version` to `nodeSeen`, an nvm tree
+ * @description A git repo whose `.worktree/provision.sh` writes `node --version` to `nodeSeen`, an nvm tree
  * holding `nvmInstalls`, and a shell whose own `node` is {@link SHELL_NODE}.
  */
 const makeFixture = (spec: RepoSpec): Fixture => {

@@ -6,7 +6,7 @@
  */
 
 /**
- * Turns text into embedding vectors, one per input in the same order. An empty input yields an
+ * @description Turns text into embedding vectors, one per input in the same order. An empty input yields an
  * empty array. A provider that cannot embed throws: the engine has no partial-result path.
  *
  * @public

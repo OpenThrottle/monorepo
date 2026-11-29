@@ -67,7 +67,7 @@ function matchesGuardedStatus(
   return guard.includes(status);
 }
 
-/** Statuses an idle plan may auto-close from once its last task completes. */
+/** @description Statuses an idle plan may auto-close from once its last task completes. */
 const AUTO_CLOSABLE_IDLE_PLAN_STATUSES: readonly string[] = [
   'PENDING',
   'QUEUED',

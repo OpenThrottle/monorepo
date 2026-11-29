@@ -3,7 +3,7 @@ import type { ChartConfig } from '@openthrottle/react-router-shadcn';
 
 import type { QueueCardFragment } from '~/__generated__/graphql';
 
-/** Recharts data keys for each job-count series (aligned with the queues table). */
+/** @description Recharts data keys for each job-count series (aligned with the queues table). */
 export const QUEUE_STATS_CHART_SERIES = [
   'waiting',
   'delayed',
@@ -12,7 +12,7 @@ export const QUEUE_STATS_CHART_SERIES = [
   'failed',
 ] as const;
 
-/** One row per queue: name plus all five count series for grouped bar charts. */
+/** @description One row per queue: name plus all five count series for grouped bar charts. */
 export interface QueueStatsChartDatum {
   readonly active: number;
   readonly completed: number;
@@ -30,7 +30,7 @@ export const QUEUE_STATS_CHART_CONFIG: ChartConfig = {
   waiting: { color: 'var(--chart-1)', label: 'Waiting' },
 };
 
-/** A tooltip payload row: queue name plus every count series. */
+/** @description A tooltip payload row: queue name plus every count series. */
 export type QueueStatsChartRow = Record<
   (typeof QUEUE_STATS_CHART_SERIES)[number],
   number
@@ -38,7 +38,7 @@ export type QueueStatsChartRow = Record<
   name: string;
 };
 
-/** Narrow an unknown Recharts tooltip payload to a complete chart row. */
+/** @description Narrow an unknown Recharts tooltip payload to a complete chart row. */
 export const isQueueStatsChartRow = (
   value: unknown,
 ): value is QueueStatsChartRow => {
@@ -198,7 +198,7 @@ export function analyzeQueuesChartSkew(
 }
 
 /**
- * Measurable goals for QueuesStats chart redesign (plan 1314b9bd-b286-4097-92af-43cf0f32d76a).
+ * @description Measurable goals for QueuesStats chart redesign (plan 1314b9bd-b286-4097-92af-43cf0f32d76a).
  *
  * 1. **Non-plan backlog readable:** With {@link REPRESENTATIVE_SKEWED_QUEUES}, non-`plans` backlog bars are visually distinguishable without hover (target: backlog segment ≥ ~8px or ≥5% of chart width at 320px+).
  * 2. **Cross-queue backlog comparable:** Operators can rank backlog (waiting + delayed) across queues in the default view without mental rescaling from a 40k+ completed bar.
@@ -210,7 +210,7 @@ export const QUEUE_STATS_CHART_SUCCESS_CRITERIA = [
   'Tooltips (or equivalent) still show all five counts per queue aligned with the table.',
 ] as const;
 
-/** Series shown in the default “operations” view (excludes historical completed volume). */
+/** @description Series shown in the default “operations” view (excludes historical completed volume). */
 export const QUEUE_STATS_CHART_OPERATIONAL_SERIES = [
   'waiting',
   'delayed',
@@ -370,7 +370,7 @@ export const QUEUE_STATS_CHART_VIEW_OPTIONS: ReadonlyArray<QueueStatsChartViewOp
     },
   ];
 
-/** Recommended for spike + implementation tasks (ca9f31ac, 1b69a214). */
+/** @description Recommended for spike + implementation tasks (ca9f31ac, 1b69a214). */
 export const QUEUE_STATS_CHART_FINALIST_IDS = [
   'operational-default-with-completed-toggle',
   'dual-chart-operations-and-completed',
@@ -396,10 +396,10 @@ export function seriesKeysForQueueStatsView(
     : QUEUE_STATS_CHART_OPERATIONAL_SERIES;
 }
 
-/** Minimum height (px) for the vertical grouped bar chart. */
+/** @description Minimum height (px) for the vertical grouped bar chart. */
 export const QUEUE_STATS_CHART_MIN_HEIGHT = 300;
 
-/** Approximate height (px) per queue row including grouped bar padding. */
+/** @description Approximate height (px) per queue row including grouped bar padding. */
 export const QUEUE_STATS_CHART_ROW_HEIGHT = 52;
 
 /**

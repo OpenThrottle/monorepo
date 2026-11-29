@@ -24,7 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The confirmation counterpart to `Dialog`: it traps focus and has no dismiss
+ * @description The confirmation counterpart to `Dialog`: it traps focus and has no dismiss
  * affordance beyond its own actions, so a destructive step cannot be dismissed
  * by accident. Use `Dialog` for anything that is not a confirmation.
  */
@@ -51,7 +51,7 @@ export const Default: Story = {
   ),
 };
 
-/** `defaultOpen` so the Docs page shows the open state without interaction. */
+/** @description `defaultOpen` so the Docs page shows the open state without interaction. */
 export const Open: Story = {
   render: () => (
     <AlertDialog defaultOpen={true}>

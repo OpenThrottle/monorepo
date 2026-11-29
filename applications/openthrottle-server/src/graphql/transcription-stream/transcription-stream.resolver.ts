@@ -34,7 +34,7 @@ import {
 import { TranscriptionStreamService } from './transcription-stream.service.ts';
 import type { TranscriptionStreamChunkPayload } from './transcription-stream.types.ts';
 
-/** Execution context shape for graphql-ws operations (see app.module context). */
+/** @description Execution context shape for graphql-ws operations (see app.module context). */
 interface GraphqlWsExecutionContext {
   readonly userId?: string;
 }

@@ -16,7 +16,7 @@ const isThemeMode = (value: unknown): value is ThemeMode => {
   return value === 'dark' || value === 'light' || value === 'system';
 };
 
-/** Type guard for persisted / toggle-emitted motion values. */
+/** @description Type guard for persisted / toggle-emitted motion values. */
 export const isReducedMotionMode = (
   value: unknown,
 ): value is ReducedMotionModesValue => {

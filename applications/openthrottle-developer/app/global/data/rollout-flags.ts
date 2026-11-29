@@ -8,7 +8,7 @@
 import { defineRolloutFlags } from '@openthrottle/react-router-rollout';
 
 /**
- * Developer-app rollout catalog. `applicationKey` is `APP_NAME` today.
+ * @description Developer-app rollout catalog. `applicationKey` is `APP_NAME` today.
  *
  * @public
  */
@@ -19,5 +19,5 @@ export const developerRolloutFlags = defineRolloutFlags({
   timeline: { defaultValue: false, kind: 'boolean' },
 });
 
-/** Catalog type of {@link developerRolloutFlags}. */
+/** @description Catalog type of {@link developerRolloutFlags}. */
 export type DeveloperRolloutFlags = typeof developerRolloutFlags;

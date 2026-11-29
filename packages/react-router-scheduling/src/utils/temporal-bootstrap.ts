@@ -9,7 +9,7 @@
 import 'temporal-polyfill/global';
 
 /**
- * Truthy marker confirming that importing this module installed the Temporal
+ * @description Truthy marker confirming that importing this module installed the Temporal
  * global polyfill. Import this module (or reference this marker) exactly once,
  * as early as possible, before constructing a Schedule-X calendar — the
  * `<Calendar>` component does this for consumers.

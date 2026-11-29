@@ -19,7 +19,7 @@ import type { RegisterInput } from './register.input.ts';
 import type { RegisterResultObject } from './register-result.object.ts';
 
 const DEFAULT_EXPIRES_IN = '24h';
-/** Short-lived: the subscription token only guards the graphql-ws handshake. */
+/** @description Short-lived: the subscription token only guards the graphql-ws handshake. */
 const SUBSCRIPTION_TOKEN_EXPIRES_IN = '5m';
 
 @Injectable()

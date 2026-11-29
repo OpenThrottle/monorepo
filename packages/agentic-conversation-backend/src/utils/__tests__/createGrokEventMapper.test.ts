@@ -7,12 +7,12 @@ import {
   GROK_1_PERMISSION_CANCELLED_EVENTS,
 } from './grok-1-tool-calls.fixture.ts';
 
-/** Map one event through a fresh mapper (the stateless events need no history). */
+/** @description Map one event through a fresh mapper (the stateless events need no history). */
 const mapGrokEvent = (event: unknown): ConversationStreamChunk[] => {
   return createGrokEventMapper().map(event);
 };
 
-/** Map a whole captured stream through ONE mapper, as a run does. */
+/** @description Map a whole captured stream through ONE mapper, as a run does. */
 const mapStream = (events: readonly unknown[]): ConversationStreamChunk[] => {
   const mapper = createGrokEventMapper();
 

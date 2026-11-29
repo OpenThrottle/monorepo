@@ -28,7 +28,7 @@ interface FakePackage {
   ])[];
 }
 
-/** A throwaway repo root with `packages/<name>/src/data/` per package. */
+/** @description A throwaway repo root with `packages/<name>/src/data/` per package. */
 const makeRoot = (packages: readonly FakePackage[]): string => {
   const root = mkdtempSync(join(tmpdir(), 'cms-schema-sync-'));
   mkdirSync(join(root, 'packages', 'no-schemas'), { recursive: true });
@@ -52,7 +52,7 @@ interface RecordedQuery {
   readonly values: unknown[] | undefined;
 }
 
-/** A client that records every statement and answers from `rowsFor`. */
+/** @description A client that records every statement and answers from `rowsFor`. */
 const makeClient = (
   rowsFor: (text: string) => QueryResultRow[] | Error,
 ): { client: CmsSchemaSyncClient; queries: RecordedQuery[] } => {

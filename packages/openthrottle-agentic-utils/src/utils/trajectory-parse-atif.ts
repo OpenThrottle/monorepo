@@ -146,7 +146,7 @@ export const isAtifTrajectory = (value: unknown): value is AtifTrajectory => {
   );
 };
 
-/** Embedded subagents must each be a valid trajectory carrying its own `trajectory_id`. */
+/** @description Embedded subagents must each be a valid trajectory carrying its own `trajectory_id`. */
 function hasValidSubagents(value: unknown): boolean {
   if (value === undefined) {
     return true;

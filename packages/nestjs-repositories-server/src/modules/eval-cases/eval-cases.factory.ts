@@ -9,7 +9,7 @@ import { EVAL_SPLIT } from '../eval-datasets/eval-datasets.constants.ts';
 import type { EvalCase } from './eval-case.entity.ts';
 
 /**
- * Builds a live dev-split case with no source trajectory. Override any field via
+ * @description Builds a live dev-split case with no source trajectory. Override any field via
  * `.build({ ... })`.
  * @public
  */

@@ -46,7 +46,7 @@ function isSavedKey(name: string): name is SavedKey {
   );
 }
 
-/** A full, valid snapshot whose target names `taskId` (empty string = plan-level). */
+/** @description A full, valid snapshot whose target names `taskId` (empty string = plan-level). */
 function snapshot(taskId: string): PlanRunConfigSnapshotV1 {
   return createMock<PlanRunConfigSnapshotV1>({
     target: { mode: 'task', taskId },

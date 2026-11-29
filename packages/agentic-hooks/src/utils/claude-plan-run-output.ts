@@ -62,10 +62,10 @@ import {
 // Payload shape: `tool_input` is the MCP tool's own arguments (`id`,
 // `status`).
 
-/** Tool-name suffix this hook applies to; MCP prefixes vary by host. */
+/** @description Tool-name suffix this hook applies to; MCP prefixes vary by host. */
 const UPDATE_TASK_SUFFIX = '__update_task';
 
-/** The task id and status argument of an `update_task` payload, or null. */
+/** @description The task id and status argument of an `update_task` payload, or null. */
 export const readUpdateTaskCall = (
   raw: unknown,
 ): { readonly status: unknown; readonly taskId: string | null } | null => {
@@ -77,7 +77,7 @@ export const readUpdateTaskCall = (
   return { status, taskId };
 };
 
-/** The PostToolUse stdout for a payload, or null to print nothing. */
+/** @description The PostToolUse stdout for a payload, or null to print nothing. */
 export const decideClaudePlanAutoClose = async (
   raw: unknown,
   lookup: TaskPlanLookupFn,
@@ -114,21 +114,21 @@ export const decideClaudePlanAutoClose = async (
 const DELEGATION_TOOL_NAMES: ReadonlySet<string> = new Set(['Agent', 'Task']);
 const STEER = 'STEER';
 
-/** A plan run the session registered and has not yet settled. */
+/** @description A plan run the session registered and has not yet settled. */
 export interface ActivePlanRun {
   readonly planId: string;
   readonly planRunId: string | null;
   readonly taskId: string | null;
 }
 
-/** A tool call the hook decides to act on, with where to find the session. */
+/** @description A tool call the hook decides to act on, with where to find the session. */
 interface InboxCandidate {
   readonly sessionId: string;
   readonly transcriptPath: string;
 }
 
 /**
- * True for a call worth claiming before: a subagent delegation, or a Bash
+ * @description True for a call worth claiming before: a subagent delegation, or a Bash
  * command matching the destructive list. Pure and I/O free.
  */
 export const isInboxClaimTool = (raw: unknown): boolean => {
@@ -175,7 +175,7 @@ const formatListing = (messages: readonly PlanInboxMessage[]): string => {
     .join('\n\n');
 };
 
-/** The deny reason for a claim that contains a STEER. */
+/** @description The deny reason for a claim that contains a STEER. */
 export const formatSteerDenial = (
   messages: readonly PlanInboxMessage[],
   taskId: string | null,
@@ -190,7 +190,7 @@ export const formatSteerDenial = (
   ].join('\n');
 };
 
-/** The additional context for a QUEUE-only claim. */
+/** @description The additional context for a QUEUE-only claim. */
 export const formatQueueContext = (
   messages: readonly PlanInboxMessage[],
   taskId: string | null,
@@ -204,7 +204,7 @@ export const formatQueueContext = (
   ].join('\n');
 };
 
-/** The PreToolUse stdout for a claimed batch, or null when it is empty. */
+/** @description The PreToolUse stdout for a claimed batch, or null when it is empty. */
 export const renderInboxOutput = (
   messages: readonly PlanInboxMessage[],
   taskId: string | null,
@@ -237,7 +237,7 @@ export const resolveActivePlanRun = (
   return findActivePlanRun(events) ?? readRunIdentityEnv(env);
 };
 
-/** Collaborators of the decision, injectable so tests do no I/O of their own. */
+/** @description Collaborators of the decision, injectable so tests do no I/O of their own. */
 export interface PlanInboxClaimDeps {
   readonly claim: PlanInboxClaimFn;
   /** Where the run identity env is read from; defaults to `process.env`. */
@@ -248,7 +248,7 @@ export interface PlanInboxClaimDeps {
   readonly windowMs?: number;
 }
 
-/** The PreToolUse stdout for a payload, or null to print nothing. */
+/** @description The PreToolUse stdout for a payload, or null to print nothing. */
 export const decideClaudePlanInboxClaim = async (
   raw: unknown,
   deps: PlanInboxClaimDeps,
@@ -302,7 +302,7 @@ const nonEmptyString = (value: unknown): string | null => {
   return typeof value === 'string' && value !== '' ? value : null;
 };
 
-/** The title of a `{ task: { title } }` object, or null. */
+/** @description The title of a `{ task: { title } }` object, or null. */
 const titleOfTaskResult = (value: unknown): string | null => {
   if (!isRecord(value) || !isRecord(value.task)) return null;
   return nonEmptyString(value.task.title);
@@ -316,7 +316,7 @@ const parseJson = (text: string): unknown => {
   }
 };
 
-/** The MCP content blocks of a tool response: the array itself, or its `content`. */
+/** @description The MCP content blocks of a tool response: the array itself, or its `content`. */
 const contentBlocksOf = (response: unknown): readonly unknown[] => {
   if (Array.isArray(response)) return response;
   if (isRecord(response) && Array.isArray(response.content)) {
@@ -345,7 +345,7 @@ export const readTaskTitleFromResponse = (response: unknown): string | null => {
   return null;
 };
 
-/** Collaborators of the decision, injectable so tests do no I/O of their own. */
+/** @description Collaborators of the decision, injectable so tests do no I/O of their own. */
 export interface PlanNarrationDeps {
   readonly append: PlanNarrationAppendFn;
   readonly nowMs: () => number;
@@ -447,7 +447,7 @@ export const bashCommandsSinceRegister = (
   });
 };
 
-/** Collaborators of the decision, injectable so tests do no I/O of their own. */
+/** @description Collaborators of the decision, injectable so tests do no I/O of their own. */
 export interface PlanRunInvariantsDeps {
   readonly lookupInProgress: InProgressLookupFn;
   readonly readEvents?: (transcriptPath: string) => readonly unknown[];
@@ -465,7 +465,7 @@ const renderStop = (message: string): string => {
   return `${JSON.stringify({ systemMessage: message })}\n`;
 };
 
-/** The stdout for a `PreToolUse` or `Stop` payload, or null to print nothing. */
+/** @description The stdout for a `PreToolUse` or `Stop` payload, or null to print nothing. */
 export const decideClaudePlanRunInvariants = async (
   raw: unknown,
   deps: PlanRunInvariantsDeps,

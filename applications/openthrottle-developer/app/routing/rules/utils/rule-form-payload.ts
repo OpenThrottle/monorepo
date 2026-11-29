@@ -4,7 +4,7 @@
  * independently testable.
  */
 
-/** Reads a single string/list field out of an action-payload JSON string; '' when absent or unparsable. */
+/** @description Reads a single string/list field out of an action-payload JSON string; '' when absent or unparsable. */
 export const parsePayloadField = (json: string, field: string): string => {
   try {
     const parsed: unknown = JSON.parse(json);
@@ -19,7 +19,7 @@ export const parsePayloadField = (json: string, field: string): string => {
   }
 };
 
-/** Splits a comma-separated list into trimmed, non-empty entries. */
+/** @description Splits a comma-separated list into trimmed, non-empty entries. */
 export const splitList = (value: string): string[] => {
   return value
     .split(',')

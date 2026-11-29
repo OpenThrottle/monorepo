@@ -20,7 +20,7 @@ interface Submitted {
   formData: FormData | null;
 }
 
-/** Mounts the popover in a route whose action records what was posted. */
+/** @description Mounts the popover in a route whose action records what was posted. */
 const renderInRoute = (
   machine: UsageTelemetryCoverageMachineFragment,
   submitted: Submitted,

@@ -9,7 +9,7 @@ import { plansFactory } from '../plans/plans.factory.ts';
 import type { Task } from './task.entity.ts';
 
 /**
- * Factory for building Task-shaped objects (plain data for mocks / tests): a live task by
+ * @description Factory for building Task-shaped objects (plain data for mocks / tests): a live task by
  * default. Override any field via .build({ planId: '...' }) or .buildList(3, { status: 'completed' }).
  * @public
  */

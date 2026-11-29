@@ -20,7 +20,7 @@ import { countInWindow } from './countInWindow.ts';
  * or `tasks.requirements`.
  */
 
-/** Tasks-per-plan spread, over every plan (a plan with zero tasks counts as 0). */
+/** @description Tasks-per-plan spread, over every plan (a plan with zero tasks counts as 0). */
 export interface TasksPerPlanStats {
   readonly max: number | null;
   readonly median: number | null;
@@ -112,7 +112,7 @@ async function tasksPerPlan(client: pg.Pool): Promise<TasksPerPlanStats> {
 }
 
 /**
- * Of the tasks created inside the window, how many have since completed.
+ * @description Of the tasks created inside the window, how many have since completed.
  * Cohort-based by construction: numerator is a strict subset of the denominator.
  */
 async function cohortCompletion(
@@ -132,7 +132,7 @@ async function cohortCompletion(
   return { completed: rows[0]?.completed ?? 0, created: rows[0]?.created ?? 0 };
 }
 
-/** `metrics.tasks` — lifetime/window counts, distributions, tasks-per-plan spread, completion rate. */
+/** @description `metrics.tasks` — lifetime/window counts, distributions, tasks-per-plan spread, completion rate. */
 export const tasksMetricQuery: MetricQuery<TasksMetrics> = {
   name: 'tasks',
   requires: {
@@ -192,7 +192,7 @@ export const tasksMetricQuery: MetricQuery<TasksMetrics> = {
   },
 };
 
-/** `metrics.task_tags` — vocabulary distribution only (tag slugs, never task content). */
+/** @description `metrics.task_tags` — vocabulary distribution only (tag slugs, never task content). */
 export const taskTagsMetricQuery: MetricQuery<readonly TagCount[]> = {
   name: 'task_tags',
   requires: {

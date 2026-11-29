@@ -19,7 +19,7 @@ import type { ScheduledAgentJobPayload } from '../scheduled-agent-jobs.types.ts'
 import { resolveScheduledAgentJobConcurrencyKey } from '../scheduled-agent-jobs.utils.ts';
 import { SCHEDULED_AGENT_JOB_SERVER_RESTARTED_MESSAGE } from './stuck-run-recovery.constants.ts';
 import type { ScheduledAgentJobStuckRunRecoverySummary } from './stuck-run-recovery.types.ts';
-/** Upper bound on runs examined per boot, so a corrupt table cannot stall startup. */
+/** @description Upper bound on runs examined per boot, so a corrupt table cannot stall startup. */
 const STUCK_RUN_RECOVERY_BATCH_SIZE = 200;
 /**
  * @description The `settings.worktree.worktree` value the processor keyed the run's directory lock

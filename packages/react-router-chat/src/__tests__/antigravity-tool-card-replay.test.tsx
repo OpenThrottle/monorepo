@@ -21,7 +21,7 @@ import { ChatTurnTimeline } from '../components/ChatTurnTimeline';
 import { foldPersistedTurnEvents } from '../turn-events';
 import type { ChatTurnEvent, ChatTurnToolEvent } from '../types';
 
-/** A persisted `toolMetadata` blob holding the server's saved event array. */
+/** @description A persisted `toolMetadata` blob holding the server's saved event array. */
 const persisted = (events: ReadonlyArray<Record<string, unknown>>): string => {
   return JSON.stringify({ events });
 };
@@ -30,7 +30,7 @@ const isToolEvent = (event: ChatTurnEvent): event is ChatTurnToolEvent => {
   return event.kind === 'tool';
 };
 
-/** Replay a persisted turn and keep only its tool cards, in timeline order. */
+/** @description Replay a persisted turn and keep only its tool cards, in timeline order. */
 const replayToolEvents = (
   toolMetadataJson: string,
 ): readonly ChatTurnToolEvent[] => {
@@ -51,7 +51,7 @@ const findCard = (
 
 // --- The shape the antigravity mapper emits for one agy tool step -------------
 
-/** The ACTIVE step opens the card with the tool's own (unwrapped) arguments. */
+/** @description The ACTIVE step opens the card with the tool's own (unwrapped) arguments. */
 const toolCall = (
   callId: string,
   toolName: string,
@@ -64,7 +64,7 @@ const toolCall = (
   };
 };
 
-/** A DONE step: its output alone, or `null` when agy reported none. */
+/** @description A DONE step: its output alone, or `null` when agy reported none. */
 const toolDone = (
   callId: string,
   toolName: string,
@@ -77,7 +77,7 @@ const toolDone = (
   };
 };
 
-/** An ERROR step: `isError` plus `tool_info.error.message`. */
+/** @description An ERROR step: `isError` plus `tool_info.error.message`. */
 const toolError = (
   callId: string,
   toolName: string,
@@ -95,7 +95,7 @@ const MISSING = `${REPO}/does-not-exist/missing.txt`;
 const PWD_OUTPUT = `Command exited with code 0.\n\nCommand output:\n${REPO}\r\n`;
 const DENIED = `permission check failed for mcp "openthrottle_openthrottle-mcp/health": user denied permission`;
 
-/** The 2026-11-14 parallel probe on agy 1.5.9, as the mapper now emits it. */
+/** @description The 2026-11-14 parallel probe on agy 1.5.9, as the mapper now emits it. */
 const PROBE_TURN = persisted([
   { delta: '', kind: 'session', metadata: { sessionId: 'agy-conv-1' } },
   toolCall('2', 'run_command', { CommandLine: 'pwd' }),
@@ -156,10 +156,10 @@ describe('antigravity tool cards (persisted replay)', () => {
 
 // --- The same probe over `agy acp` (OPENTHROTTLE_CHAT_ACP_BACKENDS) ------------
 
-/** A failed ACP call this client refused: agy 1.5.9 sends no text of its own. */
+/** @description A failed ACP call this client refused: agy 1.5.9 sends no text of its own. */
 const ACP_DENIED = 'Permission denied: the tool call was refused.';
 
-/** The 2026-11-15 ACP probe on agy 1.5.9, as the ACP mapper now emits it. */
+/** @description The 2026-11-15 ACP probe on agy 1.5.9, as the ACP mapper now emits it. */
 const ACP_PROBE_TURN = persisted([
   { delta: '', kind: 'session', metadata: { sessionId: 'agy-acp-1' } },
   toolCall('a1', 'pwd', { CommandLine: 'pwd' }),
@@ -225,7 +225,7 @@ describe('antigravity denied permissions (persisted replay)', () => {
 
 // --- Calls agy cancelled after a refusal (agy 1.5.13, 2026-11-20) -------------
 
-/** A call agy cancelled unrun after a refusal, as both mappers now emit it. */
+/** @description A call agy cancelled unrun after a refusal, as both mappers now emit it. */
 const toolNotRun = (
   callId: string,
   toolName: string,
@@ -244,7 +244,7 @@ const toolNotRun = (
 };
 
 /**
- * Conv 01a1fbab over ACP (default posture): `pwd` was refused and agy
+ * @description Conv 01a1fbab over ACP (default posture): `pwd` was refused and agy
  * cancelled the cascade, so the three calls batched behind it never ran.
  */
 const ACP_CANCELLED_TURN = persisted([
@@ -267,7 +267,7 @@ const ACP_CANCELLED_TURN = persisted([
 ]);
 
 /**
- * Conv 01a1fbb0 over stream-json (Supervised): the MCP call was refused after
+ * @description Conv 01a1fbb0 over stream-json (Supervised): the MCP call was refused after
  * `pwd` and the `package.json` read had run; the missing-file read behind it
  * came back DONE with no output, never having run.
  */

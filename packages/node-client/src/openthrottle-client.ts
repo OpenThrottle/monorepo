@@ -19,7 +19,7 @@ import { In, IsNull } from 'typeorm';
 
 import { getOrCreateDataSource, runQuery } from './data-source.ts';
 
-/** Raw plan row (snake_case) as returned by plans table SELECT. Used to type ds.query results before mapping to {@link PlanData}. */
+/** @description Raw plan row (snake_case) as returned by plans table SELECT. Used to type ds.query results before mapping to {@link PlanData}. */
 interface PlanRawRow {
   assignee: string | null;
   author: string;
@@ -76,7 +76,7 @@ export interface SemanticSearchChunk {
   readonly taskTitle?: string;
 }
 
-/** Raw row from documentation_embeddings + documentation join for semantic search. */
+/** @description Raw row from documentation_embeddings + documentation join for semantic search. */
 interface DocumentationEmbeddingSearchRow {
   authors: unknown;
   content: string;
@@ -207,7 +207,7 @@ export async function runSemanticSearch(
   return merged;
 }
 
-/** A single agent-asset (custom_prompt) match from semantic search over custom_prompt_embeddings. */
+/** @description A single agent-asset (custom_prompt) match from semantic search over custom_prompt_embeddings. */
 export interface AgentAssetSearchChunk {
   readonly content: string;
   readonly customPromptId: string;
@@ -221,7 +221,7 @@ export interface AgentAssetSearchChunk {
   readonly title: string;
 }
 
-/** Raw row from custom_prompt_embeddings + custom_prompts join for agent-asset semantic search. */
+/** @description Raw row from custom_prompt_embeddings + custom_prompts join for agent-asset semantic search. */
 interface CustomPromptEmbeddingSearchRow {
   content: string;
   custom_prompt_id: string;
@@ -254,7 +254,7 @@ function pushViewerScope(
   return paramIndex + 1;
 }
 
-/** Default max candidate rows fetched before de-duping by custom_prompt_id. */
+/** @description Default max candidate rows fetched before de-duping by custom_prompt_id. */
 const AGENT_ASSET_CANDIDATE_CAP = 200;
 
 /**
@@ -468,7 +468,7 @@ export async function getChunkById(
   return getSourceChunkById(id);
 }
 
-/** Raw row from the lexical (full-text) search over plans, tasks and documentation. */
+/** @description Raw row from the lexical (full-text) search over plans, tasks and documentation. */
 interface LexicalSearchRow {
   authors: unknown;
   content: string;
@@ -584,7 +584,7 @@ async function getSourceChunkById(
   return row ? mapLexicalRow(row, 1) : null;
 }
 
-/** Raw row from the lexical agent-asset search over custom_prompts. */
+/** @description Raw row from the lexical agent-asset search over custom_prompts. */
 interface CustomPromptLexicalRow {
   content: string;
   description: string | null;
@@ -772,7 +772,7 @@ export interface PlanStatusCount {
   readonly status: string;
 }
 
-/** Plan row returned by listPlansByStatus (all plan columns except description and the trigger-derived repositoryId). Aligns with {@link PlanData} but with string timestamps from raw query. */
+/** @description Plan row returned by listPlansByStatus (all plan columns except description and the trigger-derived repositoryId). Aligns with {@link PlanData} but with string timestamps from raw query. */
 export interface ListPlansByStatusPlan extends Omit<
   PlanData,
   'completedAt' | 'createdAt' | 'description' | 'repositoryId' | 'updatedAt'
@@ -787,10 +787,10 @@ export interface ListPlansByStatusResult {
   readonly totalCount: number;
 }
 
-/** Sort field for listPlansByStatus. */
+/** @description Sort field for listPlansByStatus. */
 export type ListPlansByStatusSortBy = 'created' | 'updated';
 
-/** Sort direction for listPlansByStatus. */
+/** @description Sort direction for listPlansByStatus. */
 export type ListPlansByStatusSortOrder = 'asc' | 'desc';
 
 export const DEFAULT_PLANS_PAGE_SIZE = 20;
@@ -899,7 +899,7 @@ export async function listPlansByStatus(
 // Plan and Task CRUD (schema: plans, tasks in OpenThrottle Postgres)
 // ---------------------------------------------------------------------------
 
-/** Plan row with ISO string dates (e.g. from openthrottle-client CRUD). Derived from {@link PlanData}, without the trigger-derived repositoryId this client does not read. */
+/** @description Plan row with ISO string dates (e.g. from openthrottle-client CRUD). Derived from {@link PlanData}, without the trigger-derived repositoryId this client does not read. */
 export type PlanRow = Omit<
   PlanData,
   'completedAt' | 'createdAt' | 'repositoryId' | 'updatedAt'
@@ -909,7 +909,7 @@ export type PlanRow = Omit<
   readonly updatedAt: string;
 };
 
-/** Task row with ISO string dates (e.g. from openthrottle-client CRUD). Derived from {@link TaskData}. */
+/** @description Task row with ISO string dates (e.g. from openthrottle-client CRUD). Derived from {@link TaskData}. */
 // Lifecycle-hook identity fields (migration 071) are intentionally excluded:
 // node-client is the legacy Postgres-direct path and does not surface hooks —
 // the canonical hook read surface is GraphQL. See docs/monorepo/lifecycle-hooks-design.md.
@@ -929,7 +929,7 @@ export type TaskRow = Omit<
   readonly updatedAt: string;
 };
 
-/** GitHub username: 1–39 chars, alphanumeric and single hyphens (no leading/trailing/consecutive). */
+/** @description GitHub username: 1–39 chars, alphanumeric and single hyphens (no leading/trailing/consecutive). */
 const GITHUB_USERNAME_REGEX =
   /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
 
@@ -1311,7 +1311,7 @@ export async function getTasksByPlanId(
   return tasks.map(mapTaskEntityToRow);
 }
 
-/** Statuses considered "remaining" (not completed, promoted, skipped, or canceled). Canonical enum values: BACKLOG, BLOCKED, IN_PROGRESS, PENDING. */
+/** @description Statuses considered "remaining" (not completed, promoted, skipped, or canceled). Canonical enum values: BACKLOG, BLOCKED, IN_PROGRESS, PENDING. */
 const REMAINING_TASK_STATUSES = [
   'BACKLOG',
   'BLOCKED',
@@ -1337,7 +1337,7 @@ export async function getRemainingTasksByPlanId(
   return tasks.map(mapTaskEntityToRow);
 }
 
-/** Input for {@link listTasksByCategory}. */
+/** @description Input for {@link listTasksByCategory}. */
 interface ListTasksByCategoryInput {
   readonly category: string;
   readonly limit?: number;

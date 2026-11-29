@@ -21,14 +21,14 @@ import { ESLintUtils } from '@typescript-eslint/utils';
  * it is wired at `warn` on both the component and route file globs.
  */
 
-/** A render function whose body may carry the six-marker shape. */
+/** @description A render function whose body may carry the six-marker shape. */
 export type RenderFunction =
   | TSESTree.ArrowFunctionExpression
   | TSESTree.FunctionDeclaration
   | TSESTree.FunctionExpression;
 
 /**
- * Collect every leaf identifier bound by a destructuring target — object/array
+ * @description Collect every leaf identifier bound by a destructuring target — object/array
  * patterns, renamed and defaulted properties, rest elements, and nesting. Used
  * to extend the props-derived name set as each identity unpack is walked, so a
  * nested chain (`const { loaderData } = props; const { repository } =
@@ -68,7 +68,7 @@ const collectBoundNames = (
 };
 
 /**
- * Given a render function and the file's parsed comments, return the identity
+ * @description Given a render function and the file's parsed comments, return the identity
  * `props` unpacks (as their `VariableDeclarator`s) that appear **after** the
  * first `// Hooks` marker in the function body. Empty when the body has no
  * `// Hooks` marker (nothing to anchor against) or no first-parameter binding.
@@ -133,7 +133,7 @@ const createRule = ESLintUtils.RuleCreator(
 );
 
 /**
- * `openthrottle/pre-hooks-unpack` — the single ESLint rule backed by
+ * @description `openthrottle/pre-hooks-unpack` — the single ESLint rule backed by
  * `findPropsUnpacksAfterHooks`, applied to both the authored-component and the
  * route-module globs (see `eslintConfig`). Shipped **warn-first** on both
  * surfaces; graduation to `error` is a follow-up, and may happen per-surface.

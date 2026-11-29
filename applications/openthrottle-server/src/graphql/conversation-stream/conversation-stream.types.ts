@@ -13,7 +13,7 @@ import type {
 } from '@openthrottle/agentic-conversation-backend';
 import type { UsageLimit } from '@openthrottle/openthrottle-drivers';
 
-/** A single streamed chunk published to `conversation:<conversationId>:stream`. */
+/** @description A single streamed chunk published to `conversation:<conversationId>:stream`. */
 export interface ConversationStreamChunkPayload {
   /** Conversation the chunk belongs to. */
   readonly conversationId: string;
@@ -36,7 +36,7 @@ export interface ConversationStreamChunkPayload {
 }
 
 /**
- * Machine-readable marker carried on a terminal (`done: true`) chunk's
+ * @description Machine-readable marker carried on a terminal (`done: true`) chunk's
  * `metadataJson` when the orchestrator idle-timeout backstop fired, so the
  * client can distinguish "timed out — safe to retry" from a fatal error. A
  * healthy completion and a fatal failure both leave `metadataJson` null.
@@ -49,7 +49,7 @@ export interface TerminalTimeoutMetadata {
 }
 
 /**
- * Machine-readable marker carried on a terminal (`done: true`) chunk's
+ * @description Machine-readable marker carried on a terminal (`done: true`) chunk's
  * `metadataJson` when the turn ended because the backend account hit a
  * subscription usage limit. `retryable` is always false: the client must not
  * auto-retry (it would hammer a limited account); `usageLimit.resetsAt` tells
@@ -63,7 +63,7 @@ export interface TerminalUsageLimitMetadata {
 }
 
 /**
- * The turn a conversation is running right now: its pre-allocated assistant
+ * @description The turn a conversation is running right now: its pre-allocated assistant
  * message id (the id its streamed chunks carry) and when it started. A client
  * reopening the conversation mid-turn uses it to show the reply as running
  * before any replayed chunk arrives.
@@ -74,14 +74,14 @@ export interface ActiveConversationTurn {
 }
 
 /**
- * PubSub publish envelope. The key MUST equal {@link CONVERSATION_STREAM_CHUNK_FIELD}
+ * @description PubSub publish envelope. The key MUST equal {@link CONVERSATION_STREAM_CHUNK_FIELD}
  * (the subscription field name) so @nestjs/graphql resolves the payload. Buffered
  * replay yields the same envelope shape as the live PubSub iterator.
  */
 export interface ConversationStreamChunkEnvelope {
   readonly conversationStreamChunkAdded: ConversationStreamChunkPayload;
 }
-/** Everything needed to run one streamed assistant turn. */
+/** @description Everything needed to run one streamed assistant turn. */
 export interface StartConversationStreamRun {
   /** Extra directories granted to a CLI beyond `cwd`; empty when none. */
   readonly additionalDirectories: readonly string[];
@@ -142,7 +142,7 @@ export interface StartConversationStreamRun {
   readonly userMessage: ConversationStreamUserMessage | null;
 }
 
-/** The user message a persisted turn publishes as its first chunk. */
+/** @description The user message a persisted turn publishes as its first chunk. */
 export interface ConversationStreamUserMessage {
   readonly content: string;
   readonly id: string;

@@ -47,7 +47,7 @@ export {
 } from './utils';
 
 /**
- * Package name constant (smoke / discoverability).
+ * @description Package name constant (smoke / discoverability).
  *
  * @public
  */

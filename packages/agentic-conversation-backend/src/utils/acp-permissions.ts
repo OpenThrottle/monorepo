@@ -24,7 +24,7 @@ import type {
 import type { ConversationPermissionModesValue } from '../types/conversation-backend.ts';
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
-/** Tool kinds `autoAcceptEdits` allows without asking. */
+/** @description Tool kinds `autoAcceptEdits` allows without asking. */
 const EDIT_TOOL_KINDS: ReadonlySet<string> = new Set([
   'delete',
   'edit',
@@ -34,7 +34,7 @@ const EDIT_TOOL_KINDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * True when the tool belongs to one of the run's managed MCP servers. ACP has
+ * @description True when the tool belongs to one of the run's managed MCP servers. ACP has
  * no structured server field on a permission request, so this matches the
  * agent's title, which leads with the server name (cursor:
  * `ot-echo-ot_echo: ot_echo`).
@@ -50,7 +50,7 @@ export function isManagedMcpTool(
   return managedServerNames.some((name) => title.startsWith(name));
 }
 
-/** Pick the option of the wanted kind; `cancelled` when the agent offered none. */
+/** @description Pick the option of the wanted kind; `cancelled` when the agent offered none. */
 function select(
   request: RequestPermissionRequest,
   kind: PermissionOptionKind,
@@ -64,7 +64,7 @@ function select(
 }
 
 /**
- * Decide a permission request for a run. Grants are always `allow_once`, never
+ * @description Decide a permission request for a run. Grants are always `allow_once`, never
  * `allow_always`, so a turn can never persist a grant into the agent's config.
  *
  * @public
@@ -92,14 +92,14 @@ export function decideAcpPermission(
   return select(request, 'reject_once');
 }
 
-/** Option kinds that refuse the call. */
+/** @description Option kinds that refuse the call. */
 const REFUSING_OPTION_KINDS: ReadonlySet<PermissionOptionKind> = new Set([
   'reject_always',
   'reject_once',
 ]);
 
 /**
- * True when `response` refuses the call `request` asked about: a `cancelled`
+ * @description True when `response` refuses the call `request` asked about: a `cancelled`
  * outcome, or a selected option of a `reject_*` kind.
  *
  * @public
@@ -124,14 +124,14 @@ const CANCELLED: RequestPermissionResponse = {
   outcome: { outcome: 'cancelled' },
 };
 
-/** Option kinds that persist a rule into the agent's own config. */
+/** @description Option kinds that persist a rule into the agent's own config. */
 const PERSISTENT_OPTION_KINDS: ReadonlySet<PermissionOptionKind> = new Set([
   'allow_always',
   'reject_always',
 ]);
 
 /**
- * The options a human is offered in chat for `request`. The `*_always` kinds
+ * @description The options a human is offered in chat for `request`. The `*_always` kinds
  * are dropped: picking one makes the agent write a durable rule into its own
  * config (cursor appends the command to `~/.cursor/cli-config.json`), a change
  * outside OpenThrottle that outlives the conversation and that the card cannot
@@ -152,7 +152,7 @@ export function humanPermissionOptions(
 }
 
 /**
- * A human's answer, restricted to what {@link humanPermissionOptions} offered:
+ * @description A human's answer, restricted to what {@link humanPermissionOptions} offered:
  * an option id the card never showed (a stale or hand-crafted client sending
  * the agent's `allow_always` id) settles as cancelled instead of reaching the
  * agent.
@@ -192,7 +192,7 @@ const pending = new Map<
 >();
 
 /**
- * Wait for a human to answer permission request `requestId`. Settles as
+ * @description Wait for a human to answer permission request `requestId`. Settles as
  * cancelled when `signal` aborts (the turn was cancelled), so a pending request
  * never outlives its turn.
  */
@@ -220,7 +220,7 @@ export function awaitAcpPermission(
 }
 
 /**
- * Answer a pending permission request: `optionId` selects one of the options
+ * @description Answer a pending permission request: `optionId` selects one of the options
  * the agent offered, `null` cancels. Returns false for an unknown or already
  * settled id.
  *

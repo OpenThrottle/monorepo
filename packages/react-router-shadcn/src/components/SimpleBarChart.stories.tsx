@@ -5,7 +5,7 @@ import { BUILD_DURATIONS } from './chart-fixtures.stories-data';
 import { SimpleBarChart } from './SimpleBarChart';
 
 /**
- * Recharts measures its container to lay out, which jsdom cannot do — the
+ * @description Recharts measures its container to lay out, which jsdom cannot do — the
  * package's unit tests can assert props but never geometry. The workbench is
  * therefore the only place these charts are genuinely verifiable, so each story
  * gives the chart an explicit height.
@@ -39,7 +39,7 @@ export const Default: Story = {
   ),
 };
 
-/** `layout="vertical"` turns the bars into rows. */
+/** @description `layout="vertical"` turns the bars into rows. */
 export const Vertical: Story = {
   args: { layout: 'vertical' },
   render: (args) => (
@@ -49,7 +49,7 @@ export const Vertical: Story = {
   ),
 };
 
-/** `color` accepts any CSS color, including a theme token. */
+/** @description `color` accepts any CSS color, including a theme token. */
 export const CustomColor: Story = {
   args: { color: 'var(--chart-2)' },
   render: (args) => (

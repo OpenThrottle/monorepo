@@ -3,7 +3,7 @@ import type {
   CaptureHealthRow,
   CaptureHealthStream,
 } from './capture-health.types.ts';
-/** MAX(timestamptz) raw → Date | null (pg may hand back a Date or an ISO string). */
+/** @description MAX(timestamptz) raw → Date | null (pg may hand back a Date or an ISO string). */
 const toDateOrNull = (value: unknown): Date | null => {
   if (value == null) {
     return null;
@@ -15,7 +15,7 @@ const toDateOrNull = (value: unknown): Date | null => {
 };
 
 /**
- * Map raw grouped rows (`source`, `lastCapturedAt`) to {@link CaptureHealthRow}s
+ * @description Map raw grouped rows (`source`, `lastCapturedAt`) to {@link CaptureHealthRow}s
  * for one stream. A row whose timestamp cannot be read is dropped rather than
  * reported as captured at an invented time.
  */

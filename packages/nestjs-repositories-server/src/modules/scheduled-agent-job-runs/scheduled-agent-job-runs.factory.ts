@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ScheduledAgentJobRun } from './scheduled-agent-job-run.entity.ts';
 
 /**
- * Factory for building ScheduledAgentJobRun-shaped objects: a freshly queued schedule-trigger run
+ * @description Factory for building ScheduledAgentJobRun-shaped objects: a freshly queued schedule-trigger run
  * by default. Override any field via .build({ status: 'running' }).
  * @public
  */

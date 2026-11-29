@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { pruneKeyedRunOutputDirectory } from './keyed-run-output-retention.utils.ts';
 
-/** Far past any file mtime the suite can create, so every file reads as old. */
+/** @description Far past any file mtime the suite can create, so every file reads as old. */
 const FAR_FUTURE_MS = Date.parse('2099-01-01T00:00:00.000Z');
 
 const mkBase = async (): Promise<string> => {

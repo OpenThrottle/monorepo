@@ -16,7 +16,7 @@ function resolveRoot(rootDir?: string): string {
 }
 
 /**
- * Get the .gitignore patterns for the given root directory
+ * @description Get the .gitignore patterns for the given root directory
  */
 function getGitignorePatterns(rootDir: string): string[] {
   const gitignorePath = path.join(rootDir, '.gitignore');

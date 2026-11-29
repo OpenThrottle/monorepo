@@ -16,7 +16,7 @@
  */
 
 /**
- * The prompt asked for three parallel calls: `pwd` (completes), a 3-line read
+ * @description The prompt asked for three parallel calls: `pwd` (completes), a 3-line read
  * of package.json (completes) and a read of a missing file (fails).
  */
 export const GROK_1_PARALLEL_TOOL_CALL_EVENTS: readonly unknown[] = [
@@ -579,7 +579,7 @@ export const GROK_1_PARALLEL_TOOL_CALL_EVENTS: readonly unknown[] = [
 ];
 
 /**
- * The prompt asked for `pwd` and an `rm -f` in parallel. The `rm` needs
+ * @description The prompt asked for `pwd` and an `rm -f` in parallel. The `rm` needs
  * approval, which a headless run cannot ask for: grok fails that call ("User
  * cancelled the execution…"), prints {@link GROK_1_PERMISSION_STDERR} and ends
  * the turn `stopReason: 'cancelled'` without writing a reply.
@@ -991,5 +991,5 @@ export const GROK_1_PERMISSION_CANCELLED_EVENTS: readonly unknown[] = [
   },
 ];
 
-/** The stderr grok wrote for the cancelled run above. */
+/** @description The stderr grok wrote for the cancelled run above. */
 export const GROK_1_PERMISSION_STDERR = `permission required: Execute \`rm -f /tmp/grok-probe-nonexistent.txt\` was not run, as a headless run cannot ask for approval\n`;

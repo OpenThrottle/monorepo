@@ -31,7 +31,7 @@ import { readQuotedChars } from './readQuotedChars.ts';
 import { stripCommandPrefixes } from './shell-words.ts';
 
 /**
- * Where an unquoted glob sits in one word: in a value after an unquoted `=`
+ * @description Where an unquoted glob sits in one word: in a value after an unquoted `=`
  * (`flag-value`) or in the word itself (`path`). `pattern` is the word with
  * every quoted glob character backslash-escaped, ready for a glob matcher.
  *
@@ -50,7 +50,7 @@ interface GlobCandidate {
 const GLOB_CHARS = '*?[';
 const GLOB_META = '*?[]\\';
 
-/** Words whose arguments zsh parses as assignments, which it does not glob. */
+/** @description Words whose arguments zsh parses as assignments, which it does not glob. */
 const ASSIGNMENT_BUILTINS: ReadonlySet<string> = new Set([
   'declare',
   'export',
@@ -61,11 +61,11 @@ const ASSIGNMENT_BUILTINS: ReadonlySet<string> = new Set([
   'typeset',
 ]);
 
-/** Commands whose operands zsh never globs. */
+/** @description Commands whose operands zsh never globs. */
 const PATTERN_COMMANDS: ReadonlySet<string> = new Set(['[[', 'case', 'noglob']);
 
 /**
- * The unquoted glob in `raw`, a word as written, or null when there is none
+ * @description The unquoted glob in `raw`, a word as written, or null when there is none
  * or it carries an expansion the guard cannot evaluate statically.
  *
  * @public

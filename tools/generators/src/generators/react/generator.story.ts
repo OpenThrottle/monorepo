@@ -24,13 +24,13 @@ export interface ReactStoryGeneratorSchema {
   readonly name?: string;
 }
 
-/** A variant group plus the constant name the template declares it under. */
+/** @description A variant group plus the constant name the template declares it under. */
 interface TemplateVariantGroup extends CvaVariantGroup {
   readonly constName: string;
 }
 
 /**
- * `size` -> `SIZES`, `variant` -> `VARIANTS`. Any cva prop name yields a valid
+ * @description `size` -> `SIZES`, `variant` -> `VARIANTS`. Any cva prop name yields a valid
  * identifier; the plural is cosmetic.
  */
 const toConstName = (propName: string): string => {
@@ -38,7 +38,7 @@ const toConstName = (propName: string): string => {
 };
 
 /**
- * Components take one of two shapes: a flat `<Name>.tsx`, or a compound family
+ * @description Components take one of two shapes: a flat `<Name>.tsx`, or a compound family
  * folder holding `<Name>.tsx` beside its parts (`CardHeader`, `DialogContent`,
  * …) plus an `index` barrel.
  *
@@ -78,7 +78,7 @@ const resolveComponentSource = (
 };
 
 /**
- * The matrix element's JSX attributes, alphabetised. The repo lints
+ * @description The matrix element's JSX attributes, alphabetised. The repo lints
  * `react/jsx-sort-props` at error, and the ordering depends on the component's
  * own prop names — so it is computed here rather than hardcoded in the
  * template, which would emit unlintable code for most components.

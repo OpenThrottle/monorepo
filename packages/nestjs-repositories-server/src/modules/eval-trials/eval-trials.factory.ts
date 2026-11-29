@@ -9,7 +9,7 @@ import type { EvalTrial } from './eval-trial.entity.ts';
 import { EVAL_TRIAL_STATUS } from './eval-trials.constants.ts';
 
 /**
- * Builds a completed first attempt with no trajectory. Override any field via `.build({ ... })`.
+ * @description Builds a completed first attempt with no trajectory. Override any field via `.build({ ... })`.
  * @public
  */
 export const evalTrialsFactory = Factory.define<EvalTrial>(() => ({

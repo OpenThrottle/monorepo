@@ -9,7 +9,7 @@ import { TELEMETRY_HEARTBEAT_RECENT_TOTALS_LIMIT } from './telemetry-heartbeats.
 import type { UpsertTelemetryHeartbeatInput } from './telemetry-heartbeats.types.ts';
 
 /**
- * The upsert. `recent_buffered_totals` appends $16 and keeps the last $17
+ * @description The upsert. `recent_buffered_totals` appends $16 and keeps the last $17
  * entries via an open-ended slice. first_seen_at is deliberately absent from
  * the DO UPDATE list.
  */

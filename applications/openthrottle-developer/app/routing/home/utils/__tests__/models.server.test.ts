@@ -18,7 +18,7 @@ const {
 
 const mockExecute = vi.mocked(executeGraphqlWithAuth);
 
-/** One local ollama endpoint exposing a single model. */
+/** @description One local ollama endpoint exposing a single model. */
 const LOCAL_PAYLOAD = {
   discoverLocalModels: {
     endpoints: [
@@ -35,7 +35,7 @@ const LOCAL_PAYLOAD = {
   },
 };
 
-/** One chat-capable, base-URL-capable driver so the driver×endpoint join fires. */
+/** @description One chat-capable, base-URL-capable driver so the driver×endpoint join fires. */
 const AGENT_PAYLOAD = {
   discoverAgentClis: {
     agents: [
@@ -59,7 +59,7 @@ const request = (): Request => {
   return new Request('http://localhost/');
 };
 
-/** The GraphQL documents used across the two discovery fetches. */
+/** @description The GraphQL documents used across the two discovery fetches. */
 function calledDocuments(): unknown[] {
   return mockExecute.mock.calls.map((call) => call[1]);
 }

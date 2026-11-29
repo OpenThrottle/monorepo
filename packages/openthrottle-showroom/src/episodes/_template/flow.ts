@@ -28,7 +28,7 @@ import {
 } from '../../runner/types.ts';
 
 /**
- * Deep-linked ids come from the hero fixture (`src/fixtures/demo-content.ts`),
+ * @description Deep-linked ids come from the hero fixture (`src/fixtures/demo-content.ts`),
  * whose `d0d0d0d0-` ids are stable by construction. Do NOT pin an imported
  * snapshot id: the next refresh silently breaks it. When the beat only needs a
  * SHAPE — "a task with a description long enough to scroll" — express that as a

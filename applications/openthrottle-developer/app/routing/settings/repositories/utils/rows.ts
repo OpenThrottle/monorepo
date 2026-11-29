@@ -9,10 +9,10 @@ import { WorktreeDiscoveryProblemKind } from '~/__generated__/graphql';
 import { REPOSITORIES_TABLE_COPY } from '~/routing/settings/repositories/data/copy';
 import type { RepositoryCheckoutRow } from '~/routing/settings/repositories/types';
 
-/** The `kind` discriminator the server writes for worktree checkouts. */
+/** @description The `kind` discriminator the server writes for worktree checkouts. */
 const WORKTREE_CHECKOUT_KIND = 'worktree';
 
-/** Row-id prefix for a worktree that exists on disk but has no checkout row. */
+/** @description Row-id prefix for a worktree that exists on disk but has no checkout row. */
 const UNREGISTERED_ROW_ID_PREFIX = 'worktree:';
 
 const toRow = (
@@ -55,7 +55,7 @@ const toRow = (
 };
 
 /**
- * A worktree found on disk with no `repository_checkouts` row. There is no checkout to
+ * @description A worktree found on disk with no `repository_checkouts` row. There is no checkout to
  * carry, so the row stands on the discovery payload alone.
  */
 const toDiscoveredRow = (

@@ -49,16 +49,16 @@ const logger = createLogger();
 
 const ROOT = process.cwd();
 
-/** Default output directory, relative to the project root. */
+/** @description Default output directory, relative to the project root. */
 const DEFAULT_OUTPUT_DIR = 'src/__generated__';
 
 /**
- * Never compared: a tracking placeholder for an otherwise-ignored directory,
+ * @description Never compared: a tracking placeholder for an otherwise-ignored directory,
  * not codegen output.
  */
 const IGNORED_ENTRIES = new Set(['.gitkeep']);
 
-/** How a regenerated file differs from its snapshot. */
+/** @description How a regenerated file differs from its snapshot. */
 const DRIFT_KIND = {
   added: 'added',
   changed: 'changed',
@@ -73,7 +73,7 @@ interface Drift {
   readonly kind: DriftKind;
 }
 
-/** Every file under `dir`, as paths relative to `dir`, sorted. */
+/** @description Every file under `dir`, as paths relative to `dir`, sorted. */
 const listFiles = (dir: string, prefix = ''): string[] => {
   if (!existsSync(dir)) {
     return [];
@@ -97,7 +97,7 @@ const listFiles = (dir: string, prefix = ''): string[] => {
   return files.sort();
 };
 
-/** Compare two output trees file-by-file. */
+/** @description Compare two output trees file-by-file. */
 const compareTrees = (before: string, after: string): Drift[] => {
   const beforeFiles = new Set(listFiles(before));
   const afterFiles = new Set(listFiles(after));
@@ -127,7 +127,7 @@ const compareTrees = (before: string, after: string): Drift[] => {
   return drift;
 };
 
-/** Replace `outputPath`'s contents with the snapshot's. */
+/** @description Replace `outputPath`'s contents with the snapshot's. */
 const restore = (snapshot: string, outputPath: string): void => {
   for (const file of listFiles(outputPath)) {
     rmSync(path.join(outputPath, file));

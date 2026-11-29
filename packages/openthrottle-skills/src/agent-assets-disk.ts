@@ -47,7 +47,7 @@ const toRepoRelativePath = (
 };
 
 /**
- * Reads a directory's entries, tolerating a missing directory (ENOENT) or a
+ * @description Reads a directory's entries, tolerating a missing directory (ENOENT) or a
  * path that has been replaced by a non-directory (e.g. a special file).
  * Returns `undefined` instead of throwing so a single bad path cannot abort
  * the whole walk; a missing root is treated as "nothing to walk" (no warning),
@@ -76,7 +76,7 @@ const readDirSafely = (
 };
 
 /**
- * Reads a file's UTF-8 contents, tolerating files that vanish between listing
+ * @description Reads a file's UTF-8 contents, tolerating files that vanish between listing
  * and read (TOCTOU) or that are unreadable (EACCES). Returns `undefined` and
  * records a warning instead of throwing.
  */
@@ -99,7 +99,7 @@ const readFileSafely = (
 };
 
 /**
- * A skill folder is a real directory OR a symlink resolving to a directory
+ * @description A skill folder is a real directory OR a symlink resolving to a directory
  * that stays inside the monorepo — the ot-skill-sync layout links the repo's
  * authored `skills/<slug>` dirs into `.agents/skills/` while external
  * installs stay real directories. Links escaping the repo are skipped. `authored`

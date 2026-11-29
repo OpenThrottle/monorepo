@@ -5,12 +5,12 @@
  * Purely presentational and SSR-safe; no model/discovery data.
  */
 
-/** Props shared by every inline provider glyph. */
+/** @description Props shared by every inline provider glyph. */
 export interface ProviderIconProps {
   readonly className?: string;
 }
 
-/** Base SVG attributes: 1em box, 24-unit viewBox, hidden from a11y tree. */
+/** @description Base SVG attributes: 1em box, 24-unit viewBox, hidden from a11y tree. */
 export const BASE_SVG_PROPS = {
   'aria-hidden': true,
   focusable: false,

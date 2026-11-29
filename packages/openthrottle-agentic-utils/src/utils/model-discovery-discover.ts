@@ -7,7 +7,7 @@ import type {
 import { probeAll } from './model-discovery-probe.ts';
 
 /**
- * Rank a host against {@link HOST_PREFERENCE}: lower is preferred. Hosts not in
+ * @description Rank a host against {@link HOST_PREFERENCE}: lower is preferred. Hosts not in
  * the preference list (e.g. `LLM_HOSTS` entries) rank last.
  */
 function hostRank(host: string): number {
@@ -15,12 +15,12 @@ function hostRank(host: string): number {
   return index === -1 ? HOST_PREFERENCE.length : index;
 }
 
-/** Stable, deterministic composite key: same machine via multiple IPs collapses. */
+/** @description Stable, deterministic composite key: same machine via multiple IPs collapses. */
 function endpointKey(endpoint: ModelEndpoint): string {
   return `${endpoint.port}|${[...endpoint.models].sort().join(`,`)}`;
 }
 
-/** Sort by host string, then by port within the same host. */
+/** @description Sort by host string, then by port within the same host. */
 function compareEndpoints(left: ModelEndpoint, right: ModelEndpoint): number {
   if (left.host === right.host) {
     return left.port - right.port;
@@ -34,7 +34,7 @@ function compareEndpoints(left: ModelEndpoint, right: ModelEndpoint): number {
 }
 
 /**
- * De-duplicate endpoints by `(port, sorted model ids)`, keeping the
+ * @description De-duplicate endpoints by `(port, sorted model ids)`, keeping the
  * most-preferred host for each (localhost > 127.0.0.1 > host.docker.internal >
  * others, ties broken by host string). The result is stably sorted by
  * `(host, port)`.
@@ -65,7 +65,7 @@ export function dedupeEndpoints(
 }
 
 /**
- * Probe the given hosts × ports for running OpenAI-compatible model servers,
+ * @description Probe the given hosts × ports for running OpenAI-compatible model servers,
  * de-duplicate and sort the reachable endpoints, and return a typed
  * {@link DiscoveryResult}.
  *

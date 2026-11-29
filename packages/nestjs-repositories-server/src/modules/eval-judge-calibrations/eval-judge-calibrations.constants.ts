@@ -6,7 +6,7 @@
  */
 
 /**
- * What a judge calibration allows: `unsupervised` at kappa >= 0.8, `gating` at >= 0.6,
+ * @description What a judge calibration allows: `unsupervised` at kappa >= 0.8, `gating` at >= 0.6,
  * `non_gating` below, `insufficient` when there are too few pairs.
  * @public
  */

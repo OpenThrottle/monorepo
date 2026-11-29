@@ -2,7 +2,7 @@ import { isAuthError } from '@openthrottle/react-router-graphql';
 
 import type { ServerHealthObject } from '~/__generated__/graphql';
 
-/** Health snapshot when the root loader cannot reach openthrottle-server for serverHealth. */
+/** @description Health snapshot when the root loader cannot reach openthrottle-server for serverHealth. */
 export const ROOT_LOADER_UNREACHABLE_HEALTH: ServerHealthObject = {
   api: 'unreachable',
   database: 'unreachable',

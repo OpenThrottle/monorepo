@@ -17,7 +17,7 @@ import type {
 import { resolveAutoSchemaFile } from './schema/auto-schema-file/auto-schema-file.utils.ts';
 
 /**
- * Deep-merge the security-sensitive nested config blocks (`subscriptions`,
+ * @description Deep-merge the security-sensitive nested config blocks (`subscriptions`,
  * `csrfPrevention`) so a caller overriding one nested field can't silently drop
  * a secure default. The plain spread in `buildDriverConfig` shallow-replaces
  * these whole objects, which would, e.g., wipe the default graphql-ws
@@ -62,7 +62,7 @@ function mergeSecureDefaults(
 }
 
 /**
- * Build the validation-rules list: a depth-limit rule (using the caller's
+ * @description Build the validation-rules list: a depth-limit rule (using the caller's
  * maxDepth, or the safe default) plus any rules the caller passed through
  * `validationRules`. A maxDepth <= 0 disables depth limiting.
  */
@@ -81,7 +81,7 @@ function buildValidationRules(
 }
 
 /**
- * Expand `responseCache: true` into the default options (hashed user-id
+ * @description Expand `responseCache: true` into the default options (hashed user-id
  * sessionId); pass a caller-supplied options object through untouched.
  */
 function resolveResponseCacheOptions(
@@ -95,7 +95,7 @@ function resolveResponseCacheOptions(
 }
 
 /**
- * Assemble the opt-in Apollo cache plugins in a fixed order: the `@CacheHint`
+ * @description Assemble the opt-in Apollo cache plugins in a fixed order: the `@CacheHint`
  * plugin and Cache-Control (together, under `cacheControl`), then response-cache. Exported for unit testing of the assembly/order behavior;
  * not part of the package public API (no `@public`), so consume via forRoot.
  */
@@ -131,7 +131,7 @@ export function buildCachePlugins(
 }
 
 /**
- * Merge a partial `forRoot` options object onto the secure DEFAULT_DRIVER_CONFIG,
+ * @description Merge a partial `forRoot` options object onto the secure DEFAULT_DRIVER_CONFIG,
  * preserving security-relevant defaults the caller didn't explicitly override.
  * Exported for unit testing of the default-preservation/merge behavior; not part
  * of the package public API (no `@public`), so consume via forRoot.

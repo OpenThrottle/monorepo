@@ -63,11 +63,11 @@ import { RepositoryInspectionService } from '../../repository-inspection/reposit
 import { resolveArtifactForWrite } from '../artifact-type-registry/artifact-type-registry.utils.ts';
 import type { RecordSettledRunArtifactsInput } from './settle-run-ledger.types.ts';
 
-/** Seeded service account that owns plan-run worker writes (migration 197 names it `plan-runner`). */
+/** @description Seeded service account that owns plan-run worker writes (migration 197 names it `plan-runner`). */
 const PLAN_RUNNER_SERVICE_ACCOUNT_NAME = 'plan-runner';
 const TOOL_NAME = 'plan-runner';
 
-/** Runs that may have opened a PR without reporting it: everything that started and then ended. */
+/** @description Runs that may have opened a PR without reporting it: everything that started and then ended. */
 const ENDED_RUN_STATUSES = [
   PLAN_RUN_STATUS.CANCELLED,
   PLAN_RUN_STATUS.COMPLETED,
@@ -75,10 +75,10 @@ const ENDED_RUN_STATUSES = [
   PLAN_RUN_STATUS.STALE,
 ];
 
-/** How far back the branch backstop looks. A run older than this has had its chance. */
+/** @description How far back the branch backstop looks. A run older than this has had its chance. */
 const BRANCH_LINK_WINDOW_MS = 48 * 60 * 60 * 1000;
 
-/** Runs looked up per sweep, to bound forge API calls. */
+/** @description Runs looked up per sweep, to bound forge API calls. */
 const BRANCH_LINK_BATCH_SIZE = 25;
 
 @Injectable()
@@ -450,7 +450,7 @@ export class SettleRunLedgerService {
   }
 }
 
-/** The host of a remote URL, for log lines; the raw string when it does not parse. */
+/** @description The host of a remote URL, for log lines; the raw string when it does not parse. */
 function remoteHost(remote: string): string {
   return /^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^/:]+)/iu.exec(remote)?.[1] ?? remote;
 }
@@ -461,7 +461,7 @@ function nonEmpty(value: string | null | undefined): string | null {
 }
 
 /**
- * A task-targeted run names its task in the run-config snapshot. Returns null for a plan-level run,
+ * @description A task-targeted run names its task in the run-config snapshot. Returns null for a plan-level run,
  * and for anything unparseable — a wrong task subject is worse than none.
  */
 function resolveTargetTaskId(planRun: PlanRun): string | null {

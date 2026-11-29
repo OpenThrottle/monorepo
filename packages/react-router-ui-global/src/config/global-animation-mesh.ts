@@ -1,5 +1,5 @@
 /**
- * Default dot-mesh tunables. Colour is a fixed light tint because the mesh is
+ * @description Default dot-mesh tunables. Colour is a fixed light tint because the mesh is
  * designed to sit on a dark backdrop.
  */
 export const DEFAULT_GLOBAL_ANIMATION_MESH = {

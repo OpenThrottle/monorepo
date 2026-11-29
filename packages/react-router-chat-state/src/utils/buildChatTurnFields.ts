@@ -34,7 +34,7 @@ export interface ChatTurnFieldsParams {
 }
 
 /**
- * Assemble the `intent=start` form fields for a turn from the decoded model
+ * @description Assemble the `intent=start` form fields for a turn from the decoded model
  * option and the effective (capability-reconciled) toolbar selections.
  * @public
  */

@@ -1,6 +1,6 @@
 import { z } from 'zod/v3';
 
-/** The row fields the toggle action reads; unknown row keys are stripped. */
+/** @description The row fields the toggle action reads; unknown row keys are stripped. */
 const RuleRowSchema = z.object({
   actionPayloadJson: z.string(),
   actionType: z.string(),
@@ -14,7 +14,7 @@ const RuleRowSchema = z.object({
   title: z.string(),
 });
 
-/** Parse the JSON-encoded `rule` field; malformed JSON is a validation issue. */
+/** @description Parse the JSON-encoded `rule` field; malformed JSON is a validation issue. */
 const RuleJsonSchema = z
   .string()
   .transform((raw, ctx) => {

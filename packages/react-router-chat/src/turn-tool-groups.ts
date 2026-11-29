@@ -8,23 +8,23 @@ import type { ChatTurnEvent, ChatTurnToolEvent } from './types';
 import type { ChatToolStatusValue } from './types';
 import { CHAT_TOOL_STATUS } from './types';
 
-/** A run of two or more consecutive tool events, folded for display. */
+/** @description A run of two or more consecutive tool events, folded for display. */
 export interface TurnTimelineToolGroup {
   readonly kind: 'tools';
   readonly tools: readonly ChatTurnToolEvent[];
 }
 
-/** Any single non-tool event (text/thinking/usage/session), rendered as-is. */
+/** @description Any single non-tool event (text/thinking/usage/session), rendered as-is. */
 export interface TurnTimelineEventItem {
   readonly event: ChatTurnEvent;
   readonly kind: 'event';
 }
 
-/** One render slot in the turn timeline. @public */
+/** @description One render slot in the turn timeline. @public */
 export type TurnTimelineItem = TurnTimelineEventItem | TurnTimelineToolGroup;
 
 /**
- * Fold an already-`sortOrder`-ordered event list into render slots: runs of
+ * @description Fold an already-`sortOrder`-ordered event list into render slots: runs of
  * consecutive `tool` events become a single {@link TurnTimelineToolGroup}
  * (even a run of one — the renderer decides whether to group or show a lone
  * card); any non-tool event breaks the run and passes through as an `event`
@@ -59,7 +59,7 @@ export const buildTurnTimeline = (
 };
 
 /**
- * Aggregate status for a folded tool group, in precedence order: any still
+ * @description Aggregate status for a folded tool group, in precedence order: any still
  * `running` → running (the group is live), else any `failed` → failed, else
  * any `notRun` → not run, else `succeeded`. Empty groups report `succeeded`.
  * Drives the group's summary pill.
@@ -82,7 +82,7 @@ export const aggregateToolStatus = (
 };
 
 /**
- * The "active" step a collapsed group surfaces: the most recent still-running
+ * @description The "active" step a collapsed group surfaces: the most recent still-running
  * tool, else the last tool in the run. Returns null only for an empty group.
  *
  * @public
@@ -98,7 +98,7 @@ export const activeToolOf = (
 };
 
 /**
- * A tool name in the form {@link CHAT_TOOL_CATEGORY_BY_NAME} is keyed by:
+ * @description A tool name in the form {@link CHAT_TOOL_CATEGORY_BY_NAME} is keyed by:
  * trimmed, lower-case, `-` as `_`.
  * @public
  */
@@ -107,7 +107,7 @@ export const normalizeToolName = (name: string): string => {
 };
 
 /**
- * The summary category a tool name counts under (see
+ * @description The summary category a tool name counts under (see
  * {@link CHAT_TOOL_CATEGORY_BY_NAME}); names are matched case-insensitively,
  * with `-` treated as `_`. Unknown names are `other`.
  * @public
@@ -137,7 +137,7 @@ const joinClauses = (clauses: readonly string[]): string => {
 };
 
 /**
- * A sentence describing what a folded tool group did, e.g. "Ran 3 commands
+ * @description A sentence describing what a folded tool group did, e.g. "Ran 3 commands
  * and edited 2 files". Counts tools per category and reads them in
  * {@link CHAT_TOOL_CATEGORY_ORDER}; when no tool is categorized the sentence
  * is just "Used N tools". Wording lives in {@link CHAT_TOOL_SUMMARY_COPY}.
@@ -175,7 +175,7 @@ export const summarizeToolGroup = (
 };
 
 /**
- * A run of two or more adjacent tool groups, thinking blocks and answered
+ * @description A run of two or more adjacent tool groups, thinking blocks and answered
  * permission requests — everything an agent did between two pieces of visible
  * prose — folded into one row.
  *
@@ -193,11 +193,11 @@ export interface TurnTimelineActivityGroup {
   readonly toolCount: number;
 }
 
-/** One top-level render slot after the second-level activity fold. @public */
+/** @description One top-level render slot after the second-level activity fold. @public */
 export type TurnTimelineSlot = TurnTimelineActivityGroup | TurnTimelineItem;
 
 /**
- * Minimum number of adjacent slots before a run is worth wrapping. A lone tool
+ * @description Minimum number of adjacent slots before a run is worth wrapping. A lone tool
  * group or a lone thinking block renders better on its own than nested one
  * level deeper.
  *
@@ -243,7 +243,7 @@ const toolsOf = (items: readonly TurnTimelineItem[]): ChatTurnToolEvent[] => {
 };
 
 /**
- * Second-level fold over {@link buildTurnTimeline}'s output: any run of adjacent
+ * @description Second-level fold over {@link buildTurnTimeline}'s output: any run of adjacent
  * tool groups and thinking blocks — i.e. everything between two text/usage/
  * session events — collapses into one {@link TurnTimelineActivityGroup}, so a
  * long agentic turn reads as a single "activity" row rather than an endless

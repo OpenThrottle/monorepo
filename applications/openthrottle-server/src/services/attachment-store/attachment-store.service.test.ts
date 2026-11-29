@@ -247,7 +247,7 @@ describe('AttachmentStoreService', () => {
   });
 });
 
-/** Creates `path` (and parents) as a directory and returns it. */
+/** @description Creates `path` (and parents) as a directory and returns it. */
 const mkdtempDir = async (path: string): Promise<string> => {
   const { mkdir } = await import('node:fs/promises');
   await mkdir(path, { recursive: true });

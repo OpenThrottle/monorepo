@@ -19,7 +19,7 @@ import {
   reportRouteHttpErrorToRollbar,
 } from '../utils/client-error-rollbar';
 
-/** Return value of {@link useGlobalErrorBoundary}. */
+/** @description Return value of {@link useGlobalErrorBoundary}. */
 export interface UseGlobalErrorBoundaryResult {
   readonly classificationSummary: string;
   readonly error: unknown;

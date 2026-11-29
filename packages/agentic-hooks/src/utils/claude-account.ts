@@ -16,13 +16,13 @@ import {
 
 import type { TokenUsageAccount } from '../index.ts';
 
-/** Kill the probe after this long; the row is then sent unattributed. @public */
+/** @description Kill the probe after this long; the row is then sent unattributed. @public */
 export const CLAUDE_ACCOUNT_PROBE_TIMEOUT_MS = 3_000;
 
 const CLAUDE_BIN_ENV = 'OPENTHROTTLE_CLAUDE_BIN';
 
 /**
- * The snake_case record field for an identified account.
+ * @description The snake_case record field for an identified account.
  *
  * @public
  */
@@ -40,7 +40,7 @@ export const toTokenUsageAccount = (
 };
 
 /**
- * The account a run under `env` bills, or null when unattributed. Never throws.
+ * @description The account a run under `env` bills, or null when unattributed. Never throws.
  *
  * @public
  */

@@ -44,7 +44,7 @@ import {
 } from './plan-run-pr-draft.ts';
 import { sortTasksByPlanListOrder } from './plan-task-list-order.ts';
 
-/** Finished reasons that trigger the host-owned push + PR finalize step. */
+/** @description Finished reasons that trigger the host-owned push + PR finalize step. */
 const FINALIZE_REASONS = [
   'workflow_budget_exhausted',
   'workflow_complete',

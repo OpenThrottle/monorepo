@@ -14,7 +14,7 @@ import { chunkByBudget } from './chunk.ts';
 import { omitField, postGraphqlMutationNode } from './graphql.ts';
 
 /**
- * The server accepts at most this many rows per call and rejects a larger
+ * @description The server accepts at most this many rows per call and rejects a larger
  * batch outright, so every sender chunks to it.
  *
  * @public
@@ -22,7 +22,7 @@ import { omitField, postGraphqlMutationNode } from './graphql.ts';
 export const MAX_TOKEN_USAGE_BATCH = 500;
 
 /**
- * Byte budget for one batch's serialized rows, so a batch stays under any
+ * @description Byte budget for one batch's serialized rows, so a batch stays under any
  * body limit in front of the server. A real transcript-derived row is ~1.2 KB, which
  * makes this ~50 rows. It sits well below Express's 100 KB json default (and a
  * proxy's 1 MB) on purpose: a 413 is permanent, so an oversized batch
@@ -42,7 +42,7 @@ mutation RecordTokenUsage($input: RecordTokenUsageInput!) {
 }
 `;
 
-/** camelCase GraphQL `account` input for a record's account, or null. */
+/** @description camelCase GraphQL `account` input for a record's account, or null. */
 const toRecordTokenUsageAccount = (
   account: TokenUsageAccount | null | undefined,
 ): Record<string, string | null> | null => {
@@ -61,7 +61,7 @@ const toRecordTokenUsageAccount = (
 };
 
 /**
- * Stamp records with the checkout's repo identity and drop the working
+ * @description Stamp records with the checkout's repo identity and drop the working
  * directory outside an OpenThrottle checkout (contract §3), so every producer
  * applies the same rule at the one place records meet their checkout.
  *
@@ -83,7 +83,7 @@ export const scopeTokenUsageToRepo = (
 };
 
 /**
- * Map one buffered snake_case record to the camelCase GraphQL row.
+ * @description Map one buffered snake_case record to the camelCase GraphQL row.
  * `repoIdentity` is sent only when known, so a row without one stays valid
  * against a server that predates the field.
  *
@@ -119,7 +119,7 @@ export const toRecordTokenUsageRow = (
 };
 
 /**
- * Wire size of one record, as `postTokenUsageBatch` serializes it.
+ * @description Wire size of one record, as `postTokenUsageBatch` serializes it.
  *
  * @public
  */
@@ -131,7 +131,7 @@ export const tokenUsageRowBytes = (record: TokenUsageRecord): number => {
 };
 
 /**
- * Split records into deliverable batches: at most `size` rows (never more than
+ * @description Split records into deliverable batches: at most `size` rows (never more than
  * the server's `MAX_TOKEN_USAGE_BATCH`) and at most `maxBytes` of rows.
  *
  * @public
@@ -149,7 +149,7 @@ export const chunkTokenUsage = (
 };
 
 /**
- * POST one batch (at most `MAX_TOKEN_USAGE_BATCH` rows) to recordTokenUsage.
+ * @description POST one batch (at most `MAX_TOKEN_USAGE_BATCH` rows) to recordTokenUsage.
  * Never throws. A whole batch succeeds or fails together — the server rejects
  * the batch if any row is invalid — so the caller classifies per batch.
  *

@@ -10,7 +10,7 @@ import type { AgentConversation } from './agent-conversation.entity.ts';
 import { AGENT_CONVERSATION_STATUSES } from './agent-conversations.constants.ts';
 
 /**
- * Builds a live, active conversation by default. Override any field via `.build({ ... })`.
+ * @description Builds a live, active conversation by default. Override any field via `.build({ ... })`.
  * @public
  */
 export const agentConversationsFactory = Factory.define<AgentConversation>(

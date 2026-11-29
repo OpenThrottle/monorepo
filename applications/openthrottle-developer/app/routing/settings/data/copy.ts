@@ -202,7 +202,7 @@ export const SETTINGS_AGENTS_COPY = {
   toggleDisabledReason: `Requires the settings:write permission.`,
 } as const;
 
-/** Human labels for each setup-table filter value, keyed by the filter id. */
+/** @description Human labels for each setup-table filter value, keyed by the filter id. */
 export const SETTINGS_AGENTS_FILTER_LABELS = {
   all: SETTINGS_AGENTS_COPY.filterAllLabel,
   enabled: SETTINGS_AGENTS_COPY.filterEnabledLabel,

@@ -7,7 +7,7 @@ import { loadBlogSitemapEntries } from '~/routing/blog/utils/blog-feeds.server';
 import { STATIC_PATHS } from '~/routing/home/data/sitemap-paths';
 
 /**
- * `GET /sitemap.xml` — a resource route (loader-only, no default export) that
+ * @description `GET /sitemap.xml` — a resource route (loader-only, no default export) that
  * emits an XML sitemap for the public marketing site via the shared
  * {@link buildSitemapResponse} helper. URLs are the absolute canonical forms
  * built from `APP_URL`, covering the live static page routes.

@@ -11,7 +11,7 @@ const sha256 = (value: string): string => {
 };
 
 /**
- * Build the minimal request-context surface the helper reads: the resolved
+ * @description Build the minimal request-context surface the helper reads: the resolved
  * context value plus the optional Authorization header. Uses the exported
  * structural type so no cast is needed.
  */

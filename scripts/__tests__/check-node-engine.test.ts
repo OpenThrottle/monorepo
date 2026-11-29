@@ -16,12 +16,12 @@ import {
   satisfies,
 } from '../check-node-engine.mjs';
 
-/** The live range, so these cases fail if the declared floor drifts. */
+/** @description The live range, so these cases fail if the declared floor drifts. */
 const ENGINES_NODE: string = JSON.parse(
   readFileSync(join(import.meta.dirname, '..', '..', 'package.json'), 'utf8'),
 ).engines.node;
 
-/** Assert against the real range without repeating it in every case. */
+/** @description Assert against the real range without repeating it in every case. */
 const accepts = (version: string) => {
   const parsed = parseVersion(version);
   expect(parsed).not.toBeNull();

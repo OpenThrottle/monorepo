@@ -39,7 +39,7 @@ const planRunWorktree = (
 
 const USER = 'user-1';
 
-/** A memo that never caches, so each test sees the computation itself. */
+/** @description A memo that never caches, so each test sees the computation itself. */
 const passthroughMemo = vi.fn(
   (_userId: string, _key: string, compute: () => Promise<boolean>) => {
     return compute();

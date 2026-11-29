@@ -4,7 +4,7 @@ import {
   shortenFilesystemPath,
 } from './repository-identity';
 
-/** What to render for one checkout, resolved against the whole list. @public */
+/** @description What to render for one checkout, resolved against the whole list. @public */
 export interface ChatCheckoutDescriptor {
   readonly id: string;
   /**
@@ -28,7 +28,7 @@ export interface ChatCheckoutDescriptor {
   readonly triggerLabel: string;
 }
 
-/** Count how many times each value appears, so ambiguity is a lookup not a scan. */
+/** @description Count how many times each value appears, so ambiguity is a lookup not a scan. */
 function countBy<T>(
   items: readonly T[],
   key: (item: T) => string,
@@ -42,7 +42,7 @@ function countBy<T>(
   return counts;
 }
 
-/** The shortened filesystem path, or undefined when the checkout has none. */
+/** @description The shortened filesystem path, or undefined when the checkout has none. */
 function shortPathOf(
   filesystemPath: ChatCheckoutOption['filesystemPath'],
 ): string | undefined {
@@ -54,7 +54,7 @@ function shortPathOf(
 }
 
 /**
- * Resolve every checkout's label and qualifier against the FULL list, so
+ * @description Resolve every checkout's label and qualifier against the FULL list, so
  * disambiguation is content-aware rather than a fixed format. The escalation:
  *
  * 1. Name unique in the list → the trigger shows the bare name.

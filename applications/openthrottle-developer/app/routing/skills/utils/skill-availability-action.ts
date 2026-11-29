@@ -9,7 +9,7 @@ import {
   parseListField,
 } from '~/routing/skills/utils/skill-availability';
 
-/** Narrow a server `environment` string to a known env, degrading unknown values to null (all). */
+/** @description Narrow a server `environment` string to a known env, degrading unknown values to null (all). */
 export const toEnvironmentValue = (
   environment: string | null,
 ): SkillAvailabilityEnvironment | null => {
@@ -20,7 +20,7 @@ export const toEnvironmentValue = (
 };
 
 /**
- * The rule form serializes each list field to a single JSON string (see
+ * @description The rule form serializes each list field to a single JSON string (see
  * {@link parseListField}), so the generated `z.array(...)` fields are fed
  * through a JSON preprocess. A missing field degrades to `[]`, matching the
  * pre-parseFormData defensive default.
@@ -31,7 +31,7 @@ const serializedList = z.preprocess(
 );
 
 /**
- * Build the rule mutation input from the submitted form fields, validating
+ * @description Build the rule mutation input from the submitted form fields, validating
  * through the generated `SkillAvailabilityRuleInputSchema`. `strict: false`
  * lets the form's dispatch fields (`intent`, `ruleId`, …) pass through — the
  * rule set's `projectId`/`ruleId` are handled separately at the call site.

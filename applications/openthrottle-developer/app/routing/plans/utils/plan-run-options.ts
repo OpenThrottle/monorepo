@@ -16,7 +16,7 @@ import {
   DEFAULT_PLAN_RUN_WORKTREE_CLEANUP,
 } from '@openthrottle/openthrottle-plan-config';
 
-/** RFC 9562 UUID (versions 1-8, so both v4 and the v7 ids new rows get). */
+/** @description RFC 9562 UUID (versions 1-8, so both v4 and the v7 ids new rows get). */
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

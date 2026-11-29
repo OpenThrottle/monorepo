@@ -11,7 +11,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import { LegacyChatTurnProvider } from './LegacyChatTurnProvider';
 
 /**
- * A fully host-owned chat surface (streaming messages + the seven-control
+ * @description A fully host-owned chat surface (streaming messages + the seven-control
  * toolbar via {@link ChatProviderProps.composer}) injected into the header
  * {@link ChatProvider}. It is exactly the ChatProvider inputs minus `children`.
  */

@@ -18,7 +18,7 @@ import { spanRect, spanStatusOpacity } from '../span-geometry';
 
 const FROM = new Date('2026-09-01T00:00:00Z');
 const TO = new Date('2026-09-02T00:00:00Z');
-/** 1440 minutes over 1440px — one pixel is exactly one minute. */
+/** @description 1440 minutes over 1440px — one pixel is exactly one minute. */
 const scale = createTimelineScale({ from: FROM, to: TO, width: 1440 });
 
 const span = (

@@ -14,7 +14,7 @@ vi.mock('openai', () => ({
   }),
 }));
 
-/** Build a fake SDK stream that yields one chunk per delta string. */
+/** @description Build a fake SDK stream that yields one chunk per delta string. */
 async function* fakeStream(
   deltas: ReadonlyArray<string>,
 ): AsyncGenerator<{ choices: Array<{ delta: { content: string | null } }> }> {

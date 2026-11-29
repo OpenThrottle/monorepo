@@ -12,7 +12,7 @@ import type { Page } from 'playwright';
 
 const CURSOR_ID = '__demo_cursor';
 
-/** Cubic ease-in-out. Linear movement is the tell. */
+/** @description Cubic ease-in-out. Linear movement is the tell. */
 const ease = (t: number): number => {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 };
@@ -22,7 +22,7 @@ declare global {
 }
 
 /**
- * Install (or re-install) the cursor. Must run after every full-document
+ * @description Install (or re-install) the cursor. Must run after every full-document
  * navigation, because the overlay lives in the document it was injected into.
  */
 export const installCursor = async (

@@ -28,10 +28,10 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** Settled runs are kept this long. */
+/** @description Settled runs are kept this long. */
 const RETENTION_DAYS = 180;
 
-/** Statuses a run never leaves. USAGE_LIMITED is terminal for its own row; a continuation is a new row. */
+/** @description Statuses a run never leaves. USAGE_LIMITED is terminal for its own row; a continuation is a new row. */
 const TERMINAL_STATUSES: readonly string[] = [
   PLAN_RUN_STATUS.CANCELLED,
   PLAN_RUN_STATUS.COMPLETED,

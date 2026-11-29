@@ -18,5 +18,5 @@ export const QUEUE_JOB_STATE_DOT_COLOR: Record<
   'waiting-children': 'bg-violet-500',
 };
 
-/** Neutral dot for a state the UI does not know. */
+/** @description Neutral dot for a state the UI does not know. */
 export const QUEUE_JOB_STATE_DOT_FALLBACK = 'bg-muted-foreground';

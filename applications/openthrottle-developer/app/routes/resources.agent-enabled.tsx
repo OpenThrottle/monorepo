@@ -3,7 +3,7 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import type { Route } from '@/app/routes/+types/resources.agent-enabled';
 import { SetAgentEnabledDocument } from '~/__generated__/graphql';
 
-/** JSON shape returned by the toggle (mirrors SetAgentEnabledResult + a client error slot). */
+/** @description JSON shape returned by the toggle (mirrors SetAgentEnabledResult + a client error slot). */
 export interface AgentEnabledActionResult {
   readonly driver: string;
   readonly enabled: boolean;
@@ -11,7 +11,7 @@ export interface AgentEnabledActionResult {
 }
 
 /**
- * Resource route action backing the /settings/agents per-agent enable/disable toggle —
+ * @description Resource route action backing the /settings/agents per-agent enable/disable toggle —
  * `POST /resources/agent-enabled` with `driver` + `enabled` fields. The server re-validates the
  * driver against the drivers registry and enforces the SETTINGS_WRITE permission, so a forged post
  * from a user without permission is rejected server-side. On failure the caller reverts optimistically

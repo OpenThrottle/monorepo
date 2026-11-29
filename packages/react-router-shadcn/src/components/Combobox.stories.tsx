@@ -22,7 +22,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A searchable single-select. Click the trigger to open and type to filter. */
+/** @description A searchable single-select. Click the trigger to open and type to filter. */
 export const Default: Story = {
   render: (args) => (
     <div className="w-64">
@@ -32,7 +32,7 @@ export const Default: Story = {
 };
 
 /**
- * `options` also accepts a plain string array — the value and label are then
+ * @description `options` also accepts a plain string array — the value and label are then
  * the same string.
  */
 export const StringOptions: Story = {
@@ -62,7 +62,7 @@ export const Disabled: Story = {
   ),
 };
 
-/** `emptyText` is what shows when a search matches nothing. */
+/** @description `emptyText` is what shows when a search matches nothing. */
 export const CustomEmptyText: Story = {
   args: { emptyText: 'No region matches that name.' },
   render: (args) => (
@@ -73,7 +73,7 @@ export const CustomEmptyText: Story = {
 };
 
 /**
- * Options may carry a muted `hint` — used here for the invocation count that
+ * @description Options may carry a muted `hint` — used here for the invocation count that
  * the /usage branch filter shows beside each branch.
  */
 export const WithHints: Story = {
@@ -93,7 +93,7 @@ export const WithHints: Story = {
 };
 
 /**
- * Async mode: the caller owns the search string and the option list, so cmdk
+ * @description Async mode: the caller owns the search string and the option list, so cmdk
  * must not re-filter what the server already narrowed. Pass `onSearchChange` +
  * `searchValue` + `shouldFilter={false}`, and `loading` while a request is in
  * flight so the empty state never flashes.
@@ -125,7 +125,7 @@ export const AsyncSearch: Story = {
   },
 };
 
-/** `loading` stands in for the empty state while a search is in flight. */
+/** @description `loading` stands in for the empty state while a search is in flight. */
 export const AsyncLoading: Story = {
   args: {
     loading: true,
@@ -141,7 +141,7 @@ export const AsyncLoading: Story = {
 };
 
 /**
- * Options with a `group` render under headings, in the order each group first
+ * @description Options with a `group` render under headings, in the order each group first
  * appears, with a rule between groups. An `icon` leads the label. Searching hides
  * a group with no match.
  */

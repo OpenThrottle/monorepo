@@ -12,7 +12,7 @@ export interface DocPagePagerProps {
 }
 
 /**
- * Sequential prev/next navigation between docs pages. Renders the previous page
+ * @description Sequential prev/next navigation between docs pages. Renders the previous page
  * on the left and the next on the right; either side is omitted at a sequence
  * boundary. Pure from its `prev`/`next` props — the route/`DocPageView` derives
  * them (see `getDocPager`) and the `prevNext` flag decides whether to render it.

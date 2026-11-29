@@ -9,7 +9,7 @@ import type { Plan } from './plan.entity.ts';
 import type { PlansRepository } from './plans.repository.ts';
 
 /**
- * Scalar/column fields of Plan (no relations, no `deletedAt`). Use this to type GraphQL
+ * @description Scalar/column fields of Plan (no relations, no `deletedAt`). Use this to type GraphQL
  * objects or DTOs that mirror the entity.
  * @public
  */

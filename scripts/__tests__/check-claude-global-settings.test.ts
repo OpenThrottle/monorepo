@@ -17,7 +17,7 @@ import {
 } from '../check-claude-global-settings.ts';
 import type { Logger } from '../utils/logger.ts';
 
-/** A settings document with the AGENTS.md option set to `instructionFiles`. */
+/** @description A settings document with the AGENTS.md option set to `instructionFiles`. */
 function settingsWith(instructionFiles: unknown): string {
   return JSON.stringify({
     pluginConfigs: {
@@ -26,7 +26,7 @@ function settingsWith(instructionFiles: unknown): string {
   });
 }
 
-/** A logger whose every method records `<method>: <message>`. */
+/** @description A logger whose every method records `<method>: <message>`. */
 function recordingLogger(): { lines: string[]; logger: Logger } {
   const lines: string[] = [];
   const record = (method: string) => {

@@ -4,7 +4,7 @@
  * placeholder, and copy for the empty / loading / truncated states.
  */
 
-/** Sentinel option value that clears `?skillBranch=`. */
+/** @description Sentinel option value that clears `?skillBranch=`. */
 export const BRANCH_FILTER_ALL_VALUE = '__all__';
 
 export const BRANCH_FILTER_COPY = {

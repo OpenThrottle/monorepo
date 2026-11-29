@@ -32,7 +32,7 @@ export const handle: GlobalLayoutBreadcrumbsHandle<HandleData> = {
 };
 
 /**
- * Also serves the tab's "Load more" fetches: the same URL with `after` set
+ * @description Also serves the tab's "Load more" fetches: the same URL with `after` set
  * returns the next page of plan groups.
  */
 export const loader = async (args: Route.LoaderArgs) => {

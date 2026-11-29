@@ -1,4 +1,4 @@
-/** Why the boot step left `~/.openthrottle/.env` alone. */
+/** @description Why the boot step left `~/.openthrottle/.env` alone. */
 export const USER_ENV_FILE_SKIP_REASONS = Object.freeze({
   /** A container whose home directory is not the host's, with no host dir mounted in. */
   CONTAINER: 'container',
@@ -10,14 +10,14 @@ export const USER_ENV_FILE_SKIP_REASONS = Object.freeze({
   WORKTREE: 'worktree',
 } as const);
 
-/** Docker and Podman container marker files. */
+/** @description Docker and Podman container marker files. */
 export const USER_ENV_FILE_CONTAINER_MARKERS = Object.freeze([
   '/.dockerenv',
   '/run/.containerenv',
 ] as const);
 
 /**
- * Point the boot step at a directory other than `~/.openthrottle`. The
+ * @description Point the boot step at a directory other than `~/.openthrottle`. The
  * Docker-native install bind-mounts the host's `~/.openthrottle` into the server
  * container and names the mount here; setting it also lifts the container skip,
  * since the directory it names IS the host's.
@@ -25,12 +25,12 @@ export const USER_ENV_FILE_CONTAINER_MARKERS = Object.freeze([
 export const USER_ENV_FILE_CONFIG_DIR_ENV = 'OPENTHROTTLE_USER_CONFIG_DIR';
 
 /**
- * The service account whose token the file carries. A credential minted for it
+ * @description The service account whose token the file carries. A credential minted for it
  * while the server runs is written straight to the file (`UserEnvFileService`).
  */
 export const USER_ENV_FILE_SERVICE_ACCOUNT_NAME = 'openthrottle-mcp';
 
-/** How `~/.openthrottle/.env` looks to this server, per concern (endpoint, token). */
+/** @description How `~/.openthrottle/.env` looks to this server, per concern (endpoint, token). */
 export const USER_ENV_FILE_HEALTH = Object.freeze({
   /** Nothing in the file for this concern: agents in other checkouts cannot reach OT. */
   MISSING: 'missing',

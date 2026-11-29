@@ -16,7 +16,7 @@ export interface SemanticSearchFormProps {
 }
 
 /**
- * Presentational natural-language search input for the semantic tier. Emits the
+ * @description Presentational natural-language search input for the semantic tier. Emits the
  * query via `onSearch`; when `onIndex` is provided, also renders an Index action so
  * the app can build/refresh the code index. The app owns the wiring (server-side).
  *

@@ -7,7 +7,7 @@ import {
   LOCAL_ONLY_GROUP_HEADING,
 } from '../checkout-groups';
 
-/** The reported bug: three checkouts, two of them named `monorepo`. */
+/** @description The reported bug: three checkouts, two of them named `monorepo`. */
 const CHECKOUTS: readonly [
   ChatCheckoutOption,
   ChatCheckoutOption,

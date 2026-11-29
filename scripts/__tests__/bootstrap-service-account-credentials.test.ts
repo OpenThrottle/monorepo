@@ -58,7 +58,7 @@ type ServiceOverrides = {
   upsertAction?: 'created' | 'noop' | 'updated';
 };
 
-/** A ServiceAccountCredentialsRepository fake exposing only the methods provisionAccount uses. */
+/** @description A ServiceAccountCredentialsRepository fake exposing only the methods provisionAccount uses. */
 function makeService(overrides: ServiceOverrides = {}) {
   const createCredential = vi.fn().mockResolvedValue({
     credential: { id: 'new' },
@@ -82,7 +82,7 @@ function makeService(overrides: ServiceOverrides = {}) {
   };
 }
 
-/** A DataSource fake whose single repo answers findOne (account row) + count. */
+/** @description A DataSource fake whose single repo answers findOne (account row) + count. */
 function makeDataSource(opts: {
   accountId: string | null;
   activeCount: number;

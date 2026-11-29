@@ -1,5 +1,5 @@
 /**
- * The token contract a theme must satisfy: the minimal set of CSS custom
+ * @description The token contract a theme must satisfy: the minimal set of CSS custom
  * properties (from `src/theme.css`) that fully determine a palette. Structural
  * tokens defined once in theme.css (`--radius`, `--tw-ring-color`, the
  * `--sidebar` alias) are NOT part of the contract — themes only override the

@@ -56,7 +56,7 @@
 
 import { SKILL_RECORD_TAGS_COPY } from '~/routing/skills/data/copy';
 
-/** The finite presence vocabulary. Declared exactly once. */
+/** @description The finite presence vocabulary. Declared exactly once. */
 export const SKILL_PRESENCES = [
   'external',
   'installed',
@@ -64,10 +64,10 @@ export const SKILL_PRESENCES = [
   'personal',
 ] as const;
 
-/** One of the {@link SKILL_PRESENCES} members. */
+/** @description One of the {@link SKILL_PRESENCES} members. */
 export type SkillPresence = (typeof SKILL_PRESENCES)[number];
 
-/** Named ids, so call sites never spell a member as a bare string literal. */
+/** @description Named ids, so call sites never spell a member as a bare string literal. */
 export const SKILL_PRESENCE: Record<Uppercase<SkillPresence>, SkillPresence> = {
   EXTERNAL: 'external',
   INSTALLED: 'installed',
@@ -76,7 +76,7 @@ export const SKILL_PRESENCE: Record<Uppercase<SkillPresence>, SkillPresence> = {
 };
 
 /**
- * Badge copy per member. `missing` reuses the exact
+ * @description Badge copy per member. `missing` reuses the exact
  * {@link SKILL_RECORD_TAGS_COPY.orphanBadge} wording so this surface and the
  * DB-orphan badge in `SkillsTable` never drift apart. The two states that carry
  * no badge still declare a label rather than being omitted — see
@@ -89,7 +89,7 @@ export const SKILL_PRESENCE_LABELS: Record<SkillPresence, string> = {
   personal: `Personal`,
 };
 
-/** Hover copy explaining what each presence state means for the reader. */
+/** @description Hover copy explaining what each presence state means for the reader. */
 export const SKILL_PRESENCE_TOOLTIPS: Record<SkillPresence, string> = {
   external: `Plugin-namespaced or otherwise outside the repo skill dirs, so it is not scanned for on disk.`,
   installed: `A SKILL.md for this skill exists in this checkout.`,
@@ -98,7 +98,7 @@ export const SKILL_PRESENCE_TOOLTIPS: Record<SkillPresence, string> = {
 };
 
 /**
- * Which members render a presence badge next to the skill name. `missing` and
+ * @description Which members render a presence badge next to the skill name. `missing` and
  * `personal` are worth calling out — one because the skill is gone, the other
  * because the row is not reproducible for anybody else reading the same
  * leaderboard. `installed` is the unremarkable default and `external` is
@@ -112,7 +112,7 @@ export const SKILL_PRESENCE_BADGED: Record<SkillPresence, boolean> = {
 };
 
 /**
- * Which members resolve to a `/skills/$slug` detail page. Derived from presence
+ * @description Which members resolve to a `/skills/$slug` detail page. Derived from presence
  * rather than from a separate slug set, so linkability and the badge can never
  * disagree about the same row.
  */

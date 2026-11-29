@@ -3,7 +3,7 @@ import type { ContributionHeatmapValue } from '@openthrottle/react-router-shadcn
 import type { DashboardDailyStatsCardFragment } from '~/__generated__/graphql';
 
 /**
- * Sums the six plan + task counts on a daily-stats row into a single
+ * @description Sums the six plan + task counts on a daily-stats row into a single
  * "total activity" value for the contributions heatmap.
  */
 export const sumDailyStatActivity = (
@@ -20,7 +20,7 @@ export const sumDailyStatActivity = (
 };
 
 /**
- * Maps `DashboardDailyStatsCardFragment[]` to `ContributionHeatmap` values,
+ * @description Maps `DashboardDailyStatsCardFragment[]` to `ContributionHeatmap` values,
  * where each day's `count` is its total plan + task activity.
  */
 export const mapDailyStatsToContributions = (

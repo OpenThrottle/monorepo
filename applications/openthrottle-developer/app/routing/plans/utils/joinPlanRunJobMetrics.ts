@@ -1,6 +1,6 @@
 import type { PlanRunJobMetricsEntryFragment } from '~/__generated__/graphql';
 
-/** The completed-job metrics a Run history row shows in its expanded detail. */
+/** @description The completed-job metrics a Run history row shows in its expanded detail. */
 export interface PlanRunJobMetrics {
   /** ISO timestamp of BullMQ `finishedOn`; null when absent or not a finite epoch. */
   readonly finishedOn: string | null;

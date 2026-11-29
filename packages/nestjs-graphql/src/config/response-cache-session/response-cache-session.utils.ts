@@ -23,17 +23,17 @@ import type { BaseContext } from '@apollo/server';
 
 import type { ResponseCacheSessionRequestContext } from './response-cache-session.types.ts';
 
-/** Namespacing prefixes so a user-id key can never collide with a header key. */
+/** @description Namespacing prefixes so a user-id key can never collide with a header key. */
 const USER_KEY_PREFIX = 'u:';
 const HEADER_KEY_PREFIX = 'h:';
 
-/** SHA-256 hex digest of an arbitrary string (opaque, fixed-length, stable). */
+/** @description SHA-256 hex digest of an arbitrary string (opaque, fixed-length, stable). */
 function sha256(value: string): string {
   return createHash('sha256').update(value).digest('hex');
 }
 
 /**
- * Read a verified `userId` off the resolved context value, if present and a
+ * @description Read a verified `userId` off the resolved context value, if present and a
  * non-empty string. Returns `undefined` when the context carries no identity.
  * `BaseContext` is an opaque `{}`, so we narrow with an `in` check and read the
  * field structurally rather than asserting a concrete context shape.

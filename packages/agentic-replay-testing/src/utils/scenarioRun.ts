@@ -11,7 +11,7 @@ import { SCENARIOS } from '../data/scenarios.ts';
 import type { Scenario, ScenarioTurn } from '../types/scenario.ts';
 
 /**
- * One prior message of the conversation, as the backend receives it.
+ * @description One prior message of the conversation, as the backend receives it.
  *
  * @public
  */
@@ -43,7 +43,7 @@ export interface ResolvedScenarioTurn {
 const TURN_STEM = /^(?<slug>.+)\.turn-(?<turn>\d+)$/;
 
 /**
- * File stem for one turn: the slug for single-turn scenarios, `<slug>.turn-<n>`
+ * @description File stem for one turn: the slug for single-turn scenarios, `<slug>.turn-<n>`
  * otherwise.
  *
  * @public
@@ -56,7 +56,7 @@ export function transcriptStem(scenario: Scenario, turnIndex: number): string {
 }
 
 /**
- * Find the scenario turn a transcript stem (a header's `scenario`) names, or
+ * @description Find the scenario turn a transcript stem (a header's `scenario`) names, or
  * null when no shared scenario matches.
  *
  * @public
@@ -76,7 +76,7 @@ export function resolveScenarioTurn(stem: string): ResolvedScenarioTurn | null {
 }
 
 /**
- * The backend run for one scenario turn.
+ * @description The backend run for one scenario turn.
  *
  * @public
  */

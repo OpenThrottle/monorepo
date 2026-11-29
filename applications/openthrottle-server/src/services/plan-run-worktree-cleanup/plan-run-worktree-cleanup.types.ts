@@ -19,14 +19,14 @@ export interface PlanRunWorktreeCleanupParams {
 export type PlanRunWorktreeCleanupSkip =
   (typeof PLAN_RUN_WORKTREE_CLEANUP_SKIP)[keyof typeof PLAN_RUN_WORKTREE_CLEANUP_SKIP];
 
-/** The policy declined to attempt a teardown; `detail` is the reason written to plan output. */
+/** @description The policy declined to attempt a teardown; `detail` is the reason written to plan output. */
 export interface PlanRunWorktreeCleanupSkipped {
   readonly detail: string;
   readonly kind: 'skipped';
   readonly skip: PlanRunWorktreeCleanupSkip;
 }
 
-/** The policy attempted a teardown; `result` is what the teardown service answered. */
+/** @description The policy attempted a teardown; `result` is what the teardown service answered. */
 export interface PlanRunWorktreeCleanupAttempted {
   readonly kind: 'attempted';
   readonly result: PlanRunWorktreeTeardownResult;

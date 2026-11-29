@@ -1,7 +1,7 @@
 import { Skeleton } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
-/** Placeholder rows shown while the ledger promise is in flight. */
+/** @description Placeholder rows shown while the ledger promise is in flight. */
 const PLACEHOLDER_ROWS = 3;
 
 export interface LinkedArtifactsPanelSkeletonProps {}

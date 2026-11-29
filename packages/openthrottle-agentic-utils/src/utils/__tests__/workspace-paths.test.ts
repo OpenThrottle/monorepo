@@ -8,7 +8,7 @@ import {
   toHostPath,
 } from '../workspace-paths.ts';
 
-/** Env with the bridge mapping active (macOS-style host root). */
+/** @description Env with the bridge mapping active (macOS-style host root). */
 const mappedEnv: NodeJS.ProcessEnv = {
   [CONTAINER_WORKSPACES_DIR_ENV]: '/workspaces',
   [HOST_WORKSPACES_DIR_ENV]: '/Users/jane/dev',

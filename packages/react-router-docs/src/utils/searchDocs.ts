@@ -1,7 +1,7 @@
 import type { DocEntry } from './buildDocsManifest';
 
 /**
- * The in-app link for a manifest entry. Docs pages link to their route path;
+ * @description The in-app link for a manifest entry. Docs pages link to their route path;
  * FAQ entries all live on `/faq` and deep-link to their accordion via `#slug`.
  *
  * @public
@@ -14,7 +14,7 @@ export const docEntryHref = (entry: DocEntry): string => {
 };
 
 /**
- * Searchable fields in best-match-first order. A hit in an earlier field ranks
+ * @description Searchable fields in best-match-first order. A hit in an earlier field ranks
  * an entry above a hit found only in a later field.
  */
 const SEARCH_FIELDS = ['title', 'description', 'group', 'content'] as const;
@@ -29,7 +29,7 @@ const fieldHaystacks = (entry: DocEntry): readonly string[] => {
 };
 
 /**
- * Filter and rank manifest entries against a free-text query, fully in-memory
+ * @description Filter and rank manifest entries against a free-text query, fully in-memory
  * (no network). Matching is case-insensitive and token-based: every
  * whitespace-delimited token in the query must appear somewhere across an
  * entry's title, description, group, or body. Entries are ranked by the

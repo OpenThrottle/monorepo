@@ -8,7 +8,7 @@ export const RULES_ENABLED_FILTERS = ['all', 'disabled', 'enabled'] as const;
 
 export type RulesEnabledFilter = (typeof RULES_ENABLED_FILTERS)[number];
 
-/** `scope` param values besides a repository id: everything, or Global only. */
+/** @description `scope` param values besides a repository id: everything, or Global only. */
 export const RULES_SCOPE_ALL = 'all';
 export const RULES_SCOPE_GLOBAL = 'global';
 

@@ -13,25 +13,25 @@ const DEFAULT_MAX_LINE_BYTES = 64 * 1024;
 const LOG_CONTEXT = 'ProfileExecutionFileWriter';
 
 /**
- * Minimum gap between emitted warnings, so a tight loop of failures can't flood
+ * @description Minimum gap between emitted warnings, so a tight loop of failures can't flood
  * the logs. Failures inside the window are counted and summarized on the next log.
  */
 const LOG_THROTTLE_MS = 5_000;
 
 /**
- * Default sample rate: record every result. Callers on hot paths should lower this.
+ * @description Default sample rate: record every result. Callers on hot paths should lower this.
  */
 const DEFAULT_SAMPLE_RATE = 1;
 
 /**
- * Default buffering: flush immediately (one append per result) so behavior matches
+ * @description Default buffering: flush immediately (one append per result) so behavior matches
  * the historical writer unless a caller opts into batching.
  */
 const DEFAULT_MAX_BUFFERED_LINES = 1;
 const DEFAULT_FLUSH_INTERVAL_MS = 0;
 
 /**
- * Serializes a result to a single NDJSON line. JSON.stringify throws on circular
+ * @description Serializes a result to a single NDJSON line. JSON.stringify throws on circular
  * references, BigInt, and faulty toJSON implementations; rather than letting that
  * reject the write chain (silently dropping the record), emit a structured fallback
  * line so the failure is still recorded and diagnosable downstream.

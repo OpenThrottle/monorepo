@@ -85,7 +85,7 @@ const result = (
   return { delta: '', kind: 'tool_result', metadata };
 };
 
-/** Three calls out in parallel; results back out of order, as they were. */
+/** @description Three calls out in parallel; results back out of order, as they were. */
 const currentChunks = [
   call('call-0', 'shell', {
     command: 'pwd',
@@ -100,7 +100,7 @@ const currentChunks = [
 
 // --- The chunks the mapper emitted before the fix ---------------------------
 
-/** The whole `tool_call` envelope, for both the call and its result. */
+/** @description The whole `tool_call` envelope, for both the call and its result. */
 const envelope = (
   callId: string,
   key: string,
@@ -135,7 +135,7 @@ const preFixChunks = [
   result('call-4', 'read', envelope('call-4', 'readToolCall', readMissing)),
 ];
 
-/** Every expectation the probe turn's cards must meet, as one check. */
+/** @description Every expectation the probe turn's cards must meet, as one check. */
 const expectProbeCards = (events: readonly ChatTurnToolEvent[]): void => {
   const byId = new Map(events.map((event) => [event.callId, event]));
   const shell = byId.get('call-0');

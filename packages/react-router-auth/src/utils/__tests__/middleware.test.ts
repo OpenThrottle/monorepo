@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildAuthCookie, getClearAuthCookieHeader } from '../index';
 import { authMiddleware } from '../middleware';
 
-/** Build a JWT with the given payload (header + signature are dummies). */
+/** @description Build a JWT with the given payload (header + signature are dummies). */
 const makeJwt = (payload: Record<string, unknown>): string => {
   const seg = (value: unknown): string => {
     return Buffer.from(JSON.stringify(value), 'utf8').toString('base64url');
@@ -17,22 +17,22 @@ const makeJwt = (payload: Record<string, unknown>): string => {
 const FIXED_NOW = new Date('2026-01-15T12:00:00.000Z');
 const FIXED_NOW_SECONDS = Math.floor(FIXED_NOW.getTime() / 1000);
 
-/** A JWT whose `exp` claim is safely in the future. */
+/** @description A JWT whose `exp` claim is safely in the future. */
 const validToken = makeJwt({
   exp: FIXED_NOW_SECONDS + 3600,
 });
 
-/** A JWT whose `exp` claim is in the past. */
+/** @description A JWT whose `exp` claim is in the past. */
 const expiredToken = makeJwt({
   exp: FIXED_NOW_SECONDS - 3600,
 });
 
-/** A no-op downstream `next` matching `MiddlewareNextFunction`. */
+/** @description A no-op downstream `next` matching `MiddlewareNextFunction`. */
 const next = (): Promise<unknown> => {
   return Promise.resolve(undefined);
 };
 
-/** Builds middleware args for a given pathname and optional cookie token. */
+/** @description Builds middleware args for a given pathname and optional cookie token. */
 const buildArgs = (
   pathname: string,
   token?: string,
@@ -61,7 +61,7 @@ const buildArgs = (
   };
 };
 
-/** Invokes the middleware and captures a thrown `Response`, if any. */
+/** @description Invokes the middleware and captures a thrown `Response`, if any. */
 const runMiddleware = (args: Parameters<typeof authMiddleware>[0]): unknown => {
   try {
     return authMiddleware(args, next);
@@ -70,7 +70,7 @@ const runMiddleware = (args: Parameters<typeof authMiddleware>[0]): unknown => {
   }
 };
 
-/** Narrows a `runMiddleware` result to `Response` without a type assertion. */
+/** @description Narrows a `runMiddleware` result to `Response` without a type assertion. */
 function assertIsRedirectResponse(value: unknown): asserts value is Response {
   if (!(value instanceof Response)) {
     throw new Error('Expected authMiddleware to throw a redirect Response');

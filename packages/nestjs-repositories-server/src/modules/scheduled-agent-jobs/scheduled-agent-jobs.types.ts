@@ -16,7 +16,7 @@ import type {
 import type { ScheduledAgentJobsRepository } from './scheduled-agent-jobs.repository.ts';
 
 /**
- * Agent-CLI driver id for a scheduled job. Kept in lockstep with the `openthrottle-drivers`
+ * @description Agent-CLI driver id for a scheduled job. Kept in lockstep with the `openthrottle-drivers`
  * `DRIVER_IDS` set but declared standalone so the repositories layer stays decoupled from the
  * CLI-invocation package (same pattern as `PlanRunDriver`). Stored as text and validated
  * app-side via `parseDriverId`, not CHECK-constrained, because the driver set grows.
@@ -47,7 +47,7 @@ export interface ScheduledAgentJobWorktreeSettings {
 }
 
 /**
- * The exact typed subset persisted in `settings` (NOT a free-form JSON bag). Mirrors the drivers
+ * @description The exact typed subset persisted in `settings` (NOT a free-form JSON bag). Mirrors the drivers
  * package `AgentPromptSettings`; unknown keys are rejected on write and `endpoint.apiKey` is
  * disallowed.
  * @public

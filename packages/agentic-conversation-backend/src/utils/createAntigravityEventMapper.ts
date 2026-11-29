@@ -36,7 +36,7 @@ import {
   CONVERSATION_TOOL_NOT_RUN_KEY,
 } from '../types/conversation-backend.ts';
 
-/** Terminal step states: the step is finished, successfully or not. */
+/** @description Terminal step states: the step is finished, successfully or not. */
 const TERMINAL_STEP_STATES = new Set(['DONE', 'ERROR']);
 
 const asString = (value: unknown): string | undefined => {
@@ -44,7 +44,7 @@ const asString = (value: unknown): string | undefined => {
 };
 
 /**
- * `tool_info` is itself `{ name, parameters, output? }` (captured verbatim from agy 1.1.22), so
+ * @description `tool_info` is itself `{ name, parameters, output? }` (captured verbatim from agy 1.1.22), so
  * nesting it under a `parameters` key repeats both the tool name and the wrapper. Unwrap to the
  * tool's own arguments; a shape without an inner `parameters` record passes through untouched so no
  * argument key is ever dropped.
@@ -58,7 +58,7 @@ const toolArgumentsOf = (toolInfo: unknown): unknown => {
 };
 
 /**
- * Labels for `result.denied_actions`, the permissions agy refused in headless mode
+ * @description Labels for `result.denied_actions`, the permissions agy refused in headless mode
  * (`[{ action: 'mcp', display_name: 'McpTool' }]` on 1.5.9): each entry's `display_name`, else its
  * `action`, deduplicated. A denial ends the turn with no answer text, so these are what the chat
  * shows to explain it — see {@link CONVERSATION_DENIED_ACTIONS_KEY}.
@@ -81,11 +81,11 @@ const deniedActionsOf = (value: unknown): string[] => {
   return [...labels];
 };
 
-/** Shown when an ERROR step carries no message of its own. */
+/** @description Shown when an ERROR step carries no message of its own. */
 const TOOL_STEP_FAILED = 'Tool step failed';
 
 /**
- * The tool's own output, or `null` when `tool_info` reports none. NEVER the arguments: echoing them
+ * @description The tool's own output, or `null` when `tool_info` reports none. NEVER the arguments: echoing them
  * under RESULT made every card read as if the tool had returned its own input. agy 1.5.9 reports
  * `output` on most DONE steps (a shell transcript, or a summary like `3 lines, 17 bytes` for a
  * read) but omits it on some — a read of a missing file comes back DONE with no output at all.
@@ -99,7 +99,7 @@ const toolOutputOf = (toolInfo: unknown): unknown => {
 };
 
 /**
- * An ERROR step's own message. agy 1.5.9 nests it as `tool_info.error: { type, message }`; a bare
+ * @description An ERROR step's own message. agy 1.5.9 nests it as `tool_info.error: { type, message }`; a bare
  * string, or the same shape on the step itself, is accepted too. Falls back to
  * {@link TOOL_STEP_FAILED}.
  */
@@ -123,7 +123,7 @@ const toolErrorOf = (payload: Record<string, unknown>): string => {
 };
 
 /**
- * True for agy's own refusal text on an ERROR step, e.g. `permission check failed for mcp "…": user
+ * @description True for agy's own refusal text on an ERROR step, e.g. `permission check failed for mcp "…": user
  * denied permission for mcp(…)` (agy 1.5.13).
  */
 const isPermissionDenial = (message: string): boolean => {
@@ -131,7 +131,7 @@ const isPermissionDenial = (message: string): boolean => {
 };
 
 /**
- * Create a stateful mapper for one agy run. It remembers the `init` model so the terminal usage
+ * @description Create a stateful mapper for one agy run. It remembers the `init` model so the terminal usage
  * chunk can attribute tokens to it, and the tool name per `step_index` so a terminal tool step can
  * report the name that its `ACTIVE` event introduced. It also remembers whether a step was refused
  * permission: agy then cancels the rest of the turn (`CancelCascadeInvocation`), and a step it had

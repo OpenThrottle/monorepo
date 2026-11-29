@@ -11,7 +11,7 @@ import type { PLAN_RUN_WORKTREE_NOMINATION } from './plan-run-worktree-reaper.co
 export type PlanRunWorktreeNominationReason =
   (typeof PLAN_RUN_WORKTREE_NOMINATION)[keyof typeof PLAN_RUN_WORKTREE_NOMINATION];
 
-/** A server-provisioned plan-run worktree found on disk, with the checkout it belongs to. */
+/** @description A server-provisioned plan-run worktree found on disk, with the checkout it belongs to. */
 export interface PlanRunWorktreeCandidate {
   readonly baseCheckoutPath: string;
   readonly branch: string | null;
@@ -32,7 +32,7 @@ export interface PlanRunWorktreeNotNominated {
 export type PlanRunWorktreeNomination =
   PlanRunWorktreeNominated | PlanRunWorktreeNotNominated;
 
-/** One nominee and the teardown service's answer: an assessment on a dry run, a teardown otherwise. */
+/** @description One nominee and the teardown service's answer: an assessment on a dry run, a teardown otherwise. */
 export interface PlanRunWorktreeReaperEntry {
   readonly candidate: PlanRunWorktreeCandidate;
   readonly reason: PlanRunWorktreeNominationReason;

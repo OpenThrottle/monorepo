@@ -19,7 +19,7 @@ import { createLogger } from './utils/logger.ts';
 const logger = createLogger();
 
 /**
- * The model catalog, by role. Semantic search uses nomic-embed-text (768
+ * @description The model catalog, by role. Semantic search uses nomic-embed-text (768
  * dims) only, and only with EMBEDDING_PROVIDER=ollama; the other embedding
  * models serve the code index (OLLAMA_EMBEDDING_MODEL). See
  * databases/openthrottle/README.md § Embedding dimension strategy.

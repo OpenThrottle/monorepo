@@ -11,7 +11,7 @@ import { decodeChatOption } from './chat-model-option';
 import { isEmbeddingModelName } from './isEmbeddingModelName';
 
 /**
- * Minimal repository shape the reconciler matches persisted selections against —
+ * @description Minimal repository shape the reconciler matches persisted selections against —
  * only the `id` is needed. Any richer app-side repository option (e.g.
  * `{ id, displayName }`) is structurally assignable.
  * @public
@@ -21,7 +21,7 @@ export interface ReconcileRepositoryOption {
 }
 
 /**
- * Current loader-derived option lists the persisted selections are validated
+ * @description Current loader-derived option lists the persisted selections are validated
  * against. `personas` is the list the toolbar actually renders (registry
  * personas, or the mock fallback), so a reconciled `personaId` always maps to a
  * visible option.
@@ -55,7 +55,7 @@ function firstChatModelId(
   return chatModel?.id;
 }
 
-/** Hostname of a discovered endpoint `baseUrl`, ignoring port; null if unparseable. */
+/** @description Hostname of a discovered endpoint `baseUrl`, ignoring port; null if unparseable. */
 function hostOf(baseUrl: string): string | null {
   try {
     return new URL(baseUrl).hostname;
@@ -139,7 +139,7 @@ function resolveModelId(
 }
 
 /**
- * Resolve the effective checkout selection, primary first.
+ * @description Resolve the effective checkout selection, primary first.
  *
  * In order: a backend that does not run in a repository gets nothing; ids that
  * have vanished from the loader list are dropped; the remainder is truncated to
@@ -195,7 +195,7 @@ function resolvePersonaId(
   return personas[0]?.id;
 }
 
-/** Keep a capability-gated value only when the effective backend permits it. */
+/** @description Keep a capability-gated value only when the effective backend permits it. */
 function keepIfAllowed<T>(
   value: T | null | undefined,
   allowed: readonly T[],

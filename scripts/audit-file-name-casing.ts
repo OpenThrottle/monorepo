@@ -34,18 +34,18 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** Project directories the rule is enforced in: everything but the NestJS tier and the Nx plugins. */
+/** @description Project directories the rule is enforced in: everything but the NestJS tier and the Nx plugins. */
 export const AUDITED_PROJECT_PATTERN =
   /^(?:applications|packages|tools)\/(?!openthrottle-server$|nestjs-|nx-plugins$)[a-z0-9-]+$/;
 
-/** A file that should carry its export's name and does not. */
+/** @description A file that should carry its export's name and does not. */
 export interface FileNameCasingViolation {
   readonly exportName: string;
   readonly file: string;
   readonly suggested: string;
 }
 
-/** The audited project directories under a workspace root, sorted. */
+/** @description The audited project directories under a workspace root, sorted. */
 export const auditedProjects = (workspaceRoot: string): string[] => {
   const projects: string[] = [];
 
@@ -64,12 +64,12 @@ export const auditedProjects = (workspaceRoot: string): string[] => {
   return projects.sort();
 };
 
-/** True when a codemod candidate is a violation of the rule. */
+/** @description True when a codemod candidate is a violation of the rule. */
 const isViolation = (candidate: RenameCandidate): boolean => {
   return candidate.status !== RENAME_STATUS.constant;
 };
 
-/** Every violation in the audited projects. */
+/** @description Every violation in the audited projects. */
 export const findViolations = (
   workspaceRoot: string,
 ): FileNameCasingViolation[] => {

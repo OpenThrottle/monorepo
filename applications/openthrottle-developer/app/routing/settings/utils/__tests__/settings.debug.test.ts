@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { readStorageEntries, summarizeStoragePair } from '../settings.debug';
 
-/** Coerces a partial mock to a target type without a type assertion. */
+/** @description Coerces a partial mock to a target type without a type assertion. */
 function asMock<T>(value: unknown): T;
 function asMock(value: unknown): unknown {
   return value;

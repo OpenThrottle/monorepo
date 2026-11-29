@@ -10,7 +10,7 @@
 import type { createCalendar } from '@schedule-x/calendar';
 
 /**
- * A recurring-event rule, wrapping a raw RFC 5545 RRULE string. The structured
+ * @description A recurring-event rule, wrapping a raw RFC 5545 RRULE string. The structured
  * wrapper (rather than a bare `string`) keeps the public shape forward-compatible
  * — the `buildRRule`/`parseRRule` helpers produce and consume it, and it can grow
  * fields without a breaking change.
@@ -29,7 +29,7 @@ export interface RecurrenceRule {
 }
 
 /**
- * A single event on a schedule, in an engine-agnostic shape. `start`/`end`
+ * @description A single event on a schedule, in an engine-agnostic shape. `start`/`end`
  * accept a `Date` or an ISO 8601 string; the event adapters normalize them to
  * the engine's datetime representation.
  *
@@ -64,7 +64,7 @@ export interface CalendarEvent {
 }
 
 /**
- * Calendar view styles. Engine-neutral values (`day`/`week`/`month`) mapped to
+ * @description Calendar view styles. Engine-neutral values (`day`/`week`/`month`) mapped to
  * concrete Schedule-X views in the view/plugin factory. Modeled as an
  * `as const` object rather than a TypeScript enum.
  *
@@ -78,14 +78,14 @@ export const CALENDAR_VIEW = {
 
 export type CalendarViewKey = keyof typeof CALENDAR_VIEW;
 /**
- * Union of the supported {@link CALENDAR_VIEW} values.
+ * @description Union of the supported {@link CALENDAR_VIEW} values.
  *
  * @public
  */
 export type CalendarViewValue = (typeof CALENDAR_VIEW)[CalendarViewKey];
 
 /**
- * Feature toggles for the Schedule-X plugin set the wrapper wires up. Each flag
+ * @description Feature toggles for the Schedule-X plugin set the wrapper wires up. Each flag
  * maps to exactly one plugin in the plugin factory.
  *
  * @public
@@ -108,7 +108,7 @@ export interface SchedulePluginsConfig {
 }
 
 /**
- * Interaction callbacks for a schedule. Datetimes are surfaced as ISO 8601
+ * @description Interaction callbacks for a schedule. Datetimes are surfaced as ISO 8601
  * strings (`YYYY-MM-DD` for date-only) and events as engine-agnostic
  * {@link CalendarEvent}s — no Schedule-X / Temporal types leak through.
  *
@@ -132,7 +132,7 @@ export interface ScheduleCallbacks {
 }
 
 /**
- * Configuration for a schedule — the list of events plus how it may be viewed.
+ * @description Configuration for a schedule — the list of events plus how it may be viewed.
  *
  * @public
  */
@@ -152,7 +152,7 @@ export interface ScheduleConfig {
 }
 
 /**
- * The most recent calendar selection, in engine-agnostic shape. Each field is
+ * @description The most recent calendar selection, in engine-agnostic shape. Each field is
  * set by the corresponding click and persists until the next click or `clear`.
  *
  * @public
@@ -167,7 +167,7 @@ export interface CalendarSelection {
 }
 
 /**
- * The Schedule-X app instance backing a schedule. Engine-coupled: exposed only
+ * @description The Schedule-X app instance backing a schedule. Engine-coupled: exposed only
  * as an advanced escape hatch via `UseScheduleResult.instance`.
  *
  * @public

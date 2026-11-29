@@ -52,7 +52,7 @@ export const handleRenameAgentConversationIntent =
 export const handleRestoreAgentConversationIntent =
   agentConversations.handleRestoreAgentConversationIntent;
 
-/** Pinning and user-defined groups for the same sidebar ({@link createAgentConversationGroupsApi}). */
+/** @description Pinning and user-defined groups for the same sidebar ({@link createAgentConversationGroupsApi}). */
 export const agentConversationGroups = createAgentConversationGroupsApi({
   createGroupDocument: CreateAgentConversationGroupDocument,
   deleteGroupDocument: DeleteAgentConversationGroupDocument,

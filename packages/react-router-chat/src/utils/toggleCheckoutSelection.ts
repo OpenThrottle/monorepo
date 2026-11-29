@@ -9,7 +9,7 @@
  */
 
 /**
- * Toggle one checkout in a primary-first selection.
+ * @description Toggle one checkout in a primary-first selection.
  *
  * Adding appends (so the first pick stays primary), and is refused once the
  * selection is at `maxCheckouts` — the caller renders that row disabled, but

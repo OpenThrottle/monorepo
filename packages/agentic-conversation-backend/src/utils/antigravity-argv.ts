@@ -11,20 +11,20 @@ import type { ConversationPermissionModesValue } from '../types/conversation-bac
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the agy binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the agy binary; overrides PATH lookup.
  * Matches the `OPENTHROTTLE_ANTIGRAVITY_BIN` override the drivers registry advertises.
  */
 export const ANTIGRAVITY_BIN_ENV = `OPENTHROTTLE_ANTIGRAVITY_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset. Note the release tarball
+ * @description Default binary name, resolved off PATH when the env override is unset. Note the release tarball
  * names the artifact `antigravity`, but the installer places it as `agy` — this is the installed
  * name.
  */
 export const ANTIGRAVITY_DEFAULT_BIN = `agy`;
 
 /**
- * Inputs for one streamed agy turn.
+ * @description Inputs for one streamed agy turn.
  */
 export interface AntigravityArgvOptions {
   /**
@@ -57,7 +57,7 @@ export interface AntigravityArgvOptions {
 }
 
 /**
- * Assemble the argv for a headless, NDJSON-streamed agy turn. `--output-format stream-json` emits
+ * @description Assemble the argv for a headless, NDJSON-streamed agy turn. `--output-format stream-json` emits
  * the `init`/`step_update`/`result` JSONL stream (§3c). The prompt is placed FIRST, immediately
  * after `-p`, mirroring the verified CLI contract.
  */

@@ -38,7 +38,7 @@ const serializeError = (error: unknown): unknown => {
 };
 
 /**
- * Tracks the Keyv stores backing every cache created by {@link getRedisCache}
+ * @description Tracks the Keyv stores backing every cache created by {@link getRedisCache}
  * so the owning module can close their underlying Redis clients on shutdown.
  * Cleared by {@link disconnectRedisCaches}.
  */
@@ -122,7 +122,7 @@ export const getRedisCache = (logger?: RedisCacheLogger) => {
 };
 
 /**
- * Disconnect the Redis clients backing every cache created by
+ * @description Disconnect the Redis clients backing every cache created by
  * {@link getRedisCache}. Intended to be called from a NestJS lifecycle hook
  * (`onApplicationShutdown`) so connections are closed cleanly on shutdown.
  *

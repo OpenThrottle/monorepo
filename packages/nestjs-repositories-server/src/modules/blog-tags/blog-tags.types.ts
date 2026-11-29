@@ -6,7 +6,7 @@ import type { BlogTag } from './blog-tag.entity.ts';
 import type { BlogTagsRepository } from './blog-tags.repository.ts';
 
 /**
- * Scalar/column fields of {@link BlogTag} (no relations).
+ * @description Scalar/column fields of {@link BlogTag} (no relations).
  * @public
  */
 export type BlogTagData = Pick<
@@ -21,7 +21,7 @@ export type BlogTagData = Pick<
 >;
 
 /**
- * Input for {@link BlogTagsRepository.upsertTag}. The write replaces the tag's fields: an omitted
+ * @description Input for {@link BlogTagsRepository.upsertTag}. The write replaces the tag's fields: an omitted
  * or `null` description clears the column.
  * @public
  */

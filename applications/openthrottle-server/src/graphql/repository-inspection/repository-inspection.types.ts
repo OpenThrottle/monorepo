@@ -39,7 +39,7 @@ export interface RepositoryInspectionGit {
 
 /** OT manifest identity anchor (.openthrottle/workspace-editors.json). */
 /**
- * Whether this checkout can actually produce skill-usage telemetry, and if not
+ * @description Whether this checkout can actually produce skill-usage telemetry, and if not
  * why not. Answers the question that cost a debugging session on PR #522: a
  * cursor-agent run captured correctly and recorded nothing, because no endpoint
  * resolved and the records went to a local buffer instead.
@@ -69,7 +69,7 @@ export interface RepositoryInspectionHookTelemetry {
   readonly telemetryDir: string;
 }
 
-/** OT manifest identity anchor (.openthrottle/workspace-editors.json). */
+/** @description OT manifest identity anchor (.openthrottle/workspace-editors.json). */
 export interface RepositoryInspectionManifest {
   readonly checkoutId: string | null;
   readonly present: boolean;

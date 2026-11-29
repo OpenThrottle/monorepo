@@ -17,7 +17,7 @@ export interface UseTimelinePanResult {
 }
 
 /**
- * Drag-to-pan and arrow-key panning over a horizontally scrolling chart body.
+ * @description Drag-to-pan and arrow-key panning over a horizontally scrolling chart body.
  *
  * Panning is scroll, not a transform: the container keeps native overflow, so
  * shift-scroll, trackpad gestures and the scrollbar all keep working for free,

@@ -1,6 +1,6 @@
 import type { AgentTrajectoryLabelRowFragment } from '~/__generated__/graphql';
 
-/** Every identity the server may have stamped as your label's `rater`. */
+/** @description Every identity the server may have stamped as your label's `rater`. */
 export interface TrajectoryRaterIdentity {
   readonly email: string | null | undefined;
   readonly githubUsername: string | null | undefined;

@@ -41,7 +41,7 @@ export const stableStringify = (value: unknown): string => {
 };
 
 /**
- * Prettier-compatible serialization for the small `_tables.json` manifest: the
+ * @description Prettier-compatible serialization for the small `_tables.json` manifest: the
  * wrapper object over two lines and one inline entry per line. `stableStringify`
  * is right for JSONL rows and wrong here — the manifest is the only
  * human-readable summary of the snapshot, and lint-staged's Prettier pass

@@ -130,7 +130,7 @@ const asOf = (
 };
 
 /**
- * Whether `dir` exists and sits inside a git checkout. A directory that was a
+ * @description Whether `dir` exists and sits inside a git checkout. A directory that was a
  * checkout when the transcript was written may since have been reaped, or
  * moved (the repo root once was the parent of today's checkout).
  */
@@ -145,7 +145,7 @@ const isInGitCheckout = (dir: string): boolean => {
   }
 };
 
-/** The directories before a glob's first wildcard segment (`a/b/*.ts` → `a/b`). */
+/** @description The directories before a glob's first wildcard segment (`a/b/*.ts` → `a/b`). */
 const literalGlobBase = (pattern: string): string => {
   const segments = pattern.split('/');
   const firstGlob = segments.findIndex((segment) => /[*?[]/.test(segment));

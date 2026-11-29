@@ -21,14 +21,14 @@ export interface RulePromptSource {
   readonly userId?: string | null;
 }
 
-/** `userId == null` is a system prompt; anything else is the caller's own. */
+/** @description `userId == null` is a system prompt; anything else is the caller's own. */
 export const resolveRulePromptOwner = (
   userId: string | null | undefined,
 ): RulePromptOwner => {
   return userId == null ? 'system' : 'yours';
 };
 
-/** Merges the persona and prompt lists into one title-sorted option list. */
+/** @description Merges the persona and prompt lists into one title-sorted option list. */
 export const buildRulePromptOptions = (
   personas: readonly RulePromptSource[],
   prompts: readonly RulePromptSource[],

@@ -12,7 +12,7 @@ import {
   zodErrorMap,
 } from '../form-data-schema';
 
-/** Build a FormData from entries (arrays expand to repeated keys). */
+/** @description Build a FormData from entries (arrays expand to repeated keys). */
 const form = (entries: Record<string, string | ReadonlyArray<string>>) => {
   const data = new FormData();
   for (const [key, value] of Object.entries(entries)) {
@@ -24,7 +24,7 @@ const form = (entries: Record<string, string | ReadonlyArray<string>>) => {
   return data;
 };
 
-/** Mirrors a generated `*InputSchema()` for a required-string input. */
+/** @description Mirrors a generated `*InputSchema()` for a required-string input. */
 const TagSchema = z.object({ tag: z.string().min(1) });
 
 describe('parseFormData', () => {

@@ -25,7 +25,7 @@ const toMillis = (value: Date | number | string): number => {
 };
 
 /**
- * Greedy interval packing: each span takes the lowest sub-row whose last span
+ * @description Greedy interval packing: each span takes the lowest sub-row whose last span
  * has already ended. Spans must be sorted by start time for this to be correct,
  * which is why it sorts rather than trusting the caller.
  *
@@ -64,7 +64,7 @@ export function packSpansIntoSubRows(
 }
 
 /**
- * Bucket markers that land within {@link TIMELINE_MARKER_COLLISION_PX} of each
+ * @description Bucket markers that land within {@link TIMELINE_MARKER_COLLISION_PX} of each
  * other into one cluster glyph. Clustering is per kind, so a commit and a task
  * at the same instant stay two distinguishable shapes rather than merging into
  * an ambiguous blob.
@@ -135,7 +135,7 @@ const toCluster = (
 };
 
 /**
- * Assemble lanes from the flat span/marker lists the loader returned.
+ * @description Assemble lanes from the flat span/marker lists the loader returned.
  *
  * Lane keys and labels come from the server (which knows the active grouping),
  * so this never re-derives them — it only groups, packs and orders. Lanes are
@@ -190,7 +190,7 @@ export function buildTimelineLanes(args: {
   return lanes.sort((a, b) => laneStart(a) - laneStart(b));
 }
 
-/** Earliest activity in a lane, used only for lane ordering. */
+/** @description Earliest activity in a lane, used only for lane ordering. */
 const laneStart = (lane: TimelineLane): number => {
   const spanStarts = lane.spans.map((entry) => toMillis(entry.span.startsAt));
   const markerStarts = lane.markerClusters.map((cluster) =>

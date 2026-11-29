@@ -110,7 +110,7 @@ describe('resolveClientWorkspacePath', () => {
 });
 
 /**
- * The unit tests above cover the resolver in isolation, but the invariant this
+ * @description The unit tests above cover the resolver in isolation, but the invariant this
  * plan exists to protect is an ORDERING one — the caller's cwd must be read
  * BEFORE the launcher chdirs into the checkout — and no pure function can
  * assert that. So run the real shim from a directory that is deliberately not
@@ -235,7 +235,7 @@ describe('probe', () => {
 });
 
 /**
- * Node selection, exercised for real but hermetically: every `node` here is a
+ * @description Node selection, exercised for real but hermetically: every `node` here is a
  * shell stub in a temp dir that answers `--version` and otherwise announces
  * itself on stderr, and `$NVM_DIR` points at a fake install tree. Nothing reads
  * the developer's ~/.nvm or needs an OpenThrottle server.
@@ -264,7 +264,7 @@ const makeTempDir = (): string => {
   return dir;
 };
 
-/** Write an executable `node` stub reporting `version` into `binDir`. */
+/** @description Write an executable `node` stub reporting `version` into `binDir`. */
 const installStubNode = (binDir: string, version: string): string => {
   mkdirSync(binDir, { recursive: true });
   const path = join(binDir, 'node');
@@ -316,7 +316,7 @@ interface ResolveInputs {
   readonly primary: string;
 }
 
-/** Source the resolver into a clean bash and read its globals back. */
+/** @description Source the resolver into a clean bash and read its globals back. */
 const resolveNode = (inputs: ResolveInputs): ResolveOutcome => {
   const script = [
     'set -eu',
@@ -560,7 +560,7 @@ describe('ot_resolve_node', () => {
 });
 
 /**
- * The resolver tests above prove the choice; these prove the shim acts on it —
+ * @description The resolver tests above prove the choice; these prove the shim acts on it —
  * the chosen Node is the one that runs the launcher .ts (and is first on PATH).
  * The stub node announces itself instead of running the launcher, so stdout
  * must stay empty: the shim writes nothing there itself.

@@ -16,17 +16,17 @@ import {
   MCP_PROVIDER_FALLBACK_ORDER,
 } from '~/routing/settings/data/mcp-connectors';
 
-/** A connector's connection state from the current user's perspective. */
+/** @description A connector's connection state from the current user's perspective. */
 export type McpConnectorStatus = 'disabled' | 'disconnected' | 'enabled';
 
-/** A provider group of catalog connectors, ready to render. */
+/** @description A provider group of catalog connectors, ready to render. */
 export type McpConnectorProviderGroup = {
   connectors: McpConnectorFieldsFragment[];
   label: string;
   provider: string;
 };
 
-/** Builds a `connectorKey -> connection` lookup from the user's connections. */
+/** @description Builds a `connectorKey -> connection` lookup from the user's connections. */
 export function indexConnectionsByKey(
   connections: readonly McpConnectorConnectionFieldsFragment[],
 ): Map<string, McpConnectorConnectionFieldsFragment> {
@@ -35,7 +35,7 @@ export function indexConnectionsByKey(
   );
 }
 
-/** Derives the status for a connector from its connection (or lack of one). */
+/** @description Derives the status for a connector from its connection (or lack of one). */
 export function getConnectorStatus(
   connection: McpConnectorConnectionFieldsFragment | undefined,
 ): McpConnectorStatus {
@@ -45,7 +45,7 @@ export function getConnectorStatus(
   return connection.enabled ? 'enabled' : 'disabled';
 }
 
-/** Resolves the display label for a provider key. */
+/** @description Resolves the display label for a provider key. */
 export function getProviderLabel(provider: string): string {
   return MCP_PROVIDER_DISPLAY[provider]?.label ?? MCP_PROVIDER_FALLBACK_LABEL;
 }
@@ -78,13 +78,13 @@ export function groupConnectorsByProvider(
     }));
 }
 
-/** A catalog connector paired with the current user's connection to it. */
+/** @description A catalog connector paired with the current user's connection to it. */
 export interface McpConnectedConnector {
   readonly connection: McpConnectorConnectionFieldsFragment;
   readonly connector: McpConnectorFieldsFragment;
 }
 
-/** The catalog split into what the user has connected and what they could add. */
+/** @description The catalog split into what the user has connected and what they could add. */
 export interface McpConnectorPartition {
   readonly available: readonly McpConnectorFieldsFragment[];
   readonly connected: readonly McpConnectedConnector[];
@@ -115,7 +115,7 @@ export function partitionConnectors(
   return { available, connected };
 }
 
-/** Formats a timestamp as "3 days ago", or null when it is missing or invalid. */
+/** @description Formats a timestamp as "3 days ago", or null when it is missing or invalid. */
 export function formatTimeAgo(
   value: string | null | undefined,
   now: Date = new Date(),
@@ -133,7 +133,7 @@ export function formatTimeAgo(
   return `${formatDistanceStrict(date, now, { roundingMethod: 'floor' })} ago`;
 }
 
-/** One-line summary for a connected row: "Connected 3 days ago · last used 2 hours ago". */
+/** @description One-line summary for a connected row: "Connected 3 days ago · last used 2 hours ago". */
 export function getConnectionSummary(
   connection: McpConnectorConnectionFieldsFragment,
   now: Date = new Date(),

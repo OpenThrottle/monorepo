@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { redisConfig } from './config.constants';
 
 /**
- * `redisConfig` is a `registerAs('redis', ...)` factory; calling it directly
+ * @description `redisConfig` is a `registerAs('redis', ...)` factory; calling it directly
  * executes the env-parsing function and returns the resolved config object.
  */
 describe('redisConfig', () => {

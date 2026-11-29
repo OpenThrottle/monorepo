@@ -15,17 +15,17 @@ import type {
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the claude binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the claude binary; overrides PATH lookup.
  */
 export const CLAUDE_BIN_ENV = `OPENTHROTTLE_CLAUDE_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset.
+ * @description Default binary name, resolved off PATH when the env override is unset.
  */
 export const CLAUDE_DEFAULT_BIN = `claude`;
 
 /**
- * Inputs for one streamed claude turn.
+ * @description Inputs for one streamed claude turn.
  */
 export interface ClaudeArgvOptions {
   /**
@@ -82,7 +82,7 @@ export interface ClaudeArgvOptions {
 }
 
 /**
- * Assemble the argv for a streamed, headless, session-scoped turn. `--verbose`
+ * @description Assemble the argv for a streamed, headless, session-scoped turn. `--verbose`
  * is required for `stream-json` under `--print`; `--include-partial-messages`
  * turns on the incremental `stream_event` deltas. The prompt is always the final
  * element, after a `--` end-of-options marker (persona/prompt text can start with

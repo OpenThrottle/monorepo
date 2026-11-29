@@ -13,21 +13,21 @@
  * clean bill of health over material it cannot read would be worse than silence.
  */
 
-/** Entry line shape: `- [Title](file.md) — hook text`. */
+/** @description Entry line shape: `- [Title](file.md) — hook text`. */
 const ENTRY_PATTERN =
   /^\s*[-*]\s*\[([^\]]*)\]\(([^)]*)\)\s*(?:—|-{1,2}|:)?\s*(.*)$/;
 
-/** A PR reference: `#123`, optionally prefixed `PR `. */
+/** @description A PR reference: `#123`, optionally prefixed `PR `. */
 const PR_PATTERN = /#(\d{1,6})\b/g;
 
 /**
- * An OT plan id: the 8-hex short form the index uses, or a full UUID.
+ * @description An OT plan id: the 8-hex short form the index uses, or a full UUID.
  * Bounded by non-hex so a longer hex run (a commit sha) is not mistaken for one.
  */
 const PLAN_ID_PATTERN =
   /\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{8})\b/g;
 
-/** PR state words an entry may assert, normalized. */
+/** @description PR state words an entry may assert, normalized. */
 export const prStateClaim = {
   closed: 'CLOSED',
   draft: 'DRAFT',
@@ -38,7 +38,7 @@ export const prStateClaim = {
 
 export type PrStateClaim = (typeof prStateClaim)[keyof typeof prStateClaim];
 
-/** Plan status words an entry may assert. `DONE` is the index's shorthand for COMPLETED. */
+/** @description Plan status words an entry may assert. `DONE` is the index's shorthand for COMPLETED. */
 export const planStatusClaim = {
   blocked: 'BLOCKED',
   completed: 'COMPLETED',
@@ -96,7 +96,7 @@ export interface IndexClaims {
 }
 
 /**
- * Split an entry's hook into clauses.
+ * @description Split an entry's hook into clauses.
  *
  * Entries pack several independent assertions onto one line —
  * `70377fcc DONE #265; 097c23b7 PENDING` — so a state word must bind to the
@@ -121,7 +121,7 @@ const firstMatch = <T>(
   return null;
 };
 
-/** One index entry, with its hook text intact for rules that read the whole clause. */
+/** @description One index entry, with its hook text intact for rules that read the whole clause. */
 export interface IndexEntry {
   /** Link target, e.g. `no-attribution-guard-plan.md`. */
   readonly file: string;
@@ -133,7 +133,7 @@ export interface IndexEntry {
   readonly title: string;
 }
 
-/** Parse the index into its entries, hooks included. */
+/** @description Parse the index into its entries, hooks included. */
 export const parseIndexEntries = (content: string): readonly IndexEntry[] => {
   const entries: IndexEntry[] = [];
 
@@ -151,7 +151,7 @@ export const parseIndexEntries = (content: string): readonly IndexEntry[] => {
   return entries;
 };
 
-/** Extract every mechanically checkable claim the index makes. */
+/** @description Extract every mechanically checkable claim the index makes. */
 export const parseIndexClaims = (content: string): IndexClaims => {
   const prs: PrReferenceClaim[] = [];
   const plans: PlanReferenceClaim[] = [];

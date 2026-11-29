@@ -1,10 +1,10 @@
-/** A single day's value in the heatmap. `date` is an ISO `YYYY-MM-DD` string. */
+/** @description A single day's value in the heatmap. `date` is an ISO `YYYY-MM-DD` string. */
 export interface ContributionHeatmapValue {
   readonly count: number;
   readonly date: string;
 }
 
-/** Intensity levels: index 0 is "empty", 1–4 ramp from light to full. */
+/** @description Intensity levels: index 0 is "empty", 1–4 ramp from light to full. */
 export const LEVEL_CLASSNAMES: ReadonlyArray<string> = [
   'bg-muted',
   'bg-primary/25',
@@ -23,7 +23,7 @@ export const WEEKDAY_LABELS: ReadonlyArray<string> = [
   'Sat',
 ];
 
-/** Weekday rows that render a label on the left rail (Mon / Wed / Fri). */
+/** @description Weekday rows that render a label on the left rail (Mon / Wed / Fri). */
 export const LABELED_WEEKDAY_ROWS: ReadonlyArray<number> = [1, 3, 5];
 
 const MONTH_LABELS: ReadonlyArray<string> = [
@@ -81,7 +81,7 @@ function bucketLevel(count: number, max: number): number {
 }
 
 /**
- * Build the week-column grid for the heatmap: `weeks` columns × 7 weekday rows
+ * @description Build the week-column grid for the heatmap: `weeks` columns × 7 weekday rows
  * of day cells, color-graded by relative daily count. The right-most column
  * ends on the Saturday of `endDate`'s week; future days render as placeholders.
  */

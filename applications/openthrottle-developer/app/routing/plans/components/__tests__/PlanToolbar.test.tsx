@@ -279,7 +279,7 @@ describe('PlanToolbar Component', () => {
 const PLAN_ID = 'plan-123';
 
 /**
- * Render the toolbar inside a routes stub whose action records submitted
+ * @description Render the toolbar inside a routes stub whose action records submitted
  * FormData, so we can assert the fetcher posts the right intent + planId.
  */
 const renderToolbarWithAction = (

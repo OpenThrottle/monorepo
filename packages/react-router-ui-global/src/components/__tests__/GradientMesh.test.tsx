@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GradientMesh } from '../GradientMesh';
 
 /**
- * Present a structural test double as its real type. The public overload hands
+ * @description Present a structural test double as its real type. The public overload hands
  * the caller `T`; the implementation stays `unknown`-typed, so the mock
  * boundary needs no `as` cast. `MediaQueryList` is a wide DOM interface we only
  * partially implement here.
@@ -16,7 +16,7 @@ function asMock(value: unknown): unknown {
 }
 
 /**
- * Mock the WebGL shader so the wrapper can be asserted in jsdom (no GL context).
+ * @description Mock the WebGL shader so the wrapper can be asserted in jsdom (no GL context).
  * The mock records the props it receives so we can verify pass-through.
  */
 const meshProps = vi.hoisted((): { current: Record<string, unknown> } => ({

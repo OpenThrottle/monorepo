@@ -221,7 +221,7 @@ describe('ForeignSkillInjectionLifecycleService reaper', () => {
 });
 
 /**
- * The reaper on a symlinked-layout repo (`.claude/skills -> ../skills`, OT plan b409da6e). It acts
+ * @description The reaper on a symlinked-layout repo (`.claude/skills -> ../skills`, OT plan b409da6e). It acts
  * on the ledger's recorded strings, so it inherits whatever the materializer records — this pins
  * that the pair actually round-trips on the layout that broke the non-mutation guarantee.
  */

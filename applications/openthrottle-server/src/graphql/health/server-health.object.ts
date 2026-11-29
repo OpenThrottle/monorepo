@@ -4,7 +4,7 @@
 
 import { Field, ObjectType } from '@nestjs/graphql';
 
-/** Status string for a single check: ok | unconfigured | unreachable. */
+/** @description Status string for a single check: ok | unconfigured | unreachable. */
 export type ServerHealthStatus = 'ok' | 'unconfigured' | 'unreachable';
 
 @ObjectType({

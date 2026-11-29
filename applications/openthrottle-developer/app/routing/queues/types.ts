@@ -4,5 +4,5 @@
  * H2).
  */
 
-/** Live-stream lifecycle for the console indicator. */
+/** @description Live-stream lifecycle for the console indicator. */
 export type QueueJobLogStreamStatus = 'ended' | 'error' | 'idle' | 'live';

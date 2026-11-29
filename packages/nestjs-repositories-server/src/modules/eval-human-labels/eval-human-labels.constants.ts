@@ -5,7 +5,7 @@
  */
 
 /**
- * A rater's judgement of a trajectory. These verdicts are the ground truth LLM judges are
+ * @description A rater's judgement of a trajectory. These verdicts are the ground truth LLM judges are
  * calibrated against.
  * @public
  */

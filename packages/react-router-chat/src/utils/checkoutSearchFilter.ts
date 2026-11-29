@@ -11,14 +11,14 @@
  * the right call; the fuzzy scoring on top of it is what loses precision.
  */
 
-/** No match — cmdk hides any item whose filter score is zero. */
+/** @description No match — cmdk hides any item whose filter score is zero. */
 const NO_MATCH = 0;
-/** A token found anywhere inside a term. */
+/** @description A token found anywhere inside a term. */
 const CONTAINS_SCORE = 0.5;
-/** A token a term starts with — a stronger signal, so it sorts first. */
+/** @description A token a term starts with — a stronger signal, so it sorts first. */
 const PREFIX_SCORE = 1;
 
-/** The best score any one term yields for a token, or {@link NO_MATCH}. */
+/** @description The best score any one term yields for a token, or {@link NO_MATCH}. */
 const scoreToken = (terms: readonly string[], token: string): number => {
   let best = NO_MATCH;
 
@@ -35,7 +35,7 @@ const scoreToken = (terms: readonly string[], token: string): number => {
 };
 
 /**
- * Strict, token-based substring matching over a checkout's search terms,
+ * @description Strict, token-based substring matching over a checkout's search terms,
  * shaped to cmdk's `filter(value, search, keywords) => number` contract.
  *
  * The query is tokenized on whitespace; every token must substring-match at

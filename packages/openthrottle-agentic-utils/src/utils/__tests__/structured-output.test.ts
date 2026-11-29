@@ -44,7 +44,7 @@ const render = (driverId: string, name: string): readonly string[] => {
     });
 };
 
-/** Recorded (or, for codex, synthetic) runs of the same one-tool prompt. */
+/** @description Recorded (or, for codex, synthetic) runs of the same one-tool prompt. */
 const SUCCESSFUL_RUNS = [
   {
     driverId: 'antigravity',

@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { User } from './user.entity.ts';
 
 /**
- * Factory for building User-shaped objects (plain data for mocks / tests): a live, enabled
+ * @description Factory for building User-shaped objects (plain data for mocks / tests): a live, enabled
  * user by default. Override any field via .build({ githubUsername: '...' }) or
  * .buildList(3, { email: 'a@b.com' }).
  * @public

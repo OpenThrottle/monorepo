@@ -9,7 +9,7 @@ import {
   settingsAgentsModelBulkSelectShown,
 } from '~/routing/settings/utils/settings-agents-copy';
 
-/** Resource-route action path backing the per-agent select-all / deselect-all controls. */
+/** @description Resource-route action path backing the per-agent select-all / deselect-all controls. */
 const AGENT_MODELS_ENABLED_ACTION = '/resources/agent-models-enabled';
 
 export interface SettingsAgentsModelBulkToggleProps {

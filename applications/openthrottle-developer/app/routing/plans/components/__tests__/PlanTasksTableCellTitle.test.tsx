@@ -25,7 +25,7 @@ const mockTask = {
 };
 
 /**
- * Coerces a partial mock to a target type without a type assertion. The
+ * @description Coerces a partial mock to a target type without a type assertion. The
  * component only reads `row.original`, so the rest of the TanStack `Row` surface
  * is intentionally omitted.
  */

@@ -101,12 +101,12 @@ export const healthValueColorClass = (
   return healthStatusColorClass(normalizeHealthStatus(value));
 };
 
-/** Format MB values to 2 decimal places for display in stat cards. */
+/** @description Format MB values to 2 decimal places for display in stat cards. */
 export const formatMb = (value: number): number => {
   return Number(value.toFixed(2));
 };
 
-/** Format CPU ms (cumulative) for display; show integer when possible. */
+/** @description Format CPU ms (cumulative) for display; show integer when possible. */
 export const formatCpuMs = (value: number): number => {
   return Number(value.toFixed(0));
 };

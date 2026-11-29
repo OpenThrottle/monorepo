@@ -16,7 +16,7 @@
  */
 import { isRecord } from '@openthrottle/nodejs-utils';
 
-/** USD per million tokens for each billed token category. */
+/** @description USD per million tokens for each billed token category. */
 interface TokenPrices {
   readonly cacheRead: number;
   readonly cacheWrite1h: number;
@@ -31,7 +31,7 @@ interface FlatModelPricing {
 }
 
 /**
- * Priced by prompt length: a request whose prompt (input + cache reads + cache
+ * @description Priced by prompt length: a request whose prompt (input + cache reads + cache
  * writes) is OVER `thresholdTokens` pays `above` for every token.
  */
 interface TieredModelPricing {
@@ -50,7 +50,7 @@ const flat = (prices: TokenPrices): FlatModelPricing => {
   };
 };
 
-/** A Map, not an object, so a model id like `constructor` can never match. */
+/** @description A Map, not an object, so a model id like `constructor` can never match. */
 const ANTHROPIC_LIST_PRICES: ReadonlyMap<string, ModelPricing> = new Map<
   string,
   ModelPricing
@@ -128,27 +128,27 @@ const ANTHROPIC_LIST_PRICES: ReadonlyMap<string, ModelPricing> = new Map<
   ],
 ]);
 
-/** Providers whose rows are Anthropic API requests billed at these prices. */
+/** @description Providers whose rows are Anthropic API requests billed at these prices. */
 const PRICED_PROVIDERS: readonly string[] = ['anthropic', 'claude'];
 
-/** `inference_geo` values billed at standard (global) prices. */
+/** @description `inference_geo` values billed at standard (global) prices. */
 const STANDARD_GEOGRAPHIES: readonly string[] = ['global', 'not_available'];
 
-/** US-only inference is billed at 1.1x every token category. */
+/** @description US-only inference is billed at 1.1x every token category. */
 const US_GEOGRAPHY = 'us';
 const US_GEOGRAPHY_MULTIPLIER = 1.1;
 
 const STANDARD = 'standard';
 const TOKENS_PER_MILLION = 1_000_000;
 
-/** Trims float noise (0.30000000000000004) without losing sub-cent precision. */
+/** @description Trims float noise (0.30000000000000004) without losing sub-cent precision. */
 const COST_DECIMALS = 1e10;
 
 const isCount = (value: unknown): value is number => {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 };
 
-/** Absent or `standard` passes; any other value is a pricing mode we do not model. */
+/** @description Absent or `standard` passes; any other value is a pricing mode we do not model. */
 const isStandardOrAbsent = (value: unknown): boolean => {
   return value === undefined || value === null || value === STANDARD;
 };
@@ -178,7 +178,7 @@ const pricesForPrompt = (
   return pricing.upTo;
 };
 
-/** Cache writes split into 5m / 1h, or null when the split is missing or does not add up. */
+/** @description Cache writes split into 5m / 1h, or null when the split is missing or does not add up. */
 const cacheWriteSplit = (
   usage: Record<string, unknown>,
 ): { readonly fiveMinute: number; readonly oneHour: number } | null => {
@@ -202,7 +202,7 @@ const cacheWriteSplit = (
 };
 
 /**
- * Estimated list-price USD for one request, or null when it cannot be priced
+ * @description Estimated list-price USD for one request, or null when it cannot be priced
  * exactly. See the file header for the source and every null case.
  */
 export const estimateAnthropicListPriceUsd = (row: {

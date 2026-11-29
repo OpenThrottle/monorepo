@@ -22,28 +22,28 @@
 import { gitOutput } from './git.ts';
 import type { WorktreeDbMode } from './worktree-db.ts';
 
-/** The remote-tracking ref shared-DB worktrees compare their migrations against. */
+/** @description The remote-tracking ref shared-DB worktrees compare their migrations against. */
 export const ORIGIN_MAIN_REF = 'origin/main';
 
-/** Repo-relative migrations directory of the primary (openthrottle) database. */
+/** @description Repo-relative migrations directory of the primary (openthrottle) database. */
 export const MIGRATIONS_DIR = 'databases/openthrottle/migrations';
 
-/** Where the primary database's migrations lived before `databases/` held more than one database. */
+/** @description Where the primary database's migrations lived before `databases/` held more than one database. */
 export const LEGACY_MIGRATIONS_DIRS: readonly string[] = [
   'databases/migrations',
 ];
 
-/** What the guard decided. `refused.message` is ready to print. */
+/** @description What the guard decided. `refused.message` is ready to print. */
 export type MigrationGuardResult =
   | { readonly kind: 'allowed' }
   | { readonly kind: 'refused'; readonly message: string };
 
-/** `.sql` basenames, sorted: the migrations as the runner sees them. */
+/** @description `.sql` basenames, sorted: the migrations as the runner sees them. */
 const sqlFiles = (entries: readonly string[]): string[] => {
   return entries.filter((entry) => entry.endsWith('.sql')).sort();
 };
 
-/** Migration files present locally but absent from origin/main (sorted). */
+/** @description Migration files present locally but absent from origin/main (sorted). */
 export const findBranchOnlyMigrations = (
   localFiles: readonly string[],
   originMainFiles: readonly string[],
@@ -53,7 +53,7 @@ export const findBranchOnlyMigrations = (
   return sqlFiles(localFiles).filter((file) => !onMain.has(file));
 };
 
-/** The message a refused shared-DB worktree prints. `database` names which one, when known. */
+/** @description The message a refused shared-DB worktree prints. `database` names which one, when known. */
 export const branchMigrationsMessage = (
   files: readonly string[],
   database: string | undefined = undefined,
@@ -63,13 +63,13 @@ export const branchMigrationsMessage = (
   return `this branch adds migrations${where} ${files.join(', ')}; a shared-DB worktree cannot apply them. Run \`pnpm worktree:db isolate\`.`;
 };
 
-/** The message printed when origin/main cannot be read (fail closed). */
+/** @description The message printed when origin/main cannot be read (fail closed). */
 export const missingOriginMainMessage = (): string => {
   return `cannot compare this branch's migrations with ${ORIGIN_MAIN_REF}: the ref is missing, so a shared-DB worktree refuses to apply any migration. Run \`git fetch origin main\` and retry.`;
 };
 
 /**
- * Pure decision. `originMainFiles` is `undefined` when the ref could not be
+ * @description Pure decision. `originMainFiles` is `undefined` when the ref could not be
  * read; that refuses in shared mode (fail closed) and is irrelevant otherwise.
  */
 export const evaluateMigrationGuard = (input: {
@@ -99,7 +99,7 @@ export const evaluateMigrationGuard = (input: {
 };
 
 /**
- * Migration basenames on the local `origin/main` ref, or `undefined` when the
+ * @description Migration basenames on the local `origin/main` ref, or `undefined` when the
  * ref itself cannot be read. Never touches the network.
  *
  * `migrationsDir` is tried first, then each of `legacyDirs`, so a branch that
@@ -135,7 +135,7 @@ export const listOriginMainMigrations = (
 };
 
 /**
- * Run the guard for ONE database in the checkout at `cwd`. `localFiles` are the
+ * @description Run the guard for ONE database in the checkout at `cwd`. `localFiles` are the
  * migration filenames the runner is about to consider for it. Git is consulted
  * only in shared mode, so primary and isolated checkouts pay nothing. The
  * directory options default to the primary database's.

@@ -8,7 +8,7 @@ import type {
 } from '~/__generated__/graphql';
 import type { BLOG_POST_SAVE_INTENT } from '~/routing/blog/config/defaults';
 
-/** What the `/blog/:postId` loader returns. */
+/** @description What the `/blog/:postId` loader returns. */
 export interface BlogPostEditorLoaderData {
   readonly authors: BlogEditorAuthorFragment[];
   /** The caller holds `blog:write`, so may edit posts that are not drafts. */
@@ -18,7 +18,7 @@ export interface BlogPostEditorLoaderData {
 }
 
 /**
- * Local edit state of the post editor. Every nullable server field is held as a
+ * @description Local edit state of the post editor. Every nullable server field is held as a
  * string, with `''` standing for "unset", so inputs stay controlled.
  */
 export interface BlogPostEditorValues {
@@ -34,34 +34,34 @@ export interface BlogPostEditorValues {
   readonly title: string;
 }
 
-/** One editable field of {@link BlogPostEditorValues}. */
+/** @description One editable field of {@link BlogPostEditorValues}. */
 export type BlogPostEditorField = keyof BlogPostEditorValues;
 
-/** The editor fields that hold a plain string (every field but the tag list). */
+/** @description The editor fields that hold a plain string (every field but the tag list). */
 export type BlogPostTextFieldName = Exclude<BlogPostEditorField, 'tagSlugs'>;
 
-/** Inline error message per field; a field with no entry is valid. */
+/** @description Inline error message per field; a field with no entry is valid. */
 export type BlogPostFieldErrors = Readonly<
   Partial<Record<BlogPostEditorField, string>>
 >;
 
-/** Sets one field of the editor's local state. */
+/** @description Sets one field of the editor's local state. */
 export type BlogPostFieldChangeHandler = <TField extends BlogPostEditorField>(
   field: TField,
   value: BlogPostEditorValues[TField],
 ) => void;
 
-/** One of {@link BLOG_POST_SAVE_INTENT}. */
+/** @description One of {@link BLOG_POST_SAVE_INTENT}. */
 export type BlogPostSaveIntent =
   (typeof BLOG_POST_SAVE_INTENT)[keyof typeof BLOG_POST_SAVE_INTENT];
 
-/** The changed fields of an `updateBlogPost` call (no id, no stale check). */
+/** @description The changed fields of an `updateBlogPost` call (no id, no stale check). */
 export type BlogPostChanges = Omit<
   UpdateBlogPostInput,
   'expectedUpdatedAt' | 'id'
 >;
 
-/** JSON body the editor posts to the `/blog/:postId` action. */
+/** @description JSON body the editor posts to the `/blog/:postId` action. */
 export interface BlogPostSaveRequest {
   readonly changes: BlogPostChanges;
   readonly expectedUpdatedAt: string;
@@ -71,7 +71,7 @@ export interface BlogPostSaveRequest {
 }
 
 /**
- * What a save did, one member per outcome the editor handles inline. Union
+ * @description What a save did, one member per outcome the editor handles inline. Union
  * errors from the server are returned, never thrown.
  */
 export type BlogPostSaveResult =
@@ -100,7 +100,7 @@ export type BlogPostSaveResult =
   | { readonly message: string; readonly outcome: 'tagsNotSaved' };
 
 /**
- * JSON body the editor posts to the `/blog/:postId` action to move a post
+ * @description JSON body the editor posts to the `/blog/:postId` action to move a post
  * through its lifecycle. `publishedAt` is a UTC ISO timestamp, or `null` to
  * publish now; a future value schedules the post.
  */
@@ -110,7 +110,7 @@ export type BlogPostLifecycleRequest =
   | { readonly intent: 'unpublish' };
 
 /**
- * What a lifecycle action did. Union errors from the server are returned,
+ * @description What a lifecycle action did. Union errors from the server are returned,
  * never thrown. `published` carries the new state so the toast can tell a
  * scheduled post from a live one.
  */
@@ -126,17 +126,17 @@ export type BlogPostLifecycleResult =
   | { readonly outcome: 'unpublished' };
 
 /**
- * One control the lifecycle bar can offer. `unpublish` and `moveToDraft` both
+ * @description One control the lifecycle bar can offer. `unpublish` and `moveToDraft` both
  * call `unpublishBlogPost`; they differ in the wording of the button and of the
  * confirmation. `publish` and `reschedule` both open the date popover.
  */
 export type BlogPostLifecycleAction =
   'archive' | 'moveToDraft' | 'publish' | 'reschedule' | 'unpublish';
 
-/** Everything the `/blog/:postId` action can return. */
+/** @description Everything the `/blog/:postId` action can return. */
 export type BlogPostActionResult = BlogPostLifecycleResult | BlogPostSaveResult;
 
-/** What creating a draft produced: the new post's id, or why there is none. */
+/** @description What creating a draft produced: the new post's id, or why there is none. */
 export type BlogPostCreateResult =
   | { readonly error: string; readonly postId: null }
   | { readonly error: null; readonly postId: string };

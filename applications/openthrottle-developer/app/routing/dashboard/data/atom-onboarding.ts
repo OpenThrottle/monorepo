@@ -7,7 +7,7 @@ import {
 import { createOnboardingStorage } from '~/routing/dashboard/utils/onboarding-state';
 
 /**
- * Global, localStorage-backed atom holding the Get Started checklist dismissal.
+ * @description Global, localStorage-backed atom holding the Get Started checklist dismissal.
  * `getOnInit` hydrates synchronously from storage so the card reflects the saved
  * value on first client paint.
  */

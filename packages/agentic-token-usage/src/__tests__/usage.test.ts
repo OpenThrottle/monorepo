@@ -10,7 +10,7 @@ import {
 } from '../usage.ts';
 
 /**
- * One fixture per wired backend, using REAL captured usage-chunk metadata
+ * @description One fixture per wired backend, using REAL captured usage-chunk metadata
  * shapes (pulled from each backend's `events.ts`/`events.test.ts` and the
  * `docs/openthrottle/*-stream-json-schema.md` docs). The `metadata` field is
  * exactly what the server collects into a `usage`-kind toolEvent and feeds to

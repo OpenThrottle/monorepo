@@ -37,7 +37,7 @@ function isoNow(): string {
 }
 
 /**
- * App-relative path prefix for plan click-through (e.g. developer app /plans/:id).
+ * @description App-relative path prefix for plan click-through (e.g. developer app /plans/:id).
  */
 const PLAN_LINK_PREFIX = '/plans/';
 
@@ -54,7 +54,7 @@ function safeJson(value: unknown): string | undefined {
 }
 
 /**
- * A notification event object carrying its discriminator for interface resolution.
+ * @description A notification event object carrying its discriminator for interface resolution.
  */
 interface NotificationEventObject extends Record<string, unknown> {
   readonly event: string;

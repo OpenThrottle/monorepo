@@ -34,7 +34,7 @@ const REMEDIATION =
   'See skills/ot-plans/SKILL.md § Follow-ups and session kickoff.';
 
 /**
- * Whether the uuid in a brief names a real plan or task.
+ * @description Whether the uuid in a brief names a real plan or task.
  *
  * @public
  */
@@ -49,7 +49,7 @@ export type KickoffDecision =
 export const KICKOFF_ALLOW: KickoffDecision = { decision: 'allow' };
 
 /**
- * The plan uuid from a brief's first non-empty line, or null when it is not
+ * @description The plan uuid from a brief's first non-empty line, or null when it is not
  * `/ot-loop <uuid>`.
  *
  * @public
@@ -61,7 +61,7 @@ export const parseKickoffPlanId = (brief: string): string | null => {
 };
 
 /**
- * Ask OT whether `id` is a plan or task. Anything short of a clean answer —
+ * @description Ask OT whether `id` is a plan or task. Anything short of a clean answer —
  * no endpoint, a network failure, a timeout, an error with no data — is
  * `unknown`, so the caller can fail open.
  *
@@ -111,7 +111,7 @@ export const lookupOtId = async ({
 };
 
 /**
- * Decide a kickoff brief: allow no brief, or an `/ot-loop <uuid>` brief whose
+ * @description Decide a kickoff brief: allow no brief, or an `/ot-loop <uuid>` brief whose
  * uuid OT does not reject; deny a prose brief or an unknown uuid.
  *
  * @public

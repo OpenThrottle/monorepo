@@ -7,13 +7,13 @@
 import { TimelineLaneGrouping } from '~/__generated__/graphql';
 
 /**
- * Lane grouping modes. Re-exported from the generated enum rather than
+ * @description Lane grouping modes. Re-exported from the generated enum rather than
  * re-declared, so a mode added server-side cannot silently go unhandled here.
  */
 export { TimelineLaneGrouping as TimelineGrouping } from '~/__generated__/graphql';
 
 /**
- * Preset keys. Keys are alphabetised for the lint rule; the display order that
+ * @description Preset keys. Keys are alphabetised for the lint rule; the display order that
  * actually matters — narrowest first — is {@link TIMELINE_WINDOW_PRESETS}.
  */
 export const TIMELINE_WINDOW_PRESET = {
@@ -35,7 +35,7 @@ export const TIMELINE_WINDOW_PRESETS: readonly TimelineWindowPresetValue[] = [
 export const DEFAULT_TIMELINE_WINDOW_PRESET: TimelineWindowPresetValue =
   TIMELINE_WINDOW_PRESET['7d'];
 
-/** Hours each preset spans, used to build the loader's `from`. */
+/** @description Hours each preset spans, used to build the loader's `from`. */
 export const TIMELINE_WINDOW_HOURS: Record<TimelineWindowPresetValue, number> =
   {
     '24h': 24,
@@ -45,14 +45,14 @@ export const TIMELINE_WINDOW_HOURS: Record<TimelineWindowPresetValue, number> =
 
 export const DEFAULT_TIMELINE_GROUPING = TimelineLaneGrouping.ByPlan;
 
-/** Grouping modes in the order the control offers them; default first. */
+/** @description Grouping modes in the order the control offers them; default first. */
 export const TIMELINE_GROUPINGS: readonly TimelineLaneGrouping[] = [
   TimelineLaneGrouping.ByPlan,
   TimelineLaneGrouping.ByCheckout,
   TimelineLaneGrouping.ByDriver,
 ];
 
-/** Search-param names, so the route and its controls cannot drift apart. */
+/** @description Search-param names, so the route and its controls cannot drift apart. */
 export const TIMELINE_SEARCH_PARAM = {
   branch: 'branch',
   grouping: 'grouping',

@@ -4,7 +4,7 @@
  * out to git and may call process.exit).
  */
 
-/** Strips `--` line comments so keywords inside prose never trip the checks. */
+/** @description Strips `--` line comments so keywords inside prose never trip the checks. */
 export const stripComments = (sql: string): string => {
   return sql.replace(/--[^\n]*/g, '');
 };

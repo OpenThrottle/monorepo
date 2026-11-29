@@ -3,7 +3,7 @@ import * as React from 'react';
 import type { ChatMessageRole } from '../types';
 
 /**
- * `MarkdownRenderer` pulls the MDX compiler — `@mdx-js/mdx`, which carries two
+ * @description `MarkdownRenderer` pulls the MDX compiler — `@mdx-js/mdx`, which carries two
  * copies of acorn — for a total of ~505 KB. The chat surface is mounted from the
  * global header on every route, so a static import hoisted that whole stack into
  * the app shell and every navigation paid for it. Chat messages arrive over the

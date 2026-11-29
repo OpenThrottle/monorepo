@@ -13,7 +13,7 @@ import { createSchedulingPlugins } from './plugins';
 import { resolveViews } from './views';
 
 /**
- * Build the Schedule-X instance, plugin set and engine-agnostic event CRUD that
+ * @description Build the Schedule-X instance, plugin set and engine-agnostic event CRUD that
  * `useSchedule` hands back. Called once per `useSchedule` mount.
  */
 export function createSchedule(config: ScheduleConfig): UseScheduleResult {

@@ -8,7 +8,7 @@
  */
 
 /**
- * Environment variable naming the file Nest should write the SDL to. Only the
+ * @description Environment variable naming the file Nest should write the SDL to. Only the
  * `graphql-schema` command sets it; no Nx dev/start target does. Unset, the
  * schema stays in memory.
  *

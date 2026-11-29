@@ -708,7 +708,7 @@ export const PLAN_WORKFLOW_CONFIG_ACTIONS_COPY = {
   savePendingLabel: `Saving…`,
 } as const;
 
-/** Inline warning under the plan / task id field. */
+/** @description Inline warning under the plan / task id field. */
 export const PLAN_WORKFLOW_CONFIG_TARGET_COPY = {
   invalidIdWarning: `Value does not match a UUID pattern; validation may fail.`,
 } as const;

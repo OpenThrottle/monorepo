@@ -15,7 +15,7 @@
  */
 
 /**
- * Fixed uuid namespace for demo rows. The `d0d0d0d0` prefix is valid hex and
+ * @description Fixed uuid namespace for demo rows. The `d0d0d0d0` prefix is valid hex and
  * unmistakable in a database dump, so a demo row can never be confused for a real
  * one. Suffixes must be hex too.
  */
@@ -33,7 +33,7 @@ export type DemoUserKey = keyof typeof DEMO_USER;
 export type DemoUserValue = (typeof DEMO_USER)[DemoUserKey];
 
 /**
- * The fictional machine the shell surfaces render.
+ * @description The fictional machine the shell surfaces render.
  *
  * `repositoryRoot` is absolute because the thing 05 asks the viewer to copy is an
  * absolute launcher path, and the frame has to show one. It is NOT under a home
@@ -80,7 +80,7 @@ export const DEMO_PROJECTS = [
 ] as const;
 
 /**
- * Skills on the dogfood project, for video 09's rule form. Fictional slugs with
+ * @description Skills on the dogfood project, for video 09's rule form. Fictional slugs with
  * the shape of real ones; `/rules/new` lists them, and the seeded rule below
  * injects one. The inject-task executor does not require the slug to exist, but
  * the on-camera dropdown does.
@@ -110,7 +110,7 @@ export const DEMO_SKILLS = [
 ] as const;
 
 /**
- * The tag video 09 adds on camera at 0:00. Not in the platform's default
+ * @description The tag video 09 adds on camera at 0:00. Not in the platform's default
  * vocabulary, so the seed inserts it (alongside the defaults — the vocabulary
  * only self-seeds for a user with ZERO rows, so a partial insert would suppress
  * the rest).
@@ -124,7 +124,7 @@ export type DemoExtraTagKey = keyof typeof DEMO_EXTRA_TAG;
 export type DemoExtraTagValue = (typeof DEMO_EXTRA_TAG)[DemoExtraTagKey];
 
 /**
- * One pre-existing, enabled tag→action rule — the one that fires at video 09's
+ * @description One pre-existing, enabled tag→action rule — the one that fires at video 09's
  * 0:00 beat. Adding `needs-review` to any plan injects a review task titled
  * from the template, so the injected row the camera lands on names the plan.
  */
@@ -171,7 +171,7 @@ export interface DemoPlan {
 }
 
 /**
- * Eleven plans spread across statuses and dates. The spread matters: the dashboard
+ * @description Eleven plans spread across statuses and dates. The spread matters: the dashboard
  * renders activity over time, and a single-day spike looks like a demo instead of
  * a workspace someone uses.
  *
@@ -525,7 +525,7 @@ export const DEMO_PLANS: readonly DemoPlan[] = [
 ];
 
 /**
- * The pre-baked run output for the replay videos.
+ * @description The pre-baked run output for the replay videos.
  *
  * Offsets are unique and strictly increasing. Two chunks sharing a timestamp render
  * in an unstable order, and the first take of the pilot showed "Task 1 -> IN_PROGRESS"
@@ -620,7 +620,7 @@ export const DEMO_RUN = {
   taskId: id('0101'),
 } as const;
 
-/** Notes: the kind of thing that would otherwise die in a chat thread. */
+/** @description Notes: the kind of thing that would otherwise die in a chat thread. */
 export const DEMO_NOTES = [
   {
     content: `# Tile cache invalidation\n\nInvalidating a tile does NOT invalidate its parents. If a layer changes, walk up to zoom 0 or the overview tiles keep serving the old geometry for an hour. Cost us a morning.`,

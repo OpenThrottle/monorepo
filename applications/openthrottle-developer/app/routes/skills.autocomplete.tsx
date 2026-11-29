@@ -13,7 +13,7 @@ export type {
 } from '~/routing/skills/utils/autocomplete-entries';
 
 /**
- * Resource route (loader-only) backing the chat composer's `/`-command skill
+ * @description Resource route (loader-only) backing the chat composer's `/`-command skill
  * picker: `/skills/autocomplete?q=`. Discovers skills from the running
  * checkout's filesystem (`discoverRepoSkills`), then merges the `projectSkills`
  * static flags/tags and the per-context `skillAvailability` on top — the same

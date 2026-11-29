@@ -23,7 +23,7 @@ export const escapeXml = (value: string): string => {
 };
 
 /**
- * `executeGraphql` revives `DateTime` fields into `Date` objects, so values
+ * @description `executeGraphql` revives `DateTime` fields into `Date` objects, so values
  * arrive as `Date` at runtime (and as ISO strings in some tests); `toBlogIsoDate`
  * accepts both.
  */

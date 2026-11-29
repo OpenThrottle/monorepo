@@ -11,17 +11,17 @@ import { opencodeVariant } from '@openthrottle/openthrottle-drivers';
 import type { ConversationReasoningEffort } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the opencode binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the opencode binary; overrides PATH lookup.
  */
 export const OPENCODE_BIN_ENV = `OPENTHROTTLE_OPENCODE_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset.
+ * @description Default binary name, resolved off PATH when the env override is unset.
  */
 export const OPENCODE_DEFAULT_BIN = `opencode`;
 
 /**
- * Inputs for one streamed opencode turn.
+ * @description Inputs for one streamed opencode turn.
  */
 export interface OpencodeArgvOptions {
   /**
@@ -62,7 +62,7 @@ export interface OpencodeArgvOptions {
 }
 
 /**
- * Assemble the argv for a headless single-turn JSON-streamed run. `--format
+ * @description Assemble the argv for a headless single-turn JSON-streamed run. `--format
  * json` emits the raw NDJSON event stream; the prompt is always the final
  * element, after a `--` end-of-options marker (a persona prefix can start with
  * `---` frontmatter, which yargs would otherwise treat as an option).

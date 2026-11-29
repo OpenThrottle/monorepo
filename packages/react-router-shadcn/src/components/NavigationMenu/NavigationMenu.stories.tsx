@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Site-level navigation with hover-opened panels. The viewport that hosts the
+ * @description Site-level navigation with hover-opened panels. The viewport that hosts the
  * open panel is rendered by `NavigationMenu` itself — you do not compose it.
  */
 export const Default: Story = {

@@ -80,11 +80,11 @@ const HEALTHY = {
   websocket: 'healthy',
 };
 
-/** A real cookie header carrying the auth JWT under the app's cookie name. */
+/** @description A real cookie header carrying the auth JWT under the app's cookie name. */
 const COOKIE_WITH_TOKEN = buildAuthCookie('jwt-token-value');
 
 /**
- * Build root loader args. `url` is supplied by app middleware in production; in
+ * @description Build root loader args. `url` is supplied by app middleware in production; in
  * tests we pass it explicitly alongside a matching Request (mirrors the other
  * `*.loader.test.ts` helpers in this folder).
  */
@@ -102,14 +102,14 @@ const loaderArgs = (
   };
 };
 
-/** Narrows a loader result to a `Response` (redirect) without a cast. */
+/** @description Narrows a loader result to a `Response` (redirect) without a cast. */
 function assertIsResponse(value: unknown): asserts value is Response {
   if (!(value instanceof Response)) {
     throw new Error('Expected loader result to be a Response');
   }
 }
 
-/** Narrows a loader result to the non-`Response` (data) branch without a cast. */
+/** @description Narrows a loader result to the non-`Response` (data) branch without a cast. */
 function assertIsData<T>(value: T): asserts value is Exclude<T, Response> {
   if (value instanceof Response) {
     throw new Error('Expected loader result not to be a Response');
@@ -117,7 +117,7 @@ function assertIsData<T>(value: T): asserts value is Exclude<T, Response> {
 }
 
 /**
- * Resolve the three GraphQL calls the loader makes (concurrently) when a token
+ * @description Resolve the three GraphQL calls the loader makes (concurrently) when a token
  * is present: GetRootHealth (health poll), GetMyUser (session user) and
  * GetMyPermissions (`myPermissions`).
  */

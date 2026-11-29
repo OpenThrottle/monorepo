@@ -36,13 +36,13 @@ import { getPostgresUrl } from '@openthrottle/openthrottle-agentic-utils';
 import { DataSource } from 'typeorm';
 
 /**
- * Comfortably inside the server's 120s stale cutoff, and often enough that a
+ * @description Comfortably inside the server's 120s stale cutoff, and often enough that a
  * take which overruns by a minute is still safe. Cheap: one UPDATE by primary
  * key.
  */
 export const HEARTBEAT_INTERVAL_MS = 15_000;
 
-/** The hero run from `../fixtures/demo-content.ts`. */
+/** @description The hero run from `../fixtures/demo-content.ts`. */
 export const DEMO_LIVE_RUN_ID = 'd0d0d0d0-0000-4000-8000-00000000ff01';
 
 const argValue = (name: string): string | undefined => {
@@ -52,7 +52,7 @@ const argValue = (name: string): string | undefined => {
 };
 
 /**
- * Same guard as the seeder, and for the same reason: `POSTGRES_DB` is silently
+ * @description Same guard as the seeder, and for the same reason: `POSTGRES_DB` is silently
  * ignored when the server's `.env` sets `POSTGRES_URL`, so the resolved
  * connection is the only thing worth checking. This script writes run and plan
  * status, which is not something to do to the dev database by accident.

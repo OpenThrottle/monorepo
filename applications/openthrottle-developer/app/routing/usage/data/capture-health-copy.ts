@@ -6,7 +6,7 @@
 
 import { CAPTURE_HEALTH_STALE_AFTER_HOURS } from '~/routing/usage/data/capture-health';
 
-/** Display labels for the server's capture-health stream names. */
+/** @description Display labels for the server's capture-health stream names. */
 export const CAPTURE_HEALTH_STREAM_LABELS: Readonly<Record<string, string>> = {
   skill_events: `Skill invocations`,
   skill_outcomes: `Skill outcomes`,

@@ -28,7 +28,7 @@ export const parseLinkedWorktrees = (output: string | null): string[] => {
 const MAX_PATH_LENGTH = 4096;
 
 /**
- * Validates a path before any filesystem access: absolute, sane length, no
+ * @description Validates a path before any filesystem access: absolute, sane length, no
  * NUL bytes, exists, and is a directory — the validateWorkingDirectory-style
  * checks from the design doc §6. Comparison happens in this process's view
  * (toContainerPath); the returned value is the resolved, process-view path.
@@ -58,16 +58,16 @@ export const validateInspectionPath = (raw: string): string => {
   return resolved;
 };
 
-/** Settings files whose `hooks` Claude Code runs in a checkout (project, then local). */
+/** @description Settings files whose `hooks` Claude Code runs in a checkout (project, then local). */
 const CLAUDE_SETTINGS_FILES = [
   '.claude/settings.json',
   '.claude/settings.local.json',
 ] as const;
 
-/** Project MCP configs a CLI connects in a checkout (Claude/grok, then Cursor). */
+/** @description Project MCP configs a CLI connects in a checkout (Claude/grok, then Cursor). */
 const MCP_CONFIG_FILES = ['.mcp.json', '.cursor/mcp.json'] as const;
 
-/** Cursor's project hook config. */
+/** @description Cursor's project hook config. */
 const CURSOR_HOOKS_FILE = '.cursor/hooks.json';
 
 /**

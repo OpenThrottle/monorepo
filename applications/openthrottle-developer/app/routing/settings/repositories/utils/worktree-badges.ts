@@ -6,7 +6,7 @@ import {
 } from '~/routing/settings/repositories/data/copy';
 import type { RepositoryCheckoutRow } from '~/routing/settings/repositories/types';
 
-/** One badge to render: a label plus the hover text that explains what it means. */
+/** @description One badge to render: a label plus the hover text that explains what it means. */
 export interface WorktreeBadge {
   id: string;
   label: string;
@@ -19,7 +19,7 @@ export interface WorktreeBadge {
 }
 
 /**
- * Badge colour per tone. Missing is red because it is the only state that asks for cleanup; the
+ * @description Badge colour per tone. Missing is red because it is the only state that asks for cleanup; the
  * rest keep the colours the table already used.
  */
 export const WORKTREE_BADGE_COLORS = {
@@ -49,7 +49,7 @@ const ACTIVITY_BADGES = {
 } as const;
 
 /**
- * The third state, distinct from both RUNNING and IDLE: something claims this worktree, but
+ * @description The third state, distinct from both RUNNING and IDLE: something claims this worktree, but
  * nothing verifies the claim. Kept beside {@link ACTIVITY_BADGES} rather than inside it because
  * it is not a fourth activity value — it is how much to trust the RUNNING one.
  */
@@ -59,7 +59,7 @@ const UNVERIFIED_RUNNING_BADGE = {
 } as const;
 
 /**
- * A GraphQL DateTime as `YYYY-MM-DD HH:MM UTC`, or null when it does not parse. UTC on purpose:
+ * @description A GraphQL DateTime as `YYYY-MM-DD HH:MM UTC`, or null when it does not parse. UTC on purpose:
  * the same string renders on the server and in the browser, so it cannot cause a hydration
  * mismatch.
  */
@@ -70,7 +70,7 @@ const formatUtcMinute = (value: unknown): string | null => {
   return `${date.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 };
 
-/** `Label: value`, or null when the value was not reported. */
+/** @description `Label: value`, or null when the value was not reported. */
 const labelled = (
   label: string,
   value: string | null | undefined,
@@ -79,7 +79,7 @@ const labelled = (
   return `${label}: ${value}`;
 };
 
-/** The hover text for a removal badge: one fact per line, only the ones that were reported. */
+/** @description The hover text for a removal badge: one fact per line, only the ones that were reported. */
 const describeRemoval = (
   removal: DiscoveredWorktreeRemovalFragment,
 ): string => {
@@ -95,7 +95,7 @@ const describeRemoval = (
   return lines.filter((line): line is string => line !== null).join('\n');
 };
 
-/** The removal badge for a missing row, or null when no usable removal was reported. */
+/** @description The removal badge for a missing row, or null when no usable removal was reported. */
 const removalBadge = (
   removal: DiscoveredWorktreeRemovalFragment | null,
 ): WorktreeBadge | null => {

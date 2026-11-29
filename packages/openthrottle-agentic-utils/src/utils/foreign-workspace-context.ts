@@ -20,7 +20,7 @@ const isWithinDir = (parentDir: string, childDir: string): boolean => {
   );
 };
 
-/** Resolved relationship between the agent cwd and the OpenThrottle monorepo root. */
+/** @description Resolved relationship between the agent cwd and the OpenThrottle monorepo root. */
 export interface ForeignWorkspaceContext {
   readonly isForeign: boolean;
   readonly openThrottleRoot: string | undefined;

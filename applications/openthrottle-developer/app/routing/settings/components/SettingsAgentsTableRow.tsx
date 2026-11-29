@@ -12,7 +12,7 @@ import {
   settingsAgentsModelsSummary,
 } from '~/routing/settings/utils/settings-agents-copy';
 
-/** Column count of the setup table — the expansion row spans all of it. */
+/** @description Column count of the setup table — the expansion row spans all of it. */
 const SETTINGS_AGENTS_COLUMN_COUNT = 5;
 
 export interface SettingsAgentsTableRowProps {

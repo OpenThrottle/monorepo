@@ -4,11 +4,11 @@ import prompts from 'prompts';
 
 import { MESSAGE_ON_CANCEL } from '../config/index.ts';
 
-/** NX project graph node types we treat as "projects" (applications + packages). */
+/** @description NX project graph node types we treat as "projects" (applications + packages). */
 const PROJECT_TAGS = ['type:application', 'type:package'] as const;
 
 /**
- * Returns NX project names from the project graph (applications and packages).
+ * @description Returns NX project names from the project graph (applications and packages).
  * Use for --project option or validation in workflow and OpenThrottle Server.
  */
 export const getNxProjectNames = async (): Promise<string[]> => {

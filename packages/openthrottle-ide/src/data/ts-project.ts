@@ -7,7 +7,7 @@ import { Project, ts } from 'ts-morph';
 import type { WorkspaceConfig } from '../config/workspace-config.ts';
 import { resolveWorkspaceConfig } from '../config/workspace-config.ts';
 
-/** Options that tune how {@link loadProject} builds its ts-morph project. */
+/** @description Options that tune how {@link loadProject} builds its ts-morph project. */
 export interface LoadProjectOptions {
   /**
    * Build a fresh project, ignoring (and replacing) the cached one for this
@@ -17,7 +17,7 @@ export interface LoadProjectOptions {
 }
 
 /**
- * Compiler options used when a workspace has no `tsconfig.json`. Deliberately
+ * @description Compiler options used when a workspace has no `tsconfig.json`. Deliberately
  * permissive so the symbol layer can reason about loosely-configured or
  * mixed JS/TS trees without a project file.
  */
@@ -33,7 +33,7 @@ const DEFAULT_COMPILER_OPTIONS: ts.CompilerOptions = {
 const projectCache = new Map<string, Project>();
 
 /**
- * Build (or reuse) a ts-morph {@link Project} for a workspace. Resolves the
+ * @description Build (or reuse) a ts-morph {@link Project} for a workspace. Resolves the
  * workspace `tsconfig.json` when present so the symbol layer honors the same
  * compiler options as the project itself, falling back to permissive defaults
  * otherwise.
@@ -71,7 +71,7 @@ export function loadProject(
 }
 
 /**
- * Drop every cached {@link Project}. Primarily useful in tests that reuse a
+ * @description Drop every cached {@link Project}. Primarily useful in tests that reuse a
  * workspace root across cases, or to release memory after a batch of analysis.
  *
  * @public

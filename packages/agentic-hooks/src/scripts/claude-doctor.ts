@@ -55,7 +55,7 @@ const buildScrubber = (repoRoot: string): Scrubber => {
   };
 };
 
-/** Exit status of `--fix`: non-zero only when it was refused or a command failed. */
+/** @description Exit status of `--fix`: non-zero only when it was refused or a command failed. */
 const runFix = async (
   scriptPath: string,
   scrubber: Scrubber,

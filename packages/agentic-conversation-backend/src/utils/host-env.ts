@@ -8,7 +8,7 @@
 import type { DriverHostEnv } from '@openthrottle/openthrottle-drivers';
 
 /**
- * Non-secret host env every chat child inherits: login identity + locale. `USER` is load-bearing
+ * @description Non-secret host env every chat child inherits: login identity + locale. `USER` is load-bearing
  * on macOS — without it the Claude CLI cannot find the subscription login in the Keychain.
  *
  * @public

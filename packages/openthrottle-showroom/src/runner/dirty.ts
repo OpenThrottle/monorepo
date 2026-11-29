@@ -46,7 +46,7 @@ import { outputRoot } from './format.ts';
 
 const MARKER = '.demo-seeded-at';
 
-/** Where the seed records that it ran. */
+/** @description Where the seed records that it ran. */
 export const seedMarkerPath = (): string => {
   return join(outputRoot(), MARKER);
 };

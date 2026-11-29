@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 /**
- * INTENTIONAL DIVERGENCE FROM `applications/openthrottle-developer/codegen.ts`.
+ * @description INTENTIONAL DIVERGENCE FROM `applications/openthrottle-developer/codegen.ts`.
  *
  * This package runs a *second* codegen pass over the developer app's GraphQL
  * documents and emits into `src/__generated__/`. It deliberately differs from

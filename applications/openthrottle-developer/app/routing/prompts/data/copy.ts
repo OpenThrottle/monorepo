@@ -34,7 +34,7 @@ export const PROMPTS_ONBOARDING = {
 } satisfies GlobalFeatureOnboardingContent;
 
 /**
- * Page chrome for the `/prompts` index — the heading and the line under it. The
+ * @description Page chrome for the `/prompts` index — the heading and the line under it. The
  * "how it works" pitch lives in {@link PROMPTS_ONBOARDING}; this is only the
  * standing description of what the list below shows.
  */
@@ -44,7 +44,7 @@ export const PROMPTS_COPY = {
 } as const;
 
 /**
- * Titles for the collapsible stat cards on `/prompts`. Each count covers the
+ * @description Titles for the collapsible stat cards on `/prompts`. Each count covers the
  * rows the current search and type filters return, not the whole table.
  */
 export const PROMPTS_STATS_COPY = {

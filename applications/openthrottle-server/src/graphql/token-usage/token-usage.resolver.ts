@@ -42,7 +42,7 @@ import {
   toTokenUsageRowAccounts,
 } from './token-usage-batch.mapper.ts';
 
-/** The repository filter for the `accountId` argument; undefined = all accounts. */
+/** @description The repository filter for the `accountId` argument; undefined = all accounts. */
 const toAccountFilter = (
   accountId: string | null | undefined,
 ): TokenUsageAccountFilter | undefined => {

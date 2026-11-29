@@ -28,7 +28,7 @@ export interface CropKeyframe {
   readonly y: number;
 }
 
-/** Beats in recording order, with their video span taken from the step manifest. */
+/** @description Beats in recording order, with their video span taken from the step manifest. */
 const beatSpans = (manifest: RecordingManifest): readonly BeatPlan[] => {
   const order: string[] = [];
   const spans = new Map<string, { end: number; start: number }>();
@@ -63,7 +63,7 @@ const beatSpans = (manifest: RecordingManifest): readonly BeatPlan[] => {
   });
 };
 
-/** `mm:ss` to seconds. Beat and cue labels are both written that way. */
+/** @description `mm:ss` to seconds. Beat and cue labels are both written that way. */
 export const beatSeconds = (label: string): number => {
   const [minutes = '0', seconds = '0'] = label.split(':');
 
@@ -71,7 +71,7 @@ export const beatSeconds = (label: string): number => {
 };
 
 /**
- * Which beat a narration cue belongs to.
+ * @description Which beat a narration cue belongs to.
  *
  * The cue's own time decides, against the episode's beat times: the beat it falls
  * in is the last one that has started. A cue at 0:11 belongs to the beat that
@@ -109,7 +109,7 @@ export const beatIndexForCue = (
 };
 
 /**
- * Match narration to beats and work out how much each beat has to be held.
+ * @description Match narration to beats and work out how much each beat has to be held.
  *
  * `beatTimes` are the episode's beat labels in order, and the manifest's spans are
  * the same beats as actually captured — the flow transcribes the beat list, so the
@@ -175,7 +175,7 @@ export const planTimeline = (
 };
 
 /**
- * Crop keyframes for the portrait export: the centre of each beat's region of
+ * @description Crop keyframes for the portrait export: the centre of each beat's region of
  * interest, clamped so the crop window stays inside the frame.
  *
  * Y is biased upward by half the bottom safe area, because the Shorts player draws
@@ -227,7 +227,7 @@ export const cropPath = (
 };
 
 /**
- * Build a piecewise-constant ffmpeg expression from crop keyframes.
+ * @description Build a piecewise-constant ffmpeg expression from crop keyframes.
  *
  * Constant per beat rather than interpolated on purpose: a crop that slides
  * continuously while the viewer is reading text is nauseating. The crop holds still

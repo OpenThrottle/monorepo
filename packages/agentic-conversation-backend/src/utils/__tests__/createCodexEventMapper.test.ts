@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import type { ConversationStreamChunk } from '../../types/conversation-backend.ts';
 import { createCodexEventMapper } from '../createCodexEventMapper.ts';
 
-/** Map one event on a fresh mapper; null when it yields no chunk. */
+/** @description Map one event on a fresh mapper; null when it yields no chunk. */
 const mapCodexEvent = (event: unknown): ConversationStreamChunk | null => {
   return createCodexEventMapper().map(event)[0] ?? null;
 };
 
-/** Map a whole stream on one mapper, flattening its chunks. */
+/** @description Map a whole stream on one mapper, flattening its chunks. */
 const mapStream = (events: readonly unknown[]): ConversationStreamChunk[] => {
   const mapper = createCodexEventMapper();
 

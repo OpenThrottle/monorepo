@@ -12,7 +12,7 @@ export interface Failure {
 
 export type Result<T> = Failure | Success<T>;
 
-/** Resolves the root module class named by `--module` / `--export`. */
+/** @description Resolves the root module class named by `--module` / `--export`. */
 export type RootModuleLoader = (
   modulePath: string,
   exportName: string,

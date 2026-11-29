@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranscriptionStreamService } from './transcription-stream.service.ts';
 
 /**
- * Minimal WhisperLive-shaped websocket double: records sent frames and lets
+ * @description Minimal WhisperLive-shaped websocket double: records sent frames and lets
  * tests drive open/message/close events synchronously.
  */
 class MockWebSocket {
@@ -62,7 +62,7 @@ const encodeInt16 = (samples: ReadonlyArray<number>): string => {
   return Buffer.from(pcm.buffer).toString('base64');
 };
 
-/** Narrows an `unknown` socket frame to `string`, throwing if it isn't one. */
+/** @description Narrows an `unknown` socket frame to `string`, throwing if it isn't one. */
 const expectString = (value: unknown): string => {
   if (typeof value !== 'string') {
     throw new Error(`expected a string frame, got ${typeof value}`);
@@ -70,7 +70,7 @@ const expectString = (value: unknown): string => {
   return value;
 };
 
-/** Narrows an `unknown` socket frame to an instance of `ctor`, throwing if it isn't one. */
+/** @description Narrows an `unknown` socket frame to an instance of `ctor`, throwing if it isn't one. */
 const expectInstanceOf = <T>(
   value: unknown,
   ctor: new (...args: never[]) => T,
@@ -95,7 +95,7 @@ function buildService(): {
   return { publish, service };
 }
 
-/** Start a session and complete the Whisper handshake. */
+/** @description Start a session and complete the Whisper handshake. */
 async function startReadySession(
   service: TranscriptionStreamService,
   userId = 'user-1',

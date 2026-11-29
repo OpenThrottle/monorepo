@@ -6,7 +6,7 @@ import type {
 export type RolloutFlagKind =
   (typeof ROLLOUT_FLAG_KIND)[keyof typeof ROLLOUT_FLAG_KIND];
 
-/** JSON-serializable value for `kind = json` variations. */
+/** @description JSON-serializable value for `kind = json` variations. */
 export type RolloutJsonValue =
   | boolean
   | number
@@ -15,12 +15,12 @@ export type RolloutJsonValue =
   | RolloutJsonValue[]
   | { [key: string]: RolloutJsonValue };
 
-/** Typed variation value; must match the flag's kind at write time. */
+/** @description Typed variation value; must match the flag's kind at write time. */
 export type RolloutVariationValue =
   boolean | number | string | RolloutJsonValue;
 
 /**
- * One entry in `rollout_flags.variations` jsonb.
+ * @description One entry in `rollout_flags.variations` jsonb.
  * Shape: `{ name?, description?, value }` where `value` matches kind.
  */
 export interface RolloutFlagVariation {
@@ -30,7 +30,7 @@ export interface RolloutFlagVariation {
 }
 
 /**
- * One weighted bucket in fallthrough. `weight` is an integer percent 0–100;
+ * @description One weighted bucket in fallthrough. `weight` is an integer percent 0–100;
  * all weights on a flag must sum to 100 (enforced in RolloutService).
  */
 export interface RolloutFallthroughBucket {
@@ -39,7 +39,7 @@ export interface RolloutFallthroughBucket {
 }
 
 /**
- * Percentage allocation among variations when the flag is enabled and the
+ * @description Percentage allocation among variations when the flag is enabled and the
  * actor passes targeting. Shape matches `rollout_flags.fallthrough` jsonb.
  */
 export interface RolloutFallthrough {
@@ -50,7 +50,7 @@ export type RolloutEvaluationReason =
   (typeof ROLLOUT_EVALUATION_REASON)[keyof typeof ROLLOUT_EVALUATION_REASON];
 
 /**
- * Result of typed flag evaluation for one actor.
+ * @description Result of typed flag evaluation for one actor.
  * `isEnabled` returns `value === true` when `kind === boolean`; otherwise false.
  */
 export interface RolloutEvaluation {
@@ -60,7 +60,7 @@ export interface RolloutEvaluation {
   value: RolloutVariationValue;
   variationIndex: number;
 }
-/** Fields accepted when creating a flag. */
+/** @description Fields accepted when creating a flag. */
 export interface CreateRolloutFlagInput {
   description?: string | null;
   enabled?: boolean;
@@ -72,7 +72,7 @@ export interface CreateRolloutFlagInput {
   variations?: RolloutFlagVariation[];
 }
 
-/** Fields accepted when updating a flag (all optional / partial patch). */
+/** @description Fields accepted when updating a flag (all optional / partial patch). */
 export interface UpdateRolloutFlagInput {
   description?: string | null;
   enabled?: boolean;

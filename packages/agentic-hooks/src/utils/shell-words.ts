@@ -31,7 +31,7 @@ interface Heredoc {
 }
 
 /**
- * Skip the bodies of pending heredocs, which start on the line after
+ * @description Skip the bodies of pending heredocs, which start on the line after
  * `newlineIndex`. Returns the index of the newline that ends the last
  * delimiter line, or the end of the command.
  */
@@ -55,7 +55,7 @@ const skipHeredocBodies = (
 };
 
 /**
- * The index just past a redirection operator starting at `index` (`>`, `>>`,
+ * @description The index just past a redirection operator starting at `index` (`>`, `>>`,
  * `>|`, `<`, `<>`, `&>`, `&>>`, `>&`, `<&`), and whether it carries its target
  * inline (`2>&1`, `<&-`) or takes the next word as its target.
  */
@@ -78,7 +78,7 @@ const readRedirection = (
 };
 
 /**
- * Split `command` into simple commands, each a list of words plus the control
+ * @description Split `command` into simple commands, each a list of words plus the control
  * operator that joins it to the previous one. Redirections and their targets
  * are dropped, and heredoc bodies are skipped, so neither can be mistaken for
  * an argument or a command.
@@ -225,7 +225,7 @@ export const lexShellSegments = (
 };
 
 /**
- * Split `command` into simple commands, each a list of words — the operators
+ * @description Split `command` into simple commands, each a list of words — the operators
  * dropped. See {@link lexShellSegments}.
  *
  * @public
@@ -236,7 +236,7 @@ export const splitShellSegments = (
   return lexShellSegments(command).map((segment) => segment.words);
 };
 
-/** Words a parser can see past to the command they introduce. */
+/** @description Words a parser can see past to the command they introduce. */
 const COMMAND_PREFIXES: ReadonlySet<string> = new Set([
   'command',
   'env',
@@ -248,7 +248,7 @@ const COMMAND_PREFIXES: ReadonlySet<string> = new Set([
 const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;
 
 /**
- * The words of a simple command with leading `NAME=value` assignments and
+ * @description The words of a simple command with leading `NAME=value` assignments and
  * pass-through prefixes (`env`, `command`, …) removed, plus the assignments
  * themselves.
  *
@@ -279,7 +279,7 @@ const isStaticPath = (target: string): boolean => {
 };
 
 /**
- * Lex `command` and work out each segment's directory by following plain
+ * @description Lex `command` and work out each segment's directory by following plain
  * `cd <path>` segments from `cwd`. A `cd` the lexer cannot resolve statically
  * makes every later segment's directory unknown (`null`).
  *

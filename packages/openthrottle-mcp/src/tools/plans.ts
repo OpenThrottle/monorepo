@@ -101,16 +101,16 @@ export const listPlansByStatusToolParameters =
 export const updatePlanToolParameters = UpdatePlanInputSchema().strict();
 
 /**
- * Canonical plan/task status labels, derived from the generated PlanTaskStatus
+ * @description Canonical plan/task status labels, derived from the generated PlanTaskStatus
  * GraphQL enum (the SSOT) so these tool descriptions never carry a stale,
  * hand-maintained status list. QUEUED and SCHEDULED are plans-only.
  */
 const PLAN_TASK_STATUS_VALUES = Object.values(PlanTaskStatus).join(', ');
 
-/** Shared tail: what SCHEDULED means to a caller that reads or writes plan status. */
+/** @description Shared tail: what SCHEDULED means to a caller that reads or writes plan status. */
 const SCHEDULED_STATUS_GUIDANCE = `SCHEDULED (plans only) is server-set while a run is scheduled; it cannot be set directly.`;
 
-/** Shared tail: the workspace the plan is recorded against. Identical wording on both tools. */
+/** @description Shared tail: the workspace the plan is recorded against. Identical wording on both tools. */
 const WORKSPACE_PATH_GUIDANCE = `On stdio, the folder you are working in is sent automatically as workspacePath and resolved to the repository behind it, so the plan opens pre-selected in its Configuration tab — you do NOT need to pass it, and this works the same for OpenThrottle and for any other registered checkout. Pass workspacePath to name a different absolute path, or an empty string to opt out. It is only ever a hint: the server resolves it against your own registered checkouts and ignores anything else, and it never overrides a workspace already named in runConfigJson. The repository link lives in runConfigJson.workspace.repositoryId — the free-text project field is a deprecated, unrelated label and does NOT link a plan to a repo.`;
 
 export const createPlanToolDescription = `Create a plan in OpenThrottle. Required: title, author (e.g. GitHub username), category. Optional: description, status (one of: ${PLAN_TASK_STATUS_VALUES}; uppercase), assignee, project (deprecated free-text label, use projectId), projectId, summary, runConfigJson, workspacePath, tags. tags are attached right after the create, best-effort: a tag that fails is reported in tagFailures and never undoes the plan. Optional id (UUID) makes the create idempotent; one is generated, so a timeout is retried safely. Filing a follow-up you identified (out-of-scope work, a later fix, a separate PR)? Create it PENDING with tags: ["follow-up"], then author its tasks in ONE create_tasks call with sortOrder and wave set per task. ${WORKSPACE_PATH_GUIDANCE}`;

@@ -15,12 +15,12 @@ const logger = createLogger();
 
 const ROOT = process.cwd();
 
-/** Paths that typically allow default export (routes, layout, entry). */
+/** @description Paths that typically allow default export (routes, layout, entry). */
 const ALLOW_DEFAULT_EXPORT_PATH =
   /(?:routes|route\.tsx|root\.tsx|entry\.|_layout|layout\.tsx|app[/\\]routes)/i;
 
 /**
- * In-scope globs for component/UI code: application route trees and package
+ * @description In-scope globs for component/UI code: application route trees and package
  * sources — the two places generator-produced components land. `.tsx` only, so
  * non-component `.ts` and any build output outside these trees are skipped;
  * co-located `__tests__` files under them ARE scanned.
@@ -36,7 +36,7 @@ interface Flag {
 }
 
 /**
- * Returns true if the file path is likely a route/layout/entry (default export allowed).
+ * @description Returns true if the file path is likely a route/layout/entry (default export allowed).
  */
 function isAllowedDefaultExportPath(filePath: string): boolean {
   const normalized = path.relative(ROOT, filePath);
@@ -44,14 +44,14 @@ function isAllowedDefaultExportPath(filePath: string): boolean {
 }
 
 /**
- * Returns true if content looks like it contains JSX.
+ * @description Returns true if content looks like it contains JSX.
  */
 function hasJsx(content: string): boolean {
   return /<[A-Za-z][\w.-]*[\s/>]|<\s*\/\s*\w+/.test(content);
 }
 
 /**
- * Returns true if content uses React (JSX) but does not use the required import.
+ * @description Returns true if content uses React (JSX) but does not use the required import.
  */
 function missingReactImport(content: string): boolean {
   if (!hasJsx(content)) return false;
@@ -59,7 +59,7 @@ function missingReactImport(content: string): boolean {
 }
 
 /**
- * Returns true if content has default export (and path is not in allowed list).
+ * @description Returns true if content has default export (and path is not in allowed list).
  */
 function hasDisallowedDefaultExport(
   content: string,

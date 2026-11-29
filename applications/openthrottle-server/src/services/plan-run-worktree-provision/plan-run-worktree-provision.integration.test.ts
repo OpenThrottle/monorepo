@@ -27,7 +27,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GitRunnerService } from '../git-runner/git-runner.service.ts';
 import { PlanRunWorktreeProvisionService } from './plan-run-worktree-provision.service.ts';
 
-/** The env keys this test overrides, restored after each case. */
+/** @description The env keys this test overrides, restored after each case. */
 const OVERRIDDEN_ENV_KEYS = [
   'OPENTHROTTLE_WORKTREE_PROVISION',
   'OPENTHROTTLE_WORKTREE_ROOT',

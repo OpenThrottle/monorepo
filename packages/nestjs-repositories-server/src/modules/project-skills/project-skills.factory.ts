@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ProjectSkill } from './project-skill.entity.ts';
 
 /**
- * Factory for building ProjectSkill-shaped objects (plain data for mocks / tests): a live,
+ * @description Factory for building ProjectSkill-shaped objects (plain data for mocks / tests): a live,
  * untagged, non-orphaned external skill by default. Override any field via
  * .build({ slug: 'pr-review' }) or .buildList(3, { projectId: '...' }).
  * @public

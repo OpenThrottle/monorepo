@@ -1,4 +1,4 @@
-/** First non-empty line of a note (heading markers stripped), truncated to 80. */
+/** @description First non-empty line of a note (heading markers stripped), truncated to 80. */
 export const notePreviewLabel = (content: string): string => {
   const firstLine = content.split('\n')[0]?.trim() ?? '';
   const stripped = firstLine.replace(/^#+\s*/, '').trim();

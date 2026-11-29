@@ -73,11 +73,11 @@ import { SKILL_CREATE_DESTINATIONS } from '~/routing/skills/config/skill-create'
 import { SKILL_CREATE_COPY } from '~/routing/skills/data/copy';
 import { syncSkillLinks } from '~/routing/skills/utils/syncSkillLinks.server';
 
-/** OpenThrottle's committed catalog, relative to the monorepo root. */
+/** @description OpenThrottle's committed catalog, relative to the monorepo root. */
 const SKILLS_SRC_DIR = 'skills';
 
 /**
- * The canonical SSOT skills view, relative to the monorepo root. A custom skill
+ * @description The canonical SSOT skills view, relative to the monorepo root. A custom skill
  * is written here as a real directory — the same shape a lockfile install has,
  * distinguished from one only by the lockfile not claiming its slug.
  */
@@ -100,7 +100,7 @@ const withSlug = (template: string, slug: string): string => {
 };
 
 /**
- * Rejects anything that is not a bare kebab-case slug. The pattern already
+ * @description Rejects anything that is not a bare kebab-case slug. The pattern already
  * excludes `/`, `\` and `.`, so a traversal segment can never survive it — the
  * explicit separator check below is belt-and-braces against the pattern ever
  * being loosened, not a second line of real defence.
@@ -115,7 +115,7 @@ const isSafeSlug = (slug: string): boolean => {
 };
 
 /**
- * True when `candidate` is the monorepo root or lies beneath it, resolved
+ * @description True when `candidate` is the monorepo root or lies beneath it, resolved
  * against the nearest ANCESTOR THAT EXISTS.
  *
  * A plain realpath check is not enough here: the personal root frequently does
@@ -154,7 +154,7 @@ const resolvesInsideMonorepo = (
   }
 };
 
-/** Slugs installed by `npx skills`, read from the repo-root lockfile. */
+/** @description Slugs installed by `npx skills`, read from the repo-root lockfile. */
 const lockfileSkillSlugs = (monorepoRoot: string): readonly string[] => {
   try {
     return Object.keys(
@@ -169,7 +169,7 @@ const lockfileSkillSlugs = (monorepoRoot: string): readonly string[] => {
 };
 
 /**
- * The absolute root each destination writes beneath. Derived from the
+ * @description The absolute root each destination writes beneath. Derived from the
  * destination alone — client input contributes only the slug.
  */
 const destinationRoot = (
@@ -192,7 +192,7 @@ const destinationRoot = (
 };
 
 /**
- * The path reported to frontmatter validation. Repo-rooted for the two in-repo
+ * @description The path reported to frontmatter validation. Repo-rooted for the two in-repo
  * destinations; slug-relative for personal, whose root is outside the checkout.
  */
 const validationPath = (

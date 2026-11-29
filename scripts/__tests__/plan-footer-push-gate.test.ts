@@ -24,7 +24,7 @@ interface RunResult {
   readonly status: number;
 }
 
-/** Shape execFileSync throws on a non-zero exit. A predicate, not a cast. */
+/** @description Shape execFileSync throws on a non-zero exit. A predicate, not a cast. */
 interface ExecFailure {
   readonly status?: number;
   readonly stderr?: unknown;
@@ -41,7 +41,7 @@ const git = (repo: string, ...args: readonly string[]): string => {
   }).trim();
 };
 
-/** Commit without touching the worktree, bypassing hooks the fixture has none of. */
+/** @description Commit without touching the worktree, bypassing hooks the fixture has none of. */
 const commit = (repo: string, message: string): string => {
   execFileSync(
     'git',
@@ -51,7 +51,7 @@ const commit = (repo: string, message: string): string => {
   return git(repo, 'rev-parse', 'HEAD');
 };
 
-/** Source the gate the way `.husky/pre-push` does. */
+/** @description Source the gate the way `.husky/pre-push` does. */
 const runGate = (
   repo: string,
   pushRefs: string,

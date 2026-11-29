@@ -64,7 +64,7 @@ import { WorkLedgerRunService } from './work-ledger-run/work-ledger-run.service.
 const WORKER_METADATA_KEY = 'bullmq:worker_metadata';
 
 /**
- * Type-guard helpers for reaching PlansProcessor's private `notifications` field and
+ * @description Type-guard helpers for reaching PlansProcessor's private `notifications` field and
  * `buildEnhancedMetrics` method from tests without an `as` cast. Narrowing must start from
  * `unknown` (not the class type) so TS doesn't collapse the private-member intersection to `never`.
  */
@@ -182,7 +182,7 @@ const mockHandleUsageLimited = vi.fn().mockResolvedValue({
 
 const mockSpawn = vi.mocked(nodeSpawn);
 
-/** In-memory tracker with no targets so processor uses legacy in-process cwd path. */
+/** @description In-memory tracker with no targets so processor uses legacy in-process cwd path. */
 const mockWorktreeTracker = {
   acquire: () => ({ ok: false as const, reason: 'no_targets' as const }),
   getAvailableTarget: () => undefined,
@@ -194,9 +194,9 @@ const mockWorktreeTracker = {
 const mockRepoUpdate = vi.fn().mockResolvedValue(undefined);
 const mockRepoFind = vi.fn().mockResolvedValue([]);
 const mockTaskRepoFindOne = vi.fn().mockResolvedValue(null);
-/** Default: the plan has no tasks, so every reconcile keeps its pre-BLOCKED behaviour. */
+/** @description Default: the plan has no tasks, so every reconcile keeps its pre-BLOCKED behaviour. */
 const mockTaskRepoFind = vi.fn().mockResolvedValue([]);
-/** Default: plan is COMPLETED so job completed message is success. Override to { status: 'IN_PROGRESS' } to test iteration-limit notification. */
+/** @description Default: plan is COMPLETED so job completed message is success. Override to { status: 'IN_PROGRESS' } to test iteration-limit notification. */
 const mockRepoFindOne = vi.fn().mockResolvedValue({ status: 'COMPLETED' });
 const mockPlansRepository = asMock<PlansRepository>({
   ...createPlansRepositoryMock(),

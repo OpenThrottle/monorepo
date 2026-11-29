@@ -1,7 +1,7 @@
 import type { ChatMessage } from '../types';
 
 /**
- * Overlay a streamed assistant turn onto its ordered placeholder by message id,
+ * @description Overlay a streamed assistant turn onto its ordered placeholder by message id,
  * carrying the flat body (fallback) and, when present, the `events` timeline.
  */
 export const overlayStreamedMessage = (
@@ -57,7 +57,7 @@ export const appendStreamedOnlyMessages = (
   return [...messages, ...streamedOnly];
 };
 
-/** Append an empty assistant placeholder unless one with `id` already exists. */
+/** @description Append an empty assistant placeholder unless one with `id` already exists. */
 export const appendAssistantPlaceholder = (
   messages: ChatMessage[],
   id: string,
@@ -70,7 +70,7 @@ export const appendAssistantPlaceholder = (
 };
 
 /**
- * True when an assistant turn ended in failure: its terminal usage event
+ * @description True when an assistant turn ended in failure: its terminal usage event
  * carries an error, or the backend hit a usage limit.
  */
 export const didTurnFail = (message: ChatMessage | undefined): boolean => {

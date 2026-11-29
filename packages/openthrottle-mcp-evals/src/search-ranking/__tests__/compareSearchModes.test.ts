@@ -32,7 +32,7 @@ const CASES: readonly SearchRankingCase[] = [
   },
 ];
 
-/** Ranks HIT at `rank[mode][query]` (1-based), or not at all when absent. */
+/** @description Ranks HIT at `rank[mode][query]` (1-based), or not at all when absent. */
 function fakeSearch(
   ranks: Record<string, Record<string, number>>,
   answeredMode: string | undefined,

@@ -3,7 +3,7 @@ import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /**
- * Best-effort current git branch for the given working directory.
+ * @description Best-effort current git branch for the given working directory.
  *
  * Runs `git rev-parse --abbrev-ref HEAD`, trims stdout, and returns `null` when
  * git fails, the result is blank, or the result is the literal `HEAD` (detached).
@@ -31,7 +31,7 @@ export function resolveGitBranchFromCwd(
 }
 
 /**
- * Best-effort absolute, symlink-resolved git common directory for `cwd`.
+ * @description Best-effort absolute, symlink-resolved git common directory for `cwd`.
  *
  * Every linked worktree of a repository shares one common dir (the primary checkout's `.git`),
  * so two directories with the same common dir are checkouts of the same repository. Returns

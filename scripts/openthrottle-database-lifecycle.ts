@@ -39,7 +39,7 @@ const logger = createLogger();
 
 export type DatabaseAction = 'start' | 'stop';
 
-/** What a database action turns into. Pure data, so the decision is unit-testable. */
+/** @description What a database action turns into. Pure data, so the decision is unit-testable. */
 export type DatabasePlan =
   /** Run `docker compose <args>` in this checkout, as the inline scripts always did. */
   | { readonly args: readonly string[]; readonly kind: 'own-compose' }
@@ -50,7 +50,7 @@ export type DatabasePlan =
   /** Never stop the shared database. */
   | { readonly kind: 'shared-stop-skipped' };
 
-/** The compose arguments the primary / isolated checkout always ran. */
+/** @description The compose arguments the primary / isolated checkout always ran. */
 export const OWN_COMPOSE_ARGS: Record<DatabaseAction, readonly string[]> = {
   start: ['compose', 'up', '-d', 'redis', 'postgres'],
   stop: ['compose', 'down', '--remove-orphans'],
@@ -59,7 +59,7 @@ export const OWN_COMPOSE_ARGS: Record<DatabaseAction, readonly string[]> = {
 const DEFAULT_POSTGRES_PORT = 6010;
 const DEFAULT_REDIS_PORT = 6011;
 
-/** What `planDatabaseAction` needs to know about the world. */
+/** @description What `planDatabaseAction` needs to know about the world. */
 export interface DatabasePlanInput {
   readonly action: DatabaseAction;
   readonly mode: WorktreeDbMode;
@@ -68,7 +68,7 @@ export interface DatabasePlanInput {
 }
 
 /**
- * Decide what to do. `primary` and `isolated` own their containers (an isolated
+ * @description Decide what to do. `primary` and `isolated` own their containers (an isolated
  * worktree under its own ports and compose project, see `worktree:db isolate`);
  * `shared` never owns one.
  */
@@ -86,13 +86,13 @@ export const planDatabaseAction = (input: DatabasePlanInput): DatabasePlan => {
     : { kind: 'shared-start-primary' };
 };
 
-/** Compose's project-name normalization: lowercase, only `[a-z0-9_-]`. */
+/** @description Compose's project-name normalization: lowercase, only `[a-z0-9_-]`. */
 const normalizeProjectName = (name: string): string => {
   return name.toLowerCase().replace(/[^a-z0-9_-]/g, '');
 };
 
 /**
- * The primary's compose project, resolved the way compose does for a
+ * @description The primary's compose project, resolved the way compose does for a
  * `--project-directory` run: the primary's own `COMPOSE_PROJECT_NAME` (its
  * `.env`) wins, else the compose file's top-level `name:`, else the directory
  * name.
@@ -113,7 +113,7 @@ export const resolvePrimaryComposeProject = (input: {
   return normalized === '' ? 'openthrottle' : normalized;
 };
 
-/** `docker compose` arguments that start the PRIMARY's Postgres/Redis, pinned to its file, directory and project. */
+/** @description `docker compose` arguments that start the PRIMARY's Postgres/Redis, pinned to its file, directory and project. */
 export const primaryStartArgs = (
   primaryDir: string,
   project: string,
@@ -139,7 +139,7 @@ const parsePort = (value: string | undefined, fallback: number): number => {
   return Number.isInteger(port) && port > 0 && port < 65536 ? port : fallback;
 };
 
-/** True when something accepts a TCP connection on 127.0.0.1:`port` (docker publishes on loopback). */
+/** @description True when something accepts a TCP connection on 127.0.0.1:`port` (docker publishes on loopback). */
 const isReachable = (port: number, timeoutMs = 1500): Promise<boolean> => {
   return new Promise((resolve) => {
     const socket = createConnection({ host: '127.0.0.1', port });
@@ -166,7 +166,7 @@ const dockerCompose = (args: readonly string[]): number => {
   return outcome.status ?? 1;
 };
 
-/** Run one database action for the checkout at `cwd`; returns the process exit code. */
+/** @description Run one database action for the checkout at `cwd`; returns the process exit code. */
 export const runDatabaseAction = async (
   action: DatabaseAction,
   cwd: string,
@@ -236,7 +236,7 @@ export const runDatabaseAction = async (
   return exitCode;
 };
 
-/** Narrow a CLI argument to a database action. */
+/** @description Narrow a CLI argument to a database action. */
 export const parseDatabaseAction = (
   value: string | undefined,
 ): DatabaseAction | undefined => {

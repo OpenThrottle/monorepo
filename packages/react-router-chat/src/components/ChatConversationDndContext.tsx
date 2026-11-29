@@ -19,7 +19,7 @@ import {
   resolveConversationDrop,
 } from '../utils/conversation-drag';
 
-/** Pixels the pointer must travel before a press becomes a drag. */
+/** @description Pixels the pointer must travel before a press becomes a drag. */
 const ACTIVATION_DISTANCE = 6;
 
 export interface ChatConversationDndContextProps {

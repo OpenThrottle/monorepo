@@ -14,13 +14,13 @@ import {
   defaultTrajectoriesJsonlPath,
 } from './jsonl.ts';
 
-/** Read size for line counting; a file is never held in memory whole. */
+/** @description Read size for line counting; a file is never held in memory whole. */
 const COUNT_CHUNK_BYTES = 64 * 1024;
 
-/** Most of a file's head read to find its first line. */
+/** @description Most of a file's head read to find its first line. */
 const HEAD_CAP_BYTES = 64 * 1024;
 
-/** Record fields that carry a timestamp, in priority order. */
+/** @description Record fields that carry a timestamp, in priority order. */
 const TIMESTAMP_FIELDS = [
   'occurred_at',
   'started_at',
@@ -30,7 +30,7 @@ const TIMESTAMP_FIELDS = [
 ] as const;
 
 /**
- * Stats for one buffer file and its dead-letter sibling.
+ * @description Stats for one buffer file and its dead-letter sibling.
  *
  * @public
  */
@@ -42,7 +42,7 @@ export interface BufferFileStats {
 }
 
 /**
- * The four buffered streams.
+ * @description The four buffered streams.
  *
  * @public
  */
@@ -50,7 +50,7 @@ export type BufferLabel =
   'events' | 'outcomes' | 'token-usage' | 'trajectories';
 
 /**
- * Stats across every buffer.
+ * @description Stats across every buffer.
  *
  * @public
  */
@@ -67,7 +67,7 @@ const readFileHead = (fd: number): string => {
   return buf.toString('utf8', 0, read);
 };
 
-/** Non-empty line count plus the first non-empty line, read in chunks. */
+/** @description Non-empty line count plus the first non-empty line, read in chunks. */
 const scanFile = (
   filePath: string,
 ): { firstLine: string | null; lines: number } => {
@@ -115,7 +115,7 @@ const scanFile = (
   }
 };
 
-/** First present timestamp field of a JSON line, normalized to ISO; else null. */
+/** @description First present timestamp field of a JSON line, normalized to ISO; else null. */
 const timestampOfLine = (line: string | null): string | null => {
   if (line === null) {
     return null;
@@ -153,7 +153,7 @@ const statsForFile = (
 };
 
 /**
- * Snapshot of the telemetry buffers under `resolveTelemetryDir()`. Missing or
+ * @description Snapshot of the telemetry buffers under `resolveTelemetryDir()`. Missing or
  * unreadable files count as zero; an unparsable first line yields a null
  * timestamp. Never throws.
  *

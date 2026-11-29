@@ -49,7 +49,7 @@ const rows = buildRepositoryRows([
 ]);
 
 /**
- * Single render helper for the whole file: one component declaration, so the new
+ * @description Single render helper for the whole file: one component declaration, so the new
  * discovered-worktree suite reuses it instead of declaring a second one.
  */
 const renderTable = (props: RepositoriesTableProps): RenderResult => {

@@ -5,11 +5,11 @@
  * as an extra line, which made every compliant 210-line file read as 211.
  */
 
-/** ESLint's line-break pattern (`lib/shared/ast-utils.js`). */
+/** @description ESLint's line-break pattern (`lib/shared/ast-utils.js`). */
 const LINE_BREAK = /\r\n|[\r\n\u2028\u2029]/u;
 
 /**
- * Number of lines in `content`, matching ESLint `max-lines` with
+ * @description Number of lines in `content`, matching ESLint `max-lines` with
  * `skipBlankLines: false, skipComments: false`: `\r\n` is one break, and a
  * trailing line break does not start another line.
  */

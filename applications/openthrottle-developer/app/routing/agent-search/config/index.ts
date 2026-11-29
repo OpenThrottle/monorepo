@@ -9,5 +9,5 @@
  */
 export const AGENT_SEARCH_LIMIT = 50;
 
-/** Base path for the agent-assets search route (used by forms and tabs). */
+/** @description Base path for the agent-assets search route (used by forms and tabs). */
 export const AGENT_SEARCH_BASE_PATH = '/agent-search';

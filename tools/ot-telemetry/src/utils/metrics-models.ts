@@ -20,7 +20,7 @@ import type {
  * columns (OIDs 1700/20 have no built-in parser; `float8` does).
  */
 
-/** Token/cost totals for one `provider` bucket. */
+/** @description Token/cost totals for one `provider` bucket. */
 export interface ProviderTokenUsageRow {
   readonly cachedReadTokens: number;
   readonly cachedWriteTokens: number;
@@ -33,12 +33,12 @@ export interface ProviderTokenUsageRow {
   readonly totalTokens: number;
 }
 
-/** Same totals, one level finer: `(provider, model)`. */
+/** @description Same totals, one level finer: `(provider, model)`. */
 export interface ModelTokenUsageRow extends ProviderTokenUsageRow {
   readonly model: string;
 }
 
-/** One UTC calendar day's token/cost totals. */
+/** @description One UTC calendar day's token/cost totals. */
 export interface DailyTokenUsageRow {
   readonly costUsd: number;
   readonly date: string;
@@ -148,7 +148,7 @@ async function queryCacheTotals(
 }
 
 /**
- * `metrics.model_token_usage` — invocation count, token sums, and cost by
+ * @description `metrics.model_token_usage` — invocation count, token sums, and cost by
  * `provider` and by `(provider, model)`, a daily token/cost time series, and
  * the window's overall cache hit ratio. Never selects `raw_usage`.
  */
@@ -203,7 +203,7 @@ export const modelTokenUsageMetricQuery: MetricQuery<ModelTokenUsageMetrics> = {
   },
 };
 
-/** Invocation count for one favorited `(driver, model)` pair. */
+/** @description Invocation count for one favorited `(driver, model)` pair. */
 export interface FavoriteModelRow {
   readonly count: number;
   readonly driver: string;
@@ -216,7 +216,7 @@ export interface FavoriteModelsMetrics {
 }
 
 /**
- * `metrics.favorite_models` — how many users favorited each `(driver,
+ * @description `metrics.favorite_models` — how many users favorited each `(driver,
  * model)` pair, from `user_favorite_agent_models`. Unwindowed: this is a
  * presence table (a snapshot of current preference), not an event log.
  */
@@ -240,7 +240,7 @@ export const favoriteModelsMetricQuery: MetricQuery<FavoriteModelsMetrics> = {
   },
 };
 
-/** Count of disable rows for one `(driver, model)` pair; `model` is `null` for a whole-agent disable. */
+/** @description Count of disable rows for one `(driver, model)` pair; `model` is `null` for a whole-agent disable. */
 export interface DisabledAgentCliRow {
   readonly count: number;
   readonly driver: string;
@@ -253,7 +253,7 @@ export interface DisabledAgentClisMetrics {
 }
 
 /**
- * `metrics.disabled_agent_clis` — how many users disabled each `(driver,
+ * @description `metrics.disabled_agent_clis` — how many users disabled each `(driver,
  * model)` pair, from `user_disabled_agent_clis`. `model IS NULL` means the
  * whole agent is disabled (migration 091's original semantics); a non-null
  * `model` is a single disabled model within an otherwise-enabled agent

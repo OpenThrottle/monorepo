@@ -22,12 +22,12 @@ import type {
 
 const STORAGE_KEY = 'openthrottle.home-composer.v1';
 
-/** Freshness window for the home route's composer cache (ms). */
+/** @description Freshness window for the home route's composer cache (ms). */
 export const HOME_COMPOSER_CACHE_TTL_MS = 300_000;
 
 type ComposerDiscovery = Awaited<ReturnType<typeof loadComposerData>>;
 
-/** The resolved bundle the `/` loader streams as `composerData`. */
+/** @description The resolved bundle the `/` loader streams as `composerData`. */
 export interface HomeComposerData {
   readonly agentRuntimes: ComposerDiscovery['agentRuntimes'];
   readonly defaultAgent: Awaited<ReturnType<typeof loadDefaultAgent>>;
@@ -42,12 +42,12 @@ interface CachedHomeComposer {
 }
 
 let memoryEntry: CachedHomeComposer | null = null;
-/** The server load currently in flight, shared by concurrent client loads. */
+/** @description The server load currently in flight, shared by concurrent client loads. */
 let inFlight: Promise<HomeComposerData> | null = null;
-/** Bumped by every clear, so a load that started before it never writes. */
+/** @description Bumped by every clear, so a load that started before it never writes. */
 let generation = 0;
 
-/** Structural guard so a tampered/legacy `sessionStorage` blob is ignored. */
+/** @description Structural guard so a tampered/legacy `sessionStorage` blob is ignored. */
 function isCachedHomeComposer(value: unknown): value is CachedHomeComposer {
   if (!isRecord(value) || typeof value.storedAt !== 'number') {
     return false;
@@ -65,7 +65,7 @@ function isCachedHomeComposer(value: unknown): value is CachedHomeComposer {
   );
 }
 
-/** A discovery that found nothing is never cached (it may be a transient failure). */
+/** @description A discovery that found nothing is never cached (it may be a transient failure). */
 function hasDiscoveredSomething(data: HomeComposerData): boolean {
   return data.models.length > 0 || Object.keys(data.agentRuntimes).length > 0;
 }
@@ -101,7 +101,7 @@ function writeToSession(entry: CachedHomeComposer): void {
 }
 
 /**
- * Return the cached composer bundle when a non-expired entry exists, else
+ * @description Return the cached composer bundle when a non-expired entry exists, else
  * `null`. Reads the module-scope layer first, falling back to (and rehydrating
  * from) `sessionStorage`.
  */
@@ -117,7 +117,7 @@ export function readHomeComposerCache(
   return entry.data;
 }
 
-/** Persist a resolved bundle to both layers; an empty discovery is skipped. */
+/** @description Persist a resolved bundle to both layers; an empty discovery is skipped. */
 export function writeHomeComposerCache(data: HomeComposerData): void {
   if (!hasDiscoveredSomething(data)) {
     return;
@@ -129,7 +129,7 @@ export function writeHomeComposerCache(data: HomeComposerData): void {
 }
 
 /**
- * Run `load` and cache its bundle once it resolves, sharing the in-flight
+ * @description Run `load` and cache its bundle once it resolves, sharing the in-flight
  * promise so a revalidation that fires mid-load (e.g. the conversation list's
  * mount-time POST) joins it instead of starting a second fetch. A clear that
  * lands while the load is in flight stops it from writing the cache.
@@ -162,7 +162,7 @@ function trackHomeComposerLoad(
 }
 
 /**
- * The `/` route's client load: a fresh cached bundle if there is one, else the
+ * @description The `/` route's client load: a fresh cached bundle if there is one, else the
  * load already in flight, else a new tracked `load`. Always a promise, so the
  * route keeps streaming and the shell paints first.
  */
@@ -177,7 +177,7 @@ export function loadHomeComposer(
   return inFlight ?? trackHomeComposerLoad(load);
 }
 
-/** Drop both cache layers (a composer-affecting mutation, or test isolation). */
+/** @description Drop both cache layers (a composer-affecting mutation, or test isolation). */
 export function clearHomeComposerCache(): void {
   generation += 1;
   inFlight = null;
@@ -194,7 +194,7 @@ export function clearHomeComposerCache(): void {
 }
 
 /**
- * Whether a submission to `formAction` leaves the composer bundle untouched.
+ * @description Whether a submission to `formAction` leaves the composer bundle untouched.
  * Chat turns and conversation-list edits post to these resource actions on
  * every message; they never change models, repositories or personas, so they
  * must not invalidate the cache.

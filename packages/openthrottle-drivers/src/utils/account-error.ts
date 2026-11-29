@@ -51,7 +51,7 @@ export interface AgentAccountError extends AccountError {
   readonly apiKeySource: string | null;
 }
 
-/** Wire error names → kind. Anything absent (rate_limit, server_error, …) is not fatal. */
+/** @description Wire error names → kind. Anything absent (rate_limit, server_error, …) is not fatal. */
 const WIRE_ERROR_KINDS: Readonly<Record<string, AccountErrorKindsValue>> = {
   authentication_error: ACCOUNT_ERROR_KINDS.authenticationError,
   authentication_failed: ACCOUNT_ERROR_KINDS.authenticationError,
@@ -59,13 +59,13 @@ const WIRE_ERROR_KINDS: Readonly<Record<string, AccountErrorKindsValue>> = {
   permission_error: ACCOUNT_ERROR_KINDS.permissionError,
 };
 
-/** HTTP statuses on an error `result` that only ever mean a fatal account error. */
+/** @description HTTP statuses on an error `result` that only ever mean a fatal account error. */
 const STATUS_ERROR_KINDS: Readonly<Record<number, AccountErrorKindsValue>> = {
   401: ACCOUNT_ERROR_KINDS.authenticationError,
   403: ACCOUNT_ERROR_KINDS.permissionError,
 };
 
-/** The kind for an `error` value, whether a bare name or an `{ type }` object. */
+/** @description The kind for an `error` value, whether a bare name or an `{ type }` object. */
 const kindOfWireError = (value: unknown): AccountErrorKindsValue | null => {
   const name = isRecord(value) ? value.type : value;
 
@@ -76,7 +76,7 @@ const kindOfWireError = (value: unknown): AccountErrorKindsValue | null => {
   return WIRE_ERROR_KINDS[name] ?? null;
 };
 
-/** The joined `text` blocks of an `assistant` event's message, or null when there are none. */
+/** @description The joined `text` blocks of an `assistant` event's message, or null when there are none. */
 const assistantText = (event: Record<string, unknown>): string | null => {
   const message = event.message;
   const content = isRecord(message) ? message.content : undefined;

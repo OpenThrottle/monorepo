@@ -235,7 +235,7 @@ interface KnownDivergence {
 }
 
 /**
- * Explicit, named divergences discovered by running this exact comparison
+ * @description Explicit, named divergences discovered by running this exact comparison
  * across the real corpus. Each corresponds to one of the real-YAML-edge
  * categories the design doc calls out ("trailing comments", "quote
  * escapes") plus block-scalar chomping — genuine content in these three
@@ -309,7 +309,7 @@ const KNOWN_CONTENT_DIVERGENCES: readonly KnownDivergence[] = [
 ];
 
 /**
- * The `tags` key is a YAML flow sequence (`tags: [git, github]`), added to the
+ * @description The `tags` key is a YAML flow sequence (`tags: [git, github]`), added to the
  * `.agents/skills` corpus by the curated tagging pass. The retired regex parser
  * had no sequence support at all: it treated the whole `[git, github]` as an
  * opaque scalar and kept the raw bracketed string verbatim. The new
@@ -339,7 +339,7 @@ const canonicalizeTagsValue = (value: unknown): unknown => {
 };
 
 /**
- * The retired parser represented "no value" (a bare `key:` with nothing
+ * @description The retired parser represented "no value" (a bare `key:` with nothing
  * after it) as an empty string; the new parser represents it as an absent
  * key (`undefined`), per this migration's tri-state contract (absent /
  * boolean / string). Every downstream consumer already normalizes an empty

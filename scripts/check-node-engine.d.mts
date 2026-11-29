@@ -5,14 +5,14 @@
  * here to keep scripts/__tests__/check-node-engine.test.ts type-checked.
  */
 
-/** A parsed `[major, minor, patch]` triple. */
+/** @description A parsed `[major, minor, patch]` triple. */
 export type ParsedVersion = readonly [number, number, number];
 
-/** Parse `major.minor.patch` off the front of a version-ish string. */
+/** @description Parse `major.minor.patch` off the front of a version-ish string. */
 export declare const parseVersion: (value: string) => ParsedVersion | null;
 
 /**
- * Evaluate a `||`-separated range of space-separated comparators.
+ * @description Evaluate a `||`-separated range of space-separated comparators.
  * Returns `null` when the range uses syntax the parser does not implement.
  */
 export declare const satisfies: (
@@ -20,14 +20,14 @@ export declare const satisfies: (
   range: string,
 ) => boolean | null;
 
-/** Where {@link findSatisfyingNvmBin} looks, and the `.nvmrc` pin it prefers. */
+/** @description Where {@link findSatisfyingNvmBin} looks, and the `.nvmrc` pin it prefers. */
 export interface NvmLookup {
   readonly nvmDir: string;
   readonly pinned: string;
 }
 
 /**
- * The bin dir of an installed nvm Node that satisfies `range` (the `.nvmrc`
+ * @description The bin dir of an installed nvm Node that satisfies `range` (the `.nvmrc`
  * pin first, else the newest fit), or `null` when none does.
  */
 export declare const findSatisfyingNvmBin: (

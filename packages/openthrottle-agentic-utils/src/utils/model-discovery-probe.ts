@@ -7,7 +7,7 @@ import {
 } from '../config/model-discovery.ts';
 import type { ModelEndpoint, ModelProvider } from '../types/model-discovery.ts';
 
-/** Per-probe timeout knobs. */
+/** @description Per-probe timeout knobs. */
 export interface ProbeOptions {
   /** Provider-fingerprint timeout, ms. Default {@link DEFAULT_FINGERPRINT_TIMEOUT_MS}. */
   readonly fingerprintTimeoutMs?: number;
@@ -15,20 +15,20 @@ export interface ProbeOptions {
   readonly probeTimeoutMs?: number;
 }
 
-/** Options for {@link probeAll}. */
+/** @description Options for {@link probeAll}. */
 export interface ProbeAllOptions extends ProbeOptions {
   /** Max in-flight probes. Default {@link DEFAULT_MAX_CONCURRENCY}. */
   readonly maxConcurrency?: number;
 }
 
-/** A unit of async work the limiter runs. */
+/** @description A unit of async work the limiter runs. */
 export type LimitedTask<T> = () => Promise<T>;
 
-/** A p-limit-style runner that caps concurrent tasks. */
+/** @description A p-limit-style runner that caps concurrent tasks. */
 export type LimitFunction = <T>(task: LimitedTask<T>) => Promise<T>;
 
 /**
- * GET a URL and parse JSON, bounded by an AbortController timeout. Returns the
+ * @description GET a URL and parse JSON, bounded by an AbortController timeout. Returns the
  * parsed body, or `null` on any non-2xx / network / timeout / parse failure —
  * so a dead host can never stall the sweep.
  */
@@ -65,7 +65,7 @@ async function fetchJson(
 }
 
 /**
- * Extract sorted, de-duplicated model ids from an OpenAI-compatible
+ * @description Extract sorted, de-duplicated model ids from an OpenAI-compatible
  * `/v1/models` body (`{ data: [{ id }] }`). Returns `null` when the body is not
  * shaped like a model list (i.e. not a model-serving endpoint). An empty
  * `data[]` is a valid — if idle — endpoint and yields `[]`.
@@ -85,7 +85,7 @@ function extractModelIds(payload: unknown): string[] | null {
   return [...ids].sort();
 }
 
-/** LM Studio's `/api/v1/models` items carry `key` + `architecture` metadata. */
+/** @description LM Studio's `/api/v1/models` items carry `key` + `architecture` metadata. */
 function isLmStudioShape(payload: unknown): boolean {
   if (!isRecord(payload) || !Array.isArray(payload.data)) {
     return false;
@@ -97,7 +97,7 @@ function isLmStudioShape(payload: unknown): boolean {
 }
 
 /**
- * Best-effort provider fingerprint for an already-reachable server `origin`
+ * @description Best-effort provider fingerprint for an already-reachable server `origin`
  * (e.g. `http://localhost:11434`). Probes Ollama's `/api/tags` and LM Studio's
  * `/api/v1/models`; returns `null` (treat as generic OpenAI-compatible) when
  * neither matches. Never throws.
@@ -126,7 +126,7 @@ export async function fingerprintProvider(
   return null;
 }
 
-/** Ollama's `/api/show` lists `capabilities` (e.g. `completion`, `vision`). */
+/** @description Ollama's `/api/show` lists `capabilities` (e.g. `completion`, `vision`). */
 async function ollamaAcceptsImages(
   origin: string,
   model: string,
@@ -141,7 +141,7 @@ async function ollamaAcceptsImages(
 }
 
 /**
- * LM Studio model ids that accept images, from `/api/v1/models`: an item is
+ * @description LM Studio model ids that accept images, from `/api/v1/models`: an item is
  * vision-capable when it reports `capabilities.vision === true` or the legacy
  * `type: 'vlm'`. Items are matched by `key` (falling back to `id`).
  */
@@ -167,7 +167,7 @@ function lmStudioVisionIds(payload: unknown): Set<string> {
   return ids;
 }
 
-/** Input to {@link detectVisionModels}. */
+/** @description Input to {@link detectVisionModels}. */
 export interface DetectVisionModelsOptions {
   readonly models: readonly string[];
   readonly origin: string;
@@ -176,7 +176,7 @@ export interface DetectVisionModelsOptions {
 }
 
 /**
- * Which of an endpoint's `models` accept image input, best-effort per provider
+ * @description Which of an endpoint's `models` accept image input, best-effort per provider
  * (Ollama `/api/show` capabilities; LM Studio model metadata). Any other server
  * (vLLM, llama.cpp, SGLang) advertises no modality over `/v1/models`, so its
  * models default to NOT vision-capable. Sorted; never throws.
@@ -204,7 +204,7 @@ export async function detectVisionModels(
 }
 
 /**
- * Probe a single `host:port` for an OpenAI-compatible `/v1/models` endpoint.
+ * @description Probe a single `host:port` for an OpenAI-compatible `/v1/models` endpoint.
  * Returns a {@link ModelEndpoint} when the server answers with a model list, or
  * `null` when it is unreachable / not model-serving. Never throws.
  */
@@ -248,7 +248,7 @@ export async function probeEndpoint(
 }
 
 /**
- * Create a p-limit-style limiter capping concurrent tasks to `concurrency`.
+ * @description Create a p-limit-style limiter capping concurrent tasks to `concurrency`.
  * Promise-based — NOT one thread per target.
  *
  * Accounting note: `run` increments `active` and `drain` decrements it, kept
@@ -298,7 +298,7 @@ export function createLimiter(concurrency: number): LimitFunction {
 }
 
 /**
- * Probe every `host × port` combination with bounded concurrency and return the
+ * @description Probe every `host × port` combination with bounded concurrency and return the
  * reachable endpoints (unsorted, not yet de-duplicated). Failures are dropped.
  */
 export async function probeAll(

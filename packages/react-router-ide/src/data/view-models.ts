@@ -24,7 +24,7 @@ import type {
 } from '@openthrottle/openthrottle-ide';
 
 /**
- * Engine leaf result types, re-exported verbatim as the canonical leaf view-models.
+ * @description Engine leaf result types, re-exported verbatim as the canonical leaf view-models.
  * @public
  */
 export type {
@@ -36,7 +36,7 @@ export type {
 } from '@openthrottle/openthrottle-ide';
 
 /**
- * Identity of the workspace/repository a view-model was produced for. Carried by
+ * @description Identity of the workspace/repository a view-model was produced for. Carried by
  * every envelope so the UI can label the active repo and stay project-aware.
  * @public
  */
@@ -50,7 +50,7 @@ export interface IdeRepositoryRef {
 }
 
 /**
- * Workspace file listing produced by the loader's cheap (ripgrep) tier. `paths` is
+ * @description Workspace file listing produced by the loader's cheap (ripgrep) tier. `paths` is
  * the full workspace-relative set; the client filters/caps it (cmdk palette).
  * @public
  */
@@ -64,7 +64,7 @@ export interface IdeWorkspaceListing {
 }
 
 /**
- * Text-search result envelope (ripgrep tier). Echoes the query back and flags when
+ * @description Text-search result envelope (ripgrep tier). Echoes the query back and flags when
  * matches were capped at the engine's `maxResults`.
  * @public
  */
@@ -80,7 +80,7 @@ export interface IdeSearchResult {
 }
 
 /**
- * Exported-symbols envelope (lazy ts-morph tier). Returned by the symbols resource
+ * @description Exported-symbols envelope (lazy ts-morph tier). Returned by the symbols resource
  * route when the Symbols tab is opened.
  * @public
  */
@@ -94,7 +94,7 @@ export interface IdeExportsResult {
 }
 
 /**
- * Definition + references resolved for a single selected symbol (click-driven
+ * @description Definition + references resolved for a single selected symbol (click-driven
  * fetcher). `symbol` echoes the resolved target for labeling.
  * @public
  */
@@ -110,7 +110,7 @@ export interface IdeSymbolDetails {
 }
 
 /**
- * A minimal reference to a resolved symbol, for labeling the def/references panel.
+ * @description A minimal reference to a resolved symbol, for labeling the def/references panel.
  * @public
  */
 export interface IdeSymbolRef {
@@ -123,7 +123,7 @@ export interface IdeSymbolRef {
 }
 
 /**
- * Index status for the semantic tier (as-const object; no TS enum). Mirrors the server's
+ * @description Index status for the semantic tier (as-const object; no TS enum). Mirrors the server's
  * codeIndexStatus and drives which state the Semantic tab renders.
  * - `unavailable`: no embeddings provider configured (gated Empty state)
  * - `hostedOptInRequired`: the server embeds through a hosted API (openai/gemini) and has not
@@ -145,12 +145,12 @@ export const IDE_SEMANTIC_STATUS = {
 } as const;
 
 export type IdeSemanticStatusKey = keyof typeof IDE_SEMANTIC_STATUS;
-/** A semantic index status value. @public */
+/** @description A semantic index status value. @public */
 export type IdeSemanticStatusValue =
   (typeof IDE_SEMANTIC_STATUS)[IdeSemanticStatusKey];
 
 /**
- * Semantic-search result envelope. `status` selects the rendered state; `available` is
+ * @description Semantic-search result envelope. `status` selects the rendered state; `available` is
  * retained for back-compat and is false exactly when `status` is `unavailable` or `hostedOptInRequired`.
  * @public
  */

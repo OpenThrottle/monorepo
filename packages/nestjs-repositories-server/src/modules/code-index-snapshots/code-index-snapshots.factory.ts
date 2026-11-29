@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { CodeIndexSnapshot } from './code-index-snapshot.entity.ts';
 
 /**
- * Factory for building CodeIndexSnapshot-shaped objects (plain data for mocks / tests).
+ * @description Factory for building CodeIndexSnapshot-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ workspaceRoot: '...' }).
  */
 export const codeIndexSnapshotsFactory = Factory.define<CodeIndexSnapshot>(

@@ -41,7 +41,7 @@ const buildActionArgs = (fields: Record<string, string>): Route.ActionArgs => {
   return routeArgs(new Request('http://localhost/auth/sign-in', { body, method: 'POST' })); // prettier-ignore
 };
 
-/** The data() payload of an action result that did not redirect. */
+/** @description The data() payload of an action result that did not redirect. */
 const readError = (result: unknown): unknown => {
   if (typeof result === 'object' && result !== null && 'data' in result) {
     const { data } = result;

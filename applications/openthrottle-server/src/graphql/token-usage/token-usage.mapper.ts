@@ -12,7 +12,7 @@ import {
   TokenUsageTotalsObject,
 } from './token-usage.object.ts';
 
-/** Map a persisted usage row to its GraphQL object (DB `cached_*` → client `cache*` naming). */
+/** @description Map a persisted usage row to its GraphQL object (DB `cached_*` → client `cache*` naming). */
 export const toTokenUsageRowObject = (
   row: AgentTokenUsage,
 ): TokenUsageRowObject => {
@@ -36,7 +36,7 @@ export const toTokenUsageRowObject = (
   return object;
 };
 
-/** Map the repository totals aggregate to its GraphQL object. */
+/** @description Map the repository totals aggregate to its GraphQL object. */
 export const toTokenUsageTotalsObject = (
   totals: TokenUsageTotals,
 ): TokenUsageTotalsObject => {
@@ -54,7 +54,7 @@ export const toTokenUsageTotalsObject = (
   return object;
 };
 
-/** Map an agent account row to its GraphQL object. */
+/** @description Map an agent account row to its GraphQL object. */
 export const toTokenUsageAccountObject = (
   account: AgentAccount,
 ): TokenUsageAccountObject => {
@@ -72,7 +72,7 @@ export const toTokenUsageAccountObject = (
 };
 
 /**
- * Map one per-account aggregate to its GraphQL object. `account` is the loaded
+ * @description Map one per-account aggregate to its GraphQL object. `account` is the loaded
  * account row, or null for the unattributed bucket (or an id that no longer
  * resolves, which reads as unattributed rather than failing the query).
  */

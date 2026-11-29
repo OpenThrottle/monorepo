@@ -13,7 +13,7 @@ export interface QueuesTableProps {
   queues: QueueCardFragment[];
 }
 
-/** Action-result payload from the `/queues` route, surfaced as a toast. */
+/** @description Action-result payload from the `/queues` route, surfaced as a toast. */
 export interface QueuesTableActionData {
   error?: string;
   paused?: string;

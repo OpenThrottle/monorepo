@@ -5,7 +5,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import { WINDOW_STATE_VERSION } from '../data/window-state.ts';
 import type { Rectangle } from './isBoundsVisible.ts';
 
-/** Synchronous fs calls, injected so tests need no disk. Sync on purpose: the final save runs while the window closes. */
+/** @description Synchronous fs calls, injected so tests need no disk. Sync on purpose: the final save runs while the window closes. */
 export interface WindowStateFs {
   readonly mkdir: (path: string) => void;
   readonly readFile: (path: string) => string;

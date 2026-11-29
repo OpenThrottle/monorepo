@@ -10,7 +10,7 @@ import { mergeRepoSkillsWithProjectSkills } from '~/routing/skills/utils/mergeRe
 import type { SkillAvailabilityRow } from '~/routing/skills/utils/mergeRepoSkillsWithSkillAvailability';
 import { mergeRepoSkillsWithSkillAvailability } from '~/routing/skills/utils/mergeRepoSkillsWithSkillAvailability';
 
-/** One skill offered to the composer's `/`-command provider. */
+/** @description One skill offered to the composer's `/`-command provider. */
 export interface SkillAutocompleteEntry {
   /** Frontmatter description (`RepoSkillEntry.summary`); shown muted in the popover. */
   readonly description: string;
@@ -26,7 +26,7 @@ export interface SkillAutocompleteEntry {
   readonly tags: readonly string[];
 }
 
-/** JSON shape returned to the composer's `/`-command skill provider. */
+/** @description JSON shape returned to the composer's `/`-command skill provider. */
 export interface SkillsAutocompleteResponse {
   /** The `q` echoed back (empty for an unfiltered listing). */
   readonly query: string;
@@ -37,7 +37,7 @@ export interface SkillsAutocompleteResponse {
 }
 
 /**
- * Resilient by contract: any failure (DB not migrated/ingested, GraphQL down,
+ * @description Resilient by contract: any failure (DB not migrated/ingested, GraphQL down,
  * auth) yields an empty list so the loader silently falls back to the
  * disk-parsed values. Never throws. Mirrors `skills._index`.
  */
@@ -56,7 +56,7 @@ export const loadProjectSkillFlags = async (
 };
 
 /**
- * Resilient by contract: any failure yields empty resolved rows so the loader
+ * @description Resilient by contract: any failure yields empty resolved rows so the loader
  * silently falls back to the static-only view. Never throws. Mirrors
  * `skills._index` (`environment: interactive`, the developer-app context).
  */
@@ -75,7 +75,7 @@ export const loadSkillAvailability = async (
   }
 };
 
-/** Map a merged repo-skill entry to the compact autocomplete shape. */
+/** @description Map a merged repo-skill entry to the compact autocomplete shape. */
 export const toAutocompleteEntry = (
   entry: RepoSkillEntry,
 ): SkillAutocompleteEntry => {
@@ -92,7 +92,7 @@ export const toAutocompleteEntry = (
 };
 
 /**
- * Build the autocomplete list from the GraphQL `projectSkills` rows (description
+ * @description Build the autocomplete list from the GraphQL `projectSkills` rows (description
  * carried over the wire), overlaying the per-context effective flag from
  * `skillAvailability`. Used when filesystem discovery is unavailable (a deployed
  * app with no local checkout), so the menu still works from ingested data.
@@ -116,7 +116,7 @@ export const fromProjectSkills = (
 };
 
 /**
- * Compose the autocomplete skill list from filesystem discovery (primary,
+ * @description Compose the autocomplete skill list from filesystem discovery (primary,
  * carries descriptions) merged with the static `projectSkills` flags/tags and
  * the per-context `skillAvailability`. Falls back to the ingested rows when
  * filesystem discovery is unavailable (deployed app, no checkout).

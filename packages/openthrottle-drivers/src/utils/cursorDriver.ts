@@ -18,7 +18,7 @@ import {
 } from './shell-flags.ts';
 
 /**
- * Flags that attach the workspace's configured MCP servers to a headless run, verified against
+ * @description Flags that attach the workspace's configured MCP servers to a headless run, verified against
  * `cursor-agent` 2026.08.11-e8db854.
  *
  * `--approve-mcps` is the one that matters and is both necessary and sufficient: without it every
@@ -68,7 +68,7 @@ const capabilities: DriverCapabilities = {
 };
 
 /**
- * `cursor-agent models` prints a `Available models` header, a blank line, then one `<id> - <Label>`
+ * @description `cursor-agent models` prints a `Available models` header, a blank line, then one `<id> - <Label>`
  * row per model (verified against 2026.07.23). Capture the id token before ` - `; skip the header
  * and blanks.
  */

@@ -21,7 +21,7 @@ import type {
 } from './scheduled-agent-job-runs.types.ts';
 
 /**
- * Postgres returns bigint/numeric as strings (to avoid precision loss). Token counts
+ * @description Postgres returns bigint/numeric as strings (to avoid precision loss). Token counts
  * and costs here fit comfortably in JS numbers, so read them back as `number | null`.
  * Mirrors agent_token_usage's transformer (migration 083 / OT plan a55b76ba).
  */

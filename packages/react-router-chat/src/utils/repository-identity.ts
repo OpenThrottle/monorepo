@@ -10,17 +10,17 @@
  * state → chat, and the picker that consumes it is in this package.
  */
 
-/** Path separator used by both the filesystem paths and the remote URL paths we shorten. */
+/** @description Path separator used by both the filesystem paths and the remote URL paths we shorten. */
 const PATH_SEPARATOR = '/';
 
-/** How many trailing path segments {@link shortenFilesystemPath} keeps by default. */
+/** @description How many trailing path segments {@link shortenFilesystemPath} keeps by default. */
 const DEFAULT_PATH_SEGMENTS = 2;
 
-/** Leading ellipsis marking a filesystem path that was shortened. */
+/** @description Leading ellipsis marking a filesystem path that was shortened. */
 const ELLIPSIS = '…';
 
 /**
- * The split identity of a git remote: the lowercased host, the owner (an
+ * @description The split identity of a git remote: the lowercased host, the owner (an
  * organization/user, or a slash-joined nested GitLab group path) and the
  * repository name.
  * @public
@@ -35,7 +35,7 @@ export interface RepositoryRemoteIdentity {
 }
 
 /**
- * Split a git remote URL into `{ host, name, owner }`. Accepts the shapes git
+ * @description Split a git remote URL into `{ host, name, owner }`. Accepts the shapes git
  * itself accepts — `git@host:owner/repo.git`, `ssh://[user@]host/owner/repo`,
  * `http(s)://[user@]host/owner/repo` — stripping userinfo, lowercasing the host
  * and dropping a trailing `.git` or `/`. Nested GitLab groups collapse into the
@@ -90,7 +90,7 @@ export function parseRepositoryRemote(
 }
 
 /**
- * Shorten an absolute filesystem path to its last `segments` parts, prefixed
+ * @description Shorten an absolute filesystem path to its last `segments` parts, prefixed
  * with an ellipsis when anything was dropped (e.g.
  * `/Users/matt/Development/openthrottle` → `…/Development/openthrottle`). Used
  * as the row qualifier for local-only checkouts that have no remote to parse.

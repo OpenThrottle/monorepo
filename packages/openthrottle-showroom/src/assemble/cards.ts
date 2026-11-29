@@ -98,7 +98,7 @@ export interface CaptionPlate {
 }
 
 /**
- * Render each caption cue as a full-frame transparent PNG.
+ * @description Render each caption cue as a full-frame transparent PNG.
  *
  * Why not `subtitles` or `drawtext`: this host's ffmpeg is built without libass AND
  * without libfreetype, so it has neither filter — `ffmpeg -filters` lists only

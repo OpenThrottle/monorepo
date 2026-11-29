@@ -6,10 +6,10 @@
  * canonicalizes out of the URL.
  */
 
-/** Valid tab keys for the scheduled-job detail page. */
+/** @description Valid tab keys for the scheduled-job detail page. */
 export type ScheduleDetailTab = 'history' | 'prompt' | 'webhook';
 
-/** Search param for the active tab on schedule detail. Omitted when `prompt`. */
+/** @description Search param for the active tab on schedule detail. Omitted when `prompt`. */
 export const SCHEDULE_DETAIL_TAB_SEARCH_PARAM = 'tab';
 
 const SCHEDULE_DETAIL_TAB_VALUES: readonly ScheduleDetailTab[] = [
@@ -22,7 +22,7 @@ const isScheduleDetailTab = (raw: string): raw is ScheduleDetailTab => {
   return SCHEDULE_DETAIL_TAB_VALUES.some((tab) => tab === raw);
 };
 
-/** Parse the `tab` param for schedule detail; `null` for missing/unknown. */
+/** @description Parse the `tab` param for schedule detail; `null` for missing/unknown. */
 export const parseScheduleDetailTab = (
   raw: string | null,
 ): ScheduleDetailTab | null => {

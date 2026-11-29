@@ -3,7 +3,7 @@ import type { ChatReasoningLevelValue } from '../types';
 import { CHAT_REASONING_LEVEL, CHAT_SERVICE_TIER } from '../types';
 
 /**
- * Canonical UI labels for reasoning levels (overridable via props). Kept out of
+ * @description Canonical UI labels for reasoning levels (overridable via props). Kept out of
  * {@link ChatReasoningTierControl} per the repo's component/data split.
  * @public
  */
@@ -18,7 +18,7 @@ export const DEFAULT_REASONING_LABELS: Record<ChatReasoningLevelValue, string> =
   };
 
 /**
- * Canonical UI labels for service tiers (overridable via props). Kept out of
+ * @description Canonical UI labels for service tiers (overridable via props). Kept out of
  * {@link ChatReasoningTierControl} per the repo's component/data split.
  * @public
  */

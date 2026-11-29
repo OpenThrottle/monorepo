@@ -13,10 +13,10 @@ import type {
   RecordTokenUsageRowInput,
 } from './token-usage.input.ts';
 
-/** Largest batch one recordTokenUsage call accepts. */
+/** @description Largest batch one recordTokenUsage call accepts. */
 export const MAX_TOKEN_USAGE_BATCH_SIZE = 500;
 
-/** Trimmed value, or null when absent/blank. */
+/** @description Trimmed value, or null when absent/blank. */
 const toOptionalTrimmed = (value: string | null | undefined): string | null => {
   const trimmed = value?.trim() ?? '';
 
@@ -146,7 +146,7 @@ const toBatchRow = (
 };
 
 /**
- * Validate a recordTokenUsage batch and map it to repository rows. Any invalid
+ * @description Validate a recordTokenUsage batch and map it to repository rows. Any invalid
  * row (or an oversized batch) rejects the WHOLE batch with a BadRequestException
  * naming the row index, so the client can dead-letter the offending line.
  */
@@ -197,7 +197,7 @@ const toAccountIdentity = (
 };
 
 /**
- * The agent account each row reports, index-aligned with the batch, or null
+ * @description The agent account each row reports, index-aligned with the batch, or null
  * where a row carries none. Lenient by design: attribution decorates a row and
  * must never reject the batch, so an unusable account is simply null.
  */

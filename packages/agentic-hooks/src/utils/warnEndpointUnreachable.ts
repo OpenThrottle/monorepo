@@ -28,7 +28,7 @@ const pruneStaleSentinels = (dir: string, now: number): void => {
 };
 
 /**
- * Has this foreign-repo session already warned? Claims the sentinel as a side
+ * @description Has this foreign-repo session already warned? Claims the sentinel as a side
  * effect, so the first caller gets `false` and every later one `true`. Any
  * filesystem error answers `false` (warn rather than swallow a real fault).
  */
@@ -56,7 +56,7 @@ const claimSessionWarning = (sessionId: string | null | undefined): boolean => {
   }
 };
 
-/** Options for {@link warnEndpointUnreachable}. @public */
+/** @description Options for {@link warnEndpointUnreachable}. @public */
 export interface WarnEndpointUnreachableOptions {
   readonly message: string;
   readonly repoRoot: string;
@@ -64,7 +64,7 @@ export interface WarnEndpointUnreachableOptions {
 }
 
 /**
- * Log an unreachable-endpoint warning: always in an OpenThrottle checkout, once
+ * @description Log an unreachable-endpoint warning: always in an OpenThrottle checkout, once
  * per session elsewhere.
  *
  * @public

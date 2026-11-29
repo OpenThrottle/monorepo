@@ -48,7 +48,7 @@ export const PRONUNCIATIONS: ReadonlyArray<readonly [string, string]> = [
   ['read', 'reed'],
 ];
 
-/** Escape a literal for use inside a RegExp. */
+/** @description Escape a literal for use inside a RegExp. */
 const escape = (value: string): string => {
   return value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 };
@@ -65,7 +65,7 @@ const lexiconPattern = (written: string): RegExp => {
 };
 
 /**
- * Apply the lexicon. Leading word-boundary so "APIs" and "MCPs" still work, and
+ * @description Apply the lexicon. Leading word-boundary so "APIs" and "MCPs" still work, and
  * so a substring inside another word is left alone. `read` is narrower — a
  * trailing `y` is not rewritten, otherwise "ready" becomes "reedy".
  */

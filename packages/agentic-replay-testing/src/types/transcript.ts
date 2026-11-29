@@ -7,14 +7,14 @@
  */
 
 /**
- * Bumped when a transcript written by an older version can no longer be read.
+ * @description Bumped when a transcript written by an older version can no longer be read.
  *
  * @public
  */
 export const TRANSCRIPT_SCHEMA_VERSION = 1;
 
 /**
- * The `type` discriminator of every NDJSON line.
+ * @description The `type` discriminator of every NDJSON line.
  *
  * @public
  */
@@ -30,7 +30,7 @@ export type TranscriptLineTypesValue =
   (typeof TRANSCRIPT_LINE_TYPES)[TranscriptLineTypesKey];
 
 /**
- * Which stream an outbound or inbound line belongs to.
+ * @description Which stream an outbound or inbound line belongs to.
  *
  * @public
  */
@@ -46,7 +46,7 @@ export type TranscriptChannelsValue =
   (typeof TRANSCRIPT_CHANNELS)[TranscriptChannelsKey];
 
 /**
- * Which production seam drove the recording: a chat turn through a
+ * @description Which production seam drove the recording: a chat turn through a
  * conversation backend.
  *
  * @public
@@ -61,7 +61,7 @@ export type TranscriptSurfacesValue =
   (typeof TRANSCRIPT_SURFACES)[TranscriptSurfacesKey];
 
 /**
- * First line of every transcript: what was recorded, against which CLI build.
+ * @description First line of every transcript: what was recorded, against which CLI build.
  *
  * @public
  */
@@ -96,7 +96,7 @@ export interface TranscriptStdinLine {
 }
 
 /**
- * One stdout line, without its trailing newline.
+ * @description One stdout line, without its trailing newline.
  *
  * @public
  */
@@ -121,7 +121,7 @@ export interface TranscriptExitLine {
 }
 
 /**
- * Any single NDJSON line of a transcript.
+ * @description Any single NDJSON line of a transcript.
  *
  * @public
  */
@@ -134,7 +134,7 @@ export type TranscriptLine =
   | TranscriptStdoutLine;
 
 /**
- * A parsed transcript, folded into one value per stream.
+ * @description A parsed transcript, folded into one value per stream.
  *
  * @public
  */
@@ -155,7 +155,7 @@ export interface Transcript {
 }
 
 /**
- * Result of parsing a transcript file.
+ * @description Result of parsing a transcript file.
  *
  * @public
  */

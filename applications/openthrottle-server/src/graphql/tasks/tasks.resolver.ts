@@ -73,9 +73,9 @@ import {
   TasksByProjectIdResultObject,
 } from './task.object.ts';
 
-/** Default cap for the unpaginated tasks() list query so it never full-table-scans. */
+/** @description Default cap for the unpaginated tasks() list query so it never full-table-scans. */
 const DEFAULT_TASKS_LIMIT = 100;
-/** Hard ceiling for tasks() even when an explicit limit is supplied. */
+/** @description Hard ceiling for tasks() even when an explicit limit is supplied. */
 const MAX_TASKS_LIMIT = 500;
 
 const SORT_ORDER_UNIQUE_VIOLATION_MESSAGE = `A task with this sortOrder already exists for the plan`;
@@ -91,13 +91,13 @@ const isSortOrderUniqueViolation = (error: unknown): boolean => {
   );
 };
 
-/** Type guard for the {@link EmitNotification} payload mappers, whose `ret` is typed `unknown`. */
+/** @description Type guard for the {@link EmitNotification} payload mappers, whose `ret` is typed `unknown`. */
 const isTask = (ret: unknown): ret is Task => {
   return ret instanceof Task;
 };
 
 /**
- * Defensively parse the user-supplied requirements JSON string into an array.
+ * @description Defensively parse the user-supplied requirements JSON string into an array.
  * Returns [] when the input is null/undefined; throws BadRequestException for
  * malformed JSON or non-array payloads so bad input surfaces as a 400, not a 500.
  */
@@ -120,19 +120,19 @@ const parseRequirements = (
   return parsed;
 };
 
-/** Narrows the free-text GraphQL role arg to the hook role union, or 400s. */
+/** @description Narrows the free-text GraphQL role arg to the hook role union, or 400s. */
 const parseHookRole = (role: string): 'after' | 'before' => {
   if (role === 'before' || role === 'after') return role;
   throw new BadRequestException("hook role must be 'before' or 'after'");
 };
 
-/** Narrows the free-text GraphQL source arg to the hook source union, or 400s. */
+/** @description Narrows the free-text GraphQL source arg to the hook source union, or 400s. */
 const parseHookSource = (source: string): 'skill' | 'template' => {
   if (source === 'skill' || source === 'template') return source;
   throw new BadRequestException("hook source must be 'skill' or 'template'");
 };
 
-/** Narrows the optional scope arg to the hook scope union, or 400s. */
+/** @description Narrows the optional scope arg to the hook scope union, or 400s. */
 const parseHookScope = (
   scope: string | null | undefined,
 ): 'each' | 'once' | undefined => {

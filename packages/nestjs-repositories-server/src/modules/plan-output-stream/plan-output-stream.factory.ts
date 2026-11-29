@@ -9,7 +9,7 @@ import { plansFactory } from '../plans/plans.factory.ts';
 import type { PlanOutputStreamChunk } from './plan-output-stream-chunk.entity.ts';
 
 /**
- * Factory for building PlanOutputStreamChunk-shaped objects (plain data for mocks / tests).
+ * @description Factory for building PlanOutputStreamChunk-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ planId: '...' }) or .buildList(3, { iteration: 1 }).
  * @public
  */

@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import type { SanitizerPath } from './sanitizer.ts';
 
 /**
- * The OpenThrottle checkout this package lives in. Recorded prompts may name it
+ * @description The OpenThrottle checkout this package lives in. Recorded prompts may name it
  * (the foreign-workspace layer says where the OT monorepo is), and it differs
  * per machine and per worktree. Derived from this file's own location —
  * `packages/agentic-replay-testing/src/utils/` — so recorder and replay
@@ -34,7 +34,7 @@ function resolve(path: string): string {
 }
 
 /**
- * Every spelling of `path`: as given, resolved, and with each known base's
+ * @description Every spelling of `path`: as given, resolved, and with each known base's
  * literal and resolved prefixes swapped.
  */
 function spellings(path: string, bases: readonly string[]): string[] {
@@ -57,7 +57,7 @@ function spellings(path: string, bases: readonly string[]): string[] {
 }
 
 /**
- * Paths to tokenize for a spawn that ran in `cwd`.
+ * @description Paths to tokenize for a spawn that ran in `cwd`.
  *
  * @public
  */

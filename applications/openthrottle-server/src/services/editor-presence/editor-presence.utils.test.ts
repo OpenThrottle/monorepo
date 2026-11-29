@@ -29,7 +29,7 @@ const CLAUDE_BUNDLE = `/Applications/Claude.app`;
 const CURSOR_BUNDLE = `/Applications/Cursor.app`;
 const VSCODE_BUNDLE = `/Applications/Visual Studio Code.app`;
 
-/** A rejection shaped like the real thing — the probe reads `code`, not the message. */
+/** @description A rejection shaped like the real thing — the probe reads `code`, not the message. */
 const errnoError = (code: string, path: string): NodeJS.ErrnoException => {
   const error: NodeJS.ErrnoException = new Error(`${code}: ${path}`);
   error.code = code;
@@ -37,7 +37,7 @@ const errnoError = (code: string, path: string): NodeJS.ErrnoException => {
 };
 
 /**
- * Points `access` at an explicit set of existing paths. Everything else — including the
+ * @description Points `access` at an explicit set of existing paths. Everything else — including the
  * container markers — rejects ENOENT, which is what a plain host looks like.
  */
 const filesystem = (existing: readonly string[]): void => {
@@ -55,7 +55,7 @@ type SpawnOutcome =
   | { readonly kind: 'hang' };
 
 /**
- * Minimal `spawn` double: replays one outcome per invocation on the next tick so the
+ * @description Minimal `spawn` double: replays one outcome per invocation on the next tick so the
  * production code's listeners are attached first. `hang` never emits, exercising the
  * timeout path.
  */
@@ -96,7 +96,7 @@ const spawnReturns = (outcomeFor: (bundleId: string) => SpawnOutcome): void => {
   });
 };
 
-/** Spotlight finds nothing for anything — the ordinary "genuinely absent" reply. */
+/** @description Spotlight finds nothing for anything — the ordinary "genuinely absent" reply. */
 const spotlightEmpty = (): void => {
   return spawnReturns(() => ({ code: 0, kind: 'close', stdout: '' }));
 };

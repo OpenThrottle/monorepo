@@ -16,10 +16,10 @@ import { fileURLToPath } from 'node:url';
  * and follow the checklist in `databases/AGENTS.md`.
  */
 
-/** Name of a database this repository owns. */
+/** @description Name of a database this repository owns. */
 export type DatabaseName = 'cms' | 'openthrottle';
 
-/** One database and the migrations that build it. */
+/** @description One database and the migrations that build it. */
 export interface DatabaseDefinition {
   /** Tables whose presence proves the DB already carries this schema (gates the ledger cut-over). */
   readonly coreTables: readonly string[];
@@ -47,11 +47,11 @@ export interface DatabaseDefinition {
   readonly urlEnv: string | undefined;
 }
 
-/** Repository root, resolved from this module's own location (`databases/`). */
+/** @description Repository root, resolved from this module's own location (`databases/`). */
 const REPOSITORY_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * Every database, primary first. Migrations run in this order, and a failure
+ * @description Every database, primary first. Migrations run in this order, and a failure
  * stops the run before the next database.
  */
 export const DATABASES: readonly DatabaseDefinition[] = [
@@ -82,7 +82,7 @@ export const DATABASES: readonly DatabaseDefinition[] = [
   },
 ];
 
-/** The primary database's definition. */
+/** @description The primary database's definition. */
 export function primaryDatabase(): DatabaseDefinition {
   const primary = DATABASES.find((database) => database.primary);
   if (!primary) {
@@ -91,12 +91,12 @@ export function primaryDatabase(): DatabaseDefinition {
   return primary;
 }
 
-/** The definition named `name`, or `undefined` when no database has that name. */
+/** @description The definition named `name`, or `undefined` when no database has that name. */
 export function findDatabase(name: string): DatabaseDefinition | undefined {
   return DATABASES.find((database) => database.name === name);
 }
 
-/** Absolute path to a database's migrations directory. */
+/** @description Absolute path to a database's migrations directory. */
 export function migrationsDirFor(
   database: DatabaseDefinition,
   root: string = REPOSITORY_ROOT,
@@ -104,28 +104,28 @@ export function migrationsDirFor(
   return join(root, database.migrationsPath);
 }
 
-/** Identifier shape accepted for a database name: unquoted-safe, so no quoting surprises. */
+/** @description Identifier shape accepted for a database name: unquoted-safe, so no quoting surprises. */
 const DATABASE_NAME_PATTERN = /^[a-z_][a-z0-9_]{0,62}$/;
 
-/** Whether `name` is a database name this tooling will create (lowercase identifier). */
+/** @description Whether `name` is a database name this tooling will create (lowercase identifier). */
 export function isValidDatabaseName(name: string): boolean {
   return DATABASE_NAME_PATTERN.test(name);
 }
 
-/** `url` with its database (the path segment) replaced by `databaseName`. */
+/** @description `url` with its database (the path segment) replaced by `databaseName`. */
 export function withDatabaseName(url: string, databaseName: string): string {
   const parsed = new URL(url);
   parsed.pathname = `/${encodeURIComponent(databaseName)}`;
   return parsed.toString();
 }
 
-/** The database name in a connection URL's path. */
+/** @description The database name in a connection URL's path. */
 export function databaseNameOf(url: string): string {
   return decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
 }
 
 /**
- * Connection URL for `database`. The primary uses `primaryUrl` as is. Any other
+ * @description Connection URL for `database`. The primary uses `primaryUrl` as is. Any other
  * database takes its URL env var when set, otherwise `primaryUrl` with the
  * database swapped for its name env var (or its default name).
  */
@@ -148,7 +148,7 @@ export function resolveDatabaseUrl(
 }
 
 /**
- * The databases a run targets: all of them, or the one named by `only`.
+ * @description The databases a run targets: all of them, or the one named by `only`.
  * Returns `undefined` when `only` names no registered database.
  */
 export function selectDatabases(
@@ -160,7 +160,7 @@ export function selectDatabases(
 }
 
 /**
- * The value of `--database <name>` (or `--database=<name>`) in `argv`, or
+ * @description The value of `--database <name>` (or `--database=<name>`) in `argv`, or
  * `undefined` when the flag is absent. A flag with no value yields `''`.
  */
 export function parseDatabaseFlag(argv: readonly string[]): string | undefined {

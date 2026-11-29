@@ -18,7 +18,7 @@ import { DOGFOOD_NX_PROJECT_NAME } from '~/routing/skills/config/availability';
 import { readRuleInput } from '~/routing/skills/utils/skill-availability-action';
 
 /**
- * Loose-variable mutations (`upsertRuleSet`, `updateRule`, `removeRule`) do not
+ * @description Loose-variable mutations (`upsertRuleSet`, `updateRule`, `removeRule`) do not
  * take a single `input:` argument — their scalar fields are validated with
  * these composed schemas (the `projectId` is resolved server-side, not from the
  * form). `strict: false` at the call site lets the rule-authoring form's other

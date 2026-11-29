@@ -3,12 +3,12 @@ import { CHAT_CHECKOUT_KIND } from '../types';
 import { parseRepositoryRemote } from './repository-identity';
 
 /**
- * Heading for the trailing group of checkouts with no parseable remote — a
+ * @description Heading for the trailing group of checkouts with no parseable remote — a
  * provisional, local-only clone or a path that was registered by hand.
  */
 export const LOCAL_ONLY_GROUP_HEADING = 'Local only';
 
-/** One row of a {@link ChatCheckoutGroup}, in display order. @public */
+/** @description One row of a {@link ChatCheckoutGroup}, in display order. @public */
 export interface ChatCheckoutGroupEntry {
   readonly checkout: ChatCheckoutOption;
   /**
@@ -20,7 +20,7 @@ export interface ChatCheckoutGroupEntry {
   readonly nested: boolean;
 }
 
-/** One owner/org heading and the checkouts under it. @public */
+/** @description One owner/org heading and the checkouts under it. @public */
 export interface ChatCheckoutGroup {
   /** {@link options} paired with how each row sits in the tree, same order. */
   readonly entries: readonly ChatCheckoutGroupEntry[];
@@ -31,7 +31,7 @@ export interface ChatCheckoutGroup {
 }
 
 /**
- * Everything about a checkout worth matching a search query against, joined
+ * @description Everything about a checkout worth matching a search query against, joined
  * into the one string cmdk filters on: label, `owner`, `name`, `host`,
  * filesystem path and project name. Without this the search only sees the
  * display name — which is precisely the field that is ambiguous.
@@ -55,7 +55,7 @@ export function checkoutSearchTerms(
   ].filter((term): term is string => term != null && term !== '');
 }
 
-/** The group heading for one checkout's remote identity. */
+/** @description The group heading for one checkout's remote identity. */
 function resolveGroupHeading(
   identity: ReturnType<typeof parseRepositoryRemote>,
   qualifyWithHost: boolean,
@@ -71,12 +71,12 @@ function resolveGroupHeading(
   return identity.owner;
 }
 
-/** Case-insensitive, locale-aware compare used for every sort here. */
+/** @description Case-insensitive, locale-aware compare used for every sort here. */
 function compareText(a: string, b: string): number {
   return a.localeCompare(b, undefined, { sensitivity: 'base' });
 }
 
-/** Repository key within a group: the remote's name, else the display label. */
+/** @description Repository key within a group: the remote's name, else the display label. */
 function repositoryKeyOf(
   checkout: ChatCheckoutOption,
   identity: ReturnType<typeof parseRepositoryRemote>,
@@ -89,7 +89,7 @@ function isWorktree(checkout: ChatCheckoutOption): boolean {
 }
 
 /**
- * Order one group's rows: repositories alphabetically, and within each the
+ * @description Order one group's rows: repositories alphabetically, and within each the
  * primary checkout(s) first, then its worktrees — each tier by label. The
  * primary is the checkout people reach for; worktrees are the transient,
  * numerous ones, so they follow their parent instead of interleaving.
@@ -126,7 +126,7 @@ function orderGroupEntries(
 }
 
 /**
- * Group checkouts by the owner/org of their git remote, so several look-alike
+ * @description Group checkouts by the owner/org of their git remote, so several look-alike
  * `monorepo` checkouts land under visibly different headings. Checkouts with no
  * parseable remote collect into a trailing {@link LOCAL_ONLY_GROUP_HEADING}
  * group rather than being dropped or folded into someone else's org.

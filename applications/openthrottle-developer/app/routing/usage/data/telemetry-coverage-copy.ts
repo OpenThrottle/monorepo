@@ -5,7 +5,7 @@
  * same shape `capture-health-copy.ts` uses.
  */
 
-/** Warning kinds the server emits on a machine (see `telemetryCoverage`). */
+/** @description Warning kinds the server emits on a machine (see `telemetryCoverage`). */
 export const TELEMETRY_WARNING_KINDS = {
   BUFFER_GROWING: `BUFFER_GROWING`,
   BUFFER_STALE: `BUFFER_STALE`,
@@ -19,21 +19,21 @@ export type TelemetryWarningKindsKey = keyof typeof TELEMETRY_WARNING_KINDS;
 export type TelemetryWarningKindsValue =
   (typeof TELEMETRY_WARNING_KINDS)[TelemetryWarningKindsKey];
 
-/** Delivery legs a heartbeat can arrive through, in display order. */
+/** @description Delivery legs a heartbeat can arrive through, in display order. */
 export const TELEMETRY_DELIVERY_LEGS = [
   `repo`,
   `plugin-dir`,
   `marketplace`,
 ] as const;
 
-/** Display labels for the server's delivery-leg ids. */
+/** @description Display labels for the server's delivery-leg ids. */
 export const TELEMETRY_DELIVERY_LEG_LABELS: Readonly<Record<string, string>> = {
   marketplace: `Plugin`,
   'plugin-dir': `OT runs`,
   repo: `Repo hooks`,
 };
 
-/** Commands the section offers to copy. */
+/** @description Commands the section offers to copy. */
 export const TELEMETRY_COVERAGE_COMMANDS = {
   doctor: `pnpm run telemetry:doctor`,
   drain: `pnpm run telemetry:drain`,
@@ -45,7 +45,7 @@ export const TELEMETRY_COVERAGE_COMMANDS = {
   pluginUpdate: `claude plugin update openthrottle@openthrottle`,
 } as const;
 
-/** The `intent` field the row's "Forget machine" action posts to the /usage action. */
+/** @description The `intent` field the row's "Forget machine" action posts to the /usage action. */
 export const FORGET_TELEMETRY_MACHINE_INTENT = 'forgetTelemetryMachine';
 
 export const TELEMETRY_PAGE_COPY = {

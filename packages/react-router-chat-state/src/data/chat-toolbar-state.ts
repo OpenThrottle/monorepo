@@ -8,7 +8,7 @@ import { CHAT_COMPOSER_MODE } from '@openthrottle/react-router-chat';
 import { APP_NAME } from '@openthrottle/react-router-utils';
 
 /**
- * Schema version stamped into the persisted blob. Bump this whenever
+ * @description Schema version stamped into the persisted blob. Bump this whenever
  * {@link ChatToolbarState} changes shape so `normalizeChatToolbarState`
  * can migrate old blobs forward instead of wiping the user's saved toolbar.
  * @public
@@ -16,7 +16,7 @@ import { APP_NAME } from '@openthrottle/react-router-utils';
 export const CHAT_TOOLBAR_STATE_VERSION = 5 as const;
 
 /**
- * localStorage key for the persisted Chat Toolbar selections. Derived from
+ * @description localStorage key for the persisted Chat Toolbar selections. Derived from
  * `APP_NAME` at RUNTIME (via window.env / process.env), so the single shared
  * atom module namespaces per consuming app (developer vs admin) automatically.
  * @public
@@ -24,7 +24,7 @@ export const CHAT_TOOLBAR_STATE_VERSION = 5 as const;
 export const CHAT_TOOLBAR_STORAGE_KEY = `${APP_NAME}:chat:toolbar`;
 
 /**
- * Per-backend memory of the capability-gated toolbar controls. Keyed in
+ * @description Per-backend memory of the capability-gated toolbar controls. Keyed in
  * {@link ChatToolbarState.perBackend} by `decodeChatOption(modelId).backend`
  * (the CLI driver token, or `openai` for local endpoints), so each backend
  * restores its own last-used picks. Every field is optional; an absent field
@@ -38,7 +38,7 @@ export interface ChatToolbarBackendPrefs {
 }
 
 /**
- * The persisted Chat Toolbar selections. Deliberately global (single object,
+ * @description The persisted Chat Toolbar selections. Deliberately global (single object,
  * implicit-default Jotai store), mirroring the appearance-config precedent. The
  * id fields are `undefined` when unset so the consumer seeds them from loader
  * data; the enum fields are `undefined` when the user has made no explicit pick.
@@ -79,7 +79,7 @@ export interface ChatToolbarState {
 }
 
 /**
- * Default = Plan mode, everything else unset. The consumer fills the absent id
+ * @description Default = Plan mode, everything else unset. The consumer fills the absent id
  * fields from loader data (`models[0]`, `repositories[0]`, `personas[0]`) at
  * render time; reasoning/serviceTier/permissionMode stay unset until the user
  * chooses (and until the selected backend's capabilities allow them).

@@ -20,7 +20,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import { normalizeForMatch } from '../map-words.ts';
 import type { WordTiming } from '../types.ts';
 
-/** One SSE event: its `event:` name and its `data:` lines joined with a newline. */
+/** @description One SSE event: its `event:` name and its `data:` lines joined with a newline. */
 export interface SseEvent {
   readonly data: string;
   readonly event: string | undefined;
@@ -32,7 +32,7 @@ export interface SseParseState {
   readonly rest: string;
 }
 
-/** One parsed `data` payload of the stream. */
+/** @description One parsed `data` payload of the stream. */
 export interface TakeEvent {
   readonly audio: Buffer;
   readonly chunkOffsetSeconds: number;

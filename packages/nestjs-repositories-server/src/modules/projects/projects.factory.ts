@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { Project } from './project.entity.ts';
 
 /**
- * Factory for building Project-shaped objects (plain data for mocks / tests): a live project
+ * @description Factory for building Project-shaped objects (plain data for mocks / tests): a live project
  * by default. Override any field via .build({ name: '...' }) or .buildList(3, { nxProjectName: 'my-app' }).
  * @public
  */

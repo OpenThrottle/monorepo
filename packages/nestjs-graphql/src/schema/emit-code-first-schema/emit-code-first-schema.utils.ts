@@ -2,7 +2,7 @@ import type { DynamicModule, Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
 /**
- * Write the code-first SDL that `rootModule` emits to its `autoSchemaFile`,
+ * @description Write the code-first SDL that `rootModule` emits to its `autoSchemaFile`,
  * without booting the app.
  *
  * Opens the module graph in Nest **preview mode**: every module and provider

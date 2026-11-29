@@ -19,7 +19,7 @@
  */
 
 /**
- * Minimal {@link MediaQueryList} for jsdom. Extending `EventTarget` provides
+ * @description Minimal {@link MediaQueryList} for jsdom. Extending `EventTarget` provides
  * `addEventListener`/`removeEventListener`/`dispatchEvent` for free, so the
  * shim satisfies the interface structurally without any type assertions.
  */
@@ -38,7 +38,7 @@ class TestMediaQueryList extends EventTarget implements MediaQueryList {
   removeListener(): void {}
 }
 
-/** Default {@link DOMRectReadOnly} dimensions reported to ResizeObserver
+/** @description Default {@link DOMRectReadOnly} dimensions reported to ResizeObserver
  * callbacks when {@link InstallPolyfillsOptions.resizeObserverSize} is enabled.
  * Mirrors the de-facto `resize-observer-polyfill` test pattern of a non-zero
  * viewport so recharts `ResponsiveContainer` and Schedule-X measure real
@@ -49,7 +49,7 @@ const DEFAULT_RESIZE_OBSERVER_SIZE: Readonly<{
 }> = { height: 768, width: 1024 };
 
 /**
- * Builds a {@link ResizeObserver} shim for jsdom.
+ * @description Builds a {@link ResizeObserver} shim for jsdom.
  *
  * jsdom never reports layout, so the default shim is a genuine no-op (matching
  * historical behaviour). When `size` is provided, `observe()` schedules a
@@ -106,7 +106,7 @@ const createTestResizeObserver = (
 };
 
 /**
- * Track which globals this module actually installed so {@link uninstallPolyfills}
+ * @description Track which globals this module actually installed so {@link uninstallPolyfills}
  * can remove exactly those (and never a real implementation it deliberately
  * skipped). Each entry is a teardown closure registered at install time.
  */
@@ -149,7 +149,7 @@ const installResizeObserver = (
 };
 
 /**
- * No-op {@link IntersectionObserver} for jsdom, which omits the API. embla
+ * @description No-op {@link IntersectionObserver} for jsdom, which omits the API. embla
  * (the shadcn `Carousel`) constructs one on mount to track slides in view;
  * nothing is ever reported as intersecting.
  */
@@ -213,7 +213,7 @@ const installElementShims = (): void => {
 };
 
 /**
- * Local overload helper: hands a value back typed as `T` at a boundary the DOM
+ * @description Local overload helper: hands a value back typed as `T` at a boundary the DOM
  * lib types cannot express (a WebGL context stub, the heavily-overloaded
  * `getContext`) without an `as` cast. The implementation is an identity
  * function, so runtime behaviour is unchanged.
@@ -224,7 +224,7 @@ function asDomBoundary(value: unknown): unknown {
 }
 
 /**
- * `@paper-design/shaders` (behind `GradientMesh` / `GlobalAnimationWaves`) asks
+ * @description `@paper-design/shaders` (behind `GradientMesh` / `GlobalAnimationWaves`) asks
  * for a WebGL2 context and reads the global `visualViewport`. jsdom provides
  * neither: `getContext('webgl2')` returns null, the library throws
  * "WebGL is not supported in this browser" from an async mount effect, and
@@ -292,7 +292,7 @@ const installWebglStubs = (): void => {
   }
 };
 
-/** Options for {@link installPolyfills}. */
+/** @description Options for {@link installPolyfills}. */
 export type InstallPolyfillsOptions = {
   /**
    * Opt the {@link ResizeObserver} shim into reporting a non-zero size so
@@ -328,7 +328,7 @@ const resolveResizeObserverSize = (
 };
 
 /**
- * Install the jsdom shims OpenThrottle React Router component tests depend on:
+ * @description Install the jsdom shims OpenThrottle React Router component tests depend on:
  * `window.matchMedia`, `ResizeObserver`, `IntersectionObserver`,
  * `Element.prototype.scrollIntoView`, and Element pointer capture. Idempotent — each shim only patches when missing.
  *
@@ -353,7 +353,7 @@ export const installPolyfills = (
 };
 
 /**
- * Remove only the shims this module actually installed, restoring jsdom's
+ * @description Remove only the shims this module actually installed, restoring jsdom's
  * native (absent) behaviour. Provided for symmetry with {@link installPolyfills}
  * so a suite that needs the real unpatched globals can opt back out within a
  * file. Shims that were skipped because a real implementation already existed

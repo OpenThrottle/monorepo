@@ -18,7 +18,7 @@ import { TimelineResolver } from './timeline.resolver.ts';
 
 type QueryFn = (sql: string, params?: unknown[]) => Promise<unknown[]>;
 
-/** Mirrors the resolver's own cap; asserted rather than imported so a change is visible here. */
+/** @description Mirrors the resolver's own cap; asserted rather than imported so a change is visible here. */
 const ROWS_PER_KIND = 500;
 const FIXED_NOW = new Date('2026-09-05T00:00:00.000Z');
 
@@ -26,7 +26,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** The resolver only ever calls `query` on the DataSource. */
+/** @description The resolver only ever calls `query` on the DataSource. */
 const asDataSource = (query: QueryFn): DataSource => {
   return asMock<DataSource>({ query });
 };

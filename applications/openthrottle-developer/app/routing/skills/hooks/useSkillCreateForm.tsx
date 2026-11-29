@@ -13,7 +13,7 @@ import { SKILL_CREATE_COPY } from '~/routing/skills/data/copy';
 import { buildSkillScaffold } from '~/routing/skills/utils/buildSkillScaffold';
 import { splitTags } from '~/routing/skills/utils/splitTags';
 
-/** What the route action returns on a refusal. A success redirects instead. */
+/** @description What the route action returns on a refusal. A success redirects instead. */
 interface SkillCreateActionData {
   readonly error?: string;
 }

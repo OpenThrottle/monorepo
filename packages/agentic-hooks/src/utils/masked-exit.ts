@@ -38,7 +38,7 @@ export const MASKED_EXIT_TRAILING_RULE_ID = 'masked-exit-trailing';
 /** @public */
 export const MASKED_EXIT_PIPELINE_RULE_ID = 'masked-exit-pipeline';
 
-/** Operators after which the next statement runs whatever came before. */
+/** @description Operators after which the next statement runs whatever came before. */
 const UNCONDITIONAL_OR_ON_FAILURE: ReadonlySet<BashOperator> = new Set([
   ';',
   '||',
@@ -148,7 +148,7 @@ const enablesPipefail = (segment: BashSegment): boolean => {
   return flag !== undefined && /^-[a-z]*o$/.test(flag);
 };
 
-/** The filter a validation at `index` is piped into, or null. */
+/** @description The filter a validation at `index` is piped into, or null. */
 const filterAfter = (
   segments: readonly BashSegment[],
   index: number,

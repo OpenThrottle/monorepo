@@ -6,7 +6,7 @@ import type { Permission } from './permission.entity.ts';
 import type { PermissionsRepository } from './permissions.repository.ts';
 
 /**
- * Scalar/column fields of Permission (no relations).
+ * @description Scalar/column fields of Permission (no relations).
  * @public
  */
 export type PermissionData = Pick<

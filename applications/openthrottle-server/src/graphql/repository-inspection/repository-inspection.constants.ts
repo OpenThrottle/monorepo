@@ -1,5 +1,5 @@
 /**
- * Why a checkout is not recording. The UI renders copy per code rather than
+ * @description Why a checkout is not recording. The UI renders copy per code rather than
  * inventing its own explanation.
  */
 export const HOOK_TELEMETRY_REASONS = Object.freeze({
@@ -36,7 +36,7 @@ export const HOOK_TELEMETRY_STATUSES = Object.freeze({
   RECORDING: 'recording',
 } as const);
 
-/** Hook-config markers, in the order they are reported. */
+/** @description Hook-config markers, in the order they are reported. */
 export const HOOK_TELEMETRY_PRODUCER_MARKERS: ReadonlyArray<
   readonly [string, string]
 > = [

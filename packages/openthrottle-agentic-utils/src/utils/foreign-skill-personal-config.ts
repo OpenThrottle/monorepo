@@ -10,7 +10,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Env var enabling the personal skill tier. OFF unless set to a truthy value
+ * @description Env var enabling the personal skill tier. OFF unless set to a truthy value
  * (`1`/`true`/`yes`/`on`, case-insensitive). Default OFF.
  *
  * @public
@@ -18,7 +18,7 @@ import { join } from 'node:path';
 export const PERSONAL_SKILLS_ENABLED_ENV = `OPENTHROTTLE_PERSONAL_SKILLS_ENABLED`;
 
 /**
- * Env var overriding the personal skills directory. Defaults to `~/.openthrottle/skills`.
+ * @description Env var overriding the personal skills directory. Defaults to `~/.openthrottle/skills`.
  *
  * @public
  */

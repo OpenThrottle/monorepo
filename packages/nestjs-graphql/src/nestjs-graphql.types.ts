@@ -4,7 +4,7 @@ import type { ApolloServerPluginResponseCacheOptions } from '@apollo/server-plug
 import type { ApolloDriverConfig } from '@nestjs/apollo';
 
 /**
- * Opt-in cache configuration for NestjsGraphqlModule.forRoot().
+ * @description Opt-in cache configuration for NestjsGraphqlModule.forRoot().
  *
  * @public
  */
@@ -16,7 +16,7 @@ export interface NestjsGraphqlCacheOptions {
 }
 
 /**
- * Options for NestjsGraphqlModule.forRoot(); extends ApolloDriverConfig with optional cache plugins.
+ * @description Options for NestjsGraphqlModule.forRoot(); extends ApolloDriverConfig with optional cache plugins.
  *
  * @public
  */

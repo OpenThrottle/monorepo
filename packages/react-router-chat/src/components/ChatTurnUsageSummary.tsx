@@ -16,7 +16,7 @@ export interface ChatTurnUsageSummaryProps {
 }
 
 /**
- * Per-turn token/usage readout: a compact {@link Badge} (e.g. `↑ 1.2k · ↓ 340`)
+ * @description Per-turn token/usage readout: a compact {@link Badge} (e.g. `↑ 1.2k · ↓ 340`)
  * with a hover {@link Tooltip} breakdown (input / output / cache / total / cost
  * / model). Best-effort — when the backend reported no counts the badge renders
  * nothing (an error still surfaces as an alert). The full breakdown is mirrored

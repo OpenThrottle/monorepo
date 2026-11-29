@@ -8,7 +8,7 @@ import type { EmbeddingsProvider } from '../embeddings.ts';
 import type { StoredChunk, VectorStore } from '../semantic.ts';
 import { indexWorkspace } from '../semantic.ts';
 
-/** An in-memory {@link VectorStore} that records calls, keyed by chunk id. */
+/** @description An in-memory {@link VectorStore} that records calls, keyed by chunk id. */
 function createMemoryStore(): VectorStore & {
   byId: Map<string, StoredChunk>;
   cleared: number;
@@ -41,7 +41,7 @@ function createMemoryStore(): VectorStore & {
   };
 }
 
-/** A provider that returns a deterministic vector per text (no live model). */
+/** @description A provider that returns a deterministic vector per text (no live model). */
 function fakeProvider(): EmbeddingsProvider & {
   embed: ReturnType<typeof vi.fn>;
 } {

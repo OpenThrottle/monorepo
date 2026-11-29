@@ -23,7 +23,7 @@ const asString = (value: unknown): string | undefined => {
   return isString ? value : undefined;
 };
 
-/** One `text` part snapshot → the suffix beyond what was already emitted for its `part.id`. */
+/** @description One `text` part snapshot → the suffix beyond what was already emitted for its `part.id`. */
 function mapText(
   part: Record<string, unknown>,
   emittedLen: Map<string, number>,
@@ -49,7 +49,7 @@ function mapText(
 }
 
 /**
- * Event types that carry a tool part. opencode 1.18 names them `tool_use`;
+ * @description Event types that carry a tool part. opencode 1.18 names them `tool_use`;
  * earlier builds used `tool`, which stays accepted for replaying old streams.
  */
 const TOOL_EVENT_TYPES: ReadonlySet<unknown> = new Set(['tool', 'tool_use']);
@@ -121,7 +121,7 @@ function mapTool(
   return chunks;
 }
 
-/** A `step_finish` part → a usage chunk carrying tokens + cost. */
+/** @description A `step_finish` part → a usage chunk carrying tokens + cost. */
 function mapStepFinish(part: Record<string, unknown>): ConversationStreamChunk {
   return {
     delta: '',
@@ -132,7 +132,7 @@ function mapStepFinish(part: Record<string, unknown>): ConversationStreamChunk {
 }
 
 /**
- * A stateful opencode event → chunk mapper. Call {@link OpencodeEventMapper.map}
+ * @description A stateful opencode event → chunk mapper. Call {@link OpencodeEventMapper.map}
  * per parsed NDJSON object; it returns zero or more chunks (a first-seen session
  * id yields an extra leading `session` chunk).
  *
@@ -143,7 +143,7 @@ export interface OpencodeEventMapper {
 }
 
 /**
- * Create a fresh mapper (per stream — it holds per-part emitted-length state).
+ * @description Create a fresh mapper (per stream — it holds per-part emitted-length state).
  *
  * @public
  */

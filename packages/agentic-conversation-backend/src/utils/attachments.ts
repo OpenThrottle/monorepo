@@ -14,7 +14,7 @@ import { isErrorWithCode, toErrorMessage } from '@openthrottle/nodejs-utils';
 import type { ConversationAttachment } from '../types/conversation-backend.ts';
 
 /**
- * The attachment paths, deduplicated and in first-seen order. Empty when the
+ * @description The attachment paths, deduplicated and in first-seen order. Empty when the
  * list is absent or empty.
  */
 export function attachmentPaths(
@@ -25,7 +25,7 @@ export function attachmentPaths(
 }
 
 /**
- * The attachment's bytes, base64-encoded: what an inline image part (ACP
+ * @description The attachment's bytes, base64-encoded: what an inline image part (ACP
  * `image` block, OpenAI `data:` URL) carries.
  */
 export async function readAttachmentBase64(
@@ -36,7 +36,7 @@ export async function readAttachmentBase64(
 }
 
 /**
- * Build the "Attached images" preamble, or `''` when there is nothing to
+ * @description Build the "Attached images" preamble, or `''` when there is nothing to
  * inject. It names absolute paths and tells the agent to view them with its
  * Read tool.
  */
@@ -55,7 +55,7 @@ export function attachmentsPreamble(
 }
 
 /**
- * Prepend the {@link attachmentsPreamble} to a composed CLI prompt, separated
+ * @description Prepend the {@link attachmentsPreamble} to a composed CLI prompt, separated
  * by a blank line. Returns the prompt unchanged when there are no attachments.
  */
 export function withAttachments(
@@ -67,7 +67,7 @@ export function withAttachments(
 }
 
 /**
- * Prefix of a per-turn staging directory. It sits INSIDE the attachments root
+ * @description Prefix of a per-turn staging directory. It sits INSIDE the attachments root
  * (so a hardlink never crosses a filesystem) and starts with `.turn-`, a name
  * the attachments janitor ignores: it only touches `<sha256>.<ext>` and
  * `.tmp-*` entries, and never recurses into directories.
@@ -75,7 +75,7 @@ export function withAttachments(
 export const TURN_ATTACHMENTS_DIR_PREFIX = '.turn-';
 
 /**
- * A turn's attachments staged into a private directory. Granting `dir` (and
+ * @description A turn's attachments staged into a private directory. Granting `dir` (and
  * only `dir`) lets the agent read this turn's images and no other upload.
  */
 export interface StagedTurnAttachments {
@@ -88,7 +88,7 @@ export interface StagedTurnAttachments {
 }
 
 /**
- * Outcome of {@link stageTurnAttachments}: a result, not a throw, so the caller
+ * @description Outcome of {@link stageTurnAttachments}: a result, not a throw, so the caller
  * can surface a failed turn without a `try`/`catch`.
  */
 export type StageTurnAttachmentsResult =
@@ -96,7 +96,7 @@ export type StageTurnAttachmentsResult =
   | { readonly ok: true; readonly staged: StagedTurnAttachments | undefined };
 
 /**
- * Hardlink `source` to `target`, falling back to a copy when the link is
+ * @description Hardlink `source` to `target`, falling back to a copy when the link is
  * impossible (`EXDEV` across filesystems, `EPERM`/`ENOTSUP` where the
  * filesystem forbids hardlinks). A hardlink keeps the inode alive even if the
  * janitor unlinks the root entry mid-turn; the bytes are freed once the
@@ -115,7 +115,7 @@ async function linkOrCopy(source: string, target: string): Promise<void> {
 }
 
 /**
- * Stage the turn's attachments into a fresh `<root>/.turn-XXXXXX` directory
+ * @description Stage the turn's attachments into a fresh `<root>/.turn-XXXXXX` directory
  * (mode 0700) and return copies of the attachments pointing inside it. The
  * root is the first attachment's parent directory. With no attachments there is
  * nothing to grant and `staged` is `undefined`. On any failure the partial

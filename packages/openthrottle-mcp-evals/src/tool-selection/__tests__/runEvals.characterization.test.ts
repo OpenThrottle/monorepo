@@ -77,7 +77,7 @@ const CASE_ORDER = [
   'plan-list-in-progress',
 ];
 
-/** Selections per case id, consumed in trial order (three trials per case). */
+/** @description Selections per case id, consumed in trial order (three trials per case). */
 const SCRIPT: Readonly<Record<string, readonly Selection[]>> = {
   // a control failing
   'control-git-log': [

@@ -10,7 +10,7 @@ import {
 const DEFAULT_OWNER: GithubOrg = 'openthrottle';
 const DEFAULT_REPO: GithubRepo = 'monorepo';
 
-/** Parsed dashboard GitHub owner and repository from URL search params. */
+/** @description Parsed dashboard GitHub owner and repository from URL search params. */
 interface ParsedDashboardGithubParams {
   readonly owner: GithubOrg;
   readonly repo: GithubRepo;

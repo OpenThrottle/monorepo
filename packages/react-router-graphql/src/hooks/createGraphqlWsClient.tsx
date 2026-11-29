@@ -12,17 +12,17 @@ import type { Client, ClientOptions } from 'graphql-ws';
 import { createClient } from 'graphql-ws';
 
 /**
- * Browser graphql-ws client handle (null during SSR).
+ * @description Browser graphql-ws client handle (null during SSR).
  */
 export type GraphqlWsClient = Client;
 
 /**
- * Connection params (or async provider) sent on every (re)connect.
+ * @description Connection params (or async provider) sent on every (re)connect.
  */
 export type GraphqlWsConnectionParams = ClientOptions['connectionParams'];
 
 /**
- * Options for {@link createGraphqlWsClient}.
+ * @description Options for {@link createGraphqlWsClient}.
  */
 export interface CreateGraphqlWsClientOptions {
   /**

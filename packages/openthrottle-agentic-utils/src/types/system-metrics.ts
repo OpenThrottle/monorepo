@@ -1,5 +1,5 @@
 /**
- * Linux Pressure Stall Information (PSI) for CPU.
+ * @description Linux Pressure Stall Information (PSI) for CPU.
  * From /proc/pressure/cpu: shows percentage of time tasks were stalled on CPU.
  * "some" = at least one task stalled; "full" = all runnable tasks stalled.
  */
@@ -27,7 +27,7 @@ export interface PsiCpuMetrics {
 }
 
 /**
- * System load average from os.loadavg().
+ * @description System load average from os.loadavg().
  * Represents average number of processes in the run queue over 1, 5, and 15 minutes.
  */
 export interface LoadAverageMetrics {
@@ -41,7 +41,7 @@ export interface LoadAverageMetrics {
 }
 
 /**
- * System-level CPU metrics snapshot at a point in time.
+ * @description System-level CPU metrics snapshot at a point in time.
  * Captured at job start and end to measure system pressure during execution.
  */
 export interface SystemCpuSnapshot {
@@ -54,7 +54,7 @@ export interface SystemCpuSnapshot {
 }
 
 /**
- * Complete system CPU metrics for a job, including start/end snapshots and deltas.
+ * @description Complete system CPU metrics for a job, including start/end snapshots and deltas.
  */
 export interface SystemCpuMetrics {
   /** Snapshot at job end. */

@@ -5,7 +5,7 @@ const CONVERSATION_PREFIX = 'conversation:';
 const SECTION_PREFIX = 'section:';
 
 /**
- * What a conversation drop asks the host to do: pin, move into a group, or
+ * @description What a conversation drop asks the host to do: pin, move into a group, or
  * ungroup and unpin (a drop on a date section).
  */
 export type ConversationDropAction =

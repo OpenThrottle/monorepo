@@ -11,7 +11,7 @@ export type AgentAccountCredentialKind =
   (typeof AGENT_ACCOUNT_CREDENTIAL_KINDS)[keyof typeof AGENT_ACCOUNT_CREDENTIAL_KINDS];
 
 /**
- * Scalar/column fields of {@link AgentAccount} (no relations).
+ * @description Scalar/column fields of {@link AgentAccount} (no relations).
  * @public
  */
 export type AgentAccountData = Pick<

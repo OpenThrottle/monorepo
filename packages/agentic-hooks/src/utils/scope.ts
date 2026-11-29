@@ -24,11 +24,11 @@ import type { Scope } from '../types.ts';
 import { resolveCheckoutRoot } from './checkout-root.ts';
 import { findLedgeredCopy } from './findLedgeredCopy.ts';
 
-/** Env var overriding the personal skills root. */
+/** @description Env var overriding the personal skills root. */
 const PERSONAL_SKILLS_DIR_ENV = 'OPENTHROTTLE_PERSONAL_SKILLS_DIR';
 
 /**
- * Where ot-skill-sync links a personal skill into the repo. This is the canonical, tool-neutral
+ * @description Where ot-skill-sync links a personal skill into the repo. This is the canonical, tool-neutral
  * location: sync writes the real symlink here, and every per-tool fan-out folder is itself a link
  * that chains through it. Probing only this one keeps the core free of tool names — naming the
  * per-tool folders here is what `__tests__/neutrality.test.ts` exists to catch, and they would
@@ -37,7 +37,7 @@ const PERSONAL_SKILLS_DIR_ENV = 'OPENTHROTTLE_PERSONAL_SKILLS_DIR';
 const SKILL_LINK_DIR = path.join('.agents', 'skills');
 
 /**
- * Where a person's skills live. Vendored deliberately: the source of truth is
+ * @description Where a person's skills live. Vendored deliberately: the source of truth is
  * `resolvePersonalSkillsRoot` in
  * `packages/openthrottle-agentic-utils/src/utils/foreign-skill-personal-config.ts`,
  * but that package's only export is a barrel pulling in `openai`, the drivers package and
@@ -59,7 +59,7 @@ const resolvePersonalSkillsRoot = (env: NodeJS.ProcessEnv): string => {
 };
 
 /**
- * True when `candidate` resolves (after realpath) strictly inside `root`. Both sides are
+ * @description True when `candidate` resolves (after realpath) strictly inside `root`. Both sides are
  * realpath'd, because a personal skill reaches the agent as a symlink under a fan-out dir
  * pointing at the external root — a plain path-prefix test on the link would never match.
  * Unresolvable (missing, dangling, unreadable) ⇒ false.
@@ -86,7 +86,7 @@ const isUnderRoot = (root: string, candidate: string): boolean => {
 };
 
 /**
- * Membership in the CURRENTLY RESOLVED personal root is the test, not "anything outside the
+ * @description Membership in the CURRENTLY RESOLVED personal root is the test, not "anything outside the
  * repo": a skill whose realpath escapes the checkout but lands somewhere other than this user's
  * personal root is nobody's personal tier and stays `third-party`. Same reasoning as
  * `deriveSkillProvenance` in the developer app's `discover-repo-skills.server.ts`.

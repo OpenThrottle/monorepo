@@ -11,7 +11,7 @@
  */
 
 /**
- * A shell control operator joining two simple commands. A newline is read as
+ * @description A shell control operator joining two simple commands. A newline is read as
  * `;`; subshell parentheses are not operators.
  *
  * @public
@@ -19,7 +19,7 @@
 export type BashOperator = '&&' | '&' | ';' | '|' | '|&' | '||';
 
 /**
- * One simple command as the lexer sees it: its words after quote removal, the
+ * @description One simple command as the lexer sees it: its words after quote removal, the
  * same words as written in the source, and the operator joining it to the previous command (`null` for the first).
  *
  * @public
@@ -32,7 +32,7 @@ export interface LexedShellSegment {
 }
 
 /**
- * One simple command from a shell line, plus the directory it will run in when
+ * @description One simple command from a shell line, plus the directory it will run in when
  * that can be known statically (`null` when an earlier `cd` went somewhere the
  * parser cannot follow, e.g. `cd "$DIR"`).
  *
@@ -49,7 +49,7 @@ export interface ParsedBashCommand {
 }
 
 /**
- * What GitHub says about one pull request, or `unknown` for anything short of
+ * @description What GitHub says about one pull request, or `unknown` for anything short of
  * a clean answer (no CLI, no auth, no such PR, a timeout).
  *
  * @public
@@ -64,7 +64,7 @@ export type PullRequestState =
   | { readonly kind: 'unknown' };
 
 /**
- * Which pull request a command targets. `selector` is the number, URL or
+ * @description Which pull request a command targets. `selector` is the number, URL or
  * branch the command named, or `null` for "the current branch's PR".
  *
  * @public
@@ -81,7 +81,7 @@ export type PullRequestLookup = (
 ) => Promise<PullRequestState>;
 
 /**
- * Capabilities a rule may use. Injected so rules stay pure and testable.
+ * @description Capabilities a rule may use. Injected so rules stay pure and testable.
  *
  * @public
  */
@@ -133,7 +133,7 @@ export interface BashGuardFinding {
 }
 
 /**
- * The registry's combined answer. Any deny wins; otherwise any warn; otherwise
+ * @description The registry's combined answer. Any deny wins; otherwise any warn; otherwise
  * allow. `findings` carries every rule that did not allow, in registry order.
  *
  * @public

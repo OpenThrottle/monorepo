@@ -169,7 +169,7 @@ const slash = (input: {
   });
 };
 
-/** Stand-in swapped for the temp repo path when a transcript is written. */
+/** @description Stand-in swapped for the temp repo path when a transcript is written. */
 const REPO_PLACEHOLDER = '__REPO__';
 
 describe('the backfill', () => {

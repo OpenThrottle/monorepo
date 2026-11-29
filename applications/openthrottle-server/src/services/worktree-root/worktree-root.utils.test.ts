@@ -30,24 +30,24 @@ import {
 
 const BASE = '/Users/matt/Development/openthrottle';
 
-/** What OT appends beneath the root for BASE, given the remote stubbed below. */
+/** @description What OT appends beneath the root for BASE, given the remote stubbed below. */
 const NS = 'acme/openthrottle';
 
-/** The origin remote the next {@link resolveRoot} call passes in; null for a repo with none. */
+/** @description The origin remote the next {@link resolveRoot} call passes in; null for a repo with none. */
 const remoteState: { current: string | null } = { current: null };
 
 const withRemote = (remote: string | null): void => {
   remoteState.current = remote;
 };
 
-/** {@link resolveWorktreeRoot} with the remote {@link withRemote} last set, as a caller passes it. */
+/** @description {@link resolveWorktreeRoot} with the remote {@link withRemote} last set, as a caller passes it. */
 const resolveRoot = (
   params: Omit<ResolveWorktreeRootParams, 'originRemote'>,
 ): ReturnType<typeof resolveWorktreeRoot> => {
   return resolveWorktreeRoot({ ...params, originRemote: remoteState.current });
 };
 
-/** No `.env` on disk — the common case; `readFileSync` throws ENOENT. */
+/** @description No `.env` on disk — the common case; `readFileSync` throws ENOENT. */
 const withoutCheckoutEnv = (): void => {
   mockReadFileSync.mockImplementation(() => {
     throw new Error('ENOENT: no such file or directory');

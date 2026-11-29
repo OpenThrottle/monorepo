@@ -83,12 +83,12 @@ export const assertHumanApprover = (principal: AuthPrincipal): void => {
   }
 };
 
-/** Env var: most live jobs one owner may have, whichever surface created them. */
+/** @description Env var: most live jobs one owner may have, whichever surface created them. */
 const MAX_PER_OWNER_ENV = 'SCHEDULED_AGENT_JOBS_MAX_PER_OWNER';
 const DEFAULT_MAX_PER_OWNER = 25;
-/** Most live agent-created (`created_via = 'mcp'`) jobs one owner may have. Not configurable. */
+/** @description Most live agent-created (`created_via = 'mcp'`) jobs one owner may have. Not configurable. */
 const MAX_MCP_PER_OWNER = 10;
-/** Env var: when `true`, agent-created jobs are stored disabled until a human approves them. */
+/** @description Env var: when `true`, agent-created jobs are stored disabled until a human approves them. */
 const MCP_REQUIRE_APPROVAL_ENV = 'SCHEDULED_AGENT_JOBS_MCP_REQUIRE_APPROVAL';
 
 /**

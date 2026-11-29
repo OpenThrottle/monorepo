@@ -74,10 +74,10 @@ export class GetPullInput {
   repo!: string;
 }
 
-/** Period bucket for lines-added/deleted aggregation. */
+/** @description Period bucket for lines-added/deleted aggregation. */
 type LinesAddedDeletedPeriodInput = 'month' | 'week';
 
-/** Period bucket for open-to-merged cycle time (optional). */
+/** @description Period bucket for open-to-merged cycle time (optional). */
 type OpenToMergedCycleTimePeriodInput = 'month' | 'week';
 
 @InputType()
@@ -124,7 +124,7 @@ export class LinesAddedDeletedInput {
   repo!: string;
 }
 
-/** State filter for PR counts by label (open, closed, or all). */
+/** @description State filter for PR counts by label (open, closed, or all). */
 type PrCountByLabelStateInput = 'all' | 'closed' | 'open';
 
 @InputType()
@@ -146,10 +146,10 @@ export class PrCountByLabelInput {
   state!: PrCountByLabelStateInput | null;
 }
 
-/** Period bucket for PRs merged per week/month. */
+/** @description Period bucket for PRs merged per week/month. */
 type PrsMergedPerPeriodInputPeriod = 'month' | 'week';
 
-/** Period bucket for review cycle time (optional). */
+/** @description Period bucket for review cycle time (optional). */
 type ReviewCycleTimePeriodInput = 'month' | 'week';
 
 @InputType()
@@ -195,7 +195,7 @@ export class PrsMergedPerPeriodInput {
   repo!: string;
 }
 
-/** Period bucket for commits per PR (optional). */
+/** @description Period bucket for commits per PR (optional). */
 type CommitsPerPrPeriodInput = 'month' | 'week';
 
 @InputType()

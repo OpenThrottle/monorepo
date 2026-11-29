@@ -43,16 +43,16 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The Saved-map-views plan from src/fixtures/demo-content.ts (PENDING). */
+/** @description The Saved-map-views plan from src/fixtures/demo-content.ts (PENDING). */
 const PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000004';
 
-/** Its overgrown task — the one the fixture wrote to be promoted on camera. */
+/** @description Its overgrown task — the one the fixture wrote to be promoted on camera. */
 const TASK_ID = 'd0d0d0d0-0000-4000-8000-000000000402';
 
-/** Must match the fixture task's title: promotion names the new plan after it. */
+/** @description Must match the fixture task's title: promotion names the new plan after it. */
 const PROMOTED_TITLE = 'Share saved views across the team';
 
-/** The server's SEED_TASK_TITLE — the one task a promoted plan starts with. */
+/** @description The server's SEED_TASK_TITLE — the one task a promoted plan starts with. */
 const SEED_TASK_TITLE = 'Break down and scope this plan';
 
 export const flow: DemoFlow = {

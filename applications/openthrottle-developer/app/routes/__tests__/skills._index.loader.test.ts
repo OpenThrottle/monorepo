@@ -80,7 +80,7 @@ function asMock(value: unknown): unknown {
 }
 
 /**
- * Route the mock by document: the loader fires ProjectSkills and
+ * @description Route the mock by document: the loader fires ProjectSkills and
  * SkillAvailability in parallel. `availability` defaults to empty so tests that
  * only care about the static merge keep the static-only fallback.
  */

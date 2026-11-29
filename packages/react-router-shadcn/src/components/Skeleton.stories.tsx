@@ -11,12 +11,12 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Shape comes entirely from `className` — the component only supplies the pulse. */
+/** @description Shape comes entirely from `className` — the component only supplies the pulse. */
 export const Default: Story = {
   render: () => <Skeleton className="h-4 w-48" />,
 };
 
-/** A loading placeholder shaped like the content it stands in for. */
+/** @description A loading placeholder shaped like the content it stands in for. */
 export const CardPlaceholder: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

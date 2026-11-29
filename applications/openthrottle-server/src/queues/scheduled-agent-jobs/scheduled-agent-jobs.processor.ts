@@ -69,7 +69,7 @@ import {
 import { ScheduledAgentJobSchedulerService } from './scheduler/scheduler.service.ts';
 import { ScheduledAgentJobUsageLimitResumeService } from './usage-limit-resume/usage-limit-resume.service.ts';
 
-/** Run-status terminal states — a run in one of these is done and must not be re-marked. */
+/** @description Run-status terminal states — a run in one of these is done and must not be re-marked. */
 const TERMINAL_RUN_STATUSES: ReadonlySet<ScheduledAgentJobRunStatus> = new Set([
   'cancelled',
   'failed',

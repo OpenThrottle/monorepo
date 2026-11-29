@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CONVERSATION_CLI_BACKENDS } from '../registry.ts';
 
 /**
- * The drift guard: the routing registry (which the server derives `CLI_BACKENDS`
+ * @description The drift guard: the routing registry (which the server derives `CLI_BACKENDS`
  * from) and each driver's `capabilities.chatStreaming` flag (which feeds
  * `chatCapable` → the composer + the resolver's accepted-backend allowlist) MUST
  * agree. If they diverge, a driver could be OFFERED as a chat backend but route

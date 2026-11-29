@@ -47,11 +47,11 @@ import {
   resolveCursorMarketplaceCacheDir,
 } from './cursor-marketplace-install.ts';
 
-/** Key of this plugin in Claude Code's `installed_plugins.json`. */
+/** @description Key of this plugin in Claude Code's `installed_plugins.json`. */
 const MARKETPLACE_PLUGIN_KEY = 'openthrottle@openthrottle';
 
 /**
- * Claude Code's config directory: `CLAUDE_CONFIG_DIR` when set, else `~/.claude`.
+ * @description Claude Code's config directory: `CLAUDE_CONFIG_DIR` when set, else `~/.claude`.
  *
  * @public
  */
@@ -64,7 +64,7 @@ export const resolveClaudeConfigDir = (
 };
 
 /**
- * Which delivery leg this process is running under (contract §8, first match wins):
+ * @description Which delivery leg this process is running under (contract §8, first match wins):
  * the driver's `OPENTHROTTLE_HOOK_DELIVERY=plugin-dir` stamp; a plugin root under
  * `<claude config dir>/plugins/cache/` (marketplace); any other plugin root (a hand-passed
  * `--plugin-dir`); no plugin root (the repo's own settings).
@@ -90,7 +90,7 @@ export const detectDeliveryLeg = ({
 };
 
 /**
- * Read the marketplace plugin out of `installed_plugins.json`'s text. `null` text (file unreadable)
+ * @description Read the marketplace plugin out of `installed_plugins.json`'s text. `null` text (file unreadable)
  * and text whose shape is not recognized are both "unknown"; a readable file without the key is a
  * definite "not installed".
  *
@@ -133,7 +133,7 @@ export const parseMarketplaceInstall = (
 // neutral `sendHeartbeat`. Kept apart from the entrypoint (`../scripts/claude-heartbeat.ts`) so it
 // can be exercised without `process.exit`.
 
-/** The running payload's own version, or null outside a plugin. */
+/** @description The running payload's own version, or null outside a plugin. */
 const resolvePluginVersion = (env: NodeJS.ProcessEnv): string | null => {
   const pluginRoot = env.CLAUDE_PLUGIN_ROOT?.trim();
   if (!pluginRoot) {
@@ -146,7 +146,7 @@ const resolvePluginVersion = (env: NodeJS.ProcessEnv): string | null => {
 };
 
 /**
- * Gather the facts, post one heartbeat, record the receipt. Never throws. Returns the receipt, or
+ * @description Gather the facts, post one heartbeat, record the receipt. Never throws. Returns the receipt, or
  * null when no heartbeat could be built (no machine id).
  *
  * @public
@@ -198,10 +198,10 @@ export const runHeartbeat = async ({
 // plugins directory. It stands down when the host's own registration of the heartbeat will send one,
 // so a repository that registers both never sends two.
 
-/** The bundle name every tool's registration of the heartbeat points at. */
+/** @description The bundle name every tool's registration of the heartbeat points at. */
 const HEARTBEAT_BUNDLE = 'skill-usage-heartbeat';
 
-/** A host other than Claude Code. @public */
+/** @description A host other than Claude Code. @public */
 export type ForeignBundleHost = Exclude<ClaudeBundleHost, 'claude-code'>;
 
 interface ForeignHostContext {
@@ -212,7 +212,7 @@ interface ForeignHostContext {
   readonly scriptPath: string | undefined;
 }
 
-/** Inputs to {@link isForeignHostHeartbeatShadowed}; the defaults are the running process's. */
+/** @description Inputs to {@link isForeignHostHeartbeatShadowed}; the defaults are the running process's. */
 interface ShadowCheckOptions {
   readonly env?: NodeJS.ProcessEnv;
   readonly homeDir?: string;
@@ -221,19 +221,19 @@ interface ShadowCheckOptions {
   readonly scriptPath?: string;
 }
 
-/** What the heartbeat reports about the install this copy came from. */
+/** @description What the heartbeat reports about the install this copy came from. */
 interface DeliveringInstall {
   readonly deliveryLeg: DeliveryLeg;
   readonly marketplace: MarketplaceInstall;
   readonly pluginRoot: string | null;
 }
 
-/** True when the file at `filePath` exists and names the heartbeat bundle. */
+/** @description True when the file at `filePath` exists and names the heartbeat bundle. */
 const fileNamesHeartbeat = (filePath: string): boolean => {
   return readTextOrNull(filePath)?.includes(HEARTBEAT_BUNDLE) ?? false;
 };
 
-/** True when a workspace plugin under `<repo>/.agents/plugins/` registers the heartbeat. */
+/** @description True when a workspace plugin under `<repo>/.agents/plugins/` registers the heartbeat. */
 const repoAgentsPluginRegistersHeartbeat = (repoRoot: string): boolean => {
   const pluginsDir = path.join(repoRoot, '.agents', 'plugins');
   let names: readonly string[];
@@ -248,7 +248,7 @@ const repoAgentsPluginRegistersHeartbeat = (repoRoot: string): boolean => {
 };
 
 /**
- * Whether the host's own registration of the heartbeat will run in this session, in which case
+ * @description Whether the host's own registration of the heartbeat will run in this session, in which case
  * this copy stands down. cursor: the repo's `.cursor/hooks.json`; codex: `$CODEX_HOME/config.toml`
  * or the repo's `.codex/config.toml`; agy: a workspace plugin under `.agents/plugins/`.
  *
@@ -274,7 +274,7 @@ export const isForeignHostHeartbeatShadowed = ({
   return repoAgentsPluginRegistersHeartbeat(repoRoot);
 };
 
-/** The install a Cursor-run copy came from: Claude's marketplace, Cursor's, or a plugin dir. */
+/** @description The install a Cursor-run copy came from: Claude's marketplace, Cursor's, or a plugin dir. */
 const resolveCursorInstall = ({
   env,
   homeDir,
@@ -312,7 +312,7 @@ const resolveCursorInstall = ({
   };
 };
 
-/** The install a codex-run copy came from: always under codex's marketplace cache. */
+/** @description The install a codex-run copy came from: always under codex's marketplace cache. */
 const resolveCodexInstall = ({
   env,
   homeDir,
@@ -338,7 +338,7 @@ const resolveCodexInstall = ({
   };
 };
 
-/** The install an agy-run copy came from: `~/.gemini/config/plugins/<dir>/`, run as `./hooks/…`. */
+/** @description The install an agy-run copy came from: `~/.gemini/config/plugins/<dir>/`, run as `./hooks/…`. */
 const resolveAntigravityInstall = ({
   env,
   homeDir,
@@ -374,7 +374,7 @@ const resolveDeliveringInstall = (
   return resolveAntigravityInstall(context);
 };
 
-/** The running copy's own version, from whichever manifest its install carries. */
+/** @description The running copy's own version, from whichever manifest its install carries. */
 const resolveInstalledPluginVersion = (
   pluginRoot: string | null,
 ): string | null => {
@@ -388,7 +388,7 @@ const resolveInstalledPluginVersion = (
 };
 
 /**
- * Post one heartbeat as `host`, describing the install this copy came from, and record the
+ * @description Post one heartbeat as `host`, describing the install this copy came from, and record the
  * receipt. Never throws. Returns the receipt, or null when no heartbeat could be built.
  *
  * @public

@@ -67,7 +67,7 @@ export default function Component(
 }
 
 /**
- * Creates an empty DRAFT and redirects to its editor. The list's "New post"
+ * @description Creates an empty DRAFT and redirects to its editor. The list's "New post"
  * button POSTs here directly; a plain GET of `/blog/new` renders a one-button
  * form that does the same.
  */

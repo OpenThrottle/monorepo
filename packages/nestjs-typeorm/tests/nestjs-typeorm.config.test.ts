@@ -6,7 +6,7 @@ import type { Schema } from '../src/nestjs-typeorm.types.ts';
 import { getTypeormConfig } from '../src/nestjs-typeorm.utils.ts';
 
 /**
- * A complete, valid set of required env values used as the base for schema
+ * @description A complete, valid set of required env values used as the base for schema
  * tests. The optional connection-hardening knobs are intentionally omitted so
  * the schema's defaults are exercised.
  */
@@ -107,7 +107,7 @@ describe('schema (Joi env validation)', () => {
 });
 
 /**
- * Builds a real `ConfigService` seeded with an explicit internal config. This
+ * @description Builds a real `ConfigService` seeded with an explicit internal config. This
  * exercises the actual `getOrThrow` semantics `getTypeormConfig` relies on:
  * present keys are returned, absent ones throw (`NODE_ENV=test` keeps the
  * Postgres vars out of `process.env`, so a missing key has no fallback).

@@ -20,10 +20,10 @@ export type {
   AtifTrajectory,
 } from '@openthrottle/openthrottle-agentic-utils';
 
-/** A rater's judgement, as `labelAgentTrajectory` accepts it. */
+/** @description A rater's judgement, as `labelAgentTrajectory` accepts it. */
 export type TrajectoryVerdict = 'fail' | 'pass';
 
-/** One tool call with the observation results that answered it. */
+/** @description One tool call with the observation results that answered it. */
 export interface TrajectoryToolCallView {
   readonly call: AtifToolCall;
   /** True when any matched result is marked `extra.is_error`. */
@@ -36,7 +36,7 @@ export interface TrajectoryToolCallView {
   readonly subagents: readonly AtifTrajectory[];
 }
 
-/** One step, with its tool calls paired to their results. */
+/** @description One step, with its tool calls paired to their results. */
 export interface TrajectoryStepView {
   /**
    * Subagents a hand-back (or other system turn) names via
@@ -50,31 +50,31 @@ export interface TrajectoryStepView {
   readonly unmatchedResults: readonly AtifObservationResult[];
 }
 
-/** A whole trajectory, ready to render. */
+/** @description A whole trajectory, ready to render. */
 export interface TrajectoryTimelineView {
   readonly steps: readonly TrajectoryStepView[];
   /** Subagents no tool call's result mentions; rendered in their own section. */
   readonly unplacedSubagents: readonly AtifTrajectory[];
 }
 
-/** A label action that failed; `error` is what the form shows. */
+/** @description A label action that failed; `error` is what the form shows. */
 export interface TrajectoryLabelActionFailure {
   readonly error: string;
   readonly ok: false;
 }
 
-/** A saved label, as `labelAgentTrajectory` returned it. */
+/** @description A saved label, as `labelAgentTrajectory` returned it. */
 export interface TrajectoryLabelSaved {
   readonly label: AgentTrajectoryLabelRowFragment;
   readonly ok: true;
 }
 
-/** A removed label. */
+/** @description A removed label. */
 export interface TrajectoryLabelRemoved {
   readonly ok: true;
 }
 
-/** Where "score next" goes once you have labelled the trajectory in front of you. */
+/** @description Where "score next" goes once you have labelled the trajectory in front of you. */
 export type TrajectoryScoringNext =
   | { readonly kind: 'all-scored' }
   | { readonly kind: 'in-plan'; readonly trajectoryId: string }
@@ -85,7 +85,7 @@ export type TrajectoryScoringNext =
       readonly trajectoryId: string;
     };
 
-/** The viewer's scoring run-through: your progress on this plan and what comes next. */
+/** @description The viewer's scoring run-through: your progress on this plan and what comes next. */
 export interface TrajectoryScoring {
   readonly next: TrajectoryScoringNext;
   readonly scoredCount: number;

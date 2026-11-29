@@ -59,7 +59,7 @@ export const DEFAULT_TOOL_SURFACE_PATH = 'tmp/model-facing-text/tool-surface.jso
 export const OVERRIDE_ENV = 'MODEL_FACING_TEXT_OVERRIDE';
 export const OVERRIDE_LABEL = 'model-facing-text-override';
 
-/** Item-key prefix → the `perItem` cap that bounds it. */
+/** @description Item-key prefix → the `perItem` cap that bounds it. */
 export const ITEM_KINDS = [
   { cap: 'mcpToolDescription', prefix: 'mcp.toolDescription/' },
   { cap: 'mcpToolEntry', prefix: 'mcp.tool/' },
@@ -111,7 +111,7 @@ export interface Measurement {
   readonly totals: Readonly<Record<TotalKey, number>>;
 }
 
-/** Multiplier applied to a measured total when its cap is (re)calibrated. */
+/** @description Multiplier applied to a measured total when its cap is (re)calibrated. */
 export const CAP_HEADROOM = 1.2;
 
 export interface SnapshotChange {
@@ -161,14 +161,14 @@ const recordAt = (value: unknown, key: string, where: string): Record<string, un
   return child;
 }; // prettier-ignore
 
-/** The class cap that bounds an item key, or undefined for an uncapped key. */
+/** @description The class cap that bounds an item key, or undefined for an uncapped key. */
 export const classCapFor = (key: string, perItem: Readonly<Record<ItemCap, number>>): number | undefined => {
   const kind = ITEM_KINDS.find((candidate) => key.startsWith(candidate.prefix));
 
   return kind === undefined ? undefined : perItem[kind.cap];
 }; // prettier-ignore
 
-/** Parse `perItemOverrides`: each must name a capped item, carry a reason, and exceed its class cap. */
+/** @description Parse `perItemOverrides`: each must name a capped item, carry a reason, and exceed its class cap. */
 const parseOverrides = (raw: unknown, perItem: Readonly<Record<ItemCap, number>>, where: string): Record<string, PerItemOverride> => {
   const overrides = isRecord(raw) ? raw.perItemOverrides : undefined;
   if (overrides === undefined) {
@@ -199,7 +199,7 @@ const parseOverrides = (raw: unknown, perItem: Readonly<Record<ItemCap, number>>
   );
 }; // prettier-ignore
 
-/** Parse the budget file, failing loudly on any missing cap or malformed override. */
+/** @description Parse the budget file, failing loudly on any missing cap or malformed override. */
 export const parseBudget = (raw: unknown, where: string = BUDGET_PATH): Budget => {
   const perItemRaw = recordAt(raw, 'perItem', where);
   const totals = recordAt(raw, 'totals', where);
@@ -224,7 +224,7 @@ export const parseBudget = (raw: unknown, where: string = BUDGET_PATH): Budget =
   };
 }; // prettier-ignore
 
-/** Parse the JSON written by `measure-tool-surface`. */
+/** @description Parse the JSON written by `measure-tool-surface`. */
 export const parseToolSurface = (raw: unknown, where: string): ToolSurface => {
   if (!isRecord(raw) || !Array.isArray(raw.tools) || !isStringArray(raw.defaultToolNames)) {
     throw new Error(`${where}: expected { defaultToolNames[], instructionsBytes, tools[] }`);
@@ -250,7 +250,7 @@ export const parseToolSurface = (raw: unknown, where: string): ToolSurface => {
   };
 };
 
-/** Parse the snapshot file: a flat `{ items: { key: bytes } }` map. */
+/** @description Parse the snapshot file: a flat `{ items: { key: bytes } }` map. */
 export const parseSnapshot = (raw: unknown, where: string = SNAPSHOT_PATH): Readonly<Record<string, number>> => {
   const items = recordAt(raw, 'items', where);
 
@@ -261,7 +261,7 @@ export const parseSnapshot = (raw: unknown, where: string = SNAPSHOT_PATH): Read
 
 const listFiles = (directory: string, predicate: (name: string) => boolean): string[] => { return existsSync(directory) ? readdirSync(directory).filter(predicate).sort() : []; }; // prettier-ignore
 
-/** Measure every surface into one flat, key-sorted item map plus totals. */
+/** @description Measure every surface into one flat, key-sorted item map plus totals. */
 export const measure = (cwd: string, surface: ToolSurface): Measurement => {
   const items: Record<string, number> = {
     'mcp.instructions': surface.instructionsBytes,
@@ -318,7 +318,7 @@ export const measure = (cwd: string, surface: ToolSurface): Measurement => {
   };
 };
 
-/** Items that grew (or are new) and items that shrank (or are gone). */
+/** @description Items that grew (or are new) and items that shrank (or are gone). */
 export const diffSnapshot = (before: Readonly<Record<string, number>>, after: Readonly<Record<string, number>>): SnapshotDiff => {
   const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort(); // prettier-ignore
   const changes = keys
@@ -331,7 +331,7 @@ export const diffSnapshot = (before: Readonly<Record<string, number>>, after: Re
   };
 }; // prettier-ignore
 
-/** Every per-item and total cap the measurement crosses. A per-item override replaces its class cap. */
+/** @description Every per-item and total cap the measurement crosses. A per-item override replaces its class cap. */
 export const findCapBreaches = (measurement: Measurement, budget: Budget): CapBreach[] => {
   const breaches: CapBreach[] = [];
 
@@ -352,13 +352,13 @@ export const findCapBreaches = (measurement: Measurement, budget: Budget): CapBr
   return breaches;
 }; // prettier-ignore
 
-/** The cap the headroom policy gives a measured size: × {@link CAP_HEADROOM}, rounded up to 1 KiB. */
+/** @description The cap the headroom policy gives a measured size: × {@link CAP_HEADROOM}, rounded up to 1 KiB. */
 export const calibratedCap = (bytes: number): number => {
   return Math.ceil((bytes * CAP_HEADROOM) / 1024) * 1024;
 };
 
 /**
- * Overrides the measurement no longer needs. An override exists to give one item the standard
+ * @description Overrides the measurement no longer needs. An override exists to give one item the standard
  * headroom its class cap cannot, so it is stale once the item is gone or its own calibrated cap
  * fits under the class cap.
  */

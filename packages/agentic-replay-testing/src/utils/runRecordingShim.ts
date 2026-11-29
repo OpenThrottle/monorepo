@@ -31,7 +31,7 @@ export interface RecordingShimOptions {
 const FORWARDED_SIGNALS = ['SIGINT', 'SIGTERM'] as const;
 
 /**
- * Entry point called by the generated bin.
+ * @description Entry point called by the generated bin.
  *
  * @public
  */

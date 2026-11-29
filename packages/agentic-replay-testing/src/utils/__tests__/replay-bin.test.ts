@@ -24,7 +24,7 @@ import {
 } from '../replay-bin.ts';
 import { serializeTranscript } from '../transcript.ts';
 
-/** ~1 MB of stdout: enough to outlast a 64 KB pipe buffer many times over. */
+/** @description ~1 MB of stdout: enough to outlast a 64 KB pipe buffer many times over. */
 const LONG_RECORDING_LINES = 30_000;
 
 let dir: string;

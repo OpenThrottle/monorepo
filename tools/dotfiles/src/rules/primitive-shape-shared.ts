@@ -1,7 +1,7 @@
 import type { TSESLint, TSESTree } from '@typescript-eslint/utils';
 
 /**
- * The six canonical section markers, in order. Kept in sync with the generator
+ * @description The six canonical section markers, in order. Kept in sync with the generator
  * templates and docs/monorepo/component-primitive-shape.md (R3) and
  * docs/monorepo/hook-primitive-shape.md (H4). A line comment `// Hooks` parses
  * to a comment whose trimmed value is `Hooks`. Shared by the component, hook
@@ -16,7 +16,7 @@ export const MARKERS: readonly string[] = [
   '🔌 Short Circuit',
 ];
 
-/** The message ids a rule must declare to report marker violations. */
+/** @description The message ids a rule must declare to report marker violations. */
 export type MarkerMessageId =
   'markerMissingBlankLine' | 'markerOutOfOrder' | 'missingMarker';
 
@@ -29,7 +29,7 @@ export interface ExpectedNameOptions {
   readonly camelCase?: boolean;
 }
 
-/** `use-foo-bar` → `useFooBar`; names without a hyphen are returned as-is. */
+/** @description `use-foo-bar` → `useFooBar`; names without a hyphen are returned as-is. */
 const toCamelCase = (name: string): string => {
   return name.replace(/-+([a-zA-Z0-9])/g, (_match, char: string) =>
     char.toUpperCase(),
@@ -37,7 +37,7 @@ const toCamelCase = (name: string): string => {
 };
 
 /**
- * Derives the expected component/hook name from the file path: the basename
+ * @description Derives the expected component/hook name from the file path: the basename
  * without extension, or the parent directory when the file is an `index`.
  */
 export const expectedName = (
@@ -52,7 +52,7 @@ export const expectedName = (
 };
 
 /**
- * The six markers, in order, each preceded by one blank line (component R3 /
+ * @description The six markers, in order, each preceded by one blank line (component R3 /
  * hook H4). Returns the violations of a single function body as report
  * descriptors; each rule reports them under its own message text. A scaffold
  * fix for the full marker block is only offered when `allowScaffold` and the

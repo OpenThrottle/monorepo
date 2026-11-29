@@ -1,5 +1,5 @@
 /**
- * Static copy for {@link ChatUsageLimitNotice}. Kept out of the component per
+ * @description Static copy for {@link ChatUsageLimitNotice}. Kept out of the component per
  * the repo's component/data split.
  * @public
  */
@@ -9,7 +9,7 @@ export const CHAT_USAGE_LIMIT_COPY = {
 } as const;
 
 /**
- * Copy for {@link ChatContextMeter}. `{used}`, `{window}` and `{percent}` are
+ * @description Copy for {@link ChatContextMeter}. `{used}`, `{window}` and `{percent}` are
  * replaced with the formatted values.
  * @public
  */
@@ -21,13 +21,13 @@ export const CHAT_CONTEXT_METER_COPY = {
   windowToken: '{window}',
 } as const;
 
-/** Copy for {@link ChatDeniedActionsNotice}. */
+/** @description Copy for {@link ChatDeniedActionsNotice}. */
 export const CHAT_DENIED_ACTIONS_COPY = {
   hint: `The agent may have stopped early. Choose a broader permission mode to let it use these.`,
   prefix: 'Permission denied:',
 } as const;
 
-/** Copy for {@link ChatToolCall}. */
+/** @description Copy for {@link ChatToolCall}. */
 export const CHAT_TOOL_CALL_COPY = {
   noOutputReported: 'No output reported.',
   notRun: `Not run: the agent cancelled this call after a permission was refused.`,
@@ -37,7 +37,7 @@ export const CHAT_TOOL_CALL_COPY = {
 /** @description The one `{branch}` template for a repository's default branch, read by the checkout rows and the session drawer. */
 const BRANCH_DEFAULT_TEMPLATE = '{branch} (repo default)';
 
-/** Copy for {@link ChatCheckoutSelectorRow}. */
+/** @description Copy for {@link ChatCheckoutSelectorRow}. */
 export const CHAT_CHECKOUT_ROW_COPY = {
   branchDefault: BRANCH_DEFAULT_TEMPLATE,
   contextOnly: 'Context only',
@@ -45,26 +45,26 @@ export const CHAT_CHECKOUT_ROW_COPY = {
   worktree: 'Worktree',
 } as const;
 
-/** Copy for {@link ChatPermissionRequest}. */
+/** @description Copy for {@link ChatPermissionRequest}. */
 export const CHAT_PERMISSION_REQUEST_COPY = {
   cancelled: 'Cancelled',
   heading: 'Permission requested',
   selectedPrefix: 'Answered:',
 } as const;
 
-/** Copy for {@link ChatPermissionModeControl}'s remember-my-choice opt-in. */
+/** @description Copy for {@link ChatPermissionModeControl}'s remember-my-choice opt-in. */
 export const CHAT_PERMISSION_REMEMBER_COPY = {
   hint: `When off, Auto-accept edits and Full access reset to Supervised in each new session`,
   label: 'Remember my choice',
 } as const;
 
-/** Copy for {@link ChatComposer}'s queue-while-streaming affordance. */
+/** @description Copy for {@link ChatComposer}'s queue-while-streaming affordance. */
 export const CHAT_COMPOSER_QUEUE_COPY = {
   placeholder: 'Queue a follow-up — it sends when this reply finishes',
   submitLabel: 'Queue',
 } as const;
 
-/** Copy for {@link ChatQueuedMessages} and {@link ChatQueuedMessageRow}. */
+/** @description Copy for {@link ChatQueuedMessages} and {@link ChatQueuedMessageRow}. */
 export const CHAT_QUEUED_MESSAGES_COPY = {
   cancelEdit: 'Cancel',
   clear: 'Clear',
@@ -80,7 +80,7 @@ export const CHAT_QUEUED_MESSAGES_COPY = {
 } as const;
 
 /**
- * Clause templates for a folded tool group's sentence summary, e.g. "Ran 3
+ * @description Clause templates for a folded tool group's sentence summary, e.g. "Ran 3
  * commands and edited 2 files". `{count}` is replaced with the number; `one`
  * is used for a count of 1. `otherOnly` replaces `other` when every tool in the
  * group is uncategorized, so the summary reads "Used 2 tools", not "Used 2
@@ -103,7 +103,7 @@ export const CHAT_TOOL_SUMMARY_COPY = {
   separator: ', ',
 } as const;
 
-/** Copy for {@link ChatSessionDrawer} and its sections. */
+/** @description Copy for {@link ChatSessionDrawer} and its sections. */
 export const CHAT_SESSION_DRAWER_COPY = {
   changes: {
     baseFallback: 'base',
@@ -195,13 +195,13 @@ export const CHAT_SESSION_DRAWER_COPY = {
   title: 'Session',
 } as const;
 
-/** Copy for {@link ChatLoadEarlier}. */
+/** @description Copy for {@link ChatLoadEarlier}. */
 export const CHAT_LOAD_EARLIER_COPY = {
   label: 'Load earlier messages',
   loading: 'Loading earlier messages…',
 } as const;
 
-/** Copy for the composer's image attachment picker, chips and drop zone. @public */
+/** @description Copy for the composer's image attachment picker, chips and drop zone. @public */
 export const CHAT_COMPOSER_ATTACHMENT_COPY = {
   attachImages: 'Attach images',
   dropHint: 'Drop images to attach',
@@ -209,13 +209,13 @@ export const CHAT_COMPOSER_ATTACHMENT_COPY = {
   uploading: 'Uploading',
 } as const;
 
-/** Copy for the image thumbnails on a sent message. @public */
+/** @description Copy for the image thumbnails on a sent message. @public */
 export const CHAT_MESSAGE_ATTACHMENT_COPY = {
   altFallback: 'Attached image',
   missing: 'Image unavailable',
 } as const;
 
-/** Copy for the full-size image preview dialog. @public */
+/** @description Copy for the full-size image preview dialog. @public */
 export const CHAT_IMAGE_PREVIEW_COPY = {
   nextImage: 'Next image',
   openOriginal: 'Open original',
@@ -224,7 +224,7 @@ export const CHAT_IMAGE_PREVIEW_COPY = {
 } as const;
 
 /**
- * Turn-error copy keyed by the `extensions.reason` the server puts on a
+ * @description Turn-error copy keyed by the `extensions.reason` the server puts on a
  * rejected attachment turn. @public
  */
 export const CHAT_ATTACHMENT_TURN_ERROR_COPY = {

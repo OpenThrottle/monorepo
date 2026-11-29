@@ -4,7 +4,7 @@ export type CaptureHealthStream =
   (typeof CAPTURE_HEALTH_STREAMS)[keyof typeof CAPTURE_HEALTH_STREAMS];
 
 /**
- * When telemetry from one (stream, source) pair was last received.
+ * @description When telemetry from one (stream, source) pair was last received.
  * @public
  */
 export interface CaptureHealthRow {

@@ -22,7 +22,7 @@ import { DEMO_MACHINE, DEMO_USER } from '../../fixtures/demo-content.ts';
 import { shellSurface } from '../../surfaces/shell.ts';
 
 /**
- * `setup.sh`'s opening banner, verbatim from the script's own echo lines.
+ * @description `setup.sh`'s opening banner, verbatim from the script's own echo lines.
  */
 const setupIntro = [
   '🤖 setup.sh',
@@ -36,7 +36,7 @@ const setupIntro = [
 ].join('\n');
 
 /**
- * The docker compose + migration stretch the 0:08 narration points at. The
+ * @description The docker compose + migration stretch the 0:08 narration points at. The
  * container names and ports are the repo's real compose defaults.
  */
 const setupDocker = [
@@ -51,7 +51,7 @@ const setupDocker = [
   '  92 applied, 0 pending — schema is current.',
 ].join('\n');
 
-/** The seeded-login line the 0:18 narration points at. */
+/** @description The seeded-login line the 0:18 narration points at. */
 const setupSeed = [
   `👤 Seeded login user ${DEMO_USER.email}`,
   '   Password is in your local .env — you can sign in immediately.',
@@ -60,7 +60,7 @@ const setupSeed = [
 ].join('\n');
 
 /**
- * `pnpm run start` — the root script really is
+ * @description `pnpm run start` — the root script really is
  * `start:docker && pnpm install && start:openthrottle`, and the API line is the
  * server's real startup log. The API line gets its own part so the 0:31 beat can
  * highlight the port the narration is talking about.

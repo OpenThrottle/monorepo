@@ -16,7 +16,7 @@ import { WORKSPACE_FULL_JUMP_LINKS } from '~/routing/navigation/data/workspace-j
 
 const MAX_ROWS = 3;
 
-/** Curated footer destinations, resolved from the shared jump-link data. */
+/** @description Curated footer destinations, resolved from the shared jump-link data. */
 const FOOTER_DESTINATIONS = WORKSPACE_FULL_JUMP_LINKS.filter((link) =>
   RECENT_CHATS_CARD_DESTINATION_LABELS.includes(link.label),
 );

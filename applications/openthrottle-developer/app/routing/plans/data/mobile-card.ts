@@ -12,10 +12,10 @@ import { cn } from '@openthrottle/react-router-shadcn';
  * classes apply, so the desktop table renders exactly as before.
  */
 
-/** Applied to the `<table>` via `DataTable`'s `className`. */
+/** @description Applied to the `<table>` via `DataTable`'s `className`. */
 export const MOBILE_CARD_TABLE_CLASS = `max-sm:block max-sm:[&_tbody]:block max-sm:[&_thead]:hidden`;
 
-/** Applied to each body row via `DataTable`'s `getRowProps`. */
+/** @description Applied to each body row via `DataTable`'s `getRowProps`. */
 export const MOBILE_CARD_ROW_CLASS = cn(
   'max-sm:relative max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-x-2 max-sm:gap-y-1.5 max-sm:p-3',
   'max-sm:[&>td]:p-0',
@@ -24,10 +24,10 @@ export const MOBILE_CARD_ROW_CLASS = cn(
   'max-sm:[&>td:nth-child(3)]:absolute max-sm:[&>td:nth-child(3)]:top-2 max-sm:[&>td:nth-child(3)]:right-2',
 );
 
-/** Title row: first, full width, clear of the pinned actions menu. */
+/** @description Title row: first, full width, clear of the pinned actions menu. */
 export const MOBILE_CARD_TITLE_CLASS = `max-sm:order-1 max-sm:w-full max-sm:min-w-0 max-sm:pr-9`;
 
-/** Full-width block that follows the status line (tags, description, meta). */
+/** @description Full-width block that follows the status line (tags, description, meta). */
 export const MOBILE_CARD_BLOCK_CLASS = {
   description: 'max-sm:order-5 max-sm:w-full max-sm:min-w-0',
   meta: 'max-sm:order-3 max-sm:mt-0 max-sm:w-full max-sm:min-w-0',

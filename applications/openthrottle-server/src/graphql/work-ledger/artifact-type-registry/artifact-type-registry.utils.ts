@@ -51,10 +51,10 @@ interface ArtifactTypeDefinition {
   readonly validatePayload: (raw: unknown) => Record<string, unknown>;
 }
 
-/** Absent means GitHub: every row written before forges existed is one. */
+/** @description Absent means GitHub: every row written before forges existed is one. */
 const forgeField = z.enum([FORGE_KIND.GITHUB, FORGE_KIND.GITLAB]).optional();
 
-/** The external-key prefix for a repo-scoped payload: its forge, GitHub when absent. */
+/** @description The external-key prefix for a repo-scoped payload: its forge, GitHub when absent. */
 const forgePrefix = (payload: Record<string, unknown>): string => {
   return typeof payload.forge === 'string' ? payload.forge : DEFAULT_FORGE_KIND;
 };

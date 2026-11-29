@@ -22,7 +22,7 @@ export interface RunningIndicatorProps {
   readonly phase?: ChatRunPhaseValue;
 }
 
-/** Subtle in-progress affordance shown until the turn's terminal event lands. */
+/** @description Subtle in-progress affordance shown until the turn's terminal event lands. */
 export const RunningIndicator = (
   props: RunningIndicatorProps,
 ): React.ReactElement => {

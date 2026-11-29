@@ -5,10 +5,10 @@
  * Callers escape the raw input first, then wrap it in their own `%` anchors.
  */
 
-/** Escape character paired with every escaped pattern (`ESCAPE '\'`). */
+/** @description Escape character paired with every escaped pattern (`ESCAPE '\'`). */
 const LIKE_ESCAPE_CHARACTER = '\\';
 
-/** Characters that carry pattern meaning inside a LIKE/ILIKE expression. */
+/** @description Characters that carry pattern meaning inside a LIKE/ILIKE expression. */
 const LIKE_METACHARACTERS = /[\\%_]/g;
 
 /**

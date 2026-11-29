@@ -15,7 +15,7 @@ import type { AgentConversation } from '../agent-conversations/agent-conversatio
 import type { User } from '../users/user.entity.ts';
 
 /**
- * Postgres returns bigint/numeric as strings (to avoid precision loss). Token
+ * @description Postgres returns bigint/numeric as strings (to avoid precision loss). Token
  * counts and costs here fit comfortably in JS numbers, so read them back as
  * `number | null` for ergonomic downstream use.
  */

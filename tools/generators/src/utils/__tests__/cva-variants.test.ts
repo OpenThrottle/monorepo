@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { acceptsChildren, extractCvaVariants } from '../cva-variants.ts';
 
 /**
- * The fixture is trimmed from the real `Button.tsx` — deliberately keeping the
+ * @description The fixture is trimmed from the real `Button.tsx` — deliberately keeping the
  * hostile parts: backtick values, a `defaultVariants` block that must not be
  * mistaken for `variants`, quoted keys that need quoting (`icon-lg`), and
  * Tailwind arbitrary variants carrying braces and brackets inside strings.

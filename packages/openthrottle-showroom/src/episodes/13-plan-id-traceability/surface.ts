@@ -21,10 +21,10 @@ import {
 } from '../../fixtures/demo-content.ts';
 import { shellSurface } from '../../surfaces/shell.ts';
 
-/** The rate-limiting plan — the anchor 01, 03 and 04 use, so the season stays continuous. */
+/** @description The rate-limiting plan — the anchor 01, 03 and 04 use, so the season stays continuous. */
 export const TRACEABILITY_PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 
-/** Its IN_PROGRESS task, "Apply the bucket per API key" — the commit that is landing. */
+/** @description Its IN_PROGRESS task, "Apply the bucket per API key" — the commit that is landing. */
 export const TRACEABILITY_TASK_ID = 'd0d0d0d0-0000-4000-8000-000000000102';
 
 const plan = DEMO_PLANS.find(

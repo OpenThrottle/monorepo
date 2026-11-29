@@ -7,11 +7,11 @@ import { OpenAiIcon } from '../components/OpenAiIcon';
 import { OpenCodeIcon } from '../components/OpenCodeIcon';
 import { ProviderLetterIcon } from '../components/ProviderLetterIcon';
 
-/** Prefix the app-side mapper uses for a local OpenAI endpoint group id. */
+/** @description Prefix the app-side mapper uses for a local OpenAI endpoint group id. */
 const OPENAI_GROUP_PREFIX = 'openai:';
 
 /**
- * Map a picker group id to its provider glyph. Agent-CLI groups key on the bare
+ * @description Map a picker group id to its provider glyph. Agent-CLI groups key on the bare
  * driver backend id (`claude`, `codex`, `cursor`, `grok`, `opencode`); local
  * OpenAI endpoint groups use the `openai:<providerOrHost>` prefix. Unknown ids
  * get a {@link ProviderLetterIcon} derived from the id. Pure and SSR-safe.

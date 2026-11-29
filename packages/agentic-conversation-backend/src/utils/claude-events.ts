@@ -60,7 +60,7 @@ const parseMcpServers = (
 };
 
 /**
- * `system` → a session-id confirmation chunk on init; otherwise ignored. It also
+ * @description `system` → a session-id confirmation chunk on init; otherwise ignored. It also
  * carries `apiKeySource`, so a failed run can say whether the CLI billed an
  * `ANTHROPIC_API_KEY` from its environment or used the host login, and the
  * `mcp_servers` the CLI connected (name + status) for the session drawer.
@@ -87,7 +87,7 @@ function mapSystem(
 }
 
 /**
- * The nested Anthropic stream event under `stream_event.event`: incremental
+ * @description The nested Anthropic stream event under `stream_event.event`: incremental
  * text/thinking deltas and tool-use starts. `signature_delta` (a cryptographic
  * signature on thinking blocks) carries no user-visible text → skipped, and so
  * is `input_json_delta`: the complete arguments arrive on the consolidated
@@ -142,7 +142,7 @@ function mapStreamEvent(inner: unknown): ConversationStreamChunk | null {
 }
 
 /**
- * `assistant` (consolidated) → one `tool_call` chunk per `tool_use` block, now
+ * @description `assistant` (consolidated) → one `tool_call` chunk per `tool_use` block, now
  * carrying the complete `input` as `toolCall`. It repeats the `callId` of the
  * `content_block_start` chunk that opened the card, so the timeline fills in
  * that card's arguments rather than opening a second one. Text and thinking
@@ -188,7 +188,7 @@ function mapAssistant(
 }
 
 /**
- * A `tool_result` block's `content` as display text: a string as-is, an array
+ * @description A `tool_result` block's `content` as display text: a string as-is, an array
  * of content blocks as its text blocks joined (non-text blocks, e.g. images,
  * become a `[type]` placeholder), anything else verbatim.
  */
@@ -211,7 +211,7 @@ function toolResultText(content: unknown): unknown {
 }
 
 /**
- * `user` → one `tool_result` chunk per `tool_result` block, correlated to its
+ * @description `user` → one `tool_result` chunk per `tool_result` block, correlated to its
  * call by `tool_use_id` (a parallel batch returns several in one event). The
  * result text rides on `toolCall`; `isError` marks a failed call.
  */
@@ -241,7 +241,7 @@ function mapUser(
 }
 
 /**
- * `rate_limit_event` → a `usage_limit` chunk only when `rate_limit_info.status`
+ * @description `rate_limit_event` → a `usage_limit` chunk only when `rate_limit_info.status`
  * is `rejected`; `allowed` / `allowed_warning` (and API-key sessions, which omit
  * the info) map to null and surface as keepalives. `resetsAt` is unix epoch
  * seconds on the wire and an ISO-8601 string (or null) in the chunk.
@@ -266,7 +266,7 @@ function mapRateLimit(
 }
 
 /**
- * `result` → the terminal chunk. Gate the error on `is_error`, NOT `subtype`
+ * @description `result` → the terminal chunk. Gate the error on `is_error`, NOT `subtype`
  * (an invalid model still reports `subtype:"success"`). A 429 error result
  * (`api_error_status`) also sets `metadata.usageLimit` with unknown type/reset;
  * the backend swaps in the details from an earlier `usage_limit` chunk. A fatal
@@ -299,7 +299,7 @@ function mapResult(event: Record<string, unknown>): ConversationStreamChunk {
   };
 }
 
-/** A nullable single chunk as the zero-or-one list {@link mapClaudeEvent} returns. */
+/** @description A nullable single chunk as the zero-or-one list {@link mapClaudeEvent} returns. */
 const listOf = (
   chunk: ConversationStreamChunk | null,
 ): readonly ConversationStreamChunk[] => {
@@ -307,7 +307,7 @@ const listOf = (
 };
 
 /**
- * Map a single claude event to its chunks — usually zero or one; a `user` event
+ * @description Map a single claude event to its chunks — usually zero or one; a `user` event
  * holding a parallel batch's results, or an `assistant` event holding several
  * `tool_use` blocks, yields one per block; a fatal account-error `assistant`
  * event yields one `account_error` chunk. Non-rejected `rate_limit_event`s,
@@ -346,7 +346,7 @@ const asTokenCount = (value: unknown): number => {
 };
 
 /**
- * Context-window occupancy after one model call: the prompt (uncached input +
+ * @description Context-window occupancy after one model call: the prompt (uncached input +
  * cache reads + cache writes) plus the call's output, read off a consolidated
  * `assistant` event's per-call `message.usage`. `undefined` for any other
  * event, for a subagent's message (`parent_tool_use_id` set: its context is

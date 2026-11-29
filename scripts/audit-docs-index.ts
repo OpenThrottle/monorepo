@@ -41,10 +41,10 @@ const ROOT = process.cwd();
 const DOCS_DIR = 'docs';
 const DOCS_GLOB = 'docs/**/*.md';
 
-/** How far link-following goes past a seed. See the header comment. */
+/** @description How far link-following goes past a seed. See the header comment. */
 const MAX_HOPS = 2;
 
-/** Markdown inline links and reference definitions: `[text](target)`. */
+/** @description Markdown inline links and reference definitions: `[text](target)`. */
 const LINK_PATTERN = /\[[^\]]*\]\(([^)\s]+)/g;
 
 export interface DocsIndexReport {
@@ -55,13 +55,13 @@ export interface DocsIndexReport {
   readonly total: number;
 }
 
-/** Every link target in a markdown body, unresolved and unfiltered. */
+/** @description Every link target in a markdown body, unresolved and unfiltered. */
 export const extractLinks = (markdown: string): readonly string[] => {
   return [...markdown.matchAll(LINK_PATTERN)].map((match) => match[1] ?? '');
 };
 
 /**
- * A link target resolved to a repo-relative `docs/**\/*.md` path, or null when
+ * @description A link target resolved to a repo-relative `docs/**\/*.md` path, or null when
  * it points outside the docs tree (external URL, anchor, image, sibling repo
  * file).
  */
@@ -87,7 +87,7 @@ const isReadme = (docPath: string): boolean => {
 };
 
 /**
- * Walks the seeds outward and reports which docs no reader can find. `tree`
+ * @description Walks the seeds outward and reports which docs no reader can find. `tree`
  * maps a repo-relative doc path to its markdown body.
  */
 export const auditDocsTree = (

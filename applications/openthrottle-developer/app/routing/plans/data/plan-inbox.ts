@@ -15,7 +15,7 @@ export interface PlanInboxKindOption {
   readonly value: 'QUEUE' | 'STEER';
 }
 
-/** Steer leads: it is the correction a human reaches for when a run goes wrong. */
+/** @description Steer leads: it is the correction a human reaches for when a run goes wrong. */
 export const PLAN_INBOX_KIND_OPTIONS: readonly PlanInboxKindOption[] = [
   {
     hint: PLAN_INBOX_COPY.kindHintSteer,
@@ -31,7 +31,7 @@ export const PLAN_INBOX_KIND_OPTIONS: readonly PlanInboxKindOption[] = [
   },
 ];
 
-/** Radix Select forbids an empty item value, so "no task" is a sentinel. */
+/** @description Radix Select forbids an empty item value, so "no task" is a sentinel. */
 export const PLAN_INBOX_NO_TASK_VALUE = 'none';
 
 export interface PlanInboxStatusDisplay {

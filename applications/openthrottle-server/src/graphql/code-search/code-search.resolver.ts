@@ -49,7 +49,7 @@ const MAX_SEARCH_LIMIT = 50;
  */
 const CODE_SEARCH_CANDIDATE_CAP = 50;
 
-/** BullMQ job states that mean an index is in progress (not yet finished). */
+/** @description BullMQ job states that mean an index is in progress (not yet finished). */
 const PENDING_JOB_STATES = new Set([
   'active',
   'delayed',

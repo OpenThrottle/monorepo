@@ -9,7 +9,7 @@ import { createLogger } from './utils/logger.ts';
 const logger = createLogger();
 
 /**
- * pnpm catalogs, keyed by catalog name. The unnamed `catalog:` protocol
+ * @description pnpm catalogs, keyed by catalog name. The unnamed `catalog:` protocol
  * resolves against the `default` key; named catalogs (`catalog:<name>`) use
  * their own key. Shape matches @pnpm/catalogs.types' `Catalogs`.
  */
@@ -40,7 +40,7 @@ const basePath = isTools ? `tools` : `packages`;
 const projectName = name.split('/').slice(1).join('/');
 const projectDir = path.join(__dirname, `../${basePath}/${projectName}`); // folder of "package.json" to be translated
 /**
- * Where `workspace:` specs are resolved to concrete versions, by reading each
+ * @description Where `workspace:` specs are resolved to concrete versions, by reading each
  * dependency's package.json out of this directory.
  *
  * This is the project's OWN node_modules, not the repo root's. It used to be
@@ -60,7 +60,7 @@ const _data = { distDir, modulesDir, projectDir, projectName };
 logger.step(`Updating "${name}" package.json`);
 
 /**
- * Read the pnpm catalogs from pnpm-workspace.yaml so `catalog:` specs resolve
+ * @description Read the pnpm catalogs from pnpm-workspace.yaml so `catalog:` specs resolve
  * to concrete versions when we build the publishable manifest. Without this,
  * `createExportableManifest` receives no catalogs and throws
  * CATALOG_ENTRY_NOT_FOUND_FOR_SPEC for any dependency that uses `catalog:`.
@@ -135,7 +135,7 @@ const readWorkspaceCatalogs = async (): Promise<Catalogs> => {
 };
 
 /**
- * Transform our monorepo -> package -> package.json into something that we
+ * @description Transform our monorepo -> package -> package.json into something that we
  * can publish. This requires swapping instances of "workspace:^" with the
  * correct version number, after versioning updates have been made. We also
  * make use of a "publishConfig" property that PNPM will use to adjust the
@@ -181,7 +181,7 @@ const transformPackageJson = async () => {
 };
 
 /**
- * Run the script
+ * @description Run the script
  */
 try {
   transformPackageJson();

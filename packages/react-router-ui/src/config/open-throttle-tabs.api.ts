@@ -10,7 +10,7 @@ import type { VariantProps } from 'class-variance-authority';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { NavLinkProps } from 'react-router';
 
-/** Approach A — optional URL sync for controlled Radix tabs (same route, search param). */
+/** @description Approach A — optional URL sync for controlled Radix tabs (same route, search param). */
 export interface UrlSyncedTabConfig<TTab extends string = string> {
   readonly defaultValue: TTab;
   readonly param: string;
@@ -26,7 +26,7 @@ export interface OpenThrottleTabsProps extends TabsProps {
 }
 
 /**
- * Approach B — link tab bar list container (not Radix TabsList).
+ * @description Approach B — link tab bar list container (not Radix TabsList).
  * @public
  */
 export interface OpenThrottleTabsNavProps extends ComponentPropsWithoutRef<'nav'> {
@@ -34,7 +34,7 @@ export interface OpenThrottleTabsNavProps extends ComponentPropsWithoutRef<'nav'
 }
 
 /**
- * Approach B — single tab link styled like TabsTrigger.
+ * @description Approach B — single tab link styled like TabsTrigger.
  * @public
  */
 export interface OpenThrottleTabLinkProps extends NavLinkProps {

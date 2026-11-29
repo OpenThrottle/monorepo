@@ -7,7 +7,7 @@ import {
 } from './chat-drafts-state';
 
 /**
- * Global, localStorage-backed atom holding unsent composer drafts per
+ * @description Global, localStorage-backed atom holding unsent composer drafts per
  * conversation. Read and written through `useChatDraft`, which debounces the
  * writes. `getOnInit` hydrates synchronously so a saved draft shows on first
  * client paint.

@@ -26,7 +26,7 @@ import { ScheduledAgentJobsRepository } from './scheduled-agent-jobs.repository.
 
 const ENABLED = process.env.OT_OPENTHROTTLE_DB_INTEGRATION === 'true';
 
-/** Concurrent creates per race test: enough that an unlocked count-then-insert reliably overshoots. */
+/** @description Concurrent creates per race test: enough that an unlocked count-then-insert reliably overshoots. */
 const RACERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 describe.skipIf(!ENABLED)('ScheduledAgentJobsRepository (live DB)', () => {

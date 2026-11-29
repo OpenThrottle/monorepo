@@ -41,7 +41,7 @@ const toolNameOf = (chunk: ConversationStreamChunk): string => {
 };
 
 /**
- * The tool's arguments, where the CLI's event clearly carries them: `metadata.toolCall` (claude,
+ * @description The tool's arguments, where the CLI's event clearly carries them: `metadata.toolCall` (claude,
  * cursor, gemini, antigravity, opencode, codex, grok) or, for codex runs logged before its mapper
  * emitted `tool_call` chunks, the finished `item` (its `command`).
  */
@@ -100,7 +100,7 @@ const accountErrorOf = (
   return { kind, message: stringOrNull(metadata.message) };
 };
 
-/** The credential a `session` chunk says the CLI authenticated with (Claude's init `apiKeySource`). */
+/** @description The credential a `session` chunk says the CLI authenticated with (Claude's init `apiKeySource`). */
 const apiKeySourceOf = (chunk: ConversationStreamChunk): string | null => {
   if (chunk.kind !== CONVERSATION_STREAM_CHUNK_KINDS.session) {
     return null;

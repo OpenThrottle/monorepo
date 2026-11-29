@@ -26,7 +26,7 @@ const cancelledOutcome = async (ctx: LoopRunContext): Promise<LoopOutcome> => {
 };
 
 /**
- * One boundary. Strictly sequential by nature (each task depends on the last one's flips), so it
+ * @description One boundary. Strictly sequential by nature (each task depends on the last one's flips), so it
  * recurses instead of looping around awaits.
  */
 const step = async (
@@ -72,7 +72,7 @@ const step = async (
   return step(ctx, onlyTaskId);
 };
 
-/** Every exit path flips the current task: an unexpected throw returns it to PENDING. */
+/** @description Every exit path flips the current task: an unexpected throw returns it to PENDING. */
 const recover = async (
   ctx: LoopRunContext,
   error: unknown,

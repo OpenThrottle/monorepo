@@ -44,7 +44,7 @@ const repositories = [{ __typename: 'RepositoryObject', id: 'repo-1' }];
 const models = [{ groupId: 'cursor', id: 'cursor|auto', label: 'auto' }];
 
 /**
- * Route each of the six documents to its own response, so a test can prove the
+ * @description Route each of the six documents to its own response, so a test can prove the
  * loader issued the right query per key rather than one combined round trip.
  * `overrides` swaps a single document's outcome (a null payload, or a rejection).
  */

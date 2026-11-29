@@ -17,7 +17,7 @@ export type SkillRegistryLayout =
   'agents' | 'claude' | 'codex' | 'cursor' | 'grok' | 'opencode';
 
 /**
- * Dedupe/sort precedence across layouts. `.agents/skills` is the canonical SSOT
+ * @description Dedupe/sort precedence across layouts. `.agents/skills` is the canonical SSOT
  * view and always wins; the remaining entries are the per-CLI dirs each tool
  * reads (Claude Code, Codex, Cursor 2.4+, Grok Build, OpenCode all read the
  * SKILL.md standard — they differ only in scanned directory). Order after

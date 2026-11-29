@@ -30,7 +30,7 @@ export type TimelineSpanRect = {
 };
 
 /**
- * Place a span inside its lane.
+ * @description Place a span inside its lane.
  *
  * Width is floored at {@link TIMELINE_MIN_SPAN_WIDTH}: a run that took two
  * seconds inside a 30-day window is a fraction of a pixel wide, and a bar you
@@ -68,7 +68,7 @@ export function spanRect(args: {
 }
 
 /**
- * Opacity modifier for a span's status. Colour encodes *kind*; status only
+ * @description Opacity modifier for a span's status. Colour encodes *kind*; status only
  * modulates it, so a failed plan run still reads as a plan run rather than
  * turning into a different-looking thing.
  */

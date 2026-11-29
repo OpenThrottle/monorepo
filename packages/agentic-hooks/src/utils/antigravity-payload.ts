@@ -10,5 +10,5 @@
  * (`heartbeat.ts`), which reads nothing but `cwd`.
  */
 
-/** Producer id stamped onto everything this adapter emits; the drivers' id for agy. @public */
+/** @description Producer id stamped onto everything this adapter emits; the drivers' id for agy. @public */
 export const ANTIGRAVITY_SOURCE = 'antigravity';
