@@ -24,11 +24,11 @@ import { SNAPSHOT_TABLES_FILE } from './export.ts';
 import type { DatabaseSchema, QueryRunner, UniqueKey } from './schema.ts';
 import { quoteIdentifier } from './schema.ts';
 
-/** Ids in this namespace belong to the hand-authored hero fixture. */
+/** @description Ids in this namespace belong to the hand-authored hero fixture. */
 export const HERO_ID_PREFIX = 'd0d0d0d0-';
 
 /**
- * `plan_runs` statuses that will not be touched by the server's stale-run
+ * @description `plan_runs` statuses that will not be touched by the server's stale-run
  * sweep. Anything else is coerced to COMPLETED at load: a run with no live
  * heartbeat gets swept, which reconciles its plan's badge between takes.
  */
@@ -68,7 +68,7 @@ const isOffsetMarker = (value: unknown): value is OffsetMarker => {
 };
 
 /**
- * Resolve a rebase marker against seed time. `$offsetMs` becomes a timestamp,
+ * @description Resolve a rebase marker against seed time. `$offsetMs` becomes a timestamp,
  * `$offsetDays` a plain date — offsets are negative, so everything lands in
  * the past and nothing reads as future activity.
  */
@@ -83,7 +83,7 @@ export const resolveOffset = (marker: OffsetMarker, seedTime: Date): string => {
   return resolved.toISOString().slice(0, 10);
 };
 
-/** Values the snapshot encodes as objects, restored to what pg expects. */
+/** @description Values the snapshot encodes as objects, restored to what pg expects. */
 const decodeValue = (value: unknown, seedTime: Date): unknown => {
   if (isOffsetMarker(value)) {
     return resolveOffset(value, seedTime);
@@ -104,7 +104,7 @@ export interface SnapshotTableFile {
 }
 
 /**
- * A snapshot row that was dropped because another row already owned its
+ * @description A snapshot row that was dropped because another row already owned its
  * natural key — either a hero row seeded before the import (the hand-authored
  * `OpenThrottle/monorepo` project and the exported one are the same project,
  * and `projects.nx_project_name` is unique) or an earlier snapshot row on a
@@ -171,7 +171,7 @@ const buildOwnerComparison = (others: readonly string[]): string => {
              (${right.join(', ')})`;
 };
 
-/** Read the committed table manifest — the FK-topological load order. */
+/** @description Read the committed table manifest — the FK-topological load order. */
 export const readSnapshotTables = async (
   dataDir: string,
 ): Promise<SnapshotTableFile[]> => {
@@ -201,7 +201,7 @@ export const readSnapshotRows = async (
 };
 
 /**
- * A hero id in the snapshot means the export scooped up a demo row (someone
+ * @description A hero id in the snapshot means the export scooped up a demo row (someone
  * pointed the exporter at a seeded database) — refuse rather than overwrite
  * the hand-authored fixture.
  */
@@ -223,7 +223,7 @@ export const assertDisjointFromHeroIds = (
   }
 };
 
-/** Coerce a non-terminal imported run status so the stale sweep leaves it be. */
+/** @description Coerce a non-terminal imported run status so the stale sweep leaves it be. */
 export const coerceRunStatus = (
   table: string,
   row: Record<string, unknown>,
@@ -257,7 +257,7 @@ export interface LoadSnapshotOptions {
 }
 
 /**
- * The snapshot is exported from the dev database, which can carry columns the
+ * @description The snapshot is exported from the dev database, which can carry columns the
  * committed migrations do not create yet (an unmerged branch, a hand-applied
  * DDL). The demo database is built from the committed migrations, so it cannot
  * store those values.
@@ -287,11 +287,11 @@ const partitionColumns = (
 
 const BATCH_SIZE = 200;
 
-/** Postgres SQLSTATE for a unique violation. */
+/** @description Postgres SQLSTATE for a unique violation. */
 const UNIQUE_VIOLATION = '23505';
 
 /**
- * The name of the constraint a unique violation names, or undefined for any
+ * @description The name of the constraint a unique violation names, or undefined for any
  * other failure. TypeORM wraps the driver error, so both layers are checked.
  */
 export const uniqueViolationConstraint = (
@@ -313,7 +313,7 @@ export const uniqueViolationConstraint = (
 };
 
 /**
- * Rewrite the row's foreign keys through the ids reconciled so far, so a child
+ * @description Rewrite the row's foreign keys through the ids reconciled so far, so a child
  * of a dropped row follows its parent to the row that kept the natural key
  * instead of failing the foreign key.
  */
@@ -359,7 +359,7 @@ interface UpsertRowOptions {
 }
 
 /**
- * Upsert one row, reconciling a natural-key collision rather than dying on it.
+ * @description Upsert one row, reconciling a natural-key collision rather than dying on it.
  *
  * `ON CONFLICT` can only nominate ONE constraint, and the loader nominates the
  * primary key — so any OTHER unique key is a hard error, which is what made a
@@ -458,7 +458,7 @@ const upsertRow = async (
 };
 
 /**
- * Upsert every snapshot row. Columns come from the row itself (the exporter
+ * @description Upsert every snapshot row. Columns come from the row itself (the exporter
  * wrote every classified column, dropped ones as null), so a schema that has
  * moved on shows up as a Postgres error naming the column rather than silent
  * data loss.
@@ -600,7 +600,7 @@ export interface RemappedColumn {
 }
 
 /**
- * Re-point every foreign key into `users` at the demo login user.
+ * @description Re-point every foreign key into `users` at the demo login user.
  *
  * Without this the import is invisible where it matters most. Most workspace
  * surfaces are scoped to the signed-in user — repositories, tag rules, chat

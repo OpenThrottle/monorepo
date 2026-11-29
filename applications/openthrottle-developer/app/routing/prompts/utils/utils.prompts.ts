@@ -11,7 +11,7 @@ export function formatIso(iso: string): string {
 }
 
 /**
- * Compact relative time for version-drift triage (same clock as the absolute timestamps).
+ * @description Compact relative time for version-drift triage (same clock as the absolute timestamps).
  */
 export function formatRelativeFromIso(iso: string): string {
   const then = new Date(iso).getTime();
@@ -42,7 +42,7 @@ export function formatRelativeFromIso(iso: string): string {
 }
 
 /**
- * Deterministic 32-bit fingerprint for comparing editor buffer vs saved API
+ * @description Deterministic 32-bit fingerprint for comparing editor buffer vs saved API
  * content (debug only).
  */
 export function fnv1a32Hex(text: string): string {

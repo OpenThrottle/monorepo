@@ -13,7 +13,7 @@ export interface ThemeToggleOption {
   readonly value: ThemeMode;
 }
 
-/** Order matters: light → dark → system, matching the appearance settings. */
+/** @description Order matters: light → dark → system, matching the appearance settings. */
 export const THEME_TOGGLE_OPTIONS: readonly ThemeToggleOption[] = [
   { icon: SunIcon, label: 'Light', value: 'light' },
   { icon: MoonIcon, label: 'Dark', value: 'dark' },

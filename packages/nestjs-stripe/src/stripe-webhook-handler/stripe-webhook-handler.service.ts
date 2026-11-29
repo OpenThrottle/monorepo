@@ -31,12 +31,12 @@ import type { StripeWebhookHandleResult } from './stripe-webhook-handler.types.t
  * them from the first item.
  */
 
-/** Converts a Unix-seconds timestamp to a `Date`, or `null` when absent. */
+/** @description Converts a Unix-seconds timestamp to a `Date`, or `null` when absent. */
 const toDateOrNull = (unixSeconds: number | undefined): Date | null => {
   return unixSeconds != null ? new Date(unixSeconds * 1000) : null;
 };
 
-/** Reads the id of an expandable Stripe field (id string or expanded object). */
+/** @description Reads the id of an expandable Stripe field (id string or expanded object). */
 const expandableId = (
   value: string | { readonly id: string } | null | undefined,
 ): string | undefined => {

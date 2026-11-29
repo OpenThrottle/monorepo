@@ -10,7 +10,7 @@ import { SITE_TITLE } from '~/global/config/settings';
  */
 
 /**
- * Routes that legitimately render no document, so having no title is correct.
+ * @description Routes that legitimately render no document, so having no title is correct.
  * Deliberately an explicit list, not a `resources.` prefix heuristic — every
  * exemption should be a reviewable line.
  */
@@ -26,17 +26,17 @@ const RESOURCE_ROUTES: readonly string[] = [
   'skills.autocomplete',
 ];
 
-/** A machine identifier that leaked into human-facing copy. */
+/** @description A machine identifier that leaked into human-facing copy. */
 const PASCAL_CASE_IDENTIFIER = /^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/;
 
 /**
- * Product capitalization that is Pascal-shaped on purpose. Keep this in step
+ * @description Product capitalization that is Pascal-shaped on purpose. Keep this in step
  * with the reserved-word list in AGENTS.md (## Page titles).
  */
 const RESERVED_WORDS: readonly string[] = [SITE_TITLE, 'OpenThrottle'];
 
 /**
- * Route pairs that legitimately share a title, each with the reason. Rule 4
+ * @description Route pairs that legitimately share a title, each with the reason. Rule 4
  * only holds for static titles, and a detail route called with
  * `loaderData: undefined` collapses to its generic fallback by design.
  */
@@ -69,7 +69,7 @@ const routeNames = Object.keys(modules)
   .sort();
 
 /**
- * The minimum plausible meta args. `matches: []` satisfies the
+ * @description The minimum plausible meta args. `matches: []` satisfies the
  * `mergeRouteModuleMeta` wrapper, and `loaderData: undefined` deliberately
  * exercises every detail route's fallback path — the branch that renders
  * during an error boundary.
@@ -97,7 +97,7 @@ const readTitle = async (name: string): Promise<string> => {
 };
 
 /**
- * Titles resolved once up front. Importing ~80 route modules is far slower than
+ * @description Titles resolved once up front. Importing ~80 route modules is far slower than
  * the default per-test budget allows, and every assertion below needs the
  * same map, so pay that cost a single time. The loaded-data describe at the
  * bottom is nested here so it reuses the same warm module cache.

@@ -10,14 +10,14 @@ import { GitHubService } from './github.service.ts';
 import type { PullListItemDto } from './github.types.ts';
 import type { ListPullsOptions } from './github.types.ts';
 
-/** Query param: 'open' | 'closed' | 'all'. */
+/** @description Query param: 'open' | 'closed' | 'all'. */
 type StateQuery = 'all' | 'closed' | 'open';
 
-/** Accepted `state` query values; validated to reject typos / injection. */
+/** @description Accepted `state` query values; validated to reject typos / injection. */
 const VALID_STATES: ReadonlySet<string> = new Set(['all', 'closed', 'open']);
 
 /**
- * Parses the optional `merged` query param. Accepts only 'true' / 'false'
+ * @description Parses the optional `merged` query param. Accepts only 'true' / 'false'
  * (case-insensitive); any other non-empty value is a client error rather than
  * being silently treated as "no filter".
  */

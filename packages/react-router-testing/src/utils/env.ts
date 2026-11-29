@@ -15,7 +15,7 @@ declare global {
 }
 
 /**
- * Realistic localhost test defaults for the full {@link OpenThrottleEnv} shape,
+ * @description Realistic localhost test defaults for the full {@link OpenThrottleEnv} shape,
  * matching the ports the apps run on (API on :6021, sibling apps on 6022–6027).
  *
  * These are the single source of truth for the test env. Every key is present
@@ -56,7 +56,7 @@ const DEFAULT_TEST_ENV: Required<OpenThrottleEnv> = {
 };
 
 /**
- * Build the full {@link OpenThrottleEnv} test fixture, merging `overrides` over
+ * @description Build the full {@link OpenThrottleEnv} test fixture, merging `overrides` over
  * the realistic localhost defaults. All keys are guaranteed present/non-empty.
  *
  * @public
@@ -71,7 +71,7 @@ export const createTestEnv = (
 };
 
 /**
- * Assign the test env fixture onto `window.env` (the contract
+ * @description Assign the test env fixture onto `window.env` (the contract
  * `getEnvironment()` reads in jsdom). No-op outside a browser-like environment.
  *
  * When there is no `window`, this is almost always a misconfigured suite — the

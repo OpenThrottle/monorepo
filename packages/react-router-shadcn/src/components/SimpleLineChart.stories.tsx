@@ -5,7 +5,7 @@ import { BUILD_DURATIONS } from './chart-fixtures.stories-data';
 import { SimpleLineChart } from './SimpleLineChart';
 
 /**
- * Naming the instantiated type keeps the args strongly typed; the plain
+ * @description Naming the instantiated type keeps the args strongly typed; the plain
  * `satisfies Meta<typeof SimpleLineChart>` form collapses the row generic to its
  * default and rejects the fixture.
  */
@@ -34,7 +34,7 @@ export const Default: Story = {
   ),
 };
 
-/** `showDots` marks each data point. */
+/** @description `showDots` marks each data point. */
 export const WithDots: Story = {
   args: { showDots: true },
   render: (args) => (
@@ -44,7 +44,7 @@ export const WithDots: Story = {
   ),
 };
 
-/** `curveType` is passed straight to Recharts — `linear` squares the joins. */
+/** @description `curveType` is passed straight to Recharts — `linear` squares the joins. */
 export const LinearCurve: Story = {
   args: { curveType: 'linear', showDots: true },
   render: (args) => (

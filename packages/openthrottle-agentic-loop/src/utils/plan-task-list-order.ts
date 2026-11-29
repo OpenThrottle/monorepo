@@ -1,5 +1,5 @@
 /**
- * Fields required for canonical plan task list ordering.
+ * @description Fields required for canonical plan task list ordering.
  *
  * Deliberately excludes `wave`: sortOrder alone remains sufficient to execute
  * any plan (docs/openthrottle/task-wave-encoding.md § Interaction with
@@ -36,7 +36,7 @@ export const sortTasksByPlanListOrder = <T extends PlanTaskSortFields>(
   return [...tasks].sort(comparePlanTaskListOrder);
 };
 
-/** Statuses that keep a task in the run (not yet terminal). */
+/** @description Statuses that keep a task in the run (not yet terminal). */
 export const PLAN_REMAINING_TASK_STATUSES = new Set([
   'BLOCKED',
   'IN_PROGRESS',
@@ -45,7 +45,7 @@ export const PLAN_REMAINING_TASK_STATUSES = new Set([
 ]);
 
 /**
- * Statuses the agent loop can still make progress on. {@link PLAN_REMAINING_TASK_STATUSES} minus
+ * @description Statuses the agent loop can still make progress on. {@link PLAN_REMAINING_TASK_STATUSES} minus
  * BLOCKED: a blocked task keeps the plan from COMPLETED, but no iteration can move it — only a human.
  */
 export const PLAN_WORKABLE_TASK_STATUSES = new Set([
@@ -54,7 +54,7 @@ export const PLAN_WORKABLE_TASK_STATUSES = new Set([
   'QUEUED',
 ]);
 
-/** Minimal hook-identity fields needed to route a task between the runner and the agent loop. */
+/** @description Minimal hook-identity fields needed to route a task between the runner and the agent loop. */
 export interface PlanTaskHookFields {
   readonly hookRole?: string | null;
   readonly hookSource?: string | null;

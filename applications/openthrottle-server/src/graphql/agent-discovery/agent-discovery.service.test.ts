@@ -71,13 +71,13 @@ const SNAPSHOT: AgentCliDiscoveryResult = {
   scannedAt: '2026-06-19T00:00:00.000Z',
 };
 
-/** A distinct snapshot so a background refresh is observable by identity. */
+/** @description A distinct snapshot so a background refresh is observable by identity. */
 const REFRESHED: AgentCliDiscoveryResult = {
   ...SNAPSHOT,
   scannedAt: '2026-06-19T01:00:00.000Z',
 };
 
-/** Flush pending microtasks so a background refresh's stamping runs. */
+/** @description Flush pending microtasks so a background refresh's stamping runs. */
 async function flush(): Promise<void> {
   await Promise.resolve();
   await Promise.resolve();

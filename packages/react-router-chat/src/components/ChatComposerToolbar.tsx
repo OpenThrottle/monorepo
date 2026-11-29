@@ -22,7 +22,7 @@ import { ChatComposerPersonaSelect } from './ChatComposerPersonaSelect';
 import { ChatPermissionModeControl } from './ChatPermissionModeControl';
 import { ChatReasoningTierControl } from './ChatReasoningTierControl';
 
-/** Toolbar props; the capability-gated ones come from {@link ChatComposerCapabilityProps}. */
+/** @description Toolbar props; the capability-gated ones come from {@link ChatComposerCapabilityProps}. */
 export interface ChatComposerToolbarProps
   extends
     ChatComposerCapabilityProps,

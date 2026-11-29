@@ -27,7 +27,7 @@ import type {
 } from './types.ts';
 
 /**
- * Chrome kept out of frame. The editor deep-link buttons on the plan detail
+ * @description Chrome kept out of frame. The editor deep-link buttons on the plan detail
  * toolbar (`PlanEditorActions`) embed a hard-coded absolute path in their
  * `cursor://` / `vscode://` / `claude://` targets, so they would put a real home
  * directory on camera. This is a recording workaround; the buttons themselves
@@ -49,7 +49,7 @@ const HIDE_FOR_RECORDING = [
 ];
 
 /**
- * Budget for one region-of-interest measurement. A region either exists at the
+ * @description Budget for one region-of-interest measurement. A region either exists at the
  * moment we look or it does not — there is nothing to wait for, because the step
  * that would create it has already run.
  *
@@ -61,7 +61,7 @@ const HIDE_FOR_RECORDING = [
 const REGION_SAMPLE_TIMEOUT_MS = 750;
 
 /**
- * How many times to look for a beat's region before giving up on it. More than one
+ * @description How many times to look for a beat's region before giving up on it. More than one
  * because a region can legitimately be missing on the first step of a beat and
  * present a step later; bounded, because an unmatched selector must cost a fixed
  * amount of time rather than one timeout per remaining step.

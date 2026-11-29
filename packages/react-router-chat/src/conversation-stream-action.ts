@@ -17,7 +17,7 @@ import { parseJson } from './utils/json';
  */
 
 /**
- * Decode a JSON-encoded string-array form field (`fileMentions`,
+ * @description Decode a JSON-encoded string-array form field (`fileMentions`,
  * `repositoryIds`) into a string array, or null when absent, empty or
  * malformed. Defensive: the value is our own JSON.stringify output, but a bad
  * value must never 500 the turn.
@@ -40,7 +40,7 @@ export const parseFileMentionsField = (
 };
 
 /**
- * Structural `StartConversationStreamInput` — the mutation variables' `input`
+ * @description Structural `StartConversationStreamInput` — the mutation variables' `input`
  * the action builds from the posted form. Each app's generated input type is
  * assignable to this (all fields but `message` are nullable + additive).
  * @public
@@ -68,7 +68,7 @@ export interface ConversationStreamStartInput {
 }
 
 /**
- * Map a posted conversation-stream form into the `StartConversationStream`
+ * @description Map a posted conversation-stream form into the `StartConversationStream`
  * mutation input. Private mode is opt-in: the form only sends `persist=false` to
  * run an ephemeral turn; absent → null → the server default (persist=true).
  * @public
@@ -98,7 +98,7 @@ export function buildStartConversationStreamInput(
   };
 }
 
-/** Whether a GraphQL `extensions.reason` has attachment-specific copy. */
+/** @description Whether a GraphQL `extensions.reason` has attachment-specific copy. */
 const isAttachmentReason = (
   value: unknown,
 ): value is keyof typeof CHAT_ATTACHMENT_TURN_ERROR_COPY => {
@@ -109,7 +109,7 @@ const isAttachmentReason = (
 };
 
 /**
- * The message a failed start shows. A rejected attachment turn carries a
+ * @description The message a failed start shows. A rejected attachment turn carries a
  * machine-readable `extensions.reason` the user gets plain-language copy for;
  * anything else keeps the error's own message.
  */
@@ -125,7 +125,7 @@ const toStartErrorMessage = (error: unknown): string => {
   return error instanceof Error ? error.message : 'Failed to start stream.';
 };
 
-/** Structural `StartConversationStreamResult` the action reads. */
+/** @description Structural `StartConversationStreamResult` the action reads. */
 interface StartConversationStreamPayload {
   readonly startConversationStream: {
     readonly assistantMessageId?: string | null;
@@ -136,7 +136,7 @@ interface StartConversationStreamPayload {
 }
 
 /**
- * The app-generated Start/Cancel `ConversationStream` documents the shared
+ * @description The app-generated Start/Cancel `ConversationStream` documents the shared
  * action executes. Kept structural so each app's generated documents are
  * assignable.
  * @public
@@ -157,7 +157,7 @@ export interface ConversationStreamActionDocuments {
 }
 
 /**
- * Build the `/resources/conversation-stream` action. `intent=cancel` cancels the
+ * @description Build the `/resources/conversation-stream` action. `intent=cancel` cancels the
  * in-flight stream; `intent=respond-permission` answers a pending permission
  * request; otherwise it starts a turn via StartConversationStream
  * (reasoning / serviceTier / permissionMode / fileMentions are forwarded).

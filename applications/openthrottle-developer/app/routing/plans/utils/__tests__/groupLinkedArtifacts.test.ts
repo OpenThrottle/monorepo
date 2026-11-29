@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import type { LinkedArtifactGroupModel } from '../groupLinkedArtifacts';
 import { groupLinkedArtifacts } from '../groupLinkedArtifacts';
 
-/** Narrow the first group without an index-access cast (noUncheckedIndexedAccess). */
+/** @description Narrow the first group without an index-access cast (noUncheckedIndexedAccess). */
 const firstGroup = <T extends { producedAt: number | string; type: string }>(
   groups: LinkedArtifactGroupModel<T>[],
 ): LinkedArtifactGroupModel<T> => {

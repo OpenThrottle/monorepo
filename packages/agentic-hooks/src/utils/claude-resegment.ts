@@ -25,11 +25,11 @@ import { defaultClaudeProjectsDir } from './claude-transcript-projects.ts';
 // Pure: argv in, a result out, so the flag rules are testable without spawning
 // a process.
 
-/** The CLI's usage line, printed on `--help` and after a bad flag. @public */
+/** @description The CLI's usage line, printed on `--help` and after a bad flag. @public */
 export const RESEGMENT_USAGE = `pnpm run telemetry:resegment --session <id> [--session <id> ...] [--dry-run] [--projects-dir <path>] [--repo-root <path>] [--timeout-ms <n>]`;
 
 /**
- * A validated resegment invocation.
+ * @description A validated resegment invocation.
  *
  * @public
  */
@@ -42,7 +42,7 @@ export interface ResegmentOptions {
 }
 
 /**
- * The outcome of parsing: options, a request for help, or a message saying what
+ * @description The outcome of parsing: options, a request for help, or a message saying what
  * was wrong.
  *
  * @public
@@ -64,7 +64,7 @@ const VALUE_FLAGS: ReadonlySet<string> = new Set([
 const BOOLEAN_FLAGS: ReadonlySet<string> = new Set(['--dry-run', '--help']);
 
 /**
- * Parse `argv` (without the node and script entries). `--flag value` and
+ * @description Parse `argv` (without the node and script entries). `--flag value` and
  * `--flag=value` both work; an unknown flag is an error rather than ignored.
  *
  * @public
@@ -154,7 +154,7 @@ const taskLabel = (taskId: string | null): string => {
 };
 
 /**
- * The counts a resegment is about to act on. Printed before anything is sent,
+ * @description The counts a resegment is about to act on. Printed before anything is sent,
  * and the whole output of `--dry-run`.
  *
  * @public
@@ -194,7 +194,7 @@ export const formatResegmentPlan = ({
 };
 
 /**
- * What a send did for one session.
+ * @description What a send did for one session.
  *
  * @public
  */
@@ -217,7 +217,7 @@ const pickEndpoint = (
 };
 
 /**
- * Run one resegment across the requested sessions and return the process exit
+ * @description Run one resegment across the requested sessions and return the process exit
  * code. Dry-run still talks to the server for the old step counts, but writes
  * nothing.
  *

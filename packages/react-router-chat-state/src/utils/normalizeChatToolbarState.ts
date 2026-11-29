@@ -19,7 +19,7 @@ import {
   DEFAULT_CHAT_TOOLBAR_STATE,
 } from '../data/chat-toolbar-state';
 
-/** True when `value` is one of the string members of an as-const union. */
+/** @description True when `value` is one of the string members of an as-const union. */
 function isMemberOf<T extends string>(
   members: readonly T[],
   value: unknown,
@@ -50,7 +50,7 @@ const isChatServiceTier = (value: unknown): value is ChatServiceTierValue => {
 };
 
 /**
- * Coerce an unknown persisted `perBackend` map into a valid record: non-record
+ * @description Coerce an unknown persisted `perBackend` map into a valid record: non-record
  * entries and unknown enum values are dropped, and any entry left with no valid
  * prefs is omitted entirely so the map never accumulates empty keys.
  */
@@ -95,7 +95,7 @@ function coercePerBackend(
 }
 
 /**
- * Coerce the persisted checkout selection into a primary-first id array.
+ * @description Coerce the persisted checkout selection into a primary-first id array.
  *
  * v4 writes `repositoryIds`; v3 and earlier wrote a single `repositoryId`, so a
  * legacy blob migrates forward as a one-element array rather than losing the
@@ -119,7 +119,7 @@ function coerceRepositoryIds(record: Record<string, unknown>): string[] {
 }
 
 /**
- * Coerce a persisted record into a valid {@link ChatToolbarState}: unknown enum
+ * @description Coerce a persisted record into a valid {@link ChatToolbarState}: unknown enum
  * values and non-string ids drop back to their defaults rather than corrupting
  * the blob. v0-v3 share a forward-compatible field set — `perBackend` is
  * simply absent before v2, `persist` before v3, and v3's single `repositoryId`

@@ -4,11 +4,11 @@ import type * as React from 'react';
 import type { ChatComposerToolbarProps } from './components/ChatComposerToolbar';
 import type { ChatConversationSidebarProps } from './components/ChatConversationSidebar';
 
-/** Who authored a chat message in the thread. */
+/** @description Who authored a chat message in the thread. */
 export type ChatMessageRole = 'assistant' | 'system' | 'user';
 
 /**
- * Rendered event kinds within an assistant turn. The backend wire stream emits
+ * @description Rendered event kinds within an assistant turn. The backend wire stream emits
  * `tool_call` and `tool_result` separately; the client correlates them into a
  * single `tool` event, so the rendered kinds collapse those two into one.
  *
@@ -25,12 +25,12 @@ export const CHAT_TURN_EVENT_KIND = {
 } as const;
 
 export type ChatTurnEventKindKey = keyof typeof CHAT_TURN_EVENT_KIND;
-/** Union of {@link CHAT_TURN_EVENT_KIND} values. @public */
+/** @description Union of {@link CHAT_TURN_EVENT_KIND} values. @public */
 export type ChatTurnEventKindValue =
   (typeof CHAT_TURN_EVENT_KIND)[ChatTurnEventKindKey];
 
 /**
- * Lifecycle of a single tool invocation. `running` once the tool_call is seen,
+ * @description Lifecycle of a single tool invocation. `running` once the tool_call is seen,
  * `succeeded` once its tool_result arrives, `failed` if the turn errors while
  * the call is still outstanding. `notRun` when the backend reports the call
  * never ran — agy cancels the calls it had batched once a permission is
@@ -46,10 +46,10 @@ export const CHAT_TOOL_STATUS = {
 } as const;
 
 export type ChatToolStatusKey = keyof typeof CHAT_TOOL_STATUS;
-/** Union of {@link CHAT_TOOL_STATUS} values. @public */
+/** @description Union of {@link CHAT_TOOL_STATUS} values. @public */
 export type ChatToolStatusValue = (typeof CHAT_TOOL_STATUS)[ChatToolStatusKey];
 
-/** Streamed assistant text segment (coalesced consecutive deltas). @public */
+/** @description Streamed assistant text segment (coalesced consecutive deltas). @public */
 export interface ChatTurnTextEvent {
   readonly kind: 'text';
   /** sortOrder of the first chunk in this segment; orders the event in the turn. */
@@ -57,14 +57,14 @@ export interface ChatTurnTextEvent {
   readonly text: string;
 }
 
-/** Streamed reasoning segment (coalesced consecutive deltas). @public */
+/** @description Streamed reasoning segment (coalesced consecutive deltas). @public */
 export interface ChatTurnThinkingEvent {
   readonly kind: 'thinking';
   readonly sortOrder: number;
   readonly text: string;
 }
 
-/** A correlated tool_call/tool_result pair as one logical invocation. @public */
+/** @description A correlated tool_call/tool_result pair as one logical invocation. @public */
 export interface ChatTurnToolEvent {
   /** Raw tool arguments payload as JSON (from the tool_call), when present. */
   readonly argsJson: string | null;
@@ -88,7 +88,7 @@ export interface ChatTurnToolEvent {
 }
 
 /**
- * Normalized, best-effort token accounting for a single turn (or a cumulative
+ * @description Normalized, best-effort token accounting for a single turn (or a cumulative
  * session total). Canonical shape now lives in the isomorphic
  * `@openthrottle/agentic-token-usage` leaf as {@link NormalizedTokenUsage};
  * `ChatTokenUsage` is a backward-compatible alias so existing chat import sites
@@ -99,7 +99,7 @@ export interface ChatTurnToolEvent {
  */
 export type ChatTokenUsage = NormalizedTokenUsage;
 
-/** Terminal token-accounting / result summary for the turn. @public */
+/** @description Terminal token-accounting / result summary for the turn. @public */
 export interface ChatTurnUsageEvent {
   readonly error: string | null;
   readonly kind: 'usage';
@@ -127,7 +127,7 @@ export interface ChatMcpServer {
   readonly status: string;
 }
 
-/** Backend session handle confirmation (e.g. a resumed cursor chat id). @public */
+/** @description Backend session handle confirmation (e.g. a resumed cursor chat id). @public */
 export interface ChatTurnSessionEvent {
   readonly kind: 'session';
   /** MCP servers the CLI reported at init; undefined when the backend reports none. */
@@ -137,7 +137,7 @@ export interface ChatTurnSessionEvent {
 }
 
 /**
- * The backend's subscription account hit a usage limit (claude's 5-hour or
+ * @description The backend's subscription account hit a usage limit (claude's 5-hour or
  * weekly window). There is at most one per turn. `rateLimitType` is the raw
  * window name (`five_hour`, `seven_day`, …); `resetsAt` is an ISO-8601 instant,
  * or null when the reset time is unknown.
@@ -152,7 +152,7 @@ export interface ChatTurnUsageLimitEvent {
 }
 
 /**
- * What the turn was refused permission for, as readable labels (agy's
+ * @description What the turn was refused permission for, as readable labels (agy's
  * `denied_actions` display names, or the titles of calls the ACP client
  * refused). There is at most one per turn. A refusal can end a turn with no
  * answer text, so this is what explains it.
@@ -165,7 +165,7 @@ export interface ChatTurnDeniedActionsEvent {
   readonly sortOrder: number;
 }
 
-/** One choice the agent offered for a permission request. @public */
+/** @description One choice the agent offered for a permission request. @public */
 export interface ChatPermissionOption {
   readonly kind: string;
   readonly name: string;
@@ -173,7 +173,7 @@ export interface ChatPermissionOption {
 }
 
 /**
- * How a permission request was settled: the chosen `optionId`, or null when the
+ * @description How a permission request was settled: the chosen `optionId`, or null when the
  * request was cancelled (turn aborted, ended, or dismissed).
  *
  * @public
@@ -184,7 +184,7 @@ export interface ChatPermissionResolution {
 }
 
 /**
- * An ACP permission request awaiting (or settled by) a human decision. A
+ * @description An ACP permission request awaiting (or settled by) a human decision. A
  * `resolution` of null means it is still pending.
  *
  * @public
@@ -200,7 +200,7 @@ export interface ChatTurnPermissionEvent {
 }
 
 /**
- * Answers a permission request: `optionId` picks an offered option, null cancels.
+ * @description Answers a permission request: `optionId` picks an offered option, null cancels.
  *
  * @public
  */
@@ -210,7 +210,7 @@ export type ChatPermissionResponder = (
 ) => void;
 
 /**
- * One structured event within an assistant turn, ordered by `sortOrder`.
+ * @description One structured event within an assistant turn, ordered by `sortOrder`.
  * Discriminated on `kind`.
  *
  * @public
@@ -226,7 +226,7 @@ export type ChatTurnEvent =
   | ChatTurnUsageLimitEvent;
 
 /**
- * Coarse phase of an in-flight assistant turn, used to give the running
+ * @description Coarse phase of an in-flight assistant turn, used to give the running
  * indicator something more specific than a generic "Working…". Ordered roughly
  * by how far the turn has progressed: `connecting` (request in flight, nothing
  * back yet) → `waiting` (connected, awaiting the model's first token) →
@@ -245,11 +245,11 @@ export const CHAT_RUN_PHASE = {
 } as const;
 
 export type ChatRunPhaseKey = keyof typeof CHAT_RUN_PHASE;
-/** Union of {@link CHAT_RUN_PHASE} values. @public */
+/** @description Union of {@link CHAT_RUN_PHASE} values. @public */
 export type ChatRunPhaseValue = (typeof CHAT_RUN_PHASE)[ChatRunPhaseKey];
 
 /**
- * An image attached to a sent user message, served from
+ * @description An image attached to a sent user message, served from
  * `/resources/attachments/<id>`.
  * @public
  */
@@ -262,7 +262,7 @@ export interface ChatMessageAttachment {
   readonly width: number | null;
 }
 
-/** Fields every {@link ChatComposerAttachment} carries. */
+/** @description Fields every {@link ChatComposerAttachment} carries. */
 interface ChatComposerAttachmentBase {
   /** Stable client-side key; the server id only exists once the upload is ready. */
   readonly localId: string;
@@ -271,24 +271,24 @@ interface ChatComposerAttachmentBase {
   readonly previewUrl: string;
 }
 
-/** An image whose upload is in flight. @public */
+/** @description An image whose upload is in flight. @public */
 export interface ChatComposerAttachmentUploading extends ChatComposerAttachmentBase {
   readonly status: 'uploading';
 }
 
-/** An uploaded image, ready to send with the turn. @public */
+/** @description An uploaded image, ready to send with the turn. @public */
 export interface ChatComposerAttachmentReady extends ChatComposerAttachmentBase {
   readonly status: 'ready';
 }
 
-/** An image whose upload failed; `error` is shown on the chip. @public */
+/** @description An image whose upload failed; `error` is shown on the chip. @public */
 export interface ChatComposerAttachmentFailed extends ChatComposerAttachmentBase {
   readonly error: string;
   readonly status: 'error';
 }
 
 /**
- * A composer attachment chip, discriminated on `status`. Controlled by the
+ * @description A composer attachment chip, discriminated on `status`. Controlled by the
  * consumer, which performs the uploads.
  * @public
  */
@@ -298,7 +298,7 @@ export type ChatComposerAttachment =
   | ChatComposerAttachmentUploading;
 
 /**
- * Image attachment props shared by {@link ChatComposer} and the toolbar's attach
+ * @description Image attachment props shared by {@link ChatComposer} and the toolbar's attach
  * control. Presentational: the consumer uploads and owns the list.
  * @public
  */
@@ -312,7 +312,7 @@ export interface ChatComposerAttachmentProps {
   readonly onRemoveAttachment?: (localId: string) => void;
 }
 
-/** Single message in a modal chat thread. */
+/** @description Single message in a modal chat thread. */
 export interface ChatMessage {
   /**
    * Images attached to a user message. Persisted rows carry the full metadata;
@@ -353,7 +353,7 @@ export interface ChatMessage {
   readonly role: ChatMessageRole;
 }
 
-/** Input for appending a row to an uncontrolled local thread (`useChatMessages`). */
+/** @description Input for appending a row to an uncontrolled local thread (`useChatMessages`). */
 export interface AppendChatMessageInput {
   readonly body: string;
   readonly createdAt?: string;
@@ -363,7 +363,7 @@ export interface AppendChatMessageInput {
 }
 
 /**
- * The turn a conversation is still streaming on the server: the assistant
+ * @description The turn a conversation is still streaming on the server: the assistant
  * message id its chunks carry, and when it started (ISO string).
  * @public
  */
@@ -372,7 +372,7 @@ export interface ChatActiveTurn {
   readonly startedAt: string;
 }
 
-/** JSON shape returned by a root `load-agent-conversation-messages` action. */
+/** @description JSON shape returned by a root `load-agent-conversation-messages` action. */
 export interface LoadAgentConversationMessagesResult {
   /** The turn still running when the messages loaded, or null when none is. */
   readonly activeTurn: ChatActiveTurn | null;
@@ -400,7 +400,7 @@ export interface ChatThreadLoadEarlier {
 }
 
 /**
- * One conversation row for the conversations sidebar/switcher list. Data-only,
+ * @description One conversation row for the conversations sidebar/switcher list. Data-only,
  * shared by the loader/action intents that fetch it and the presentational
  * {@link ChatConversationSidebar} that renders it.
  */
@@ -415,7 +415,7 @@ export interface AgentConversationListItem {
   readonly updatedAt: string;
 }
 
-/** A user-defined conversation group, listed in `sortOrder`. @public */
+/** @description A user-defined conversation group, listed in `sortOrder`. @public */
 export interface AgentConversationGroup {
   readonly id: string;
   readonly name: string;
@@ -423,7 +423,7 @@ export interface AgentConversationGroup {
 }
 
 /**
- * What the conversations sidebar is editing inline: a conversation title, a
+ * @description What the conversations sidebar is editing inline: a conversation title, a
  * group name, or the name of a group being created (optionally to receive a
  * conversation). @public
  */
@@ -433,7 +433,7 @@ export type ChatConversationEditTarget =
   | { readonly id: string; readonly kind: 'group' };
 
 /**
- * Pinning and user-defined groups for {@link ChatConversationSidebar}. A host
+ * @description Pinning and user-defined groups for {@link ChatConversationSidebar}. A host
  * that supplies it gets the Pinned section, group sections, and the Pin /
  * Move to group menu items; one that omits it gets date sections only.
  * @public
@@ -455,14 +455,14 @@ export interface ChatConversationGrouping {
   readonly onToggleGroupCollapsed: (groupId: string) => void;
 }
 
-/** JSON shape returned by the `list-groups` intent. @public */
+/** @description JSON shape returned by the `list-groups` intent. @public */
 export interface ListAgentConversationGroupsResult {
   readonly errorMessage: string | null;
   readonly groups: readonly AgentConversationGroup[];
 }
 
 /**
- * JSON shape returned by the group intents (`create-group`, `rename-group`,
+ * @description JSON shape returned by the group intents (`create-group`, `rename-group`,
  * `delete-group`). `conversation` is set when `create-group` also moved a
  * conversation into the new group. @public
  */
@@ -472,7 +472,7 @@ export interface MutateAgentConversationGroupResult {
   readonly group: AgentConversationGroup | null;
 }
 
-/** JSON shape returned by a root `list-agent-conversations` action. */
+/** @description JSON shape returned by a root `list-agent-conversations` action. */
 export interface ListAgentConversationsResult {
   readonly conversations: readonly AgentConversationListItem[];
   readonly errorMessage: string | null;
@@ -480,7 +480,7 @@ export interface ListAgentConversationsResult {
 }
 
 /**
- * JSON shape returned by the root `rename-agent-conversation` and
+ * @description JSON shape returned by the root `rename-agent-conversation` and
  * `delete-agent-conversation` actions. `conversation` is the updated row on
  * success (null on failure); `errorMessage` is set only on failure.
  */
@@ -489,7 +489,7 @@ export interface MutateAgentConversationResult {
   readonly errorMessage: string | null;
 }
 
-/** JSON shape returned by a root `send-agent-message` action (mirrors `agentsRunChatTurn`). */
+/** @description JSON shape returned by a root `send-agent-message` action (mirrors `agentsRunChatTurn`). */
 export interface ChatTurnResult {
   readonly assistantText: string | null;
   readonly conversationId: string | null;
@@ -503,7 +503,7 @@ export interface ChatTurnResult {
 }
 
 /**
- * A selectable model in the composer toolbar's model control. Presentational
+ * @description A selectable model in the composer toolbar's model control. Presentational
  * only — consumers supply the list; the package hardcodes no models.
  *
  * The original flat `{ id, label, description }` shape keeps working (the flat
@@ -549,7 +549,7 @@ export interface ChatModelOption {
 }
 
 /**
- * A provider/CLI grouping for the grouped model picker (e.g. Claude Code,
+ * @description A provider/CLI grouping for the grouped model picker (e.g. Claude Code,
  * Codex, Cursor, a local OpenAI-compatible endpoint). Presentational — the
  * consumer supplies the groups and their icons; the package hardcodes none.
  *
@@ -563,7 +563,7 @@ export interface ChatModelGroup {
 }
 
 /**
- * Result of the conversation-stream start action the agentic turn hook reads.
+ * @description Result of the conversation-stream start action the agentic turn hook reads.
  * Structural, so each app's route action result is assignable.
  * @public
  */
@@ -575,7 +575,7 @@ export interface ChatStartActionResult {
 }
 
 /**
- * A message the user sent while a turn was still running, waiting to be sent
+ * @description A message the user sent while a turn was still running, waiting to be sent
  * as its own turn. `fields` is the backend payload captured when it was queued,
  * so it runs with the toolbar selections the user saw at the time.
  *
@@ -588,7 +588,7 @@ export interface ChatQueuedMessage {
 }
 
 /**
- * A model group after the picker resolves it: the synthetic favorites group,
+ * @description A model group after the picker resolves it: the synthetic favorites group,
  * each provider group with its models, and the catch-all for ungrouped models.
  * @public
  */
@@ -612,7 +612,7 @@ export interface ResolvedGroup {
  * @public
  */
 /**
- * Whether a checkout is a repository's primary clone or a linked git worktree.
+ * @description Whether a checkout is a repository's primary clone or a linked git worktree.
  * As-const object (no enum, repo rule).
  *
  * @public
@@ -623,7 +623,7 @@ export const CHAT_CHECKOUT_KIND = {
 } as const;
 
 export type ChatCheckoutKindKey = keyof typeof CHAT_CHECKOUT_KIND;
-/** Union of {@link CHAT_CHECKOUT_KIND} values. @public */
+/** @description Union of {@link CHAT_CHECKOUT_KIND} values. @public */
 export type ChatCheckoutKindValue =
   (typeof CHAT_CHECKOUT_KIND)[ChatCheckoutKindKey];
 
@@ -664,7 +664,7 @@ export interface ChatCheckoutOption {
 }
 
 /**
- * Reasoning-effort levels a backend may expose in the composer's
+ * @description Reasoning-effort levels a backend may expose in the composer's
  * reasoning/tier control. As-const object (no enum, repo rule). Which levels
  * are actually selectable is gated per-backend by
  * {@link ChatBackendCapabilities.reasoningLevels}.
@@ -681,12 +681,12 @@ export const CHAT_REASONING_LEVEL = {
 } as const;
 
 export type ChatReasoningLevelKey = keyof typeof CHAT_REASONING_LEVEL;
-/** Union of {@link CHAT_REASONING_LEVEL} values. @public */
+/** @description Union of {@link CHAT_REASONING_LEVEL} values. @public */
 export type ChatReasoningLevelValue =
   (typeof CHAT_REASONING_LEVEL)[ChatReasoningLevelKey];
 
 /**
- * Service tier a backend may expose in the reasoning/tier control. `standard`
+ * @description Service tier a backend may expose in the reasoning/tier control. `standard`
  * = default queue; `fast` = priority/low-latency. As-const object (no enum).
  * Gated per-backend by {@link ChatBackendCapabilities.serviceTiers}.
  *
@@ -698,12 +698,12 @@ export const CHAT_SERVICE_TIER = {
 } as const;
 
 export type ChatServiceTierKey = keyof typeof CHAT_SERVICE_TIER;
-/** Union of {@link CHAT_SERVICE_TIER} values. @public */
+/** @description Union of {@link CHAT_SERVICE_TIER} values. @public */
 export type ChatServiceTierValue =
   (typeof CHAT_SERVICE_TIER)[ChatServiceTierKey];
 
 /**
- * Permission posture for an agent backend. `supervised` asks before commands
+ * @description Permission posture for an agent backend. `supervised` asks before commands
  * and file changes; `autoAcceptEdits` auto-approves edits but asks before
  * other actions; `fullAccess` runs commands and edits without prompts.
  * As-const object (no enum). Gated per-backend by
@@ -718,12 +718,12 @@ export const CHAT_PERMISSION_MODE = {
 } as const;
 
 export type ChatPermissionModeKey = keyof typeof CHAT_PERMISSION_MODE;
-/** Union of {@link CHAT_PERMISSION_MODE} values. @public */
+/** @description Union of {@link CHAT_PERMISSION_MODE} values. @public */
 export type ChatPermissionModeValue =
   (typeof CHAT_PERMISSION_MODE)[ChatPermissionModeKey];
 
 /**
- * What a selected backend (agent CLI or model endpoint) supports, so the
+ * @description What a selected backend (agent CLI or model endpoint) supports, so the
  * composer can gate its controls. Presentational contract only — the consumer
  * builds one descriptor per backend and passes it in; the package hardcodes no
  * capability data.
@@ -769,7 +769,7 @@ export interface ChatBackendCapabilities {
 }
 
 /**
- * The composer toolbar's capability-gated props: the backend descriptor plus
+ * @description The composer toolbar's capability-gated props: the backend descriptor plus
  * the reasoning / service-tier / permission-mode selections it gates. Split out
  * of `ChatComposerToolbarProps` (which extends it) so the toolbar stays within
  * the component line cap; the public prop shape is unchanged.
@@ -801,7 +801,7 @@ export interface ChatComposerCapabilityProps {
 }
 
 /**
- * A selectable agent/persona in the composer toolbar's persona control. Shaped
+ * @description A selectable agent/persona in the composer toolbar's persona control. Shaped
  * close to the OpenThrottle personas registry so consumer wiring stays cheap.
  *
  * @public
@@ -813,7 +813,7 @@ export interface ChatPersonaOption {
 }
 
 /**
- * A context source surfaced by the composer toolbar's attach control (a file,
+ * @description A context source surfaced by the composer toolbar's attach control (a file,
  * project, etc.). Presentational — the package never resolves or uploads it.
  *
  * @public
@@ -825,7 +825,7 @@ export interface ChatContextSource {
 }
 
 /**
- * Agent interaction mode for the composer. `plan` = describe intent to get a
+ * @description Agent interaction mode for the composer. `plan` = describe intent to get a
  * decomposed plan; `build` = agentic execution. As-const object (no enum).
  *
  * @public
@@ -836,12 +836,12 @@ export const CHAT_COMPOSER_MODE = {
 } as const;
 
 export type ChatComposerModeKey = keyof typeof CHAT_COMPOSER_MODE;
-/** Union of {@link CHAT_COMPOSER_MODE} values. */
+/** @description Union of {@link CHAT_COMPOSER_MODE} values. */
 export type ChatComposerModeValue =
   (typeof CHAT_COMPOSER_MODE)[ChatComposerModeKey];
 
 /**
- * Voice-input state surfaced by the composer toolbar's mic control. `idle` =
+ * @description Voice-input state surfaced by the composer toolbar's mic control. `idle` =
  * not capturing; `recording` = mic live (pulsing affordance); `finalizing` =
  * the last transcript snapshot is settling after stop; `disabled` = voice
  * input unavailable. As-const object (no enum). Presentational — capture and
@@ -857,12 +857,12 @@ export const CHAT_COMPOSER_MIC_STATE = {
 } as const;
 
 export type ChatComposerMicStateKey = keyof typeof CHAT_COMPOSER_MIC_STATE;
-/** Union of {@link CHAT_COMPOSER_MIC_STATE} values. @public */
+/** @description Union of {@link CHAT_COMPOSER_MIC_STATE} values. @public */
 export type ChatComposerMicStateValue =
   (typeof CHAT_COMPOSER_MIC_STATE)[ChatComposerMicStateKey];
 
 /**
- * A workspace file referenced from the composer via an `@`-mention. `path` is
+ * @description A workspace file referenced from the composer via an `@`-mention. `path` is
  * the workspace-relative POSIX path inserted into the draft — the in-draft
  * token is the plain text `@<path>` (v1 uses no contenteditable chips). `label`
  * is an optional display string (defaults to the path) for a future chip/menu
@@ -879,7 +879,7 @@ export interface ChatFileMention {
 }
 
 /**
- * Async file-source contract the composer consumes to back the `@`-mention
+ * @description Async file-source contract the composer consumes to back the `@`-mention
  * popover. Presentational only — the package embeds NO transport; a consumer
  * (e.g. openthrottle-developer's `/ide/files` resource route) supplies
  * {@link onQueryFiles}, keyed on the currently selected repository/checkout.
@@ -902,7 +902,7 @@ export interface ChatMentionProvider {
 }
 
 /**
- * A skill offered by the composer's `/`-command popover. `slug` is the command
+ * @description A skill offered by the composer's `/`-command popover. `slug` is the command
  * token inserted into the draft (the in-draft token is the plain text
  * `/<slug>`); `description` is a short summary shown muted beside it.
  * `disabledForModel` marks a skill the model may not auto-invoke — it stays
@@ -925,7 +925,7 @@ export interface ChatSlashCommand {
 }
 
 /**
- * Async skill-source contract the composer consumes to back the `/`-command
+ * @description Async skill-source contract the composer consumes to back the `/`-command
  * popover. Presentational only — the package embeds NO transport; a consumer
  * (e.g. openthrottle-developer's `/skills/autocomplete` resource route) supplies
  * {@link onQuerySkills}. When no provider is passed, the composer behaves
@@ -949,7 +949,7 @@ export interface ChatSlashCommandProvider {
 }
 
 /**
- * The full agentic-composer surface a host app injects to upgrade
+ * @description The full agentic-composer surface a host app injects to upgrade
  * {@link ChatDialog} from a bare thread + composer to the seven-control
  * {@link ChatComposerToolbar} + streaming send/stop. It is exactly
  * {@link ChatComposerToolbarProps} (minus its layout `className`) plus the
@@ -1018,7 +1018,7 @@ export interface ChatContextValue {
 }
 
 /**
- * A snapshot of the settings the next turn of a chat runs with, as the
+ * @description A snapshot of the settings the next turn of a chat runs with, as the
  * composer holds them. Shown by the session drawer's Environment section.
  *
  * @public
@@ -1034,11 +1034,11 @@ export interface ChatSessionEnvironment {
   readonly reasoning: ChatReasoningLevelValue | undefined;
 }
 
-/** How a file differs from the checkout's base branch. */
+/** @description How a file differs from the checkout's base branch. */
 export type ChatSessionDiffFileStatus =
   'added' | 'deleted' | 'modified' | 'renamed';
 
-/** One file of a {@link ChatSessionDiff}. */
+/** @description One file of a {@link ChatSessionDiff}. */
 export interface ChatSessionDiffFile {
   readonly additions: number;
   /** True for a binary file: it has no patch. */
@@ -1051,7 +1051,7 @@ export interface ChatSessionDiffFile {
   readonly status: ChatSessionDiffFileStatus;
 }
 
-/** The pull request a checkout's branch has, when the forge knows one. */
+/** @description The pull request a checkout's branch has, when the forge knows one. */
 export interface ChatSessionDiffPullRequest {
   readonly number: number;
   /** 'open', 'merged' or 'closed'. */
@@ -1059,14 +1059,14 @@ export interface ChatSessionDiffPullRequest {
   readonly url: string;
 }
 
-/** A checkout whose changes could not be computed. */
+/** @description A checkout whose changes could not be computed. */
 export interface ChatSessionDiffUnavailable {
   readonly available: false;
   /** Why the diff is unavailable. */
   readonly reason: string | undefined;
 }
 
-/** A checkout's computed changes against its base branch. */
+/** @description A checkout's computed changes against its base branch. */
 export interface ChatSessionDiffAvailable {
   readonly additions: number;
   readonly available: true;
@@ -1081,7 +1081,7 @@ export interface ChatSessionDiffAvailable {
 }
 
 /**
- * A checkout's changes against its base branch, as the session drawer's
+ * @description A checkout's changes against its base branch, as the session drawer's
  * Changes section shows them: computed (`available: true`) or not, with the
  * reason. A plain mirror of the host's query, so the package stays free of any
  * GraphQL client.
@@ -1100,7 +1100,7 @@ export type ChatSessionDiff =
 export type ChatFileHrefBuilder = (path: string) => string | null;
 
 /**
- * The session drawer's Changes state, owned by the host: the checkout's diff, the selected
+ * @description The session drawer's Changes state, owned by the host: the checkout's diff, the selected
  * file and its lazily loaded patch, and the callbacks that drive them.
  */
 export interface ChatSessionChanges {

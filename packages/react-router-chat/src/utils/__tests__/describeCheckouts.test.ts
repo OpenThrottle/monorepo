@@ -4,7 +4,7 @@ import type { ChatCheckoutOption } from '../../types';
 import { describeCheckouts } from '../describeCheckouts';
 
 /**
- * The scenario that motivated the plan: two `monorepo` checkouts in different
+ * @description The scenario that motivated the plan: two `monorepo` checkouts in different
  * orgs, a near-miss pair (`native-apps` vs `nativeapps`) that is NOT actually
  * ambiguous, and a local-only checkout with no remote at all.
  */

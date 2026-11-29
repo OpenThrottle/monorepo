@@ -10,7 +10,7 @@ import { GlobalAuthGuard } from './guards/global-auth.guard.ts';
 import { GqlJwtAuthGuard } from './guards/gql-jwt-auth.guard.ts';
 
 /**
- * `multi` + `useClass` on the `APP_INTERCEPTOR` token is a runtime-valid Nest
+ * @description `multi` + `useClass` on the `APP_INTERCEPTOR` token is a runtime-valid Nest
  * pattern, but `ClassProvider` does not declare `multi` (only factory-style
  * providers do), so widen the annotation to permit it without an assertion.
  */

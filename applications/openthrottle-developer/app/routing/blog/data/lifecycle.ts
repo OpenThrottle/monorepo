@@ -2,7 +2,7 @@ import { BlogPostState } from '~/__generated__/graphql';
 import type { BlogPostLifecycleAction } from '~/routing/blog/types';
 
 /**
- * The lifecycle controls each state offers, in display order. Mirrors what the
+ * @description The lifecycle controls each state offers, in display order. Mirrors what the
  * server allows (`publishPost` works from any state, `unpublishPost` returns
  * any state to DRAFT, `archivePost` archives from any state), narrowed to the
  * moves that make sense for the state.

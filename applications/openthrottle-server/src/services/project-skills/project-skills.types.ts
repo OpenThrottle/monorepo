@@ -4,7 +4,7 @@ import type {
 } from '@openthrottle/openthrottle-skills';
 
 /**
- * A skill as exposed to the availability resolver: slug, static frontmatter
+ * @description A skill as exposed to the availability resolver: slug, static frontmatter
  * tags, and the tri-state static flag (`undefined` when the frontmatter omits
  * `disable-model-invocation`, preserved distinct from an explicit `false`).
  */

@@ -50,7 +50,7 @@ interface BundleSpec {
 }
 
 /**
- * One distributable plugin payload: a committed directory a tool can be pointed
+ * @description One distributable plugin payload: a committed directory a tool can be pointed
  * at with its own `--plugin-dir` flag, or that a human installs once from a
  * marketplace. Both delivery routes read the same directory.
  *
@@ -96,7 +96,7 @@ interface PluginPayloadBase {
   readonly rootVar: string;
 }
 
-/** The skill-usage telemetry plugin: observes, never blocks. */
+/** @description The skill-usage telemetry plugin: observes, never blocks. */
 interface TelemetryPayload extends PluginPayloadBase {
   /** Closing note explaining the capture wiring, or null when there is none. */
   readonly captureNote: string | null;
@@ -107,7 +107,7 @@ interface TelemetryPayload extends PluginPayloadBase {
   readonly kind: 'telemetry';
 }
 
-/** A workflow or guards plugin: hooks that steer the agent, and may deny. */
+/** @description A workflow or guards plugin: hooks that steer the agent, and may deny. */
 interface ExtensionPayload extends PluginPayloadBase {
   /**
    * README "Can it block?" lines, verbatim. Stated per plugin because the
@@ -124,7 +124,7 @@ interface ExtensionPayload extends PluginPayloadBase {
 type PluginPayload = ExtensionPayload | TelemetryPayload;
 
 /**
- * One adapter entrypoint inside a payload.
+ * @description One adapter entrypoint inside a payload.
  *
  * The real bundle lands in `<root>/dist/<file>`. What a tool runs is a tiny
  * committed stub at `<root>/hooks/<file>` (a hook handler) or `<root>/bin/<file>`
@@ -142,7 +142,7 @@ interface PluginEntry {
 }
 
 /**
- * The Claude telemetry payload: three hook handlers plus three operator CLIs.
+ * @description The Claude telemetry payload: three hook handlers plus three operator CLIs.
  *
  * `doctor`, `drain` and `outcome` are manual CLIs wired to no event, shipped
  * under `bin/` because each is useful wherever the plugin is installed: the
@@ -209,7 +209,7 @@ const CURSOR_PLUGIN_ENTRIES: readonly PluginEntry[] = [
   },
 ];
 
-/** OT plan-run workflow: steers an agent working an OT plan, never denies a tool call it cannot justify. */
+/** @description OT plan-run workflow: steers an agent working an OT plan, never denies a tool call it cannot justify. */
 const CLAUDE_WORKFLOW_ENTRIES: readonly PluginEntry[] = [
   {
     entry: 'scripts/claude-plan-auto-close.ts',
@@ -248,7 +248,7 @@ const CLAUDE_WORKFLOW_ENTRIES: readonly PluginEntry[] = [
   },
 ];
 
-/** General guards: useful with or without OpenThrottle. */
+/** @description General guards: useful with or without OpenThrottle. */
 const CLAUDE_GUARDS_ENTRIES: readonly PluginEntry[] = [
   {
     entry: 'scripts/claude-bash-guard.ts',
@@ -306,7 +306,7 @@ const BASH_GUARD_SUMMARY: readonly string[] = [
 ];
 
 /**
- * Every payload this script owns. Adding a tool is a row here plus its outputs
+ * @description Every payload this script owns. Adding a tool is a row here plus its outputs
  * in BOTH `bundle-hooks` and `bundle-hooks-check` in `package.json`.
  *
  * A payload root is a REAL committed directory, not gitignored build output:
@@ -812,7 +812,7 @@ const PLUGIN_PAYLOADS: readonly PluginPayload[] = [
 ];
 
 /**
- * Plugin version, derived from the package version so there is exactly one
+ * @description Plugin version, derived from the package version so there is exactly one
  * number to bump. Derived rather than hand-maintained because the drift gate
  * diffs `plugin.json` byte-for-byte — a hand-bumped field is a second source of
  * truth that silently rots.
@@ -830,13 +830,13 @@ const readPluginVersion = (): string => {
   return version;
 };
 
-/** Stable JSON: two-space indent + trailing newline, matching prettier. */
+/** @description Stable JSON: two-space indent + trailing newline, matching prettier. */
 const renderJson = (value: unknown): string => {
   return `${JSON.stringify(value, null, 2)}\n`;
 };
 
 /**
- * The canonical Agent Plugins 1.0.0 identifier. The spec requires this exact
+ * @description The canonical Agent Plugins 1.0.0 identifier. The spec requires this exact
  * string: "For Agent Plugins 1.0.0, its value MUST be the canonical identifier
  * `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`." Clients use it
  * to select validation rules, so it is a version pin, not a docs link.
@@ -856,7 +856,7 @@ const pluginManifest = (payload: PluginPayload): Record<string, unknown> => {
 };
 
 /**
- * Agent Plugins 1.0.0 §5.1: "Clients MUST check for a manifest at
+ * @description Agent Plugins 1.0.0 §5.1: "Clients MUST check for a manifest at
  * `plugin.json` in the plugin root." `$schema` and `name` are the only
  * required fields.
  */
@@ -868,7 +868,7 @@ const renderRootManifest = (payload: PluginPayload): string => {
 };
 
 /**
- * The same manifest at `.claude-plugin/plugin.json`, which is a Claude Code
+ * @description The same manifest at `.claude-plugin/plugin.json`, which is a Claude Code
  * convention rather than anything in the spec — but one both shipping clients
  * read (Cursor's lookup order is `.cursor-plugin/`, then `.claude-plugin/`,
  * then the root). Duplicated deliberately, generated from one source so the
@@ -879,7 +879,7 @@ const renderClientManifest = (payload: PluginPayload): string => {
 };
 
 /**
- * Claude Code runs a hook command through a shell, so its root placeholder is
+ * @description Claude Code runs a hook command through a shell, so its root placeholder is
  * double-quoted: an install path with a space would otherwise split into
  * several words (`claude plugin validate` flags the unquoted form). Cursor's
  * command is left bare — nothing measured says it goes through a shell, and a
@@ -1098,7 +1098,7 @@ const renderPluginReadme = (payload: PluginPayload): string => {
 const BUNDLE_NODE_MAJOR = 22;
 
 /**
- * The committed stub a tool actually runs. It names only its own file, so it is
+ * @description The committed stub a tool actually runs. It names only its own file, so it is
  * byte-identical across every rebuild of the bundle behind it. Setting
  * `process.argv[1]` keeps a CLI's own path logic (the doctor resolves the drain
  * beside itself) pointing into `dist/`, where its siblings are.
@@ -1207,7 +1207,7 @@ const stubDir = (kind: PluginEntry['kind']): string => {
   return kind === 'bin' ? 'bin' : 'hooks';
 };
 
-/** Generated non-bundle files across every payload, keyed by workspace path. */
+/** @description Generated non-bundle files across every payload, keyed by workspace path. */
 const pluginFiles = (): ReadonlyMap<string, string> => {
   return new Map(
     PLUGIN_PAYLOADS.flatMap((payload): readonly [string, string][] => [
@@ -1229,7 +1229,7 @@ const pluginFiles = (): ReadonlyMap<string, string> => {
 };
 
 /**
- * A hook that lives in a plugin folder this script does not generate. The one
+ * @description A hook that lives in a plugin folder this script does not generate. The one
  * today is Antigravity's heartbeat: agy loads workspace plugins from
  * `.agents/plugins/*`, and that folder's manifest and `hooks.json` are written by
  * `scripts/sync-agent-config.ts`, which runs the handler with cwd = the plugin
@@ -1251,7 +1251,7 @@ const STANDALONE_HOOKS: readonly StandaloneHook[] = [
   },
 ];
 
-/** Every payload's adapter bundles, as ordinary BundleSpec rows. */
+/** @description Every payload's adapter bundles, as ordinary BundleSpec rows. */
 const pluginBundleSpecs = (): readonly BundleSpec[] => {
   const payloadBundles = PLUGIN_PAYLOADS.flatMap((payload) =>
     payload.bundles.map((bundle): BundleSpec => ({
@@ -1304,7 +1304,7 @@ const renderBundle = async (spec: BundleSpec): Promise<string> => {
 };
 
 /**
- * Everything this script owns, resolved to final bytes: the in-repo tool
+ * @description Everything this script owns, resolved to final bytes: the in-repo tool
  * bundles, the plugin payload's bundles, and the payload's generated JSON/MD.
  * Write and check both walk this one list so neither can miss an output.
  */
@@ -1328,7 +1328,7 @@ const renderAllArtifacts = async (): Promise<ReadonlyMap<string, string>> => {
 };
 
 /**
- * `dist/` holds the esbuild bundles. They are gitignored on main and published
+ * @description `dist/` holds the esbuild bundles. They are gitignored on main and published
  * to the `plugins-dist` branch, so the drift gate never compares them: `--check`
  * still builds every one in memory (a bundle that fails to build fails the
  * check), but diffs only what is committed.
@@ -1338,7 +1338,7 @@ const isDistBundle = (outFile: string): boolean => {
 };
 
 /**
- * The marketplace this checkout installs its own Claude Code plugins from
+ * @description The marketplace this checkout installs its own Claude Code plugins from
  * (`claude plugin marketplace add <checkout>/plugins`). Relative sources, so a
  * directory marketplace loads each plugin in place and a rebuilt bundle applies
  * at the next session. Named `openthrottle-dev` so it never collides with the
@@ -1364,13 +1364,13 @@ const renderDevMarketplace = (): string => {
   });
 };
 
-/** Only bundles are executables; the generated JSON/MD are plain files. */
+/** @description Only bundles are executables; the generated JSON/MD are plain files. */
 const isExecutable = (outFile: string): boolean => {
   return outFile.endsWith('.cjs');
 };
 
 /**
- * Every directory whose `.cjs` files this script owns outright. A `.cjs` there
+ * @description Every directory whose `.cjs` files this script owns outright. A `.cjs` there
  * that the current run does not produce is stale — an adapter that was removed
  * or moved — and nothing but this sweep would ever notice it.
  */

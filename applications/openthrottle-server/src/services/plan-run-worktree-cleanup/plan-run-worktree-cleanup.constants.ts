@@ -3,7 +3,7 @@
  */
 
 /**
- * Finished reasons after which a run's worktree may be torn down: the plan's work is done and the
+ * @description Finished reasons after which a run's worktree may be torn down: the plan's work is done and the
  * host finalize step pushed it. Everything else — handoff owed, failed, cancelled, usage limited,
  * max iterations, an already-terminal plan — keeps the worktree for a re-run or a human.
  */
@@ -13,7 +13,7 @@ export const PLAN_RUN_WORKTREE_TEARDOWN_REASONS: readonly string[] = [
 ];
 
 /**
- * Why the policy declined to attempt a teardown.
+ * @description Why the policy declined to attempt a teardown.
  * - `NO_WORKTREE` — the run worked in the base checkout; there is nothing to remove.
  * - `REASON` — the run did not finish in a state that allows teardown.
  * - `NO_PR` — the run finished but opened no PR.

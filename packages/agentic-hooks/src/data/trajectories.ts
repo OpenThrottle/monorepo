@@ -24,7 +24,7 @@ import {
 } from './jsonl.ts';
 
 /**
- * A trajectory is up to 640 KiB on the wire, so it gets longer than the
+ * @description A trajectory is up to 640 KiB on the wire, so it gets longer than the
  * small-payload default before a slow server counts as a transient failure.
  *
  * @public
@@ -75,7 +75,7 @@ query AgentTrajectoriesByTaskFromHook($taskId: ID!) {
 `;
 
 /**
- * One trajectory, shaped like the `RecordAgentTrajectoryInput` it is sent as
+ * @description One trajectory, shaped like the `RecordAgentTrajectoryInput` it is sent as
  * (and as it is buffered, so a drained line needs no mapping).
  *
  * @public
@@ -99,7 +99,7 @@ export interface TrajectoryInput {
 }
 
 /**
- * Where a trajectory ended up. `dropped` means neither the server, the buffer
+ * @description Where a trajectory ended up. `dropped` means neither the server, the buffer
  * nor the dead-letter file would take it (an I/O failure), so the caller should
  * try again later rather than treat it as accounted for.
  *
@@ -120,7 +120,7 @@ const resolveTrajectoryTimeout = (timeoutMs?: number): number => {
 };
 
 /**
- * One already-stored trajectory, as the re-segment operator needs it: id for
+ * @description One already-stored trajectory, as the re-segment operator needs it: id for
  * in-place replace, task/idempotency keys for matching, and the document for
  * old step counts.
  *
@@ -165,7 +165,7 @@ const readStoredRow = (value: unknown): StoredTrajectoryRow | undefined => {
 };
 
 /**
- * POST one trajectory to recordAgentTrajectory. Fail-open result object.
+ * @description POST one trajectory to recordAgentTrajectory. Fail-open result object.
  *
  * @public
  */
@@ -194,7 +194,7 @@ export const postTrajectory = async ({
 };
 
 /**
- * Replace the document on an existing trajectory, keeping its id. Fail-open.
+ * @description Replace the document on an existing trajectory, keeping its id. Fail-open.
  *
  * @public
  */
@@ -264,7 +264,7 @@ const readTrajectoryList = (
 };
 
 /**
- * List a plan run's trajectories for the re-segment matcher. Fail-open: a
+ * @description List a plan run's trajectories for the re-segment matcher. Fail-open: a
  * transport failure returns the failure; a success returns the rows.
  *
  * @public
@@ -299,7 +299,7 @@ export const fetchTrajectoriesByPlanRun = async ({
 };
 
 /**
- * List a task's trajectories for the re-segment matcher (covers a resume that
+ * @description List a task's trajectories for the re-segment matcher (covers a resume that
  * moved the task onto a different plan_run_id than neighbours).
  *
  * @public
@@ -348,7 +348,7 @@ const bufferTrajectory = (
 };
 
 /**
- * Send one trajectory. A transient failure (network, timeout, 5xx, auth,
+ * @description Send one trajectory. A transient failure (network, timeout, 5xx, auth,
  * offline, no endpoint) buffers it to `trajectories.jsonl`; a permanent one (a
  * 4xx such as 413, or a GraphQL rejection) dead-letters it. Never throws.
  *
@@ -430,7 +430,7 @@ const emptyDrain = (): DrainFileResult => {
 };
 
 /**
- * Flush buffered trajectories, oldest first, one per POST, stopping at the
+ * @description Flush buffered trajectories, oldest first, one per POST, stopping at the
  * deadline (`budgetMs`; null means unbounded). Whatever cannot be sent stays
  * buffered; whatever the server rejects moves to dead-letter. Never throws.
  *

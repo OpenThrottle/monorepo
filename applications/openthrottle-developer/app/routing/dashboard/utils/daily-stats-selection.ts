@@ -1,6 +1,6 @@
 import type { DashboardDailyStatsCardFragment } from '~/__generated__/graphql';
 
-/** Search param (YYYY-MM-DD) carrying the day selected from the activity chart. */
+/** @description Search param (YYYY-MM-DD) carrying the day selected from the activity chart. */
 export const SELECTED_DATE_PARAM = 'date';
 
 /**

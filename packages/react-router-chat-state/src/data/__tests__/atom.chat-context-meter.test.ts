@@ -9,7 +9,7 @@ interface AtomModule {
 }
 
 /**
- * `getOnInit` reads storage once, when the atom is created, so each case
+ * @description `getOnInit` reads storage once, when the atom is created, so each case
  * seeds localStorage first and then imports a fresh copy of the module.
  */
 const loadAtomModule = async (stored: string | null): Promise<AtomModule> => {

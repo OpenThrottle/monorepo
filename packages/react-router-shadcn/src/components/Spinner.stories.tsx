@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** An `svg` sized by class, so it scales with whatever it sits in. */
+/** @description An `svg` sized by class, so it scales with whatever it sits in. */
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -28,7 +28,7 @@ export const Sizes: Story = {
   ),
 };
 
-/** Inside a button it inherits the current text color. */
+/** @description Inside a button it inherits the current text color. */
 export const InButton: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

@@ -38,7 +38,7 @@ const mockPlan = createMock<Plan>({
   title: 'Test plan',
 });
 
-/** A generic request-principal actor for tests that only need attribution to be well-formed. */
+/** @description A generic request-principal actor for tests that only need attribution to be well-formed. */
 const testActor: StatusChangeActor = { actorKind: 'user', actorSub: 'user-1' };
 
 describe('PlanStatusService', () => {

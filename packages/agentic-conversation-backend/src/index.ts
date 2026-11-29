@@ -1,5 +1,5 @@
 /**
- * Conversation backends: a uniform async-iterable streaming seam over both an
+ * @description Conversation backends: a uniform async-iterable streaming seam over both an
  * OpenAI-compatible endpoint and spawned agentic CLIs (e.g. cursor-agent).
  */
 export * from './types/agent-account.ts';

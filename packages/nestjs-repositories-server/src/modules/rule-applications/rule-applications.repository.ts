@@ -23,7 +23,7 @@ import type {
 } from './rule-applications.types.ts';
 
 /**
- * Terminal task statuses left untouched by the orphan soft-close.
+ * @description Terminal task statuses left untouched by the orphan soft-close.
  *
  * Exhaustive over {@link TaskStatus}: adding a status fails typecheck here until
  * someone decides whether it is terminal.

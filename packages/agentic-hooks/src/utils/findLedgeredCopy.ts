@@ -26,10 +26,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-/** Env var overriding the ledger directory; mirrors `FOREIGN_SKILL_LEDGER_DIR_ENV`. */
+/** @description Env var overriding the ledger directory; mirrors `FOREIGN_SKILL_LEDGER_DIR_ENV`. */
 const LEDGER_DIR_ENV = 'OPENTHROTTLE_FOREIGN_SKILL_LEDGER_DIR';
 
-/** The subset of a ledger entry this check reads, for a `copy`-mode entry. */
+/** @description The subset of a ledger entry this check reads, for a `copy`-mode entry. */
 export interface CopiedLedgerEntry {
   readonly fingerprint: string;
   readonly injectedRelativePath: string;

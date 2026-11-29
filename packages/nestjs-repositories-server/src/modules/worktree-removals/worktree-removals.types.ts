@@ -6,7 +6,7 @@ import type { WorktreeRemoval } from './worktree-removal.entity.ts';
 import type { WorktreeRemovalsRepository } from './worktree-removals.repository.ts';
 
 /**
- * The already-normalized removal record the repository persists. The caller owns validation and
+ * @description The already-normalized removal record the repository persists. The caller owns validation and
  * truncation; the repository stores what it is given.
  * @public
  */

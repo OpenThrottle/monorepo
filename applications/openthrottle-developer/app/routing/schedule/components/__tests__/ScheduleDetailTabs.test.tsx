@@ -57,7 +57,7 @@ const renderTabs = (
 };
 
 /**
- * Mount the tabs at a real URL so the `tab` search param drives the shell, and
+ * @description Mount the tabs at a real URL so the `tab` search param drives the shell, and
  * expose the live search string so tests can assert what the tabs write back.
  */
 const renderTabsAt = (search: string): RenderResult => {

@@ -12,7 +12,7 @@ import {
 } from './plan-messages.constants.ts';
 
 /**
- * Builds a PENDING QUEUE message by default. Override any field via `.build({ kind: 'STEER' })`.
+ * @description Builds a PENDING QUEUE message by default. Override any field via `.build({ kind: 'STEER' })`.
  * @public
  */
 export const planMessagesFactory = Factory.define<PlanMessage>(() => ({

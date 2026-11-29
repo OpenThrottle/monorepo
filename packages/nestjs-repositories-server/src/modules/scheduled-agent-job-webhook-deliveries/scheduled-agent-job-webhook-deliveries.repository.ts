@@ -13,7 +13,7 @@ import type {
 } from './scheduled-agent-job-webhook-deliveries.types.ts';
 import { ScheduledAgentJobWebhookDelivery } from './scheduled-agent-job-webhook-delivery.entity.ts';
 
-/** The statuses whose dedupe key is held by the partial unique index. */
+/** @description The statuses whose dedupe key is held by the partial unique index. */
 const DEDUPE_HOLDING_STATUSES = ['accepted', 'coalesced'];
 
 /**

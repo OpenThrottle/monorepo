@@ -17,7 +17,7 @@ import type { ChatMessageBodyProps } from '../ChatMessageBody';
 import { ChatMessageBody } from '../ChatMessageBody';
 
 /**
- * `ChatMessageBody` loads `MarkdownRenderer` through `React.lazy`, so the first
+ * @description `ChatMessageBody` loads `MarkdownRenderer` through `React.lazy`, so the first
  * test to await it pays for MDX-compiling the ~505 KB acorn stack: ~300ms on a
  * warm dev machine, over a second on a contended CI shard. That overran Testing
  * Library's 1000ms `asyncUtilTimeout` default and failed only the first

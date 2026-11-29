@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * `Input` has no `cva` map — its appearance is driven by native attributes and
+ * @description `Input` has no `cva` map — its appearance is driven by native attributes and
  * ARIA rather than variant props, so this state grid is what stands in for a
  * variant matrix. `aria-invalid` is the one worth watching: the destructive
  * border and ring come from the attribute, not from a prop.
@@ -34,7 +34,7 @@ export const States: Story = {
   ),
 };
 
-/** The pairing apps actually ship: a `Label` bound to the input by `htmlFor`. */
+/** @description The pairing apps actually ship: a `Label` bound to the input by `htmlFor`. */
 export const WithLabel: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

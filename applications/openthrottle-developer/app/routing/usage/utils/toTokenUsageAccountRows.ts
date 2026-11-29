@@ -14,7 +14,7 @@ import {
 } from '~/routing/usage/data/token-usage-copy';
 import { tokenUsageProviderLabel } from '~/routing/usage/utils/token-usage-labels';
 
-/** One row of the "By account" table. */
+/** @description One row of the "By account" table. */
 export interface TokenUsageAccountRow {
   /** Cost to show, or null when nothing in the bucket was priced. */
   readonly costUsd: number | null;
@@ -102,7 +102,7 @@ const toRow = (
   };
 };
 
-/** Display rows for the server's per-account buckets, in server order (costliest first). */
+/** @description Display rows for the server's per-account buckets, in server order (costliest first). */
 export const toTokenUsageAccountRows = (
   buckets: readonly UsageTokenUsageByAccountFragment[],
   rangeTotalTokens: number,

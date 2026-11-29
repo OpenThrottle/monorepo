@@ -62,7 +62,7 @@ import {
 import { readPlanScheduleFailure } from '~/routing/plans/utils/plan-schedule-conflict';
 
 /**
- * Cancels a plan's runs. With no `planRunId` it is the per-plan cancel it always
+ * @description Cancels a plan's runs. With no `planRunId` it is the per-plan cancel it always
  * was. With a `planRunId` form field (a SCHEDULED run of this plan) only that run
  * is cancelled and live runs are untouched. The same intent serves both because
  * the server input is one shape with an optional id.
@@ -107,7 +107,7 @@ export const cancelPlanRun = async (
 };
 
 /**
- * Settles the newest interactive (non-heartbeating) run to STALE. Unlike
+ * @description Settles the newest interactive (non-heartbeating) run to STALE. Unlike
  * `cancelPlanRun` this is keyed by the plan_runs row id, not the plan: the form
  * posts `planRunId` because the plan may already have moved on while the dead
  * row still reads IN_PROGRESS and holds its worktree.
@@ -155,7 +155,7 @@ export const forceSettlePlanRun = async (
 };
 
 /**
- * Posts a STEER or QUEUE message to the plan inbox. `author` is left for the
+ * @description Posts a STEER or QUEUE message to the plan inbox. `author` is left for the
  * server to stamp from the caller's identity, so the form cannot attribute a
  * message to someone else.
  */
@@ -193,7 +193,7 @@ export const postPlanMessage = async (
   }
 };
 
-/** Withdraws a PENDING inbox message so no run receives it. */
+/** @description Withdraws a PENDING inbox message so no run receives it. */
 export const withdrawPlanMessage = async (
   args: Route.ActionArgs,
   formData: FormData,
@@ -598,7 +598,7 @@ export const saveJobRunHooks = async (
 };
 
 /**
- * Writes the dialog's model/driver/effort and OT Loop settings to the plan's saved run
+ * @description Writes the dialog's model/driver/effort and OT Loop settings to the plan's saved run
  * config through the same `updatePlan.runConfigJson` mutation the Configuration tab's
  * save uses. Read-merge-write so nothing else in the saved config changes. Skips the
  * write when the saved config already holds the selection. Returns an error message on
@@ -719,7 +719,7 @@ export const runPlan = async (
 };
 
 /**
- * Same kickoff form as `runPlan` plus `scheduledFor` (an ISO instant from the
+ * @description Same kickoff form as `runPlan` plus `scheduledFor` (an ISO instant from the
  * client). Only "does it parse" is checked here; the server owns "in the future"
  * and the 30-day cap, and its message is returned as `schedulePlanRunError`.
  */
@@ -792,7 +792,7 @@ export const schedulePlanRun = async (
 };
 
 /**
- * Moves ONE SCHEDULED run's fire time in place. The form carries `planRunId` and
+ * @description Moves ONE SCHEDULED run's fire time in place. The form carries `planRunId` and
  * `scheduledFor` (an ISO instant); only "does it parse" is checked here. The
  * server owns "in the future, within 30 days, still SCHEDULED", and its message
  * is returned as `reschedulePlanRunError`.

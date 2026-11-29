@@ -15,7 +15,7 @@ import { build } from 'esbuild';
 const here = dirname(fileURLToPath(import.meta.url));
 const workspacePackages = resolve(here, '..');
 
-/** Resolve `@openthrottle/<name>` to `packages/<name>/src/index.ts` (bundle from source). */
+/** @description Resolve `@openthrottle/<name>` to `packages/<name>/src/index.ts` (bundle from source). */
 const workspaceSourceResolver = {
   name: 'openthrottle-workspace-source',
   setup(pluginBuild) {

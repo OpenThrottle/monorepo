@@ -1,5 +1,5 @@
 /**
- * `@openthrottle/agentic-hooks` — the tool-neutral skill-usage hook core.
+ * @description `@openthrottle/agentic-hooks` — the tool-neutral skill-usage hook core.
  *
  * Knows nothing about any specific agent/editor. Each tool ships a thin adapter
  * (an esbuild entrypoint under `src/scripts/<tool>-<hook>.ts`, bundled to that tool's

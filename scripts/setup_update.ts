@@ -13,15 +13,15 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** Skip any services you might not care about, or archives. */
+/** @description Skip any services you might not care about, or archives. */
 const IGNORED: readonly string[] = [];
 
-/** The short branch name for a checkout, or undefined (detached, not a repo). */
+/** @description The short branch name for a checkout, or undefined (detached, not a repo). */
 const branchName = (cwd: string): string | undefined => {
   return gitOutput(['symbolic-ref', '--short', 'HEAD'], cwd);
 };
 
-/** True when this checkout should be pulled: on one of its default branches. */
+/** @description True when this checkout should be pulled: on one of its default branches. */
 export const isPullableBranch = (
   branch: string | undefined,
   allowed: readonly string[] = ['main', 'master'],

@@ -46,14 +46,14 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The rate-limiting plan from src/fixtures/demo-content.ts, and its hero run. */
+/** @description The rate-limiting plan from src/fixtures/demo-content.ts, and its hero run. */
 const PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 const RUN_ID = 'd0d0d0d0-0000-4000-8000-00000000ff01';
 
 const OUTPUT_PATH = `/plans/${PLAN_ID}?tab=output`;
 const OUTPUT_STREAM = '[data-testid="OutputStream"]';
 
-/** One log line, found by text inside the stream. */
+/** @description One log line, found by text inside the stream. */
 const logLine = (text: string): string => {
   return `${OUTPUT_STREAM} li:has-text("${text}")`;
 };

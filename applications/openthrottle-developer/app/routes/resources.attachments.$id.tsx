@@ -8,7 +8,7 @@ import {
 } from '~/global/utils/attachment-proxy.server';
 
 /**
- * Resource route loader behind the thread's image thumbnails —
+ * @description Resource route loader behind the thread's image thumbnails —
  * `GET /resources/attachments/:id`. A same-origin proxy to openthrottle-server's
  * owner-only `GET /attachments/:id`: it forwards the cookie's token as a bearer
  * header and streams the bytes back with the content-type and caching headers

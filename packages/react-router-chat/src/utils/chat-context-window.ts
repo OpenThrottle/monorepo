@@ -1,7 +1,7 @@
 import type { ChatTokenUsage } from '../types';
 
 /**
- * Fill bands for the context meter: `warning` from 75%, `critical` from 90%.
+ * @description Fill bands for the context meter: `warning` from 75%, `critical` from 90%.
  * @public
  */
 export const CHAT_CONTEXT_WINDOW_TONES = {
@@ -19,7 +19,7 @@ const WARNING_PERCENT = 75;
 const CRITICAL_PERCENT = 90;
 
 /**
- * How full the model's context window is, resolved from a usage snapshot.
+ * @description How full the model's context window is, resolved from a usage snapshot.
  * @public
  */
 export interface ChatContextWindowUsage {

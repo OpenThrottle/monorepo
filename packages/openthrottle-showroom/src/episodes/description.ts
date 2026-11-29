@@ -14,7 +14,7 @@
 import type { VideoEpisode } from './types.ts';
 
 /**
- * The standard block, verbatim from `docs/marketing/youtube-format.md`.
+ * @description The standard block, verbatim from `docs/marketing/youtube-format.md`.
  *
  * Changing this changes the description of every future video. Change it there
  * and here together, or not at all.

@@ -10,7 +10,7 @@ const DEFAULT_ALLOWED_METHODS = [
   'PUT',
 ];
 
-/** Splits a comma-separated env value, normalizing and dropping empty items. */
+/** @description Splits a comma-separated env value, normalizing and dropping empty items. */
 const splitCsv = (
   raw: string | undefined,
   normalize: (item: string) => string,
@@ -19,7 +19,7 @@ const splitCsv = (
   return raw.split(',').map(normalize).filter(Boolean);
 };
 
-/** Explicit `CORS_CREDENTIALS` wins; otherwise credentials follow the origin allowlist. */
+/** @description Explicit `CORS_CREDENTIALS` wins; otherwise credentials follow the origin allowlist. */
 const resolveCredentials = (
   credentialsRaw: string | undefined,
   originIsAllowAll: boolean,
@@ -102,7 +102,7 @@ export function getCorsOptions(): CorsOptions {
   };
 }
 
-/** Alias for getCorsOptions for compatibility with existing main.ts comments. */
+/** @description Alias for getCorsOptions for compatibility with existing main.ts comments. */
 export function getCorsConfiguration(): CorsOptions {
   return getCorsOptions();
 }

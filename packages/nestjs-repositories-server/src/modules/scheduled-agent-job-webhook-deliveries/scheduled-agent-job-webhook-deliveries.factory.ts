@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ScheduledAgentJobWebhookDelivery } from './scheduled-agent-job-webhook-delivery.entity.ts';
 
 /**
- * Factory for ScheduledAgentJobWebhookDelivery-shaped objects: an accepted delivery by default.
+ * @description Factory for ScheduledAgentJobWebhookDelivery-shaped objects: an accepted delivery by default.
  * Override any field via .build({ status: 'filtered', httpStatus: 202 }).
  * @public
  */

@@ -10,7 +10,7 @@ export interface IdeSearchFormProps {
 }
 
 /**
- * Presentational text-search input. Emits the query via `onSearch` on submit; the
+ * @description Presentational text-search input. Emits the query via `onSearch` on submit; the
  * developer app owns the actual GET-form/loader wiring (text search is a GET `?q=`
  * round-trip, not a fetcher). Controlled input seeded from `defaultQuery`.
  *

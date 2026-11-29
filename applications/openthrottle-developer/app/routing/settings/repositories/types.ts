@@ -139,7 +139,7 @@ export interface RepositoryCheckoutRow {
   updatedAt: string | null;
 }
 
-/** A single directory entry returned by the enriched `browseDirectory`. */
+/** @description A single directory entry returned by the enriched `browseDirectory`. */
 export interface WorkspaceBrowseEntry {
   alreadyRegistered: boolean;
   isGitRepo: boolean;
@@ -147,7 +147,7 @@ export interface WorkspaceBrowseEntry {
   path: string;
 }
 
-/** The rich listing payload the `browseDirectory` action returns. */
+/** @description The rich listing payload the `browseDirectory` action returns. */
 export interface WorkspaceBrowseListing {
   entries: WorkspaceBrowseEntry[];
   isGitRepo: boolean;
@@ -155,7 +155,7 @@ export interface WorkspaceBrowseListing {
   path: string | null;
 }
 
-/** One clickable breadcrumb segment for the current path. */
+/** @description One clickable breadcrumb segment for the current path. */
 export interface WorkspaceBreadcrumbSegment {
   label: string;
   navigable: boolean;

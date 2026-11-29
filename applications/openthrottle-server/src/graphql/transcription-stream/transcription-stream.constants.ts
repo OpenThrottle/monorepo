@@ -9,6 +9,6 @@
  * instead of accumulating deltas. There is deliberately no delta field.
  */
 
-/** Subscription field name; used as the PubSub publish envelope key. */
+/** @description Subscription field name; used as the PubSub publish envelope key. */
 export const TRANSCRIPTION_STREAM_CHUNK_FIELD =
   'transcriptionStreamChunkAdded' as const;

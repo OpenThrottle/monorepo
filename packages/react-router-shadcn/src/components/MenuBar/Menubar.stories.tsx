@@ -24,7 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A persistent application menu bar: unlike `DropdownMenu`, the triggers stay
+ * @description A persistent application menu bar: unlike `DropdownMenu`, the triggers stay
  * visible, and once one menu is open the others open on hover.
  */
 export const Default: Story = {

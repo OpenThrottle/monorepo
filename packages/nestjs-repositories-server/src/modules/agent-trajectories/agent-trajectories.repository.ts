@@ -26,7 +26,7 @@ const UNIQUE_VIOLATION = '23505';
 const IDEMPOTENCY_KEY_INDEX = 'uq_agent_trajectories_idempotency_key';
 
 /**
- * Group key for trajectories whose plan was deleted: they share one "unknown plan" group, keyed by
+ * @description Group key for trajectories whose plan was deleted: they share one "unknown plan" group, keyed by
  * the nil UUID so it sorts and paginates like any other group.
  */
 const UNKNOWN_PLAN_GROUP_KEY = '00000000-0000-0000-0000-000000000000';
@@ -34,7 +34,7 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * The per-trajectory predicate each score state applies, over the `scoped` CTE's `verdict` (the
+ * @description The per-trajectory predicate each score state applies, over the `scoped` CTE's `verdict` (the
  * caller's own label). Constant SQL fragments, never built from input.
  */
 const SCORE_STATE_PREDICATE: Readonly<
@@ -46,7 +46,7 @@ const SCORE_STATE_PREDICATE: Readonly<
 };
 
 /**
- * Every trajectory visible to the listing, with its group key (the live plan's id, or the nil UUID
+ * @description Every trajectory visible to the listing, with its group key (the live plan's id, or the nil UUID
  * for a deleted plan) and the caller's verdict. `$1` is the rater, `$2` the repository filter and
  * `$3` the plan filter.
  */

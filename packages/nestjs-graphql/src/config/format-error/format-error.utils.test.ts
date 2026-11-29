@@ -39,7 +39,7 @@ const unmappedHttpExceptionError: GraphQLFormattedError = {
   path: ['renameSkillTag'],
 };
 
-/** The shape the Nest Apollo driver hands formatError for an unmapped HttpException. */
+/** @description The shape the Nest Apollo driver hands formatError for an unmapped HttpException. */
 const toDriverFormattedError = (
   exception: ConflictException | NotFoundException,
 ): GraphQLFormattedError => {
@@ -54,7 +54,7 @@ const toDriverFormattedError = (
   };
 };
 
-/** What Apollo passes as formatError's second argument: the resolver error wrapper. */
+/** @description What Apollo passes as formatError's second argument: the resolver error wrapper. */
 const toResolverError = (exception: Error): GraphQLError => {
   return new GraphQLError(exception.message, {
     originalError: exception,

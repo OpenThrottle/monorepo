@@ -16,7 +16,7 @@ export interface UseHeaderChatControllerOptions {
   readonly enabled: boolean;
 }
 
-/** The shared header-chat surface, re-typed under this hook's result name. */
+/** @description The shared header-chat surface, re-typed under this hook's result name. */
 export type UseHeaderChatControllerResult = HeaderChatSurface;
 
 /**

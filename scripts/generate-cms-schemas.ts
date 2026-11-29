@@ -40,7 +40,7 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** The custom keyword a widget hint is emitted under. */
+/** @description The custom keyword a widget hint is emitted under. */
 export const CMS_WIDGET_KEYWORD = 'x-cms-widget';
 
 /**
@@ -56,7 +56,7 @@ export const CMS_SCHEMAS_DIR = 'src/data';
  */
 export const CMS_SCHEMAS_MANIFEST = 'schema-manifest.json';
 
-/** A block schema's file name: `schema.<typename-kebab>.json` (`LayoutColumn` → `schema.layout-column.json`). */
+/** @description A block schema's file name: `schema.<typename-kebab>.json` (`LayoutColumn` → `schema.layout-column.json`). */
 export const cmsSchemaFileName = (typename: string): string => {
   const kebab = typename
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
@@ -66,17 +66,17 @@ export const cmsSchemaFileName = (typename: string): string => {
   return `schema.${kebab}.json`;
 };
 
-/** True for a file name the generator owns inside {@link CMS_SCHEMAS_DIR}. */
+/** @description True for a file name the generator owns inside {@link CMS_SCHEMAS_DIR}. */
 export const isCmsSchemaFile = (name: string): boolean => {
   return (
     name === CMS_SCHEMAS_MANIFEST || /^schema\.[a-z0-9-]+\.json$/.test(name)
   );
 };
 
-/** Stamped into every emitted file so check-generated-attributes recognises it. */
+/** @description Stamped into every emitted file so check-generated-attributes recognises it. */
 export const CMS_SCHEMAS_BANNER = `GENERATED — DO NOT EDIT. Regenerate with \`pnpm nx run <project>:cms-schemas:write\` (scripts/generate-cms-schemas.ts).`; // prettier-ignore
 
-/** Widget names a `@cmsWidget` tag may carry. Mirrors cms-core's `CmsSchemaInstanceType`. */
+/** @description Widget names a `@cmsWidget` tag may carry. Mirrors cms-core's `CmsSchemaInstanceType`. */
 export const CMS_WIDGETS: readonly string[] = [
   'children',
   'className',
@@ -87,7 +87,7 @@ export const CMS_WIDGETS: readonly string[] = [
   'wysiwyg',
 ];
 
-/** Numeric JSON Schema keywords a member's JSDoc may set directly (`@maxItems 2`). */
+/** @description Numeric JSON Schema keywords a member's JSDoc may set directly (`@maxItems 2`). */
 const NUMERIC_KEYWORDS: readonly string[] = [
   'maxItems',
   'maxLength',
@@ -97,10 +97,10 @@ const NUMERIC_KEYWORDS: readonly string[] = [
   'minimum',
 ];
 
-/** String JSON Schema keywords a member's JSDoc may set directly (`@format uri`). */
+/** @description String JSON Schema keywords a member's JSDoc may set directly (`@format uri`). */
 const STRING_KEYWORDS: readonly string[] = ['format', 'pattern'];
 
-/** A JSON value, as emitted into a schema. */
+/** @description A JSON value, as emitted into a schema. */
 export type JsonValue =
   | boolean
   | null
@@ -109,31 +109,31 @@ export type JsonValue =
   | readonly JsonValue[]
   | { readonly [key: string]: JsonValue };
 
-/** A JSON object, as emitted into a schema. */
+/** @description A JSON object, as emitted into a schema. */
 export type JsonObject = { readonly [key: string]: JsonValue };
 
-/** One generated block schema. */
+/** @description One generated block schema. */
 export interface CmsBlockSchema {
   readonly schema: JsonObject;
   readonly typename: string;
   readonly version: string;
 }
 
-/** The manifest entry for one block. */
+/** @description The manifest entry for one block. */
 export interface CmsSchemaManifestEntry {
   readonly file: string;
   readonly typename: string;
   readonly version: string;
 }
 
-/** Thrown when a props interface cannot be expressed as a schema. */
+/** @description Thrown when a props interface cannot be expressed as a schema. */
 export class CmsSchemaError extends Error {}
 
 const isJsonObject = (value: JsonValue): value is JsonObject => {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 };
 
-/** Sorts object keys recursively, so equal schemas serialize identically. */
+/** @description Sorts object keys recursively, so equal schemas serialize identically. */
 export const canonicalize = (value: JsonValue): JsonValue => {
   if (Array.isArray(value)) {
     return value.map(canonicalize);
@@ -155,7 +155,7 @@ export const canonicalize = (value: JsonValue): JsonValue => {
 };
 
 /**
- * A content hash of a schema: the first 16 hex chars of sha256 over its canonical JSON. `$comment`
+ * @description A content hash of a schema: the first 16 hex chars of sha256 over its canonical JSON. `$comment`
  * (the generated banner) is left out, so rewording the banner never mints new versions.
  */
 export const schemaVersion = (schema: JsonObject): string => {
@@ -203,7 +203,7 @@ const toJsonValue = (value: unknown): JsonValue | undefined => {
   return undefined;
 };
 
-/** Parses a `@default` tag: JSON when it parses, otherwise the trimmed text as a string. */
+/** @description Parses a `@default` tag: JSON when it parses, otherwise the trimmed text as a string. */
 export const parseDefault = (text: string): JsonValue => {
   const trimmed = text.trim();
 
@@ -231,7 +231,7 @@ const tagText = (tag: ts.JSDocTag): string => {
   return comment.map((part) => part.text).join('');
 };
 
-/** Collapses a description's line breaks and indentation into single spaces. */
+/** @description Collapses a description's line breaks and indentation into single spaces. */
 const normalizeDescription = (text: string): string => {
   return text.replace(/\s+/g, ' ').trim();
 };
@@ -259,7 +259,7 @@ const isBooleanType = (type: ts.Type): boolean => {
   return (type.flags & ts.TypeFlags.BooleanLike) !== 0;
 };
 
-/** The members of a union without `undefined`, or the type itself. */
+/** @description The members of a union without `undefined`, or the type itself. */
 const definedParts = (type: ts.Type): readonly ts.Type[] => {
   const parts = type.isUnion() ? type.types : [type];
 
@@ -454,7 +454,7 @@ const createProgram = (packageRoot: string): ts.Program => {
   });
 };
 
-/** Generates the schema of every content block a package exports. */
+/** @description Generates the schema of every content block a package exports. */
 export const generatePackageSchemas = (
   packageRoot: string,
 ): readonly CmsBlockSchema[] => {
@@ -505,7 +505,7 @@ const formatJson = async (
   return prettier.format(JSON.stringify(value), { ...config, filepath });
 };
 
-/** The generated files a package's schemas folder should hold, by file name. */
+/** @description The generated files a package's schemas folder should hold, by file name. */
 export const renderSchemaFiles = async (
   schemasDir: string,
   blocks: readonly CmsBlockSchema[],
@@ -544,7 +544,7 @@ const readDir = (dir: string): ReadonlyMap<string, string> => {
   );
 };
 
-/** Names of files that differ between what is on disk and what should be. */
+/** @description Names of files that differ between what is on disk and what should be. */
 export const diffSchemaFiles = (
   actual: ReadonlyMap<string, string>,
   expected: ReadonlyMap<string, string>,

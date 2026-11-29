@@ -1,5 +1,5 @@
 /**
- * Ids of the session drawer's collapsible sections, in display order. The ids
+ * @description Ids of the session drawer's collapsible sections, in display order. The ids
  * are what a consumer persists as collapsed. As-const object (no enum, repo rule).
  *
  * @public
@@ -13,6 +13,6 @@ export const CHAT_SESSION_DRAWER_SECTIONS = {
 
 export type ChatSessionDrawerSectionsKey =
   keyof typeof CHAT_SESSION_DRAWER_SECTIONS;
-/** Union of {@link CHAT_SESSION_DRAWER_SECTIONS} values. @public */
+/** @description Union of {@link CHAT_SESSION_DRAWER_SECTIONS} values. @public */
 export type ChatSessionDrawerSectionsValue =
   (typeof CHAT_SESSION_DRAWER_SECTIONS)[ChatSessionDrawerSectionsKey];

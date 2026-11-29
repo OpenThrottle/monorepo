@@ -15,7 +15,7 @@ import { buildRepositoryRows } from '~/routing/settings/repositories/utils/rows'
 import { RepositoryHookTelemetryCell } from '../RepositoryHookTelemetryCell';
 
 /**
- * A row whose checkout carries `hookTelemetry`. The shared mock factory
+ * @description A row whose checkout carries `hookTelemetry`. The shared mock factory
  * predates the field, so the telemetry is layered onto the inspection it
  * builds rather than duplicating the whole snapshot here.
  */

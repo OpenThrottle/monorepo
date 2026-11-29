@@ -1,7 +1,7 @@
 import { createJSONStorage } from 'jotai/utils';
 
 /**
- * SSR-guarded JSON storage that coerces anything but a stored `true` to
+ * @description SSR-guarded JSON storage that coerces anything but a stored `true` to
  * `false`, so a corrupt value can never turn the meter on. A no-op store on
  * the server, localStorage in the browser.
  */

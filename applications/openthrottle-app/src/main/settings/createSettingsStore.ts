@@ -5,7 +5,7 @@ import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
 import { SETTINGS_VERSION } from '../data/settings.ts';
 import { normalizeServerUrl } from '../utils/normalizeServerUrl.ts';
 
-/** The filesystem calls the store needs; injected so tests need no disk. */
+/** @description The filesystem calls the store needs; injected so tests need no disk. */
 export interface SettingsFs {
   readonly mkdir: (path: string) => Promise<void>;
   readonly readFile: (path: string) => Promise<string>;

@@ -10,7 +10,7 @@ import { parseGhPrWrite, stalePrWriteRule } from '../stale-pr-write.ts';
 
 const CWD = '/repo';
 
-/** The exact command from trajectory f5d9515c, step 12. */
+/** @description The exact command from trajectory f5d9515c, step 12. */
 const F5D9515C_COMMAND = `gh pr view 661 --json headRefName,state && gh pr comment 661 --body "Follow-up filed as an OT plan."`;
 
 const MERGED_661: PullRequestState = {

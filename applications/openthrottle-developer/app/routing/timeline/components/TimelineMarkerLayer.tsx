@@ -20,7 +20,7 @@ export interface TimelineMarkerLayerProps {
   readonly scale: TimelineScale;
 }
 
-/** Markers sit on the lane baseline, below the span bars. */
+/** @description Markers sit on the lane baseline, below the span bars. */
 const BASELINE_INSET = 6;
 
 export const TimelineMarkerLayer = (

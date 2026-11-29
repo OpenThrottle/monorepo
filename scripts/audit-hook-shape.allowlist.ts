@@ -10,7 +10,7 @@
  * with a written reason (docs/monorepo/hook-primitive-shape.md § Opt-out).
  */
 
-/** The audit rules an allowlist entry can name. */
+/** @description The audit rules an allowlist entry can name. */
 export type HookShapeRule =
   'H3-imported-constant' | 'H6-file-name' | 'H6-hook-outside-hooks';
 

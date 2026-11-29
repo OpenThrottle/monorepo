@@ -1,5 +1,5 @@
 /**
- * Splits a comma-separated string into normalized values.
+ * @description Splits a comma-separated string into normalized values.
  * Trims each item and drops empty entries, so `a,b`, `a, b` and `a,,b` all
  * yield the non-empty tokens.
  */
@@ -11,7 +11,7 @@ export const parseCommaSeparatedValues = (value: string): string[] => {
 };
 
 /**
- * CONSTANT_CASE for template identifiers: `probe-area` → `PROBE_AREA`,
+ * @description CONSTANT_CASE for template identifiers: `probe-area` → `PROBE_AREA`,
  * `TestBadge` → `TEST_BADGE`, `v2-api` → `V2_API`. A plain `toUpperCase()`
  * keeps the hyphen (`PROBE-AREA`), which is not a valid identifier. Unlike
  * lodash `snakeCase`, digits stay attached to their word (`v2`, not `v_2`).

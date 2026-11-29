@@ -4,7 +4,7 @@
  * of git and Nx so they are unit-testable.
  */
 
-/** The Nx release group in nx.json that versions the applications. */
+/** @description The Nx release group in nx.json that versions the applications. */
 export const RELEASE_GROUP = 'applications';
 
 export interface ReleaseProject {
@@ -18,12 +18,12 @@ export interface BaselinePlan {
   readonly missing: readonly string[];
 }
 
-/** The release tag for a project version, matching nx.json `releaseTag.pattern`. */
+/** @description The release tag for a project version, matching nx.json `releaseTag.pattern`. */
 export const releaseTagName = (project: string, version: string): string => {
   return `${project}@${version}`;
 };
 
-/** The `version` field of a package.json's contents, or undefined. */
+/** @description The `version` field of a package.json's contents, or undefined. */
 export const readManifestVersion = (contents: string): string | undefined => {
   let manifest: unknown;
 
@@ -46,7 +46,7 @@ export const readManifestVersion = (contents: string): string | undefined => {
   return undefined;
 };
 
-/** The project patterns of a release group in nx.json's contents. */
+/** @description The project patterns of a release group in nx.json's contents. */
 export const readGroupPatterns = (
   nxJsonContents: string,
   group: string,
@@ -85,7 +85,7 @@ export const readGroupPatterns = (
   );
 };
 
-/** Which baseline tags already exist and which still need creating. */
+/** @description Which baseline tags already exist and which still need creating. */
 export const planBaselineTags = (
   projects: readonly ReleaseProject[],
   existingTags: ReadonlySet<string>,
@@ -100,10 +100,10 @@ export const planBaselineTags = (
   };
 };
 
-/** The root project whose version is the product (release train) version. */
+/** @description The root project whose version is the product (release train) version. */
 export const PRODUCT_PROJECT = 'monorepo';
 
-/** The bot branch the release PR is opened from. */
+/** @description The bot branch the release PR is opened from. */
 export const RELEASE_BRANCH = 'release/next';
 
 export interface ProjectVersionData {
@@ -117,7 +117,7 @@ export interface VersionChange {
   readonly to: string;
 }
 
-/** The projects Nx bumped, sorted with the product project first. */
+/** @description The projects Nx bumped, sorted with the product project first. */
 export const collectVersionChanges = (
   data: Readonly<Record<string, ProjectVersionData>>,
 ): readonly VersionChange[] => {
@@ -145,7 +145,7 @@ export const collectVersionChanges = (
   });
 };
 
-/** The product version a release carries: the bumped root version, else its current one. */
+/** @description The product version a release carries: the bumped root version, else its current one. */
 export const resolveProductVersion = (
   changes: readonly VersionChange[],
   currentProductVersion: string,
@@ -153,17 +153,17 @@ export const resolveProductVersion = (
   return changes.find((change) => change.name === PRODUCT_PROJECT)?.to ?? currentProductVersion; // prettier-ignore
 };
 
-/** The release PR title; the `release` scope is allowed by commitlint. */
+/** @description The release PR title; the `release` scope is allowed by commitlint. */
 export const releasePrTitle = (productVersion: string): string => {
   return `chore(release): openthrottle ${productVersion}`;
 };
 
-/** Whether a commit subject is a merged release PR. */
+/** @description Whether a commit subject is a merged release PR. */
 export const isReleaseCommit = (subject: string): boolean => {
   return subject.startsWith('chore(release): openthrottle ');
 };
 
-/** A Markdown table of the versions in a release. */
+/** @description A Markdown table of the versions in a release. */
 export const renderVersionTable = (
   changes: readonly VersionChange[],
 ): string => {
@@ -175,7 +175,7 @@ export const renderVersionTable = (
 };
 
 /**
- * Insert the version table under a changelog's `## <version>` heading. Returns
+ * @description Insert the version table under a changelog's `## <version>` heading. Returns
  * the changelog unchanged when the heading is absent.
  */
 export const insertVersionTable = (
@@ -193,7 +193,7 @@ export const insertVersionTable = (
   return [...lines.slice(0, index + 1), '', table, ...lines.slice(index + 1)].join('\n'); // prettier-ignore
 };
 
-/** The release PR body. */
+/** @description The release PR body. */
 export const renderReleasePrBody = (
   productVersion: string,
   changes: readonly VersionChange[],
@@ -211,7 +211,7 @@ export const renderReleasePrBody = (
 };
 
 /**
- * The body of a changelog's `## <version>` section (heading excluded), up to
+ * @description The body of a changelog's `## <version>` section (heading excluded), up to
  * the next `## ` heading. Undefined when the section is absent.
  */
 export const extractChangelogSection = (
@@ -231,7 +231,7 @@ export const extractChangelogSection = (
   return (end === -1 ? rest : rest.slice(0, end)).join('\n').trim();
 };
 
-/** The GitHub release title for a tag: the product reads as OpenThrottle. */
+/** @description The GitHub release title for a tag: the product reads as OpenThrottle. */
 export const releaseTitle = (project: string, version: string): string => {
   if (project === PRODUCT_PROJECT) {
     return `OpenThrottle ${version}`;
@@ -248,7 +248,7 @@ export interface BaselineStatus {
 }
 
 /**
- * Which projects have never been tagged. Before the first `baseline` no project
+ * @description Which projects have never been tagged. Before the first `baseline` no project
  * has a tag, and versioning then would walk all of history, so callers stop.
  */
 export const readBaselineStatus = (

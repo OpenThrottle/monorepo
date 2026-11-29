@@ -18,17 +18,17 @@ import type {
  * envelope shape ({@link ReportEnvelope}) is the contract every metric family fills in.
  */
 
-/** True when `value` is one of {@link DETAIL_LEVEL_VALUES}. */
+/** @description True when `value` is one of {@link DETAIL_LEVEL_VALUES}. */
 export function isDetailLevel(value: string): value is DetailLevel {
   return DETAIL_LEVEL_VALUES.some((level) => level === value);
 }
 
-/** The honest one-line note about what `detailLevel` changed about this run. */
+/** @description The honest one-line note about what `detailLevel` changed about this run. */
 export function describeDetailLevel(detailLevel: DetailLevel): string {
   return DETAIL_LEVEL_DESCRIPTIONS[detailLevel];
 }
 
-/** `since`/`until` for the default trailing window, anchored on `now` (injectable for tests). */
+/** @description `since`/`until` for the default trailing window, anchored on `now` (injectable for tests). */
 export function defaultWindow(now: Date = new Date()): ReportWindow {
   const since = new Date(now);
   since.setUTCDate(since.getUTCDate() - DEFAULT_WINDOW_DAYS);
@@ -36,7 +36,7 @@ export function defaultWindow(now: Date = new Date()): ReportWindow {
   return { since: since.toISOString(), until: now.toISOString() };
 }
 
-/** Parses a CLI date string to an ISO instant, or throws a message naming the offending flag. */
+/** @description Parses a CLI date string to an ISO instant, or throws a message naming the offending flag. */
 function parseWindowBound(flag: '--since' | '--until', raw: string): string {
   const parsed = new Date(raw);
   if (Number.isNaN(parsed.getTime())) {
@@ -48,7 +48,7 @@ function parseWindowBound(flag: '--since' | '--until', raw: string): string {
 }
 
 /**
- * Resolves the report window from CLI overrides, falling back to {@link defaultWindow} for any
+ * @description Resolves the report window from CLI overrides, falling back to {@link defaultWindow} for any
  * bound not supplied. Throws when a supplied bound does not parse, or when the resolved window is
  * empty/inverted — a bad flag should fail loudly, not silently produce an empty report.
  */
@@ -71,7 +71,7 @@ export function resolveWindow(
   return { since, until };
 }
 
-/** Assembles the final envelope, stamping `schemaVersion` and `generatedAt`. */
+/** @description Assembles the final envelope, stamping `schemaVersion` and `generatedAt`. */
 export function buildEnvelope(input: BuildEnvelopeInput): ReportEnvelope {
   return {
     actorKey: input.actorKey,

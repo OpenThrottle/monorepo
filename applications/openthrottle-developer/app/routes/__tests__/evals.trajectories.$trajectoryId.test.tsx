@@ -110,7 +110,7 @@ const record = (overrides: Record<string, unknown> = {}) => {
   };
 };
 
-/** Answers each document the loader sends with its own canned result. */
+/** @description Answers each document the loader sends with its own canned result. */
 const answerByDocument = (viewer: ExecuteResult): void => {
   mockExecute.mockImplementation(async (_request, document) => {
     if (document === EvalsTrajectoryViewerDocument) return viewer;

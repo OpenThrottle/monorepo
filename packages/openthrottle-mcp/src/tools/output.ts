@@ -36,7 +36,7 @@ type DeletePlanOutputResult = GenericResult<{
   deletedCount: number;
 }>;
 
-/** `kind` is written only by the OT Loop job, never by an agent (docs/workflows/ot-loop-job.md § 10.1). */
+/** @description `kind` is written only by the OT Loop job, never by an agent (docs/workflows/ot-loop-job.md § 10.1). */
 export const appendPlanOutputToolParameters = AppendPlanOutputInputSchema()
   .omit({ kind: true })
   .strict();

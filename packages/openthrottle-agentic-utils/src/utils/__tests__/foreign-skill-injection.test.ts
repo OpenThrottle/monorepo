@@ -321,7 +321,7 @@ describe('foreign-skill-injection materializer', () => {
 });
 
 /**
- * Regression: a target dir that is a SYMLINK into the repo's own tracked space.
+ * @description Regression: a target dir that is a SYMLINK into the repo's own tracked space.
  *
  * `.claude/skills -> ../skills` is a real legacy layout (ot-skill-sync's
  * `ensure_agent_skill_dir` exists to undo it). `existsSync` follows symlinks, so the injector never
@@ -430,7 +430,7 @@ describe('foreign-skill-injection materializer — symlinked target dir', () => 
 });
 
 /**
- * The two escape hatches in `resolveTargetDirs`, per the task 1 decision (OT plan b409da6e):
+ * @description The two escape hatches in `resolveTargetDirs`, per the task 1 decision (OT plan b409da6e):
  * refuse a dir that resolves outside the repo, and de-duplicate dirs that resolve to the same place.
  */
 describe('foreign-skill-injection materializer — target dir resolution edge cases', () => {
@@ -517,7 +517,7 @@ describe('foreign-skill-injection materializer — target dir resolution edge ca
 });
 
 /**
- * Teardown and the boot reaper both act on the ledger's recorded strings, so they inherit whatever
+ * @description Teardown and the boot reaper both act on the ledger's recorded strings, so they inherit whatever
  * task 3 records. These pin that down for the symlinked layout, including a ledger written by the
  * OLD code — the state real repos are in right now (OT plan b409da6e task 5).
  */

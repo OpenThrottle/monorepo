@@ -6,7 +6,7 @@ import { Controller, Headers, Post, Req } from '@nestjs/common';
 
 import { StripeWebhookHandlerService } from '../stripe-webhook-handler/stripe-webhook-handler.service.ts';
 
-/** Request carrying raw body for signature verification (Nest `rawBody: true`). */
+/** @description Request carrying raw body for signature verification (Nest `rawBody: true`). */
 interface RequestWithRawBody {
   readonly rawBody?: Buffer;
 }

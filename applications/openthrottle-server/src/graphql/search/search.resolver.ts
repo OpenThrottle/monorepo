@@ -35,7 +35,7 @@ const MAX_SEARCH_LIMIT = 50;
  */
 const SEARCH_CANDIDATE_CAP = 100;
 
-/** The entity a chunk belongs to: several vector chunks of one plan, task or doc fuse into one result. */
+/** @description The entity a chunk belongs to: several vector chunks of one plan, task or doc fuse into one result. */
 function chunkEntityKey(chunk: SemanticSearchChunk): string {
   if (chunk.source === 'documentation') {
     return `documentation:${chunk.documentationId ?? chunk.id}`;

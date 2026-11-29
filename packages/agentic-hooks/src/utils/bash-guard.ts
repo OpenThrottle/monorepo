@@ -51,7 +51,7 @@ const runRule = async (
 };
 
 /**
- * Evaluate `command` against `rules` (default: the full registry). Any deny
+ * @description Evaluate `command` against `rules` (default: the full registry). Any deny
  * wins; otherwise any warn; otherwise allow.
  *
  * @public
@@ -85,7 +85,7 @@ export const evaluateBashGuard = async (
 };
 
 /**
- * One human-readable message for a non-allow result, rule ids included.
+ * @description One human-readable message for a non-allow result, rule ids included.
  *
  * @public
  */

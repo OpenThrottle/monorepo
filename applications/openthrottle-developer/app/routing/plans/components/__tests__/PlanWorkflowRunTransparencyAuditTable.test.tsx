@@ -43,7 +43,7 @@ const auditRow = (
   };
 };
 
-/** `count` COMPLETED runs, one minute apart, newest first. */
+/** @description `count` COMPLETED runs, one minute apart, newest first. */
 const manyRows = (count: number): PlanRunHistoryEntryFragment[] => {
   return Array.from({ length: count }, (_, index) =>
     auditRow({
@@ -74,7 +74,7 @@ const renderTable = (
   return render(<RoutesStub />);
 };
 
-/** Summary rows carry `data-status`; expanded detail rows do not. */
+/** @description Summary rows carry `data-status`; expanded detail rows do not. */
 const bodyRowIds = (component: RenderResult): (string | null)[] => {
   return Array.from(
     component.container.querySelectorAll('tbody tr[data-status]'),

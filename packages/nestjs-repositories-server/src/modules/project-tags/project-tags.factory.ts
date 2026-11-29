@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { ProjectTag } from './project-tag.entity.ts';
 
 /**
- * Factory for building ProjectTag-shaped objects (plain data for mocks / tests): a human-set
+ * @description Factory for building ProjectTag-shaped objects (plain data for mocks / tests): a human-set
  * `domain` tag by default. Override any field via .build({ tag: 'backend' }).
  * @public
  */

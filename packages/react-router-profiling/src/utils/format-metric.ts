@@ -5,14 +5,14 @@
  */
 
 /**
- * Format MB to 2 decimal places for display.
+ * @description Format MB to 2 decimal places for display.
  */
 export const formatMb = (value: number): string => {
   return value.toFixed(2);
 };
 
 /**
- * Format CPU ms (cumulative or delta) for display; integer when reasonable.
+ * @description Format CPU ms (cumulative or delta) for display; integer when reasonable.
  */
 export const formatCpuMs = (value: number): string => {
   return Number(value.toFixed(0)).toLocaleString();

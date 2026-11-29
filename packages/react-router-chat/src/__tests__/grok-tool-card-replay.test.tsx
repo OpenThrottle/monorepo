@@ -27,7 +27,7 @@ import type {
   ChatTurnUsageEvent,
 } from '../types';
 
-/** A persisted `toolMetadata` blob holding the server's saved event array. */
+/** @description A persisted `toolMetadata` blob holding the server's saved event array. */
 const persisted = (events: ReadonlyArray<Record<string, unknown>>): string => {
   return JSON.stringify({ events });
 };
@@ -40,7 +40,7 @@ const isUsageEvent = (event: ChatTurnEvent): event is ChatTurnUsageEvent => {
   return event.kind === 'usage';
 };
 
-/** The text a single card renders when fully expanded. */
+/** @description The text a single card renders when fully expanded. */
 const cardText = (event: ChatTurnToolEvent): string => {
   return (
     render(<ChatToolCall defaultOpen={true} event={event} />).container
@@ -50,7 +50,7 @@ const cardText = (event: ChatTurnToolEvent): string => {
 
 // --- The shapes the grok mapper emits ----------------------------------------
 
-/** A `tool_call` event: the call opens with its `rawInput`. */
+/** @description A `tool_call` event: the call opens with its `rawInput`. */
 const toolCall = (
   callId: string,
   toolName: string,
@@ -63,7 +63,7 @@ const toolCall = (
   };
 };
 
-/** The terminal `tool_call_update`: its content text, `isError` on `failed`. */
+/** @description The terminal `tool_call_update`: its content text, `isError` on `failed`. */
 const toolResult = (
   callId: string,
   toolName: string,
@@ -83,7 +83,7 @@ const MISSING_ERROR = `Error: ${MISSING} does not exist.`;
 const BLOCKED = 'User cancelled the execution for tool `run_terminal_command`';
 const CANCELLED_NOTICE = `grok stopped before replying: \`run_terminal_command\` needed approval, which a headless run cannot ask for.`;
 
-/** The captured parallel turn: three calls opened, then closed out of order. */
+/** @description The captured parallel turn: three calls opened, then closed out of order. */
 const PARALLEL_TURN = persisted([
   toolCall('call-0', 'run_terminal_command', {
     command: 'pwd',

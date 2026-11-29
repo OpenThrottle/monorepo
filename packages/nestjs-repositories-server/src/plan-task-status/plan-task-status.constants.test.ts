@@ -13,7 +13,7 @@ import {
 import { isPlanStatus, isTaskStatus } from './plan-task-status.utils.ts';
 
 /**
- * Ascends from the working directory to the monorepo root (the first ancestor
+ * @description Ascends from the working directory to the monorepo root (the first ancestor
  * that contains `databases/openthrottle/migrations`). Nx runs test targets from the workspace
  * root, so this resolves the committed migrations regardless of project layout.
  */
@@ -34,7 +34,7 @@ function findMigrationsDir(): string {
 }
 
 /**
- * Parses every migration for the authoritative `plan_task_status` enum labels:
+ * @description Parses every migration for the authoritative `plan_task_status` enum labels:
  * the `CREATE TYPE plan_task_status AS ENUM ( ... )` members plus any
  * `ALTER TYPE plan_task_status ADD VALUE '...'` additions. This is the committed
  * DB source of truth, so the SSOT const must equal it exactly.

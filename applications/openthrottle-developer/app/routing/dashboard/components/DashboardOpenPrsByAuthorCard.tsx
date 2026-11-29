@@ -16,7 +16,7 @@ import {
   prsByAuthorToChartData,
 } from '~/routing/dashboard/utils/prs-by-author-chart';
 
-/** Open and closed PR counts by author from {@link getDashboardGithubStats}. */
+/** @description Open and closed PR counts by author from {@link getDashboardGithubStats}. */
 type DashboardPrsByAuthorGithubStats = Pick<
   GetDashboardGithubStatsQuery,
   'closedPrCountByAuthor' | 'openPrCountByAuthor'

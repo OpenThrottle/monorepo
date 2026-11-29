@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createRedisClient, disconnectRedisClient } from './redis-client.utils';
 
 /**
- * Fake ioredis stand-in: the real client is an EventEmitter that emits `error`
+ * @description Fake ioredis stand-in: the real client is an EventEmitter that emits `error`
  * on connection failures and exposes `quit()`, so the fake mirrors exactly that
  * surface without opening a real Redis connection.
  */

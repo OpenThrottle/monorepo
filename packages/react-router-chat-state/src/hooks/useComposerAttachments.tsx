@@ -6,7 +6,7 @@ import { CHAT_ATTACHMENT_COPY } from '../data/copy';
 import type { ComposerAttachmentEntry } from '../types';
 import { uploadComposerAttachment } from '../utils/uploadComposerAttachment';
 
-/** What {@link useComposerAttachments} returns. @public */
+/** @description What {@link useComposerAttachments} returns. @public */
 export interface UseComposerAttachmentsResult {
   readonly addFiles: (files: readonly File[]) => void;
   /** Server ids of the uploaded images, in attach order. */

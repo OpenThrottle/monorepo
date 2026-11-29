@@ -15,7 +15,7 @@ export interface ChartLegendContentProps {
 }
 
 /**
- * Content component for chart legend. Use with Recharts Legend: content={<ChartLegendContent />}.
+ * @description Content component for chart legend. Use with Recharts Legend: content={<ChartLegendContent />}.
  */
 export const ChartLegendContent = (
   props: ChartLegendContentProps,

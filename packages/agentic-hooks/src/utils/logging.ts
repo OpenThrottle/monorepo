@@ -3,7 +3,7 @@
  */
 
 /**
- * Write a one-line diagnostic to stderr. Swallows all errors so logging can
+ * @description Write a one-line diagnostic to stderr. Swallows all errors so logging can
  * never break a fail-open hook.
  *
  * @public

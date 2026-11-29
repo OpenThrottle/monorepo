@@ -1,7 +1,7 @@
 import type { IdeSemanticStatusValue } from '@openthrottle/react-router-ide';
 import { IDE_SEMANTIC_STATUS } from '@openthrottle/react-router-ide';
 
-/** Coerce the server's status string into the client's {@link IdeSemanticStatusValue} union. */
+/** @description Coerce the server's status string into the client's {@link IdeSemanticStatusValue} union. */
 export const toSemanticStatus = (value: string): IdeSemanticStatusValue => {
   switch (value) {
     case 'failed':

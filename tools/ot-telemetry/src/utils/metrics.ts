@@ -14,7 +14,7 @@ import type {
  * recording a reason for every one it skips.
  */
 
-/** Human-readable reason a requirement is unmet, or `undefined` when it is fully met. */
+/** @description Human-readable reason a requirement is unmet, or `undefined` when it is fully met. */
 export function describeUnmetRequirement(
   probe: CapabilityProbe,
   requirement: MetricRequirement,
@@ -43,7 +43,7 @@ export function describeUnmetRequirement(
 }
 
 /**
- * Partitions `queries` into runnable vs. skipped against the probe, runs the
+ * @description Partitions `queries` into runnable vs. skipped against the probe, runs the
  * runnable ones concurrently (no per-query round trip serialization), and
  * returns both the collected metrics and the skip reasons.
  */

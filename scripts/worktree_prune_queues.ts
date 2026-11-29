@@ -35,10 +35,10 @@ import {
   worktreeQueueKeyPattern,
 } from './utils/worktree-queue-keys.ts';
 
-/** Upper bound on each Redis exchange, so a wedged Redis fails the run instead of hanging it. */
+/** @description Upper bound on each Redis exchange, so a wedged Redis fails the run instead of hanging it. */
 const REDIS_TIMEOUT_MS = 10_000;
 
-/** The server's env overrides the root one, as it does when serving (and in teardown). */
+/** @description The server's env overrides the root one, as it does when serving (and in teardown). */
 const SERVER_ENV_PATH = 'applications/openthrottle-server/.env';
 
 export interface OrphanedQueuePrefix {
@@ -46,7 +46,7 @@ export interface OrphanedQueuePrefix {
   readonly prefix: string;
 }
 
-/** Worktree paths from `git worktree list --porcelain` (the primary checkout included). */
+/** @description Worktree paths from `git worktree list --porcelain` (the primary checkout included). */
 export const parseWorktreeListPorcelain = (output: string): string[] => {
   return output
     .split('\n')
@@ -56,7 +56,7 @@ export const parseWorktreeListPorcelain = (output: string): string[] => {
 };
 
 /**
- * The worktree queue prefix a BullMQ key belongs to (`bull:wt-<slug>:<Queue>:meta` →
+ * @description The worktree queue prefix a BullMQ key belongs to (`bull:wt-<slug>:<Queue>:meta` →
  * `bull:wt-<slug>`), or null when the key is not under a worktree prefix.
  */
 export const queuePrefixOfKey = (key: string): string | null => {
@@ -70,7 +70,7 @@ export const queuePrefixOfKey = (key: string): string | null => {
 };
 
 /**
- * Every queue prefix a listed worktree could be using. Two per worktree, deliberately: the one its
+ * @description Every queue prefix a listed worktree could be using. Two per worktree, deliberately: the one its
  * env resolves to (what it actually runs with), and the one provisioning derives from its directory
  * name (`wt-<basename>`), so a worktree with a missing or hand-edited `.env` still protects its keys.
  * Over-protecting costs a few stale keys; under-protecting deletes a live worktree's queues.
@@ -91,7 +91,7 @@ export const liveQueuePrefixes = (
   return prefixes;
 };
 
-/** Groups worktree keys by prefix and keeps the ones no live worktree claims, sorted by prefix. */
+/** @description Groups worktree keys by prefix and keeps the ones no live worktree claims, sorted by prefix. */
 export const findOrphanedQueuePrefixes = (params: {
   readonly keys: readonly string[];
   readonly livePrefixes: ReadonlySet<string>;
@@ -118,7 +118,7 @@ const readCheckoutEnv = (checkoutPath: string): Record<string, string> => {
 
 const logger = createLogger();
 
-/** Lists (and with `apply`, deletes) orphaned prefixes; returns the process exit code. */
+/** @description Lists (and with `apply`, deletes) orphaned prefixes; returns the process exit code. */
 export const pruneQueues = async (apply: boolean): Promise<number> => {
   const primary = primaryCheckoutDir();
   const listing = gitOutput(['worktree', 'list', '--porcelain'], primary);

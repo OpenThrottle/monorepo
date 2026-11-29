@@ -51,7 +51,7 @@ import {
   resolveScheduledAgentJobLimits,
 } from './scheduled-agent-jobs.utils.ts';
 
-/** Shape a create request arrives in (settings already validated/parsed). */
+/** @description Shape a create request arrives in (settings already validated/parsed). */
 interface CreateArgs extends ScheduleSpecRequest {
   readonly allowedCommands?: readonly string[] | null;
   readonly approvalState?: ScheduledAgentJobApprovalState;

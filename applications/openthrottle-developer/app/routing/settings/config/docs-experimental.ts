@@ -1,6 +1,6 @@
 import type { DocsFeatureFlagKey } from '~/global/config/docs-feature-flags';
 
-/** One row in the "Docs (experimental)" settings panel. */
+/** @description One row in the "Docs (experimental)" settings panel. */
 export interface DocsExperimentalRow {
   readonly description: string;
   readonly key: DocsFeatureFlagKey;

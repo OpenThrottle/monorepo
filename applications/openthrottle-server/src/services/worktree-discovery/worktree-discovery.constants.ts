@@ -1,6 +1,6 @@
-/** Hard cap on rows returned. Overflow is counted and warned about, never silently dropped. */
+/** @description Hard cap on rows returned. Overflow is counted and warned about, never silently dropped. */
 export const MAX_DISCOVERED_WORKTREES = 200;
-/** Which of the two discovery sources surfaced a worktree. */
+/** @description Which of the two discovery sources surfaced a worktree. */
 export const WORKTREE_DISCOVERY_SOURCE = {
   /** `git worktree list --porcelain` run in a registered primary checkout. */
   GIT_WORKTREE_LIST: 'git-worktree-list',
@@ -13,7 +13,7 @@ export type WorktreeDiscoverySourceValue =
   (typeof WORKTREE_DISCOVERY_SOURCE)[WorktreeDiscoverySourceKey];
 
 /**
- * Why a discovery scan is less than complete, or what it noticed on the way. Deliberately NOT a TS
+ * @description Why a discovery scan is less than complete, or what it noticed on the way. Deliberately NOT a TS
  * enum (docs/monorepo/code-style.md): an `as const` object keeps the values inlineable and the
  * union derivable.
  *
@@ -57,7 +57,7 @@ export type WorktreeDiscoveryProblemValue =
   (typeof WORKTREE_DISCOVERY_PROBLEM)[WorktreeDiscoveryProblemKey];
 
 /**
- * Why a registered `repository_checkouts` row of kind `worktree` has no live worktree behind it.
+ * @description Why a registered `repository_checkouts` row of kind `worktree` has no live worktree behind it.
  * - `PATH_GONE` — nothing exists at the path any more.
  * - `NOT_A_WORKTREE` — something exists at the path, but it is not a linked worktree (a husk
  *   directory with no `.git`, or a real clone).

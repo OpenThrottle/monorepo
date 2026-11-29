@@ -45,10 +45,10 @@ export const TAKE_FORMAT = {
   viewport: { height: MEDIA_VIEWPORT_HEIGHT, width: MEDIA_VIEWPORT_WIDTH },
 } as const;
 
-/** The only demo state v2 knows: the fresh demo seed. */
+/** @description The only demo state v2 knows: the fresh demo seed. */
 export const SEEDED_DEMO_STATE = 'seeded';
 
-/** The beat a surface take's synthetic flow records under. */
+/** @description The beat a surface take's synthetic flow records under. */
 export const SURFACE_BEAT = 'surface';
 
 /**
@@ -74,7 +74,7 @@ export interface ClipPlan {
 
 export type TakePlan = ClipPlan | StillPlan;
 
-/** The slice of the recorded frames a clip is cut from. */
+/** @description The slice of the recorded frames a clip is cut from. */
 export interface ClipWindow {
   readonly durationSeconds: number;
   /** Seconds the last frame is held to reach the 5 second minimum. */

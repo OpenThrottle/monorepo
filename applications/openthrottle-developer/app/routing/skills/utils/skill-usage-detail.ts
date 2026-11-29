@@ -4,7 +4,7 @@
  */
 
 /**
- * Success rate over REPORTED QUALITY outcomes (success + error); em dash when
+ * @description Success rate over REPORTED QUALITY outcomes (success + error); em dash when
  * none were reported. The denominator deliberately excludes session-end and
  * abandoned records — dividing by those would let a skill nobody measured show
  * a confident percentage built entirely out of "the session finished".
@@ -18,7 +18,7 @@ export const skillUsageSuccessRateLabel = (
   return `${Math.round((successCount / outcomeCount) * 100)}%`;
 };
 
-/** Relative "last used" label (e.g. "3 days ago"); "Never" when absent. */
+/** @description Relative "last used" label (e.g. "3 days ago"); "Never" when absent. */
 export const skillUsageLastUsedLabel = (
   iso: string | null,
   nowMs: number = Date.now(),

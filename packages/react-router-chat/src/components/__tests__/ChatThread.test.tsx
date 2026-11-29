@@ -19,7 +19,7 @@ import type { ChatThreadProps } from '../ChatThread';
 import { ChatThread } from '../ChatThread';
 
 /**
- * Assistant and system bodies render through `ChatMessageBody`'s lazy
+ * @description Assistant and system bodies render through `ChatMessageBody`'s lazy
  * `MarkdownRenderer`, so the first `findBy` pays for MDX-compiling the acorn
  * stack — over Testing Library's 1000ms default on a contended CI shard. See
  * `ChatMessageBody.test.tsx` for the full reasoning behind this budget.

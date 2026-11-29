@@ -4,7 +4,7 @@
 
 import { RolloutFlagKind } from '~/__generated__/graphql';
 
-/** UI order for the kind selector (boolean | string | number | json). */
+/** @description UI order for the kind selector (boolean | string | number | json). */
 export const ROLLOUT_FLAG_KINDS = [
   RolloutFlagKind.Boolean,
   RolloutFlagKind.String,

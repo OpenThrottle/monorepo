@@ -8,10 +8,10 @@
 import type { UsageTokenUsageRowFragment } from '~/__generated__/graphql';
 import { TOKEN_USAGE_SOURCES } from '~/routing/usage/data/token-usage-copy';
 
-/** What {@link groupTokenUsage} buckets rows by. */
+/** @description What {@link groupTokenUsage} buckets rows by. */
 export type TokenUsageGrouping = 'model' | 'provider' | 'source';
 
-/** One breakdown row: a provider or a model with its summed usage over the range. */
+/** @description One breakdown row: a provider or a model with its summed usage over the range. */
 export interface TokenUsageGroup {
   readonly cacheReadTokens: number;
   readonly cacheWriteTokens: number;
@@ -29,7 +29,7 @@ export interface TokenUsageGroup {
 
 const UNKNOWN_MODEL = '(unknown model)';
 
-/** Legacy rows written before sources were recorded (NULL or blank) are chat. */
+/** @description Legacy rows written before sources were recorded (NULL or blank) are chat. */
 const sourceKey = (source: string | null | undefined): string => {
   return source === null || source === undefined || source.trim() === ''
     ? TOKEN_USAGE_SOURCES.CHAT
@@ -52,7 +52,7 @@ const add = (value: number | null | undefined): number => {
 };
 
 /**
- * Group rows by `provider`, `model` or `source` and sum each group's counts + cost.
+ * @description Group rows by `provider`, `model` or `source` and sum each group's counts + cost.
  * Sorted by total tokens descending (ties broken by turn count).
  */
 export const groupTokenUsage = (

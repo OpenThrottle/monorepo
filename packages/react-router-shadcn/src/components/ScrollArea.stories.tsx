@@ -16,7 +16,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `ScrollArea` renders its own viewport, `ScrollBar` and corner — you do not
+ * @description `ScrollArea` renders its own viewport, `ScrollBar` and corner — you do not
  * compose those yourself. It needs a bounded height from the parent, since it
  * has no intrinsic size.
  */
@@ -35,7 +35,7 @@ export const Default: Story = {
   ),
 };
 
-/** Horizontal overflow uses the same component — the bar follows the axis. */
+/** @description Horizontal overflow uses the same component — the bar follows the axis. */
 export const Horizontal: Story = {
   render: () => (
     <ScrollArea className="w-80 rounded-md border">

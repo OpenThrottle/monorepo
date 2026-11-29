@@ -11,7 +11,7 @@ export interface DocPageTocProps {
 }
 
 /**
- * Right-rail "on this page" table of contents with active-heading scroll-spy.
+ * @description Right-rail "on this page" table of contents with active-heading scroll-spy.
  * An `IntersectionObserver` tracks which heading is in view and marks its link
  * with `aria-current`. Links are ordinary in-page anchors, so it degrades to a
  * plain, keyboard-navigable jump list without JavaScript. Pure from its

@@ -2,7 +2,7 @@ import type { ChartConfig } from '@openthrottle/react-router-shadcn';
 
 import type { QueueCardFragment } from '~/__generated__/graphql';
 
-/** Recharts data keys for each job-state series (shared with the grouped stats chart). */
+/** @description Recharts data keys for each job-state series (shared with the grouped stats chart). */
 export const QUEUE_STATE_CHART_SERIES = [
   'waiting',
   'delayed',
@@ -13,7 +13,7 @@ export const QUEUE_STATE_CHART_SERIES = [
 
 export type QueueStateChartSeries = (typeof QUEUE_STATE_CHART_SERIES)[number];
 
-/** View modes for the stacked state chart: one aggregate bar vs one bar per queue. */
+/** @description View modes for the stacked state chart: one aggregate bar vs one bar per queue. */
 export const QUEUE_STATE_CHART_VIEWS = ['aggregate', 'byQueue'] as const;
 
 export type QueueStateChartView = (typeof QUEUE_STATE_CHART_VIEWS)[number];
@@ -25,11 +25,11 @@ export function isQueueStateChartView(
   return QUEUE_STATE_CHART_VIEWS.some((view) => view === value);
 }
 
-/** Label for the single aggregate bar (all queues summed). */
+/** @description Label for the single aggregate bar (all queues summed). */
 export const QUEUE_STATE_CHART_AGGREGATE_LABEL = 'All queues';
 
 /**
- * One stacked-bar row: a name plus all five state counts.
+ * @description One stacked-bar row: a name plus all five state counts.
  * Same field set as the grouped stats chart datum so tooltips/config align.
  */
 export interface QueueStateChartDatum {
@@ -42,7 +42,7 @@ export interface QueueStateChartDatum {
 }
 
 /**
- * State → colour/label mapping. Intentionally identical to
+ * @description State → colour/label mapping. Intentionally identical to
  * {@link QUEUE_STATS_CHART_CONFIG} so both queue charts read consistently.
  */
 export const QUEUE_STATE_CHART_CONFIG: ChartConfig = {
@@ -124,10 +124,10 @@ export function queueStateChartData(
   return queuesToPerQueueStateData(queues);
 }
 
-/** Minimum height (px) for the stacked bar chart. */
+/** @description Minimum height (px) for the stacked bar chart. */
 export const QUEUE_STATE_CHART_MIN_HEIGHT = 300;
 
-/** Approximate extra height (px) per bar so category labels stay legible. */
+/** @description Approximate extra height (px) per bar so category labels stay legible. */
 export const QUEUE_STATE_CHART_BAR_HEIGHT = 36;
 
 /**
@@ -144,10 +144,10 @@ export function queueStateChartHeight(barCount: number): number {
   );
 }
 
-/** Width (px) reserved for the category (queue-name) axis. */
+/** @description Width (px) reserved for the category (queue-name) axis. */
 export const QUEUE_STATE_CHART_CATEGORY_AXIS_WIDTH = 160;
 
-/** Max characters shown for a queue-name axis label before truncating. */
+/** @description Max characters shown for a queue-name axis label before truncating. */
 export const QUEUE_STATE_CHART_LABEL_MAX_CHARS = 18;
 
 /**

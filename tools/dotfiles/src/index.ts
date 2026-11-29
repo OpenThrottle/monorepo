@@ -20,6 +20,7 @@ import { dataNestedFunction } from './rules/dataNestedFunction.ts';
 import { disableRequiresReason } from './rules/disableRequiresReason.ts';
 import { fileHeaderFirst } from './rules/fileHeaderFirst.ts';
 import { hookPrimitiveShape } from './rules/hookPrimitiveShape.ts';
+import { jsdocDescriptionTag } from './rules/jsdocDescriptionTag.ts';
 import { longStringTemplateLiteral } from './rules/longStringTemplateLiteral.ts';
 import { mcpToolRegistration } from './rules/mcpToolRegistration.ts';
 import { namedFunctionBlockBody } from './rules/namedFunctionBlockBody.ts';
@@ -85,7 +86,7 @@ export {
  * through the processor.
  */
 /**
- * Printable ASCII in code-point order, fed to `perfectionist`'s `type: 'custom'`
+ * @description Printable ASCII in code-point order, fed to `perfectionist`'s `type: 'custom'`
  * so its collation matches the core `sort-keys` rule exactly. Perfectionist's
  * built-in `'alphabetical'` mode collates by locale instead, which disagrees
  * with `sort-keys` wherever a name differs only by case.
@@ -95,14 +96,14 @@ const CODE_POINT_ALPHABET = Array.from({ length: 95 }, (_, index) =>
 ).join('');
 
 /**
- * Compose Tailwind classes with `cn` (docs/monorepo/code-style.md#composing-classes-with-cn).
+ * @description Compose Tailwind classes with `cn` (docs/monorepo/code-style.md#composing-classes-with-cn).
  * `clsx` and template literals both emit conflicting classes side by side and
  * leave the winner to stylesheet order; `cn` resolves them so the last wins.
  */
 const CLASS_COMPOSITION_MESSAGE = `Compose classes with \`cn\` from @openthrottle/react-router-shadcn, never bare \`clsx\` or a template literal — \`cn\` resolves Tailwind conflicts so the last class (the caller's \`className\`) wins. See docs/monorepo/code-style.md#composing-classes-with-cn.`;
 
 /**
- * The template-literal half of the class-composition rule. Every
+ * @description The template-literal half of the class-composition rule. Every
  * `no-restricted-syntax` array below repeats it, because those options replace
  * rather than merge.
  */
@@ -139,7 +140,7 @@ const resolveConfigDirname = (): string => {
 };
 
 /**
- * Where `openthrottle/prefer-graphql-fragment` applies: every TypeScript file
+ * @description Where `openthrottle/prefer-graphql-fragment` applies: every TypeScript file
  * except generated and built output. Shared by the `error` block in
  * {@link eslintConfig} and {@link preferGraphqlFragmentWarningsEslintConfig},
  * so the override can never widen or narrow the rule's scope.
@@ -149,7 +150,7 @@ const PREFER_GRAPHQL_FRAGMENT_FILES = ['**/*.{cts,mts,ts,tsx}'];
 const PREFER_GRAPHQL_FRAGMENT_IGNORES = ['**/__generated__/**', '**/dist/**'];
 
 /**
- * ESLint and the new "flat config" system
+ * @description ESLint and the new "flat config" system
  * @link https://eslint.org/docs/latest
  * @link https://eslint.org/blog/2022/08/new-config-system-part-2/
  * @public
@@ -295,6 +296,7 @@ export const eslintConfig = tslint.config([
           'disable-requires-reason': disableRequiresReason,
           'file-header-first': fileHeaderFirst,
           'hook-primitive-shape': hookPrimitiveShape,
+          'jsdoc-description-tag': jsdocDescriptionTag,
           'long-string-template-literal': longStringTemplateLiteral,
           'mcp-tool-registration': mcpToolRegistration,
           'named-function-block-body': namedFunctionBlockBody,
@@ -595,6 +597,17 @@ export const eslintConfig = tslint.config([
     files: ['**/*.{cjs,js,jsx,mjs,ts,tsx}'],
     rules: {
       'openthrottle/file-header-first': 'error',
+    },
+  },
+  /**
+   * JSDoc prose on a top-level declaration sits behind an inline
+   * `@description` tag (members and file headers are out of scope).
+   * Autofixable.
+   */
+  {
+    files: ['**/*.{cjs,js,jsx,mjs,ts,tsx}'],
+    rules: {
+      'openthrottle/jsdoc-description-tag': 'error',
     },
   },
   /**
@@ -1028,7 +1041,7 @@ export const eslintConfig = tslint.config([
 ]);
 
 /**
- * The one strip-only restriction the TypeScript compiler will not enforce for
+ * @description The one strip-only restriction the TypeScript compiler will not enforce for
  * us, for the packages that need it.
  *
  * A **source-first** package — one whose `exports` name `./src/` — hands raw
@@ -1073,7 +1086,7 @@ export const sourceFirstEslintConfig = tslint.config([
 ]);
 
 /**
- * `openthrottle/prefer-graphql-fragment` lowered to `warn`, for a project that
+ * @description `openthrottle/prefer-graphql-fragment` lowered to `warn`, for a project that
  * still has violations. The rule is `error` in {@link eslintConfig}; spread this
  * **last** in the project's `eslint.config.ts` with a comment saying it goes
  * once the project is clean, and delete it then. The fix is a `.graphql`
@@ -1091,7 +1104,7 @@ export const preferGraphqlFragmentWarningsEslintConfig = tslint.config([
 ]);
 
 /**
- * The NestJS file contract: a file is `<folder>.<kind>.ts` and exports only
+ * @description The NestJS file contract: a file is `<folder>.<kind>.ts` and exports only
  * what its kind says (docs/monorepo/code-style.md, "NestJS file names").
  * `openthrottle/nestjs-file-naming` checks the name and
  * `openthrottle/nestjs-file-exports` checks the exports.
@@ -1116,7 +1129,7 @@ export const nestjsEslintConfig = tslint.config([
 ]);
 
 /**
- * The data-folder contract: a file directly under `data/` is a kebab-case `<name>.ts`
+ * @description The data-folder contract: a file directly under `data/` is a kebab-case `<name>.ts`
  * (or `mock.<name>.ts`) and exports values, never functions
  * (docs/monorepo/code-style.md, "Data files hold data"), checked by
  * `openthrottle/data-file-shape`.
@@ -1153,7 +1166,7 @@ export const dataFolderEslintConfig = tslint.config([
 ]);
 
 /**
- * Autofix for the file extensions Node ESM requires, for the packages that
+ * @description Autofix for the file extensions Node ESM requires, for the packages that
  * require them.
  *
  * A `"type": "module"` package compiled under `moduleResolution: nodenext` must

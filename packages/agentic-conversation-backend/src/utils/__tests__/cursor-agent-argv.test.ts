@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CONVERSATION_PERMISSION_MODES } from '../../types/conversation-backend.ts';
 import { buildCursorAgentArgv } from '../cursor-agent-argv.ts';
 
-/** The value after a flag, or undefined when the flag is absent. */
+/** @description The value after a flag, or undefined when the flag is absent. */
 const valueAfter = (
   argv: readonly string[],
   flag: string,

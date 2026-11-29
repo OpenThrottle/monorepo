@@ -18,7 +18,7 @@ const logger = createLogger();
  * documented waiver. See CONTRIBUTING.md § Dependency licenses.
  */
 
-/** A single package entry as emitted under a license bucket by `pnpm licenses list --json`. */
+/** @description A single package entry as emitted under a license bucket by `pnpm licenses list --json`. */
 export interface PnpmLicensePackage {
   author?: string;
   description?: string;
@@ -29,10 +29,10 @@ export interface PnpmLicensePackage {
   versions?: string[];
 }
 
-/** `pnpm licenses list --json` output: a map of license-expression → packages. */
+/** @description `pnpm licenses list --json` output: a map of license-expression → packages. */
 export type PnpmLicensesOutput = Record<string, PnpmLicensePackage[]>;
 
-/** A package-scoped waiver that overrides an otherwise-flagged license. */
+/** @description A package-scoped waiver that overrides an otherwise-flagged license. */
 export interface LicenseException {
   license: string;
   notice?: boolean;
@@ -41,7 +41,7 @@ export interface LicenseException {
   scope: string;
 }
 
-/** The parsed `license-policy.json`. */
+/** @description The parsed `license-policy.json`. */
 export interface LicensePolicy {
   allow: string[];
   deny?: string[];
@@ -50,7 +50,7 @@ export interface LicensePolicy {
   resolvedUnknowns: Record<string, string>;
 }
 
-/** A dependency that fails the policy. */
+/** @description A dependency that fails the policy. */
 export interface Violation {
   homepage?: string;
   license: string;
@@ -59,7 +59,7 @@ export interface Violation {
   versions: string[];
 }
 
-/** Outcome of applying the policy to a `pnpm licenses list --json` payload. */
+/** @description Outcome of applying the policy to a `pnpm licenses list --json` payload. */
 export interface ComplianceResult {
   /** `resolvedUnknowns` keys / `exceptions` packages that matched no installed package. */
   staleEntries: string[];

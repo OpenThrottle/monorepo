@@ -9,7 +9,7 @@ import { resolve } from 'path';
  */
 export type { CodegenConfig } from '@graphql-codegen/cli';
 
-/** Options for the `client`-preset output block (`./<dir>/__generated__/`). */
+/** @description Options for the `client`-preset output block (`./<dir>/__generated__/`). */
 type ClientPresetConfig = NonNullable<
   CodegenConfig['generates'][string] extends infer G
     ? G extends { presetConfig?: infer P }
@@ -18,7 +18,7 @@ type ClientPresetConfig = NonNullable<
     : Record<string, unknown>
 >;
 
-/** Options accepted by {@link defineCodegen}. */
+/** @description Options accepted by {@link defineCodegen}. */
 export interface DefineCodegenOptions {
   /**
    * Absolute path to the `__dirname` of the consuming `codegen.ts`. Used to

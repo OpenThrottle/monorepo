@@ -6,7 +6,7 @@ import type { Project } from './project.entity.ts';
 import type { ProjectsRepository } from './projects.repository.ts';
 
 /**
- * Scalar/column fields of Project (no relations, no `deletedAt`). Use to type GraphQL objects
+ * @description Scalar/column fields of Project (no relations, no `deletedAt`). Use to type GraphQL objects
  * or DTOs that mirror the entity.
  * @public
  */

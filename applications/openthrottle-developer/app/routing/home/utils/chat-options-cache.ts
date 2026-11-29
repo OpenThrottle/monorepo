@@ -16,7 +16,7 @@ import type { ChatOptionsResponse } from '~/routes/resources.chat-options';
 
 const STORAGE_KEY = 'openthrottle.chat-options.v1';
 
-/** Default freshness window for the client-side discovery cache (ms). */
+/** @description Default freshness window for the client-side discovery cache (ms). */
 export const CHAT_OPTIONS_CACHE_TTL_MS = 60_000;
 
 interface CachedChatOptions {
@@ -26,7 +26,7 @@ interface CachedChatOptions {
 
 let memoryEntry: CachedChatOptions | null = null;
 
-/** Structural guard so a tampered/legacy `sessionStorage` blob is ignored. */
+/** @description Structural guard so a tampered/legacy `sessionStorage` blob is ignored. */
 function isCachedChatOptions(value: unknown): value is CachedChatOptions {
   if (!isRecord(value) || typeof value.storedAt !== 'number') {
     return false;
@@ -74,7 +74,7 @@ function writeToSession(entry: CachedChatOptions): void {
 }
 
 /**
- * Return the cached discovery options when a non-expired entry exists, else
+ * @description Return the cached discovery options when a non-expired entry exists, else
  * `null`. Reads the module-scope layer first, falling back to (and rehydrating
  * from) `sessionStorage`.
  */
@@ -90,14 +90,14 @@ export function readChatOptionsCache(
   return entry.data;
 }
 
-/** Persist a fresh discovery result to both cache layers. */
+/** @description Persist a fresh discovery result to both cache layers. */
 export function writeChatOptionsCache(data: ChatOptionsResponse): void {
   const entry: CachedChatOptions = { data, storedAt: Date.now() };
   memoryEntry = entry;
   writeToSession(entry);
 }
 
-/** Drop both cache layers (e.g. an explicit refresh, or test isolation). */
+/** @description Drop both cache layers (e.g. an explicit refresh, or test isolation). */
 export function clearChatOptionsCache(): void {
   memoryEntry = null;
   if (typeof sessionStorage === 'undefined') {

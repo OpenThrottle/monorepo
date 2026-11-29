@@ -16,7 +16,7 @@ import { CommanderFooter } from './CommanderFooter';
 import { CommanderItemRow } from './CommanderItemRow';
 import { CommanderNoMatchGroup } from './CommanderNoMatchGroup';
 
-/** Single command palette item: action (onSelect) or navigation (href). At least one of onSelect or href should be set for the item to be actionable. */
+/** @description Single command palette item: action (onSelect) or navigation (href). At least one of onSelect or href should be set for the item to be actionable. */
 export interface CommanderItem {
   readonly href?: string;
   readonly icon?: React.ReactNode;
@@ -38,13 +38,13 @@ export interface CommanderItem {
   readonly value?: string;
 }
 
-/** Group of commander items with a heading (e.g. "Navigation", "Actions"). */
+/** @description Group of commander items with a heading (e.g. "Navigation", "Actions"). */
 export interface CommanderGroup {
   readonly heading: string;
   readonly items: readonly CommanderItem[];
 }
 
-/** Controlled open state (open + onOpenChange) or uncontrolled (defaultOpen with internal state). */
+/** @description Controlled open state (open + onOpenChange) or uncontrolled (defaultOpen with internal state). */
 export interface OpenThrottleCommanderProps {
   readonly className?: string;
   /** Uncontrolled: initial open state when open/onOpenChange are not provided. */

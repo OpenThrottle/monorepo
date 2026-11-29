@@ -20,7 +20,7 @@ export interface MarkdownRendererProps {
 }
 
 /**
- * Renders a Markdown `source` string as React, compiling it synchronously
+ * @description Renders a Markdown `source` string as React, compiling it synchronously
  * during render (see {@link compileMarkdownSync}) so the output is present in
  * the server-rendered HTML.
  *

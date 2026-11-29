@@ -11,7 +11,7 @@ import { UsageCaptureHealth } from '../UsageCaptureHealth';
 const NOW_ISO = '2026-10-29T12:00:00.000Z';
 const HOUR_MS = 60 * 60 * 1000;
 
-/** ISO instant `hours` before {@link NOW_ISO}. */
+/** @description ISO instant `hours` before {@link NOW_ISO}. */
 const hoursAgo = (hours: number): string => {
   return new Date(new Date(NOW_ISO).getTime() - hours * HOUR_MS).toISOString();
 };

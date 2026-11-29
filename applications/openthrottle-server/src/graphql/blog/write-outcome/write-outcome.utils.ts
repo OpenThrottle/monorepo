@@ -38,14 +38,14 @@ const unexpected = (
   );
 };
 
-/** The error object for a post that does not exist; `key` is the id or slug looked up. */
+/** @description The error object for a post that does not exist; `key` is the id or slug looked up. */
 export const blogPostNotFoundError = (key: string): BlogPostNotFoundError => {
   return Object.assign(new BlogPostNotFoundError(), {
     message: `Blog post "${key}" was not found.`,
   });
 };
 
-/** The error for a non-DRAFT post edited by a caller that holds only `blog:draft`. */
+/** @description The error for a non-DRAFT post edited by a caller that holds only `blog:draft`. */
 export const blogPostPublishPermissionRequiredError =
   (): BlogPostPublishPermissionRequiredError => {
     return Object.assign(new BlogPostPublishPermissionRequiredError(), {
@@ -75,7 +75,7 @@ const blogPostStaleWriteError = (
   });
 };
 
-/** An unknown author or tag slug; `operation` names the caller for the invariant message. */
+/** @description An unknown author or tag slug; `operation` names the caller for the invariant message. */
 const toReferenceNotFound = (
   operation: string,
   result: BlogWriteNotFound,
@@ -108,7 +108,7 @@ const toPostNotFound = (
   return blogPostNotFoundError(result.key);
 };
 
-/** A missing post, or a missing author / tag. */
+/** @description A missing post, or a missing author / tag. */
 const toAnyNotFound = (
   operation: string,
   result: BlogWriteNotFound,
@@ -118,7 +118,7 @@ const toAnyNotFound = (
     : toReferenceNotFound(operation, result);
 };
 
-/** `createBlogPost`: slug conflict, missing cover alt, unknown author. */
+/** @description `createBlogPost`: slug conflict, missing cover alt, unknown author. */
 export const toCreateBlogPostOutcome = (
   result: BlogPostWriteResult,
 ): CreateBlogPostOutcome => {
@@ -136,7 +136,7 @@ export const toCreateBlogPostOutcome = (
   }
 };
 
-/** `updateBlogPost`: every failure the repository can report for an update. */
+/** @description `updateBlogPost`: every failure the repository can report for an update. */
 export const toUpdateBlogPostOutcome = (
   result: BlogPostWriteResult,
 ): UpdateBlogPostOutcome => {
@@ -155,7 +155,7 @@ export const toUpdateBlogPostOutcome = (
 };
 
 /**
- * `publishBlogPost`, `unpublishBlogPost`, `archiveBlogPost`: only a missing post can fail
+ * @description `publishBlogPost`, `unpublishBlogPost`, `archiveBlogPost`: only a missing post can fail
  * (these change neither slug, cover nor author and carry no stale-write check).
  */
 export const toBlogPostTransitionOutcome = (
@@ -174,7 +174,7 @@ export const toBlogPostTransitionOutcome = (
   }
 };
 
-/** `setBlogPostTags`: a missing post or an unknown tag slug. */
+/** @description `setBlogPostTags`: a missing post or an unknown tag slug. */
 export const toSetBlogPostTagsOutcome = (
   result: BlogPostWriteResult,
 ): SetBlogPostTagsOutcome => {

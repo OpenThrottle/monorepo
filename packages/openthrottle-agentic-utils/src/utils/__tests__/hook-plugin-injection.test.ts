@@ -30,7 +30,7 @@ let tmpRoot: string;
 let payloadDir: string;
 const warn = vi.fn();
 
-/** Writes a payload whose manifest exists — the marker the resolver actually checks. */
+/** @description Writes a payload whose manifest exists — the marker the resolver actually checks. */
 const writePayload = (root: string, name = 'openthrottle'): string => {
   const dir = path.join(root, 'plugins', name);
   fs.mkdirSync(path.join(dir, '.claude-plugin'), { recursive: true });

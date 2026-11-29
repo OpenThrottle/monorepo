@@ -39,7 +39,7 @@ import {
 import { getCapturedWorkspacePath } from './workspace-path.ts';
 
 /**
- * The session and workspace to key the note on, or null when either is unavailable —
+ * @description The session and workspace to key the note on, or null when either is unavailable —
  * which is the normal case off the stdio path.
  */
 const resolveBackstopTarget = (): {

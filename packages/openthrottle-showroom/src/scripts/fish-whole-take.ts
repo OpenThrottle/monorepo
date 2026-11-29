@@ -47,7 +47,7 @@ const OUT = join(
 const RAW = join(OUT, 'raw');
 const OFFLINE = process.argv.includes('--offline');
 
-/** Highest wav rate Fish accepts (observed 400 at 48000). */
+/** @description Highest wav rate Fish accepts (observed 400 at 48000). */
 const WAV_MAX_SAMPLE_RATE = 44_100;
 
 let hostedRequests = 0;
@@ -58,7 +58,7 @@ interface Word {
   readonly text: string;
 }
 
-/** One text chunk (`chunk_seq`): all of its events' audio, and its final alignment. */
+/** @description One text chunk (`chunk_seq`): all of its events' audio, and its final alignment. */
 interface Chunk {
   readonly content: string;
   /** `chunk_audio_offset_sec`: where this chunk's audio starts in the take. */
@@ -147,7 +147,7 @@ const ffmpeg = async (args: readonly string[]): Promise<string> => {
   return stderr;
 };
 
-/** Same two-pass loudnorm as narrate.ts: measure the whole take once, apply one gain. */
+/** @description Same two-pass loudnorm as narrate.ts: measure the whole take once, apply one gain. */
 const normalise = async (input: string, output: string): Promise<void> => {
   const format = loadFormat();
   const { targetLufs, truePeakDb, sampleRate } = format.audio;
@@ -464,7 +464,7 @@ const normWord = (word: string): string => {
   return word.toLowerCase().replaceAll(/[^a-z0-9']/g, '');
 };
 
-/** Token-level diff of submitted text vs timing entries: reports merges, splits, drops, extras. */
+/** @description Token-level diff of submitted text vs timing entries: reports merges, splits, drops, extras. */
 const coverage = (submitted: string, words: readonly Word[]): string[] => {
   const expected = submitted
     .split(/\s+/)
@@ -570,7 +570,7 @@ const ms = (seconds: number): string => {
   return (seconds * 1000).toFixed(0);
 };
 
-/** Silence intervals (-45 dB, >= 40 ms) in a file, from ffmpeg silencedetect. */
+/** @description Silence intervals (-45 dB, >= 40 ms) in a file, from ffmpeg silencedetect. */
 const silences = async (
   path: string,
 ): Promise<{ end: number; start: number }[]> => {
@@ -596,7 +596,7 @@ const silences = async (
   }));
 };
 
-/** Length of the audible silence spanning time t (0 if t is inside sound). */
+/** @description Length of the audible silence spanning time t (0 if t is inside sound). */
 const silenceAt = (
   intervals: readonly { end: number; start: number }[],
   t: number,
@@ -750,7 +750,7 @@ const analyseTake = async (
   return { absoluteWords, lines };
 };
 
-/** Per-sentence take: seams are every sentence join; measure the audible silence there. */
+/** @description Per-sentence take: seams are every sentence join; measure the audible silence there. */
 const analysePerSentence = async (
   path: string,
   durations: readonly number[],

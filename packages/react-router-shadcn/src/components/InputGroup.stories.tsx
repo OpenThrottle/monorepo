@@ -27,7 +27,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The whole family in the arrangement apps use: the group owns the border and
+ * @description The whole family in the arrangement apps use: the group owns the border and
  * focus ring, `InputGroupInput` is borderless inside it, and addons attach to
  * an edge. Note the input is `InputGroupInput`, not the standalone `Input` —
  * the plain one would draw a second border.
@@ -49,7 +49,7 @@ export const Default: Story = {
 };
 
 /**
- * `align` is the addon's only `cva` axis. `inline-*` sits beside the control;
+ * @description `align` is the addon's only `cva` axis. `inline-*` sits beside the control;
  * `block-*` takes a full row above or below it.
  */
 export const AddonAlignment: Story = {
@@ -72,7 +72,7 @@ export const AddonAlignment: Story = {
   ),
 };
 
-/** `InputGroupButton` is sized to sit inside the group without breaking it. */
+/** @description `InputGroupButton` is sized to sit inside the group without breaking it. */
 export const WithButton: Story = {
   render: () => (
     <div className="w-96">
@@ -86,7 +86,7 @@ export const WithButton: Story = {
   ),
 };
 
-/** `InputGroupTextarea` swaps the single-line control for a multi-line one. */
+/** @description `InputGroupTextarea` swaps the single-line control for a multi-line one. */
 export const WithTextarea: Story = {
   render: () => (
     <div className="w-96">

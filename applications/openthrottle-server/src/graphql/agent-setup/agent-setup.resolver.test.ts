@@ -21,7 +21,7 @@ import type { AgentSetupService } from './agent-setup.service.ts';
 
 const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
 
-/** Build a resolver with a ConfigService whose flag is `enabled`, and a mocked setup service. */
+/** @description Build a resolver with a ConfigService whose flag is `enabled`, and a mocked setup service. */
 function build(
   enabled: boolean,
   permissions: readonly string[] = [],

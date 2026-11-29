@@ -30,10 +30,10 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** Asked once per directory whose .env already exists; true = reset it. */
+/** @description Asked once per directory whose .env already exists; true = reset it. */
 export type ConfirmReset = (label: string) => Promise<boolean>;
 
-/** The directories that may carry a .env.default: root, apps, packages. */
+/** @description The directories that may carry a .env.default: root, apps, packages. */
 export const environmentDirectories = (root: string): string[] => {
   const groups = ['applications', 'packages'];
   const result = [root];
@@ -55,11 +55,11 @@ export const environmentDirectories = (root: string): string[] => {
   return result;
 };
 
-/** Template keys that hold a locally generated secret when the template ships them empty. */
+/** @description Template keys that hold a locally generated secret when the template ships them empty. */
 const GENERATED_SECRET_KEYS = ['WEBHOOK_SECRET_ENCRYPTION_KEY'] as const;
 
 /**
- * Copy a .env.default over its .env, filling each empty generated-secret key (see
+ * @description Copy a .env.default over its .env, filling each empty generated-secret key (see
  * {@link GENERATED_SECRET_KEYS}) with 32 fresh random bytes, base64. A template line that already
  * carries a value is left alone.
  */
@@ -91,7 +91,7 @@ export interface ResetOutcome {
 }
 
 /**
- * Walk the environment directories, creating each missing .env from its
+ * @description Walk the environment directories, creating each missing .env from its
  * .env.default and offering to reset the existing ones.
  */
 export const resetEnvironmentFiles = async (
@@ -135,7 +135,7 @@ export const resetEnvironmentFiles = async (
 };
 
 /**
- * Interactive confirm on a TTY (default yes, like the old `read -p`);
+ * @description Interactive confirm on a TTY (default yes, like the old `read -p`);
  * non-interactive runs KEEP the existing .env — real tokens live there, and
  * silently resetting them on a headless run would clobber a working setup
  * (the old script instead crashed at EOF). Callers that genuinely want the

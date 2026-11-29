@@ -8,7 +8,7 @@ import type { ChatRunPhaseValue } from '../types';
 import { CHAT_RUN_PHASE } from '../types';
 
 /**
- * Pure phase → copy resolver for {@link RunningIndicator}. Composes a specific
+ * @description Pure phase → copy resolver for {@link RunningIndicator}. Composes a specific
  * label when a `detail` (tool/model name) is known, otherwise falls back to
  * {@link CHAT_RUN_PHASE_LABEL}. When a generic wait has exceeded
  * {@link RUNNING_INDICATOR_SLOW_HINT_AFTER_MS} it adds a muted `hint`.

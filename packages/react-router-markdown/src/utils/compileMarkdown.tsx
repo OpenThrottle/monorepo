@@ -8,7 +8,7 @@ export interface CompileMarkdownOptions {
 }
 
 /**
- * URL schemes that are safe to keep on `href`/`src` attributes. Markdown
+ * @description URL schemes that are safe to keep on `href`/`src` attributes. Markdown
  * link/image nodes flow through `mdast-util-to-hast`, whose handlers only call
  * `normalizeUri()` — that URL-encodes the value but does NOT drop dangerous
  * schemes — so `[x](javascript:alert(1))` and `![x](data:text/html,...)`
@@ -18,12 +18,12 @@ export interface CompileMarkdownOptions {
  */
 const SAFE_URL_SCHEMES = ['http', 'https', 'mailto', 'tel'];
 
-/** hast attribute container. Properties are an open string-keyed record. */
+/** @description hast attribute container. Properties are an open string-keyed record. */
 interface HastProperties {
   [key: string]: unknown;
 }
 
-/** Minimal structural view of the hast nodes this plugin needs to inspect. */
+/** @description Minimal structural view of the hast nodes this plugin needs to inspect. */
 interface HastNode {
   readonly children?: readonly HastNode[];
   readonly properties?: HastProperties;
@@ -32,7 +32,7 @@ interface HastNode {
 }
 
 /**
- * Returns `true` when `value` is a URL whose scheme is not in
+ * @description Returns `true` when `value` is a URL whose scheme is not in
  * {@link SAFE_URL_SCHEMES}. Scheme-less URLs (relative paths, `#fragment`,
  * `//host` protocol-relative, query strings) are treated as safe. Leading
  * control characters / whitespace — a classic `java\tscript:` bypass — are
@@ -55,7 +55,7 @@ const isUnsafeUrl = (value: string): boolean => {
 };
 
 /**
- * Returns `true` when `value` is an external web link — an `http:`/`https:`
+ * @description Returns `true` when `value` is an external web link — an `http:`/`https:`
  * URL or a protocol-relative `//host` URL. Relative paths, in-page `#fragment`
  * links and non-navigational schemes (`mailto:`, `tel:`) are NOT external: they
  * either stay in-app or are handled by the OS, so they need no `target`/`rel`
@@ -70,7 +70,7 @@ const isExternalUrl = (value: string): boolean => {
 };
 
 /**
- * Hardens an external `<a>` against reverse tabnabbing and link abuse from
+ * @description Hardens an external `<a>` against reverse tabnabbing and link abuse from
  * untrusted Markdown: opens it in a new tab and stamps
  * `rel="noopener noreferrer nofollow"`. Only applied to external (non-relative)
  * hrefs that survived {@link sanitizeUrlProperty} — relative/fragment/mailto
@@ -87,7 +87,7 @@ const hardenExternalAnchor = (properties: HastProperties): void => {
   properties.target = '_blank';
 };
 
-/** Drops `attribute` from `properties` when it carries an unsafe-scheme URL. */
+/** @description Drops `attribute` from `properties` when it carries an unsafe-scheme URL. */
 const sanitizeUrlProperty = (
   properties: HastProperties,
   attribute: string,
@@ -100,7 +100,7 @@ const sanitizeUrlProperty = (
 };
 
 /**
- * Recursively neutralizes dangerous `href`/`src` URLs on a hast subtree. The
+ * @description Recursively neutralizes dangerous `href`/`src` URLs on a hast subtree. The
  * `srcset` attribute is dropped wholesale when present on an unsafe-looking
  * `<img>`/`<source>` because its comma/space-delimited candidate syntax can
  * smuggle a `data:`/`javascript:` URL past a naive scheme check.
@@ -135,7 +135,7 @@ const sanitizeNodeUrls = (node: HastNode): void => {
 };
 
 /**
- * Rehype plugin that strips `javascript:`, `data:`, `vbscript:` and other
+ * @description Rehype plugin that strips `javascript:`, `data:`, `vbscript:` and other
  * non-allow-listed URL schemes from `href`/`src`/`srcset` attributes after
  * Markdown has been lowered to hast. This defends against stored XSS in
  * untrusted Markdown (e.g. agent/task output) where a clickable
@@ -152,14 +152,14 @@ const rehypeSanitizeUrls = () => {
 };
 
 /**
- * The compiled MDX content component returned by `evaluate`. Derived from the
+ * @description The compiled MDX content component returned by `evaluate`. Derived from the
  * library's own return type so we never import `mdx/types` directly (it is a
  * transitive dependency of `@mdx-js/*`, not a direct one).
  */
 export type CompiledMarkdown = Awaited<ReturnType<typeof evaluate>>['default'];
 
 /**
- * Shared MDX evaluate options. Input is parsed as CommonMark via `format: 'md'`,
+ * @description Shared MDX evaluate options. Input is parsed as CommonMark via `format: 'md'`,
  * so `{...}` and `<...>` are treated as literal text rather than MDX expressions
  * or JSX — that keeps it a safe drop-in for arbitrary Markdown. GFM (tables,
  * strikethrough, task lists, autolinks) is enabled through `remark-gfm`, which
@@ -194,7 +194,7 @@ const EVALUATE_OPTIONS = {
 } satisfies Parameters<typeof evaluate>[1];
 
 /**
- * Compile a Markdown source string into a renderable React component using MDX
+ * @description Compile a Markdown source string into a renderable React component using MDX
  * (https://mdxjs.com). See {@link EVALUATE_OPTIONS} for parsing behavior.
  */
 export const compileMarkdown = async (
@@ -208,7 +208,7 @@ export const compileMarkdown = async (
 };
 
 /**
- * Synchronous variant of {@link compileMarkdown}. Because it returns the
+ * @description Synchronous variant of {@link compileMarkdown}. Because it returns the
  * compiled component directly (no Promise), callers can compile during render —
  * which means the output is present in server-rendered HTML rather than being
  * deferred to a client-side effect. Safe here because the only remark plugin

@@ -61,7 +61,7 @@ const SNAPSHOT_DATA_DIR = fileURLToPath(
 );
 
 /**
- * The reset path truncates. Refuse to run against a database whose name does not
+ * @description The reset path truncates. Refuse to run against a database whose name does not
  * look like a demo database, so a mis-set POSTGRES_DB cannot wipe real work.
  */
 const assertDemoDatabase = (): string => {
@@ -84,7 +84,7 @@ const assertDemoDatabase = (): string => {
 };
 
 /**
- * Offsets are minutes before "now" rather than absolute dates, because the UI
+ * @description Offsets are minutes before "now" rather than absolute dates, because the UI
  * renders relative time. An absolute fixture would drift on every take and
  * eventually read "8 months ago".
  */

@@ -7,7 +7,7 @@ import type { GraphqlWsClient } from '../createGraphqlWsClient';
 import { executeWsMutation } from '../executeWsMutation';
 
 /**
- * Present a structural test double as its real type. The public API only
+ * @description Present a structural test double as its real type. The public API only
  * needs `subscribe`, so the mock boundary needs no `as` cast (mirrors the
  * pattern in useSubscription.test.tsx).
  */

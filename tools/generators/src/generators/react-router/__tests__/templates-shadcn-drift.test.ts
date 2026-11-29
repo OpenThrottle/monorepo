@@ -28,7 +28,7 @@ import { describe, expect, test } from 'vitest';
 
 const SHADCN_PACKAGE = '@openthrottle/react-router-shadcn';
 
-/** Tried in order when resolving a relative specifier to a file on disk. */
+/** @description Tried in order when resolving a relative specifier to a file on disk. */
 const CANDIDATE_SUFFIXES: readonly string[] = [
   '.ts',
   '.tsx',
@@ -36,14 +36,14 @@ const CANDIDATE_SUFFIXES: readonly string[] = [
   '/index.tsx',
 ];
 
-/** `export const X`, `export async function X`, `export interface X`, … */
+/** @description `export const X`, `export async function X`, `export interface X`, … */
 const RE_EXPORT_DECLARATION =
   /^export\s+(?:declare\s+)?(?:async\s+)?(?:const|let|var|function|class|interface|type|enum)\s+([A-Za-z_$][\w$]*)/gm;
 
-/** `export * from './x'` */
+/** @description `export * from './x'` */
 const RE_EXPORT_STAR = /^export\s*\*\s*from\s*['"]([^'"]+)['"]/gm;
 
-/** `export { A, B as C }`, with or without a trailing `from './x'`. */
+/** @description `export { A, B as C }`, with or without a trailing `from './x'`. */
 const RE_EXPORT_NAMED = /^export\s*\{([^}]*)\}\s*(?:from\s*['"][^'"]+['"])?/gm;
 
 // `import.meta.dirname` — the package is ESM, which is also how the generators
@@ -77,7 +77,7 @@ const resolveSpecifier = (
 };
 
 /**
- * Parses the exported names out of a re-export clause body: `A, B as C, type D`
+ * @description Parses the exported names out of a re-export clause body: `A, B as C, type D`
  * yields `A`, `C`, `D` — the name a consumer imports, which for an aliased
  * export is the alias.
  */
@@ -93,7 +93,7 @@ const parseNamedClause = (clause: string): readonly string[] => {
     .filter((name) => name.length > 0 && name !== 'default');
 };
 
-/** Every named export reachable from `entryFile`, following barrels. */
+/** @description Every named export reachable from `entryFile`, following barrels. */
 const collectModuleExports = (entryFile: string): ReadonlySet<string> => {
   const names = new Set<string>();
   const visited = new Set<string>();
@@ -135,7 +135,7 @@ const listTemplateFiles = (directory: string): readonly string[] => {
 };
 
 /**
- * Named bindings of every `import … from '<shadcn>'` clause in a template.
+ * @description Named bindings of every `import … from '<shadcn>'` clause in a template.
  * Handles `import type` and multi-line clauses; a namespace or default import
  * has no names to check and is skipped.
  */

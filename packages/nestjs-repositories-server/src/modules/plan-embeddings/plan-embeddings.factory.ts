@@ -9,7 +9,7 @@ import { plansFactory } from '../plans/plans.factory.ts';
 import type { PlanEmbedding } from './plan-embedding.entity.ts';
 
 /**
- * Factory for building PlanEmbedding-shaped objects (plain data for mocks / tests).
+ * @description Factory for building PlanEmbedding-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ planId: '...' }) or .buildList(3, { content: '...' }).
  * @public
  */

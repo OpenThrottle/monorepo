@@ -18,7 +18,7 @@ import { ACTOR_KEY_NAMESPACE } from '../config/index.ts';
  * dependency graph this read-only tool does not want).
  */
 
-/** Deterministic, one-way `actorKey` for a git email. Same email → same key, every run. */
+/** @description Deterministic, one-way `actorKey` for a git email. Same email → same key, every run. */
 export function hashActorEmail(email: string): string {
   const normalized = email.trim().toLowerCase();
   return createHash('sha256')
@@ -27,7 +27,7 @@ export function hashActorEmail(email: string): string {
     .slice(0, 32);
 }
 
-/** Reads `git config user.email` in `cwd`, or `null` when git has no identity configured. */
+/** @description Reads `git config user.email` in `cwd`, or `null` when git has no identity configured. */
 export function readGitUserEmail(cwd: string = process.cwd()): string | null {
   try {
     const email = execFileSync('git', ['config', 'user.email'], {
@@ -41,13 +41,13 @@ export function readGitUserEmail(cwd: string = process.cwd()): string | null {
   }
 }
 
-/** `actorKey` for the current git identity, or `null` when no email is configured. */
+/** @description `actorKey` for the current git identity, or `null` when no email is configured. */
 export function deriveActorKey(cwd: string = process.cwd()): string | null {
   const email = readGitUserEmail(cwd);
   return email === null ? null : hashActorEmail(email);
 }
 
-/** Extracts `org/repo` from a git remote URL (ssh shorthand, ssh://, http(s)://, with or without `.git`). */
+/** @description Extracts `org/repo` from a git remote URL (ssh shorthand, ssh://, http(s)://, with or without `.git`). */
 export function slugFromRemoteUrl(raw: string): string | null {
   const trimmed = raw.trim();
   if (trimmed === '') return null;
@@ -75,7 +75,7 @@ export function slugFromRemoteUrl(raw: string): string | null {
   return org && repo ? `${org}/${repo}` : null;
 }
 
-/** Reads `git remote get-url origin` in `cwd`, or `null` when there is no such remote (local-only repo). */
+/** @description Reads `git remote get-url origin` in `cwd`, or `null` when there is no such remote (local-only repo). */
 export function readGitRemoteUrl(
   cwd: string = process.cwd(),
   remote = 'origin',
@@ -92,7 +92,7 @@ export function readGitRemoteUrl(
   }
 }
 
-/** `org/repo` for the current repo's `origin` remote, or `null` when there is none. */
+/** @description `org/repo` for the current repo's `origin` remote, or `null` when there is none. */
 export function deriveRepoSlug(cwd: string = process.cwd()): string | null {
   const remoteUrl = readGitRemoteUrl(cwd);
   return remoteUrl === null ? null : slugFromRemoteUrl(remoteUrl);

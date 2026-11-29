@@ -53,20 +53,20 @@ import {
   tailOutput,
 } from './plan-run-worktree-teardown.utils.ts';
 
-/** `destroy.sh` runs the teardown hook (compose down) before removing; give it room. */
+/** @description `destroy.sh` runs the teardown hook (compose down) before removing; give it room. */
 const REMOVE_TIMEOUT_MS = 5 * 60 * 1000;
 
-/** `worktree:serve --stop` signals a process group and waits briefly; it is best-effort. */
+/** @description `worktree:serve --stop` signals a process group and waits briefly; it is best-effort. */
 const STOP_TIMEOUT_MS = 60 * 1000;
 
-/** The OpenThrottle monorepo's served-stack script; a foreign repo has no such machinery. */
+/** @description The OpenThrottle monorepo's served-stack script; a foreign repo has no such machinery. */
 const WORKTREE_SERVE_SCRIPT = 'worktree:serve';
 
 const GIT_TIMEOUT_MS = 30 * 1000;
 
 const WORKTREE_KIND = 'worktree';
 
-/** Used when `refs/remotes/origin/HEAD` is not set (clones made before the remote had commits). */
+/** @description Used when `refs/remotes/origin/HEAD` is not set (clones made before the remote had commits). */
 const FALLBACK_DEFAULT_BRANCH_REF = 'origin/main';
 
 @Injectable()

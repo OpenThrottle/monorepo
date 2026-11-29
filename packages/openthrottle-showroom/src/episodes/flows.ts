@@ -29,7 +29,7 @@ import { flow as flow22SelfHostDockerCompose } from './22-self-host-docker-compo
 import { flow as flowL2SetupFromScratch } from './L2-setup-from-scratch/flow.ts';
 
 /**
- * Every flow that exists, keyed by the episode id it records.
+ * @description Every flow that exists, keyed by the episode id it records.
  */
 export const FLOWS: Readonly<Record<string, DemoFlow>> = {
   [flow01WhatIsOpenthrottle.id]: flow01WhatIsOpenthrottle,
@@ -47,7 +47,7 @@ export const FLOWS: Readonly<Record<string, DemoFlow>> = {
 };
 
 /**
- * The beat `run.ts` is in before any step has named one.
+ * @description The beat `run.ts` is in before any step has named one.
  *
  * A flow whose first step carries no `beat` records its opening steps under this
  * label, which then counts as a beat the episode never declared. Naming it here

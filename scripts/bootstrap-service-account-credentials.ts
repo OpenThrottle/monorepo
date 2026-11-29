@@ -60,7 +60,7 @@ export const BOOTSTRAP_ACCOUNTS = [
   },
 ] as const;
 
-/** Copy-pasteable command that emits a valid `ot_sa_<prefix>_<secret>` token. */
+/** @description Copy-pasteable command that emits a valid `ot_sa_<prefix>_<secret>` token. */
 const TOKEN_GENERATION_HINT = `node -e "const c=require('node:crypto');const a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';const r=n=>Array.from(c.randomBytes(n),b=>a[b%a.length]).join('');console.log('ot_sa_'+r(12)+'_'+r(32))"`;
 
 type ProvisionOutcome =
@@ -129,7 +129,7 @@ async function upsertBootstrapCredentialFromEnv(
 }
 
 /**
- * Mint a fresh credential, print it once, and persist it to the git-ignored
+ * @description Mint a fresh credential, print it once, and persist it to the git-ignored
  * local file. Secrets only exist at mint time and cannot be re-derived later,
  * so the durable copy is written here. Shared by the fresh-mint and rotate
  * paths.
@@ -158,7 +158,7 @@ async function createAndRecordCredential(
 }
 
 /**
- * Revoke every active credential for a bootstrap account, then mint a fresh
+ * @description Revoke every active credential for a bootstrap account, then mint a fresh
  * one. Used to self-heal the skip branch when an active credential exists but
  * its plaintext is absent from the local file and unrecoverable (only a SHA-256
  * hash is stored). Restricted by its only callers to the two known
@@ -270,7 +270,7 @@ export async function provisionAccount(
 }
 
 /**
- * Point `~/.openthrottle/.env` at the MCP token this run settled on. Every
+ * @description Point `~/.openthrottle/.env` at the MCP token this run settled on. Every
  * provisioning path leaves that token in the local secrets file (minted,
  * rotated, env-provided or already recorded), so reading it back covers all of
  * them, and a rotation reaches agents in other checkouts without a server

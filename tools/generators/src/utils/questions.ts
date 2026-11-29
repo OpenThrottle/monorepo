@@ -13,7 +13,7 @@ import {
 } from './validation.ts';
 
 /**
- * Get the destination "project" for a new React component.
+ * @description Get the destination "project" for a new React component.
  */
 export const getReactComponentDestination = async () => {
   const tags = ['technology:react'];
@@ -40,7 +40,7 @@ export const getReactComponentDestination = async () => {
 };
 
 /**
- * Get the destination "package" for a new React hook. This generator differs
+ * @description Get the destination "package" for a new React hook. This generator differs
  * from the "component" generator as its tests use a slightly different setup.
  */
 export const getReactHookDestination = async () => {

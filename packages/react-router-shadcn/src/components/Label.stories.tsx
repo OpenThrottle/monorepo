@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * `Label` is a Radix `Label.Root`, so `htmlFor` gives it real click-to-focus
+ * @description `Label` is a Radix `Label.Root`, so `htmlFor` gives it real click-to-focus
  * behaviour — clicking the label focuses the input. It is deliberately styled
  * as muted supporting text rather than a heading.
  */
@@ -31,7 +31,7 @@ export const WithInput: Story = {
 };
 
 /**
- * The disabled styling is inherited, not set: the label dims via
+ * @description The disabled styling is inherited, not set: the label dims via
  * `peer-disabled:` (a disabled sibling input) or `group-data-[disabled=true]:`
  * (a disabled wrapper). Setting `disabled` on the label itself does nothing.
  */

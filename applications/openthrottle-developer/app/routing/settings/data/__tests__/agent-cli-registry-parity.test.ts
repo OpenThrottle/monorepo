@@ -23,7 +23,7 @@ import { AGENT_CLI_DRIVERS } from '~/routing/settings/data/agent-clis';
 import { mergeAgentCliStatuses } from '~/routing/settings/utils/agent-cli-statuses';
 
 /**
- * Drivers whose catalog link is NOT their driver's `install.url` (a CLI with no curl-shell
+ * @description Drivers whose catalog link is NOT their driver's `install.url` (a CLI with no curl-shell
  * installer, linked to its docs page instead). Empty today: every driver ships an install script.
  */
 const DOCS_LINK_ONLY_DRIVERS = new Set<string>([]);

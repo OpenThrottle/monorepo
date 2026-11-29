@@ -17,7 +17,7 @@ import {
   handleRestoreAgentConversationIntent,
 } from '~/global/utils/utils.agents-chat';
 
-/** Union of every JSON shape this route's action can return, keyed by intent. */
+/** @description Union of every JSON shape this route's action can return, keyed by intent. */
 export type AgentConversationsActionResult =
   | ListAgentConversationGroupsResult
   | ListAgentConversationsResult
@@ -27,7 +27,7 @@ export type AgentConversationsActionResult =
   | null;
 
 /**
- * Resource route action for persisted-conversation data ops —
+ * @description Resource route action for persisted-conversation data ops —
  * `POST /resources/agent-conversations`. Route-independent so the docked
  * conversations column, the home route and the header switcher all post here
  * (a root action is not reachable from a leaf). Dispatches by `intent`:

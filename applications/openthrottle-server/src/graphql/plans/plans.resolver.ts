@@ -134,12 +134,12 @@ import { PlanTaskStatus } from './plan-task-status.enum.ts';
 const DEFAULT_SEARCH_PLANS_LIMIT = 20;
 const DEFAULT_PLAN_RUNS_LIMIT = 20;
 const MAX_PLAN_RUNS_LIMIT = 100;
-/** Default cap for the unpaginated plans() list query so it never full-table-scans. */
+/** @description Default cap for the unpaginated plans() list query so it never full-table-scans. */
 const DEFAULT_PLANS_LIMIT = 100;
-/** Hard ceiling for plans() even when an explicit limit is supplied. */
+/** @description Hard ceiling for plans() even when an explicit limit is supplied. */
 const MAX_PLANS_LIMIT = 500;
 /**
- * Safety cap for the filter-UI aggregation/distinct queries
+ * @description Safety cap for the filter-UI aggregation/distinct queries
  * (planCountsByStatus, listDistinctCategories, listDistinctAuthorsAndAssignees).
  * These power filter dropdowns where the cardinality of distinct
  * statuses/categories/authors/assignees is inherently small; the cap bounds the
@@ -149,14 +149,14 @@ const MAX_PLANS_LIMIT = 500;
 const MAX_FILTER_FACET_ROWS = 1000;
 
 /**
- * Minimum length of a normalized (hyphen-stripped) hex prefix before
+ * @description Minimum length of a normalized (hyphen-stripped) hex prefix before
  * `resolvePlanRef` will run a lookup. Below this we short-circuit to an empty
  * result so tiny fragments (e.g. a single "f") never trigger a scan.
  */
 const MIN_PLAN_REF_PREFIX_LEN = 6;
-/** Hard cap on rows returned by resolvePlanRef (ambiguous prefixes list top N). */
+/** @description Hard cap on rows returned by resolvePlanRef (ambiguous prefixes list top N). */
 const MAX_PLAN_REF_MATCHES = 6;
-/** A normalized plan-id prefix is hex only (hyphens already stripped). */
+/** @description A normalized plan-id prefix is hex only (hyphens already stripped). */
 const REGEX_HEX_ONLY = /^[0-9a-f]+$/;
 
 /**
@@ -248,7 +248,7 @@ const PLAN_RUN_DRIVERS: Readonly<Record<PlanRunDriver, true>> = {
   opencode: true,
 };
 
-/** Human-readable driver list for error messages; derived so it can never drift. */
+/** @description Human-readable driver list for error messages; derived so it can never drift. */
 const PLAN_RUN_DRIVER_LIST = Object.keys(PLAN_RUN_DRIVERS).join(', ');
 
 /** @description Narrows a client-supplied driver string to a {@link PlanRunDriver}. */

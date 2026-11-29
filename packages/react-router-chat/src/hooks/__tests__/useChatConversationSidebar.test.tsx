@@ -50,7 +50,7 @@ interface EditHarnessProps {
   readonly onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-/** Minimal input exercising `onEditKeyDown` with real keyboard events. */
+/** @description Minimal input exercising `onEditKeyDown` with real keyboard events. */
 const EditHarness = (props: EditHarnessProps): React.ReactElement => {
   return (
     <input

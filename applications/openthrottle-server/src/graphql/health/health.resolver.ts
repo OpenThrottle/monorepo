@@ -11,7 +11,7 @@ import { ServerHealthObject } from './server-health.object.ts';
 import { ServerInfoObject } from './server-info.object.ts';
 import { ServerMetricsObject } from './server-metrics.object.ts';
 
-/** Database health status: ok, unconfigured, or unreachable. */
+/** @description Database health status: ok, unconfigured, or unreachable. */
 type HealthStatus = 'ok' | 'unconfigured' | 'unreachable';
 
 @Public()

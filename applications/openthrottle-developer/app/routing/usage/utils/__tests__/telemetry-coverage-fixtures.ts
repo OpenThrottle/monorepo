@@ -3,17 +3,17 @@ import type {
   UsageTelemetryCoverageReportFragment,
 } from '~/__generated__/graphql';
 
-/** Loader clock shared by the telemetry-coverage specs. */
+/** @description Loader clock shared by the telemetry-coverage specs. */
 export const TELEMETRY_COVERAGE_NOW_ISO = `2026-11-13T12:00:00.000Z`;
 
-/** ISO instant `hours` before {@link TELEMETRY_COVERAGE_NOW_ISO}. */
+/** @description ISO instant `hours` before {@link TELEMETRY_COVERAGE_NOW_ISO}. */
 export const telemetryHoursAgo = (hours: number): string => {
   return new Date(
     new Date(TELEMETRY_COVERAGE_NOW_ISO).getTime() - hours * 60 * 60 * 1000,
   ).toISOString();
 };
 
-/** A healthy machine; override fields to build each warning scenario. */
+/** @description A healthy machine; override fields to build each warning scenario. */
 export const buildTelemetryMachine = (
   overrides: Partial<UsageTelemetryCoverageMachineFragment> = {},
 ): UsageTelemetryCoverageMachineFragment => {

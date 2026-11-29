@@ -6,7 +6,7 @@ import type { ServiceAccountCredential } from './service-account-credential.enti
 import type { ServiceAccountCredentialsRepository } from './service-account-credentials.repository.ts';
 
 /**
- * Scalar/column fields of ServiceAccountCredential (no relations).
+ * @description Scalar/column fields of ServiceAccountCredential (no relations).
  * @public
  */
 export type ServiceAccountCredentialData = Pick<

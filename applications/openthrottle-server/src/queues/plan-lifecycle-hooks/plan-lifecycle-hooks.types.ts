@@ -15,7 +15,7 @@ import type { Job } from 'bullmq';
 import type { RunPlanJobData } from '../plans/plans.types.ts';
 
 /**
- * Payload for one lifecycle hook child BullMQ job.
+ * @description Payload for one lifecycle hook child BullMQ job.
  */
 export interface PlanLifecycleHookJobData {
   readonly entry: JobRunHookEntry;
@@ -32,7 +32,7 @@ export interface PlanLifecycleHookJobData {
 }
 
 /**
- * Return value stored on the child job when the hook finishes.
+ * @description Return value stored on the child job when the hook finishes.
  */
 export interface PlanLifecycleHookJobResult {
   readonly blocked: boolean;

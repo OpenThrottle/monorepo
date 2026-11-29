@@ -26,7 +26,7 @@ function isOutputFormat(value: string): value is OutputFormat {
 }
 
 /**
- * Default output directory: a scratch path under the OS temp directory, deliberately NOT inside
+ * @description Default output directory: a scratch path under the OS temp directory, deliberately NOT inside
  * this repo's working tree, so the default can never be accidentally `git add`ed. `--out`
  * overrides it; a caller who points `--out` inside the repo is on their own (see the `.gitignore`
  * entries added as a second line of defense for the bare filenames).
@@ -35,10 +35,10 @@ export function defaultOutDir(): string {
   return join(tmpdir(), DEFAULT_OUT_DIR_NAME);
 }
 
-/** Thrown for any bad flag value; callers should print `.message` and exit non-zero. */
+/** @description Thrown for any bad flag value; callers should print `.message` and exit non-zero. */
 export class CliArgsError extends Error {}
 
-/** Parses and validates `argv` (defaulting to `process.argv.slice(2)`) into {@link CliOptions}. */
+/** @description Parses and validates `argv` (defaulting to `process.argv.slice(2)`) into {@link CliOptions}. */
 export function parseCliArgs(
   argv: readonly string[] = process.argv.slice(2),
 ): CliOptions {

@@ -4,7 +4,7 @@ import type {
 } from '@openthrottle/agentic-conversation-backend';
 
 /**
- * One spawn of the CLI within a scenario. Turns after the first resume the
+ * @description One spawn of the CLI within a scenario. Turns after the first resume the
  * first turn's session.
  *
  * @public
@@ -19,7 +19,7 @@ export interface ScenarioTurn {
 }
 
 /**
- * A backend-neutral recording scenario. Every backend records the same set, so
+ * @description A backend-neutral recording scenario. Every backend records the same set, so
  * a transcript directory can be compared across CLIs.
  *
  * @public

@@ -23,7 +23,7 @@ import { ChatToolCall } from '../components/ChatToolCall';
 import { foldPersistedTurnEvents } from '../turn-events';
 import type { ChatTurnEvent, ChatTurnToolEvent } from '../types';
 
-/** A persisted `toolMetadata` blob holding the server's saved event array. */
+/** @description A persisted `toolMetadata` blob holding the server's saved event array. */
 const persisted = (events: ReadonlyArray<Record<string, unknown>>): string => {
   return JSON.stringify({ events });
 };
@@ -32,7 +32,7 @@ const isToolEvent = (event: ChatTurnEvent): event is ChatTurnToolEvent => {
   return event.kind === 'tool';
 };
 
-/** Replay a persisted turn and keep only its tool cards, in timeline order. */
+/** @description Replay a persisted turn and keep only its tool cards, in timeline order. */
 const replayToolEvents = (
   toolMetadataJson: string,
 ): readonly ChatTurnToolEvent[] => {
@@ -78,7 +78,7 @@ const ITEMS = [
   },
 ] as const;
 
-/** [callId, the command the card shows, a fragment of its output] */
+/** @description [callId, the command the card shows, a fragment of its output] */
 const EXPECTED = [
   ['item_1', 'cat does-not-exist/missing.txt', 'No such file or directory'],
   ['item_2', 'pwd', '/repo'],
@@ -121,7 +121,7 @@ const toolResult = (
   };
 };
 
-/** Four parallel commands started together, then finished out of order. */
+/** @description Four parallel commands started together, then finished out of order. */
 const CURRENT_TURN = persisted([
   ...EXPECTED.map(([callId, command]) => {
     return toolCall(callId, 'command_execution', { command });
@@ -142,7 +142,7 @@ const CURRENT_TURN = persisted([
   toolResult(MCP_CALL_ID, 'mcp_tool_call', { api: 'ok' }, false),
 ]);
 
-/** What conversations saved before the fix persisted: only the raw item. */
+/** @description What conversations saved before the fix persisted: only the raw item. */
 const LEGACY_TURN = persisted(
   ITEMS.map((item) => {
     return {

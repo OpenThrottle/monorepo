@@ -21,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The current page is marked with `isActive`, which sets `aria-current="page"`
+ * @description The current page is marked with `isActive`, which sets `aria-current="page"`
  * as well as the outline styling.
  */
 export const Default: Story = {
@@ -50,7 +50,7 @@ export const Default: Story = {
   ),
 };
 
-/** `PaginationEllipsis` stands in for the pages a long range skips. */
+/** @description `PaginationEllipsis` stands in for the pages a long range skips. */
 export const WithEllipsis: Story = {
   render: () => (
     <Pagination>

@@ -22,7 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * Claude Code's slug for a working directory. Two spellings are tried by
+ * @description Claude Code's slug for a working directory. Two spellings are tried by
  * `slugsForCheckout`, because the narrower `/`-and-`.` rule that older notes
  * describe is a subset of this one and differs only for paths containing
  * characters such as `_` or a space.
@@ -43,7 +43,7 @@ export const defaultClaudeProjectsDir = (): string => {
 };
 
 /**
- * Parse `git worktree list --porcelain` output into worktree paths. Bare and
+ * @description Parse `git worktree list --porcelain` output into worktree paths. Bare and
  * prunable entries are dropped: neither has a live checkout to have run in.
  *
  * @public
@@ -66,7 +66,7 @@ export const parseWorktreeList = (porcelain: string): readonly string[] => {
 };
 
 /**
- * The repository's checkouts, from `git worktree list` run in `repoRoot`.
+ * @description The repository's checkouts, from `git worktree list` run in `repoRoot`.
  * Empty when git fails (not a repository, git missing), which leaves only
  * `repoRoot` itself.
  *
@@ -88,7 +88,7 @@ export const listGitWorktrees = (repoRoot: string): readonly string[] => {
 };
 
 /**
- * One project directory the backfill may read.
+ * @description One project directory the backfill may read.
  *
  * @public
  */
@@ -117,7 +117,7 @@ const isInside = (child: string, parent: string): boolean => {
 };
 
 /**
- * The existing transcript directories of `checkouts`, nothing else. A checkout
+ * @description The existing transcript directories of `checkouts`, nothing else. A checkout
  * with no directory (never opened in Claude Code) is simply absent. A slug that
  * resolves outside `projectsDir` (a symlink) is refused.
  *
@@ -155,7 +155,7 @@ export const resolveOwnedProjects = ({
 };
 
 /**
- * The checkouts a backfill covers: `repoRoot` and, unless `includeWorktrees` is
+ * @description The checkouts a backfill covers: `repoRoot` and, unless `includeWorktrees` is
  * false, every worktree git lists for it. `listWorktrees` is injectable so a
  * test never shells out.
  *
@@ -180,7 +180,7 @@ export const resolveCheckouts = ({
 };
 
 /**
- * Is a transcript's recorded working directory inside one of the checkouts?
+ * @description Is a transcript's recorded working directory inside one of the checkouts?
  * `null` (no `cwd` seen) is treated as inside: the directory itself already
  * passed `resolveOwnedProjects`, and refusing every cwd-less file would turn a
  * missing field into silent data loss.

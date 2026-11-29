@@ -43,7 +43,7 @@ const checkout = (overrides: CheckoutOverrides = {}): RepositoryCheckout => {
   });
 };
 
-/** Only checkouts owned by `userId` are ever returned, exactly like the real user-scoped query. */
+/** @description Only checkouts owned by `userId` are ever returned, exactly like the real user-scoped query. */
 const buildService = (
   checkouts: readonly RepositoryCheckout[],
 ): CheckoutPathResolutionService => {

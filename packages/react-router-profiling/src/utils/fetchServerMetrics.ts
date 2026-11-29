@@ -6,7 +6,7 @@ import { DEFAULT_REQUEST_TIMEOUT_MS } from '../data/request-timeout';
 import type { ProcessMetricsSnapshot } from '../types';
 import { buildRequestSignal } from './request-timeout';
 
-/** Numeric fields that must all be present and finite on a valid snapshot. */
+/** @description Numeric fields that must all be present and finite on a valid snapshot. */
 const REQUIRED_NUMERIC_KEYS: ReadonlyArray<keyof ProcessMetricsSnapshot> = [
   'cpuSystemMs',
   'cpuUserMs',
@@ -16,7 +16,7 @@ const REQUIRED_NUMERIC_KEYS: ReadonlyArray<keyof ProcessMetricsSnapshot> = [
   'rssMb',
 ];
 
-/** Type guard asserting every required numeric field is present and finite. */
+/** @description Type guard asserting every required numeric field is present and finite. */
 function isProcessMetricsSnapshot(
   value: unknown,
 ): value is ProcessMetricsSnapshot {

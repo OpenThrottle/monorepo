@@ -17,7 +17,7 @@ export interface DraftVerdict {
 const MEDIA_CATALOG_HINT = `pick from the media catalog (pnpm run social:media-catalog)`;
 
 /**
- * Drafts are stricter than the poster: media must be a screenshot or clip the catalog lists,
+ * @description Drafts are stricter than the poster: media must be a screenshot or clip the catalog lists,
  * never free text for a human. (A poll with media is already refused by the parser.)
  */
 const checkDraftMedia = (

@@ -29,7 +29,7 @@ import { createSanitizer } from '../snapshot/sanitize.ts';
 const DEFAULT_WINDOW_DAYS = 30;
 
 /**
- * Rebase anchor for every timestamp in the snapshot, pinned rather than derived
+ * @description Rebase anchor for every timestamp in the snapshot, pinned rather than derived
  * from the clock, and the exclusive upper edge of the export window (the UTC
  * midnight after the window's last day).
  *
@@ -45,7 +45,7 @@ const DEFAULT_WINDOW_DAYS = 30;
 const SNAPSHOT_ANCHOR_ISO = '2026-08-29T00:00:00.000Z';
 
 /**
- * Postgres OIDs whose values must stay raw text so the snapshot preserves the
+ * @description Postgres OIDs whose values must stay raw text so the snapshot preserves the
  * database's own serialization byte-for-byte: json/jsonb (and arrays), dates,
  * timestamps and timestamptz (and arrays). Everything else keeps pg defaults.
  */

@@ -8,7 +8,7 @@
 import { registerEnumType } from '@nestjs/graphql';
 
 /**
- * Spans have a start and an end. Two of the three carry measured ends;
+ * @description Spans have a start and an end. Two of the three carry measured ends;
  * `PLAN_RUN` never does — see `derivedEnd` on the span object.
  */
 export const TIMELINE_SPAN_KIND = {
@@ -37,7 +37,7 @@ registerEnumType(TIMELINE_SPAN_KIND, {
   },
 });
 
-/** Markers happened at a single instant. */
+/** @description Markers happened at a single instant. */
 export const TIMELINE_MARKER_KIND = {
   GIT_COMMIT: 'GIT_COMMIT',
   GRILLING: 'GRILLING',
@@ -74,7 +74,7 @@ registerEnumType(TIMELINE_MARKER_KIND, {
   },
 });
 
-/** How lanes are keyed. Every kind resolves a lane key under every mode. */
+/** @description How lanes are keyed. Every kind resolves a lane key under every mode. */
 export const TIMELINE_LANE_GROUPING = {
   BY_CHECKOUT: 'BY_CHECKOUT',
   BY_DRIVER: 'BY_DRIVER',

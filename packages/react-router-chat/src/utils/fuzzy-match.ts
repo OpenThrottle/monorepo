@@ -1,17 +1,17 @@
 const WORD_SEPARATORS = new Set(['-', '.', '/', '_', ' ']);
 
-/** Score tiers, far enough apart that a lower tier can never outrank a higher one. */
+/** @description Score tiers, far enough apart that a lower tier can never outrank a higher one. */
 const EXACT_SCORE = 1000;
 const PREFIX_SCORE = 800;
 const BOUNDARY_SCORE = 600;
 const SUBSTRING_SCORE = 400;
 const SUBSEQUENCE_SCORE = 200;
 const SUBSEQUENCE_FLOOR = 100;
-/** A basename hit outranks any hit that only lands in the directories. */
+/** @description A basename hit outranks any hit that only lands in the directories. */
 const BASENAME_BONUS = 2000;
-/** Per-character tie-break so the shorter candidate wins within a tier. */
+/** @description Per-character tie-break so the shorter candidate wins within a tier. */
 const LENGTH_PENALTY = 0.001;
-/** Description matches only count at substring quality and always rank below slug matches. */
+/** @description Description matches only count at substring quality and always rank below slug matches. */
 const SECONDARY_FACTOR = 0.1;
 
 const isWordStart = (text: string, index: number): boolean => {

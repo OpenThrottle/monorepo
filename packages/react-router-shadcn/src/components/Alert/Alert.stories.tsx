@@ -15,7 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Alert` is a compound family: the root is the surface and `AlertTitle` /
+ * @description `Alert` is a compound family: the root is the surface and `AlertTitle` /
  * `AlertDescription` are separate exports, so the default shows them composed.
  */
 export const Default: Story = {
@@ -29,7 +29,7 @@ export const Default: Story = {
   ),
 };
 
-/** The destructive variant, for states where something is probably broken. */
+/** @description The destructive variant, for states where something is probably broken. */
 export const Destructive: Story = {
   render: () => (
     <Alert className="w-96" variant="destructive">

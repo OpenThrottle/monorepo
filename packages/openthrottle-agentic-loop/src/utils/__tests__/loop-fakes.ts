@@ -290,7 +290,7 @@ export interface FakeReviewer extends ConventionReviewer {
   readonly inputs: ReviewPassInput[];
 }
 
-/** A reviewer that plays one scripted result per pass; `onPass` can misbehave. */
+/** @description A reviewer that plays one scripted result per pass; `onPass` can misbehave. */
 export const makeReviewer = (
   results: readonly ReviewPassResult[],
   onPass: (pass: 1 | 2) => void = () => undefined,

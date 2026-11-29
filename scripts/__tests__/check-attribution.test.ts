@@ -41,7 +41,7 @@ interface RunOptions {
   readonly input: string | undefined;
 }
 
-/** Shape execFileSync throws on a non-zero exit. A predicate, not a cast. */
+/** @description Shape execFileSync throws on a non-zero exit. A predicate, not a cast. */
 interface ExecFailure {
   readonly status?: number;
   readonly stderr?: unknown;

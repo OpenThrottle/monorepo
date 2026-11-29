@@ -11,7 +11,7 @@
 import type { TimelineMarkerGlyph, TimelineMarkerKind } from '../config/kinds';
 import { TIMELINE_MARKER_GLYPH } from '../config/kinds';
 
-/** Path data for a glyph at the given radius, centred on the origin. */
+/** @description Path data for a glyph at the given radius, centred on the origin. */
 export function markerGlyphPath(
   glyph: TimelineMarkerGlyph,
   radius: number,
@@ -43,7 +43,7 @@ export function markerGlyphPath(
   return `M ${-r} 0 A ${r} ${r} 0 1 0 ${r} 0 A ${r} ${r} 0 1 0 ${-r} 0 Z`;
 }
 
-/** Path for the glyph a marker kind maps to. */
+/** @description Path for the glyph a marker kind maps to. */
 export function markerKindPath(
   kind: TimelineMarkerKind,
   radius: number,
@@ -51,7 +51,7 @@ export function markerKindPath(
   return markerGlyphPath(TIMELINE_MARKER_GLYPH[kind], radius);
 }
 
-/** Five-pointed star, inner radius at 45% — grilling's glyph. */
+/** @description Five-pointed star, inner radius at 45% — grilling's glyph. */
 const starPath = (r: number): string => {
   const points: string[] = [];
 

@@ -54,7 +54,7 @@ const readTrimmed = (
 };
 
 /**
- * Decide whether this server owns the user env file at all, and if so where it
+ * @description Decide whether this server owns the user env file at all, and if so where it
  * lives and which endpoint belongs in it. Shared by the writer and the health
  * check, so they cannot disagree about when the file is this server's business.
  * Pure: every input is a parameter.
@@ -88,7 +88,7 @@ export const resolveUserEnvFileScope = ({
 };
 
 /**
- * Decide whether this process should write the user env file, and with what.
+ * @description Decide whether this process should write the user env file, and with what.
  * Pure: every input is a parameter.
  */
 export const resolveUserEnvFilePlan = ({
@@ -147,7 +147,7 @@ const gradeToken = (
 };
 
 /**
- * Grade what the file holds against this server, per concern. Pure: the file
+ * @description Grade what the file holds against this server, per concern. Pure: the file
  * inspection and the token check are inputs. `user_set` is reported as-is for
  * an endpoint (the user chose it); a token is checked whoever set it, because a
  * revoked token breaks agents either way.
@@ -170,7 +170,7 @@ export const assessUserEnvFile = ({
   };
 };
 
-/** The token the file holds, whoever set it, or `undefined`. Never log it. */
+/** @description The token the file holds, whoever set it, or `undefined`. Never log it. */
 export const readInspectedToken = (
   inspection: InspectUserEnvEntriesResult,
 ): string | undefined => {
@@ -180,7 +180,7 @@ export const readInspectedToken = (
   return inspection.token.value;
 };
 
-/** True when a status means agents in other checkouts cannot reach this server. */
+/** @description True when a status means agents in other checkouts cannot reach this server. */
 export const isUserEnvFileUnhealthy = (
   status: UserEnvFileHealthStatus,
 ): boolean => {
@@ -192,7 +192,7 @@ export const isUserEnvFileUnhealthy = (
 };
 
 /**
- * Run the writer for this server: at boot, and again when an MCP credential is
+ * @description Run the writer for this server: at boot, and again when an MCP credential is
  * minted while it runs. Never throws, never blocks: the writer is synchronous
  * and fail-open, and anything unexpected becomes one warning.
  */

@@ -18,7 +18,7 @@ import {
 
 let root: string;
 
-/** Write a file under the fixture workspace, creating parents as needed. */
+/** @description Write a file under the fixture workspace, creating parents as needed. */
 const write = (relativePath: string, contents: string): void => {
   const full = path.join(root, relativePath);
   mkdirSync(path.dirname(full), { recursive: true });

@@ -6,7 +6,7 @@ import {
 } from '~/routing/home/config/reveal-on-scroll';
 
 /**
- * Reveal-on-scroll for the landing page — the CSP-safe React equivalent of the
+ * @description Reveal-on-scroll for the landing page — the CSP-safe React equivalent of the
  * source mockup's inline IntersectionObserver `<script>`.
  *
  * Attach the returned ref to a container; every descendant carrying the

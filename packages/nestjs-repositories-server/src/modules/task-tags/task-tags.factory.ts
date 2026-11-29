@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { TaskTag } from './task-tag.entity.ts';
 
 /**
- * Factory for building TaskTag-shaped objects (plain data for mocks / tests): a human-set
+ * @description Factory for building TaskTag-shaped objects (plain data for mocks / tests): a human-set
  * `domain` tag by default. Override any field via .build({ tag: 'backend' }).
  * @public
  */

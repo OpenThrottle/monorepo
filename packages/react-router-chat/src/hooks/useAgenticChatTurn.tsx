@@ -42,7 +42,7 @@ import { useChatMessageQueue } from './useChatMessageQueue';
 import { useConversationStream } from './useConversationStream';
 
 /**
- * Host-provided wiring for {@link useAgenticChatTurn}: the browser graphql-ws
+ * @description Host-provided wiring for {@link useAgenticChatTurn}: the browser graphql-ws
  * client and the app's generated `ConversationStreamChunkAdded` subscription
  * document, injected so the turn logic itself is app-agnostic.
  * @public

@@ -85,7 +85,7 @@ import {
 
 const DEFAULT_PAGE_SIZE = 10;
 
-/** `blogAdminPost`'s id-or-slug argument pair as a repository lookup plus the key to report. */
+/** @description `blogAdminPost`'s id-or-slug argument pair as a repository lookup plus the key to report. */
 const toAdminPostLookup = (
   id: string | null | undefined,
   slug: string | null | undefined,

@@ -11,7 +11,7 @@ import path from 'node:path';
 import type { BashGuardContext, GlobMatcher } from './bash-guard-types.ts';
 
 /**
- * A matcher that always answers "matches", so every rule asking it allows.
+ * @description A matcher that always answers "matches", so every rule asking it allows.
  *
  * @public
  */
@@ -20,7 +20,7 @@ export const FAIL_OPEN_GLOB_MATCHER: GlobMatcher = async () => {
 };
 
 /**
- * The login shell's basename from a `SHELL` value (`/bin/zsh` → `zsh`), or
+ * @description The login shell's basename from a `SHELL` value (`/bin/zsh` → `zsh`), or
  * null when it is unset or blank.
  *
  * @public
@@ -38,7 +38,7 @@ export interface ReadShellEnvironmentOptions {
 }
 
 /**
- * Platform, shell and glob matcher for a guard context.
+ * @description Platform, shell and glob matcher for a guard context.
  *
  * @public
  */

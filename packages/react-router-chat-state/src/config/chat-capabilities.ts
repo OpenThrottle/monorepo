@@ -29,7 +29,7 @@ import type { DecodedChatOption } from '../utils/chat-model-option';
  */
 
 /**
- * Cap for a backend with no notion of an additional granted directory: the
+ * @description Cap for a backend with no notion of an additional granted directory: the
  * composer stays single-select. This is the conservative default — a driver
  * only leaves it by demonstrating a repeatable directory flag its adapter
  * actually emits.
@@ -37,7 +37,7 @@ import type { DecodedChatOption } from '../utils/chat-model-option';
 const SINGLE_REPOSITORY_CAP = 1;
 
 /**
- * Cap for a backend whose CLI accepts a repeatable `--add-dir`. Four is a UX
+ * @description Cap for a backend whose CLI accepts a repeatable `--add-dir`. Four is a UX
  * ceiling rather than a CLI limit: past a handful of granted directories the
  * trigger's `+N` affordance stops being readable and the agent's context stops
  * being focused.
@@ -45,7 +45,7 @@ const SINGLE_REPOSITORY_CAP = 1;
 const MULTI_REPOSITORY_CAP = 4;
 
 /**
- * Local OpenAI-compatible endpoints: a plain completion against a discovered
+ * @description Local OpenAI-compatible endpoints: a plain completion against a discovered
  * LOCAL endpoint. No repository, no permission surface, and no service tier
  * (a cloud-only concept). Reasoning IS forwarded best-effort as the OpenAI
  * `reasoning_effort` request param (honored by reasoning-capable local models),
@@ -66,7 +66,7 @@ export const OPENAI_BACKEND_CAPABILITIES: ChatBackendCapabilities = {
   supportsModelFlag: true,
 };
 
-/** All three composer permission postures, in UI order. */
+/** @description All three composer permission postures, in UI order. */
 const ALL_PERMISSION_MODES: readonly ChatPermissionModeValue[] = [
   CHAT_PERMISSION_MODE.supervised,
   CHAT_PERMISSION_MODE.autoAcceptEdits,
@@ -74,7 +74,7 @@ const ALL_PERMISSION_MODES: readonly ChatPermissionModeValue[] = [
 ];
 
 /**
- * Fallback for a chat-capable CLI backend that discovery surfaces but that has
+ * @description Fallback for a chat-capable CLI backend that discovery surfaces but that has
  * no explicit entry below (e.g. a newly-added driver). Conservative: the common
  * CLI surface — all permission postures, the low/medium/high reasoning triple
  * every agent CLI honors, no service tier. The drift guard flags a known
@@ -97,7 +97,7 @@ export const DEFAULT_CLI_BACKEND_CAPABILITIES: ChatBackendCapabilities = {
 };
 
 /**
- * Per-CLI-backend capabilities, keyed by the driver id (`decoded.backend`).
+ * @description Per-CLI-backend capabilities, keyed by the driver id (`decoded.backend`).
  * Each mirrors exactly what the backend's argv/request builder honors:
  * - reasoning: every backend maps it, but to different vocabularies — claude
  *   reaches `xhigh`/`max`; opencode reaches `max`; codex/grok/cursor top out at
@@ -203,7 +203,7 @@ export const CHAT_BACKEND_CAPABILITIES: Readonly<
 };
 
 /**
- * Capabilities for the currently-selected composer option. OpenAI endpoints get
+ * @description Capabilities for the currently-selected composer option. OpenAI endpoints get
  * the completion descriptor; a CLI backend gets its per-driver descriptor (or
  * the conservative default for an as-yet-uncharacterized driver). When the
  * backend's live `runtime` reports `approvals` (chat runs over ACP), all three

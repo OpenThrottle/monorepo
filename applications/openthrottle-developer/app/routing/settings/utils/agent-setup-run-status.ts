@@ -3,13 +3,13 @@ import type {
   AgentSetupRunStatus,
 } from '~/routing/settings/data/agent-clis';
 
-/** The slice of a streamed setup chunk needed to resolve a run's status. */
+/** @description The slice of a streamed setup chunk needed to resolve a run's status. */
 export interface AgentSetupRunChunk {
   readonly done: boolean;
   readonly exitCode?: number | null;
 }
 
-/** The slice of `useAgentSetupStream`'s result needed to resolve a run's status. */
+/** @description The slice of `useAgentSetupStream`'s result needed to resolve a run's status. */
 export interface AgentSetupRunStreamState {
   readonly chunks: readonly AgentSetupRunChunk[];
   readonly done: boolean;

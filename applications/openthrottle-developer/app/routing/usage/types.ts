@@ -4,14 +4,14 @@
  * H2).
  */
 
-/** One selectable branch with its invocation count. */
+/** @description One selectable branch with its invocation count. */
 export interface UsageBranchOption {
   readonly branch: string;
   readonly count: number;
 }
 
 /**
- * Payload the branch resource route returns. `query` echoes the normalized
+ * @description Payload the branch resource route returns. `query` echoes the normalized
  * search the items were resolved for, so a stale keystroke's response can be
  * discarded instead of flickering into the list.
  */

@@ -1,7 +1,7 @@
-/** Supported column counts for the queue stat row grid. */
+/** @description Supported column counts for the queue stat row grid. */
 export type QueueStatRowColumns = 2 | 3 | 4 | 5;
 
-/** Column count → responsive grid-template class. */
+/** @description Column count → responsive grid-template class. */
 export const QUEUE_STAT_ROW_COLUMN_CLASS: Record<QueueStatRowColumns, string> =
   {
     2: 'md:grid-cols-2',

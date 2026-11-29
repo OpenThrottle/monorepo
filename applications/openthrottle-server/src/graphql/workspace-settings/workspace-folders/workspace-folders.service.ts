@@ -74,9 +74,9 @@ import {
   repositoryNameFromGitUrl,
   repositoryNameFromRemote,
 } from './workspace-folders.utils.ts';
-/** Inspection snapshots older than this re-scan on view (design doc §5). */
+/** @description Inspection snapshots older than this re-scan on view (design doc §5). */
 const INSPECTION_TTL_MS = 15 * 60 * 1000;
-/** Structural check for snapshots read back from the JSONB cache. */
+/** @description Structural check for snapshots read back from the JSONB cache. */
 const isInspectionSnapshot = (
   value: unknown,
 ): value is RepositoryInspectionSnapshot => {
@@ -116,14 +116,14 @@ const toInspectionObject = (
     warnings: snapshot.warnings,
   };
 };
-/** Max wall-clock for a single `git clone` before it is aborted. */
+/** @description Max wall-clock for a single `git clone` before it is aborted. */
 const CLONE_TIMEOUT_MS = 10 * 60 * 1000;
 
-/** Upper bound on clone target-dir collision suffixes before giving up. */
+/** @description Upper bound on clone target-dir collision suffixes before giving up. */
 const MAX_CLONE_COLLISION_SUFFIX = 50;
 
 const execFileAsync = promisify(execFile);
-/** Restrict a derived folder name to a safe single path segment. */
+/** @description Restrict a derived folder name to a safe single path segment. */
 const sanitizeCloneDirName = (name: string): string | null => {
   const safe = name
     .trim()
@@ -153,7 +153,7 @@ const deriveCloneDirName = (
   return sanitizeCloneDirName(derivedName);
 };
 
-/** Plausible git clone URL: ssh (scp-like or ssh://), https, git, or file protocol. */
+/** @description Plausible git clone URL: ssh (scp-like or ssh://), https, git, or file protocol. */
 const isPlausibleGitUrl = (gitUrl: string): boolean => {
   return /^(https?:\/\/|git:\/\/|ssh:\/\/|file:\/\/|git@|[\w.-]+@[\w.-]+:)/.test(
     gitUrl.trim(),

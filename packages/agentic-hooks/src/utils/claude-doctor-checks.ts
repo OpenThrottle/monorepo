@@ -9,17 +9,17 @@ import type { MarketplaceInstall } from '../data/heartbeat.ts';
 import type { BufferStats } from '../data/readBufferStats.ts';
 
 /**
- * The marketplace plugin id, as typed into `/plugin install`.
+ * @description The marketplace plugin id, as typed into `/plugin install`.
  *
  * @public
  */
 export const PLUGIN_ID = 'openthrottle@openthrottle';
 
-/** A buffer whose oldest record is older than this is not draining. */
+/** @description A buffer whose oldest record is older than this is not draining. */
 const STALE_BUFFER_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Outcome of one check.
+ * @description Outcome of one check.
  *
  * @public
  */
@@ -34,7 +34,7 @@ export type CheckStatusKey = keyof typeof CHECK_STATUS;
 export type CheckStatusValue = (typeof CHECK_STATUS)[CheckStatusKey];
 
 /**
- * Which check a result belongs to.
+ * @description Which check a result belongs to.
  *
  * @public
  */
@@ -49,7 +49,7 @@ export type CheckId =
   | 'token';
 
 /**
- * One doctor result. `fix` is a ready-to-run remedy (possibly several lines), or null when there
+ * @description One doctor result. `fix` is a ready-to-run remedy (possibly several lines), or null when there
  * is nothing to run.
  *
  * @public
@@ -62,14 +62,14 @@ export interface DoctorCheck {
 }
 
 /**
- * Which env layer supplied a value, matching the hooks' own resolution order.
+ * @description Which env layer supplied a value, matching the hooks' own resolution order.
  *
  * @public
  */
 export type EnvLayer = 'process-env' | 'repo-env' | 'user-env';
 
 /**
- * What `GET <origin>/health` did.
+ * @description What `GET <origin>/health` did.
  *
  * @public
  */
@@ -81,7 +81,7 @@ export type HealthProbe =
   | { readonly kind: 'timeout' };
 
 /**
- * The parts of `last-heartbeat.json` the doctor reads.
+ * @description The parts of `last-heartbeat.json` the doctor reads.
  *
  * @public
  */
@@ -92,7 +92,7 @@ export interface ParsedReceipt {
 }
 
 /**
- * Per-check results folded into counts.
+ * @description Per-check results folded into counts.
  *
  * @public
  */
@@ -109,7 +109,7 @@ const ENV_LAYER_LABELS: Readonly<Record<EnvLayer, string>> = {
 };
 
 /**
- * Compact age: minutes under an hour, hours under two days, else days.
+ * @description Compact age: minutes under an hour, hours under two days, else days.
  *
  * @public
  */
@@ -131,7 +131,7 @@ const parseVersion = (version: string): readonly number[] | null => {
 };
 
 /**
- * True only when both versions parse and `installed` is strictly older than `payload`.
+ * @description True only when both versions parse and `installed` is strictly older than `payload`.
  *
  * @public
  */
@@ -152,7 +152,7 @@ export const isOlderVersion = (installed: string, payload: string): boolean => {
 };
 
 /**
- * Parse `last-heartbeat.json`. Null for missing, unparsable or foreign-shaped text.
+ * @description Parse `last-heartbeat.json`. Null for missing, unparsable or foreign-shaped text.
  *
  * @public
  */
@@ -183,7 +183,7 @@ export const parseHeartbeatReceipt = (
 };
 
 /**
- * Check 1: is the marketplace plugin installed, and is it current?
+ * @description Check 1: is the marketplace plugin installed, and is it current?
  *
  * @public
  */
@@ -237,7 +237,7 @@ export const checkPlugin = ({
 };
 
 /**
- * Check 2a: does the hooks' own resolver find a GraphQL endpoint?
+ * @description Check 2a: does the hooks' own resolver find a GraphQL endpoint?
  *
  * @public
  */
@@ -269,7 +269,7 @@ export const checkEndpoint = ({
 };
 
 /**
- * Check 2b: is an auth token resolvable? Only presence is ever reported.
+ * @description Check 2b: is an auth token resolvable? Only presence is ever reported.
  *
  * @public
  */
@@ -306,7 +306,7 @@ const SERVER_FIX = [
 ].join('\n');
 
 /**
- * Check 3: does `GET <origin>/health` answer 2xx within the timeout?
+ * @description Check 3: does `GET <origin>/health` answer 2xx within the timeout?
  *
  * @public
  */
@@ -358,7 +358,7 @@ export const checkReachability = ({
 };
 
 /**
- * Check 4: is anything stuck in the local buffer?
+ * @description Check 4: is anything stuck in the local buffer?
  *
  * @public
  */
@@ -421,7 +421,7 @@ export const checkBuffer = ({
 };
 
 /**
- * Check 5: did the last SessionStart heartbeat go through?
+ * @description Check 5: did the last SessionStart heartbeat go through?
  *
  * @public
  */
@@ -462,7 +462,7 @@ export const checkHeartbeat = ({
 };
 
 /**
- * Check 6: is the offline kill switch on?
+ * @description Check 6: is the offline kill switch on?
  *
  * @public
  */
@@ -488,7 +488,7 @@ export const checkOffline = ({
 };
 
 /**
- * Check 7: which foreign repos does the per-repo opt-in raise to `truncated`? Unparsable entries
+ * @description Check 7: which foreign repos does the per-repo opt-in raise to `truncated`? Unparsable entries
  * match nothing and are flagged.
  *
  * @public
@@ -525,7 +525,7 @@ export const checkPrivacyOptIns = ({
 };
 
 /**
- * Count results by status.
+ * @description Count results by status.
  *
  * @public
  */

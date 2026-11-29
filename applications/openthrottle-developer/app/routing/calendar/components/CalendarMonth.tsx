@@ -17,7 +17,7 @@ export interface CalendarMonthProps {
 }
 
 /**
- * Calendar view of the schedule, backed by the @openthrottle/react-router-scheduling
+ * @description Calendar view of the schedule, backed by the @openthrottle/react-router-scheduling
  * package (Schedule-X under the hood). Composes the primitives — `useSchedule`
  * (recurring events + the custom event card slot), `useCalendarSelection`
  * (click an empty slot to create), and `<Calendar>` — so it exercises recurrence,

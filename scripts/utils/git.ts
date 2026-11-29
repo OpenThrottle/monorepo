@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 import { run } from './exec.ts';
 
-/** Trimmed stdout of a git command, or undefined on any failure. */
+/** @description Trimmed stdout of a git command, or undefined on any failure. */
 export const gitOutput = (args: string[], cwd?: string): string | undefined => {
   const result = run('git', args, { allowFailure: true, cwd });
 
@@ -16,7 +16,7 @@ export const gitOutput = (args: string[], cwd?: string): string | undefined => {
 };
 
 /**
- * True when cwd is a LINKED worktree (not the primary checkout). Primary
+ * @description True when cwd is a LINKED worktree (not the primary checkout). Primary
  * checkout: --git-dir and --git-common-dir resolve to the same path; a linked
  * worktree's per-worktree admin dir (…/.git/worktrees/<name>) differs from
  * the shared common dir.
@@ -41,7 +41,7 @@ export const isLinkedWorktree = (): boolean => {
 };
 
 /**
- * The primary checkout directory (parent of the shared git common dir), or
+ * @description The primary checkout directory (parent of the shared git common dir), or
  * undefined outside a git checkout. Resolved from `cwd` when given, otherwise
  * from the process's own working directory.
  */
@@ -51,11 +51,11 @@ export const primaryCheckoutDir = (cwd?: string): string | undefined => {
   return commonDir === undefined ? undefined : dirname(commonDir);
 };
 
-/** Repo-root file listing noise-only commits `git blame` should look through. */
+/** @description Repo-root file listing noise-only commits `git blame` should look through. */
 export const BLAME_IGNORE_REVS_FILE = '.git-blame-ignore-revs';
 
 /**
- * Point local `git blame` at .git-blame-ignore-revs. GitHub honors the root
+ * @description Point local `git blame` at .git-blame-ignore-revs. GitHub honors the root
  * file on its own; local git only does so via `blame.ignoreRevsFile`.
  *
  * The hazard this exists to avoid: git fails FATALLY (`could not open object

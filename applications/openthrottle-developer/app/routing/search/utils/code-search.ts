@@ -6,7 +6,7 @@ import type {
 import { SEARCH_CODE_COPY } from '~/routing/search/data/copy';
 import { githubBlobHref } from '~/routing/search/utils/githubBlobHref';
 
-/** Index states that still hold searchable chunks. */
+/** @description Index states that still hold searchable chunks. */
 const SEARCHABLE_INDEX_STATUSES: ReadonlySet<string> = new Set([
   'failed',
   'indexing',
@@ -98,7 +98,7 @@ export const getCodeIndexStatusLabel = (status: string): string => {
   return labels[status] ?? status;
 };
 
-/** Which notice the code scope shows above its results, if any. */
+/** @description Which notice the code scope shows above its results, if any. */
 export type CodeSearchNoticeKey =
   'failed' | 'forbidden' | 'gated' | 'indexing' | 'noRepository' | 'notIndexed';
 

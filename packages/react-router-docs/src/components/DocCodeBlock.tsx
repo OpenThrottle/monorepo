@@ -5,7 +5,7 @@ import * as React from 'react';
 export interface DocCodeBlockProps extends React.ComponentPropsWithoutRef<'pre'> {}
 
 /**
- * Drop-in replacement for the Markdown `pre` element that adds a hover copy
+ * @description Drop-in replacement for the Markdown `pre` element that adds a hover copy
  * button to fenced code blocks. The button copies the block's exact rendered
  * text (read from the `<pre>` at click time, so it never includes the button
  * itself) and degrades to a no-op when the Clipboard API is unavailable.

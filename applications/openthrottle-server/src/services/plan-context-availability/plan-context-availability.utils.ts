@@ -10,7 +10,7 @@ import type {
 } from './plan-context-availability.types.ts';
 
 /**
- * Shape `AttachPromptExecutor` writes into an 'applied' ledger row's `details`. A row that does
+ * @description Shape `AttachPromptExecutor` writes into an 'applied' ledger row's `details`. A row that does
  * not parse (hand-edited, or written by an older executor) is skipped, never a failed read.
  */
 const attachedPromptDetailsSchema = z.object({

@@ -1,19 +1,19 @@
 import Joi from 'joi';
 
-/** ConfigService namespace for the model-discovery wrapper. */
+/** @description ConfigService namespace for the model-discovery wrapper. */
 export const MODEL_DISCOVERY_CONFIG_NAMESPACE = 'modelDiscovery';
 
-/** Default in-process soft cache TTL: back-to-back reads reuse one scan for 60s. */
+/** @description Default in-process soft cache TTL: back-to-back reads reuse one scan for 60s. */
 export const DEFAULT_CACHE_TTL_MS = 60_000;
 
 /**
- * Default hard-staleness multiplier over the soft TTL. Between the soft and hard
+ * @description Default hard-staleness multiplier over the soft TTL. Between the soft and hard
  * TTL the last-good snapshot is served while a background refresh runs
  * (stale-while-revalidate); past the hard TTL the next read blocks on a fresh
  * scan so an idle process never serves arbitrarily stale data.
  */
 export const DEFAULT_HARD_TTL_MULTIPLIER = 10;
-/** `LLM_DISCOVERY_WARM_ON_BOOT` values that switch the boot warm-up off. */
+/** @description `LLM_DISCOVERY_WARM_ON_BOOT` values that switch the boot warm-up off. */
 export const FALSY_WARM_ON_BOOT_VALUES: readonly string[] = [
   '0',
   'false',
@@ -22,7 +22,7 @@ export const FALSY_WARM_ON_BOOT_VALUES: readonly string[] = [
 ];
 
 /**
- * Joi schema for the env knobs this package reads (all optional). Applied by
+ * @description Joi schema for the env knobs this package reads (all optional). Applied by
  * {@link buildModelDiscoveryConfig} on every config build, so malformed values
  * (e.g. `LLM_PROBE_TIMEOUT_MS=abc`) are rejected up front rather than silently
  * coerced to defaults. Unknown keys are ignored so the schema can validate the

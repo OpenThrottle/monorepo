@@ -6,7 +6,7 @@
  */
 
 /**
- * Copy for the dashboard "Get Started" onboarding checklist card. Card-level
+ * @description Copy for the dashboard "Get Started" onboarding checklist card. Card-level
  * strings (title, blurb, dismiss affordance) live here; per-step strings live
  * in {@link GET_STARTED_STEP_COPY}.
  */
@@ -18,7 +18,7 @@ export const GET_STARTED_CARD_COPY = {
 } as const;
 
 /**
- * Per-step copy for the Get Started checklist, keyed by the step id from
+ * @description Per-step copy for the Get Started checklist, keyed by the step id from
  * `ONBOARDING_STEP_ID`. `title`/`description` explain the step; `cta` labels the
  * deep-link button. Completion is derived from real state (see the
  * onboarding-steps util), never from clicking the CTA.
@@ -52,7 +52,7 @@ export const GET_STARTED_STEP_COPY = {
 } as const;
 
 /**
- * Copy for the Settings control that restores a dismissed Get Started checklist.
+ * @description Copy for the Settings control that restores a dismissed Get Started checklist.
  * Lives in the dashboard domain because it acts on the same onboarding atom.
  */
 export const GET_STARTED_RESTORE_COPY = {
@@ -62,7 +62,7 @@ export const GET_STARTED_RESTORE_COPY = {
   visibleNote: `The checklist is shown on your dashboard when steps remain.`,
 } as const;
 
-/** Copy for the dashboard "Recent chats" card (recent agent conversations). */
+/** @description Copy for the dashboard "Recent chats" card (recent agent conversations). */
 export const RECENT_CHATS_CARD_COPY = {
   empty: `No chats yet`,
   newChat: `New chat`,
@@ -72,7 +72,7 @@ export const RECENT_CHATS_CARD_COPY = {
 } as const;
 
 /**
- * Curated cross-links surfaced in the Recent chats card footer, selected from
+ * @description Curated cross-links surfaced in the Recent chats card footer, selected from
  * WORKSPACE_FULL_JUMP_LINKS by label — no bespoke/duplicated link list.
  */
 export const RECENT_CHATS_CARD_DESTINATION_LABELS: readonly string[] = [
@@ -82,7 +82,7 @@ export const RECENT_CHATS_CARD_DESTINATION_LABELS: readonly string[] = [
 ];
 
 /**
- * Copy for the dashboard GitHub-stats empty state, shown when the server has no
+ * @description Copy for the dashboard GitHub-stats empty state, shown when the server has no
  * `GITHUB_TOKEN` configured. Names the env var and where it lives so the user can
  * act without guessing, instead of staring at zeroed/unauthenticated charts.
  */
@@ -99,7 +99,7 @@ export const DAILY_STATS_MODAL_COPY = {
 } as const;
 
 /**
- * Metric rows for the single-day detail view, in display order. `key` matches the
+ * @description Metric rows for the single-day detail view, in display order. `key` matches the
  * numeric fields on a daily-stats row and the `var(--color-<key>)` chart variables.
  */
 export const DAILY_STATS_METRICS = [

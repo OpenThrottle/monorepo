@@ -28,7 +28,7 @@ import type {
   ResolvedCheckoutForPath,
 } from './checkout-path-resolution.types.ts';
 
-/** Matches the ceiling `workspaceRepositories` and worktree discovery already use. */
+/** @description Matches the ceiling `workspaceRepositories` and worktree discovery already use. */
 const CHECKOUT_LIST_LIMIT = 200;
 
 @Injectable()

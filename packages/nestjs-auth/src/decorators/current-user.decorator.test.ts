@@ -18,7 +18,7 @@ type ParamFactory = (
 ) => unknown;
 
 /**
- * `createParamDecorator` does not expose its factory directly, so apply the
+ * @description `createParamDecorator` does not expose its factory directly, so apply the
  * decorator to a throwaway method parameter and read the factory back out of
  * the route-args metadata Nest writes.
  */

@@ -36,7 +36,7 @@ function hasFields(
   return isRecord(value) && fields.every((field) => field in value);
 }
 
-/** Narrows `metrics.plans` back to {@link PlansMetrics}. */
+/** @description Narrows `metrics.plans` back to {@link PlansMetrics}. */
 export function isPlansMetrics(value: unknown): value is PlansMetrics {
   return hasFields(value, [
     'byCategory',
@@ -46,12 +46,12 @@ export function isPlansMetrics(value: unknown): value is PlansMetrics {
   ]);
 }
 
-/** Narrows `metrics.plan_tags` / `metrics.task_tags` back to a {@link TagCount} array. */
+/** @description Narrows `metrics.plan_tags` / `metrics.task_tags` back to a {@link TagCount} array. */
 export function isTagCountList(value: unknown): value is readonly TagCount[] {
   return Array.isArray(value);
 }
 
-/** Narrows `metrics.tasks` back to {@link TasksMetrics}. */
+/** @description Narrows `metrics.tasks` back to {@link TasksMetrics}. */
 export function isTasksMetrics(value: unknown): value is TasksMetrics {
   return hasFields(value, [
     'byCategory',
@@ -61,14 +61,14 @@ export function isTasksMetrics(value: unknown): value is TasksMetrics {
   ]);
 }
 
-/** Narrows `metrics.skill_usage` back to {@link SkillUsageMetrics}. */
+/** @description Narrows `metrics.skill_usage` back to {@link SkillUsageMetrics}. */
 export function isSkillUsageMetrics(
   value: unknown,
 ): value is SkillUsageMetrics {
   return hasFields(value, ['bySkill', 'sessionInvocations', 'totalInWindow']);
 }
 
-/** Narrows `metrics.skill_usage_outcomes` back to {@link SkillUsageOutcomeMetrics}. */
+/** @description Narrows `metrics.skill_usage_outcomes` back to {@link SkillUsageOutcomeMetrics}. */
 export function isSkillUsageOutcomeMetrics(
   value: unknown,
 ): value is SkillUsageOutcomeMetrics {
@@ -79,7 +79,7 @@ export function isSkillUsageOutcomeMetrics(
   ]);
 }
 
-/** Narrows `metrics.model_token_usage` back to {@link ModelTokenUsageMetrics}. */
+/** @description Narrows `metrics.model_token_usage` back to {@link ModelTokenUsageMetrics}. */
 export function isModelTokenUsageMetrics(
   value: unknown,
 ): value is ModelTokenUsageMetrics {
@@ -91,21 +91,21 @@ export function isModelTokenUsageMetrics(
   ]);
 }
 
-/** Narrows `metrics.favorite_models` back to {@link FavoriteModelsMetrics}. */
+/** @description Narrows `metrics.favorite_models` back to {@link FavoriteModelsMetrics}. */
 export function isFavoriteModelsMetrics(
   value: unknown,
 ): value is FavoriteModelsMetrics {
   return hasFields(value, ['byDriverModel', 'totalFavorites']);
 }
 
-/** Narrows `metrics.disabled_agent_clis` back to {@link DisabledAgentClisMetrics}. */
+/** @description Narrows `metrics.disabled_agent_clis` back to {@link DisabledAgentClisMetrics}. */
 export function isDisabledAgentClisMetrics(
   value: unknown,
 ): value is DisabledAgentClisMetrics {
   return hasFields(value, ['byDriverModel', 'totalDisables']);
 }
 
-/** Narrows `metrics.plan_runs` back to {@link PlanRunsMetrics}. */
+/** @description Narrows `metrics.plan_runs` back to {@link PlanRunsMetrics}. */
 export function isPlanRunsMetrics(value: unknown): value is PlanRunsMetrics {
   return hasFields(value, [
     'byDriverKindStatus',
@@ -115,14 +115,14 @@ export function isPlanRunsMetrics(value: unknown): value is PlanRunsMetrics {
   ]);
 }
 
-/** Narrows `metrics.work_sessions` back to {@link WorkSessionsMetrics}. */
+/** @description Narrows `metrics.work_sessions` back to {@link WorkSessionsMetrics}. */
 export function isWorkSessionsMetrics(
   value: unknown,
 ): value is WorkSessionsMetrics {
   return hasFields(value, ['byToolVersionModel', 'totalInWindow']);
 }
 
-/** Narrows `metrics.agent_conversations` back to {@link AgentConversationsMetrics}. */
+/** @description Narrows `metrics.agent_conversations` back to {@link AgentConversationsMetrics}. */
 export function isAgentConversationsMetrics(
   value: unknown,
 ): value is AgentConversationsMetrics {
@@ -132,7 +132,7 @@ export function isAgentConversationsMetrics(
   ]);
 }
 
-/** Narrows `metrics.scheduled_agent_jobs` back to {@link ScheduledAgentJobsMetrics}. */
+/** @description Narrows `metrics.scheduled_agent_jobs` back to {@link ScheduledAgentJobsMetrics}. */
 export function isScheduledAgentJobsMetrics(
   value: unknown,
 ): value is ScheduledAgentJobsMetrics {

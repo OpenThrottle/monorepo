@@ -22,11 +22,11 @@ const kebabCaseSlug = z
     'must be a kebab-case slug (lowercase letters, digits, single hyphens; e.g. "pr-review")',
   );
 
-/** Posture accepted by upsertRuleSet (matches the resolver's SkillAvailabilityPosture). */
+/** @description Posture accepted by upsertRuleSet (matches the resolver's SkillAvailabilityPosture). */
 export const skillAvailabilityPostureSchema = z.enum(['allow', 'deny']);
 
 /**
- * Add/update rule input. `.strict()` rejects unknown keys; every allow/deny list defaults to an
+ * @description Add/update rule input. `.strict()` rejects unknown keys; every allow/deny list defaults to an
  * empty array; `environment` defaults to null (environment-agnostic).
  */
 export const skillAvailabilityRuleInputSchema = z

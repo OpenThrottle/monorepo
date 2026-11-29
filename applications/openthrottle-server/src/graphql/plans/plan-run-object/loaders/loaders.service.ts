@@ -19,7 +19,7 @@ import {
 import DataLoader from 'dataloader';
 import { In } from 'typeorm';
 
-/** work_artifacts.type for a pull-request artifact (see artifact-type-registry). */
+/** @description work_artifacts.type for a pull-request artifact (see artifact-type-registry). */
 const PULL_REQUEST_ARTIFACT_TYPE = 'pull_request';
 
 @Injectable({ scope: Scope.REQUEST })

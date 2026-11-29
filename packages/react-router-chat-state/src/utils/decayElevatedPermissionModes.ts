@@ -7,7 +7,7 @@ import type {
 } from '../data/chat-toolbar-state';
 
 /**
- * The permission modes that must not silently survive a browser session: both
+ * @description The permission modes that must not silently survive a browser session: both
  * apply changes without per-action review, so they decay to the safe default.
  * `supervised` is intentionally absent — it never decays.
  */

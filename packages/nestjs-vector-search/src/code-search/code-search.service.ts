@@ -20,18 +20,18 @@ import type { CodeEmbedder } from '../code-embedder/code-embedder.types.ts';
 import { CodeSnapshotStore } from '../code-snapshot-store/code-snapshot-store.service.ts';
 import { CodeVectorStore } from '../code-vector-store/code-vector-store.service.ts';
 
-/** Default number of matches returned by {@link CodeSearchService.codeSemanticSearch}. */
+/** @description Default number of matches returned by {@link CodeSearchService.codeSemanticSearch}. */
 const DEFAULT_SEARCH_TOP_K = 10;
 
 /**
- * Hard upper bound on `topK` enforced inside the service as defense-in-depth. The GraphQL resolver
+ * @description Hard upper bound on `topK` enforced inside the service as defense-in-depth. The GraphQL resolver
  * also clamps (`MAX_SEARCH_LIMIT = 50`), but this package is public API consumed elsewhere (e.g. the
  * index/search queue processor), so a `0`/negative/huge `topK` from a future caller must not reach
  * the `LIMIT $3` clause unbounded.
  */
 const MAX_SEARCH_TOP_K = 50;
 
-/** Clamp a caller-supplied `topK` to the sane `[1, MAX_SEARCH_TOP_K]` range. */
+/** @description Clamp a caller-supplied `topK` to the sane `[1, MAX_SEARCH_TOP_K]` range. */
 function clampTopK(topK: number): number {
   if (!Number.isFinite(topK)) {
     return DEFAULT_SEARCH_TOP_K;

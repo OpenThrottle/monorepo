@@ -36,7 +36,7 @@ import { CURSOR_SOURCE, readCursorShellSessionId } from './cursor-payload.ts';
 // Any doubt means `claude-code`, which is what every bundle reported before this check existed.
 
 /**
- * The tools known to run a Claude bundle; each value is that tool's telemetry `source` id.
+ * @description The tools known to run a Claude bundle; each value is that tool's telemetry `source` id.
  *
  * @public
  */
@@ -58,7 +58,7 @@ export interface ClaudeBundleHostContext {
   readonly scriptPath: string | undefined;
 }
 
-/** True when `scriptPath` lives strictly inside `dir`. */
+/** @description True when `scriptPath` lives strictly inside `dir`. */
 const scriptIsInside = (
   dir: string | undefined,
   scriptPath: string | undefined,
@@ -71,7 +71,7 @@ const scriptIsInside = (
 };
 
 /**
- * Cursor sets `CURSOR_PLUGIN_ROOT` and `CLAUDE_PLUGIN_ROOT` to the same directory for a plugin
+ * @description Cursor sets `CURSOR_PLUGIN_ROOT` and `CLAUDE_PLUGIN_ROOT` to the same directory for a plugin
  * hook; Claude Code never sets the first. Requiring both to agree, with the script under them,
  * rules out a `CURSOR_PLUGIN_ROOT` that leaked in from somewhere else.
  */
@@ -91,7 +91,7 @@ const isCursorHost = ({
 };
 
 /**
- * The tool running this Claude bundle, first match wins: a script under agy's plugins directory;
+ * @description The tool running this Claude bundle, first match wins: a script under agy's plugins directory;
  * a script under codex's marketplace cache; Cursor's plugin-root pair; otherwise Claude Code.
  *
  * @public
@@ -118,7 +118,7 @@ export const detectClaudeBundleHost = ({
 };
 
 /**
- * The launch directory a host hands its hooks. Cursor sets `CURSOR_PROJECT_DIR`; codex runs a hook
+ * @description The launch directory a host hands its hooks. Cursor sets `CURSOR_PROJECT_DIR`; codex runs a hook
  * in the session's cwd; agy runs it in the plugin folder, which is no checkout, so the repository
  * comes from the payload's `cwd` instead. `CLAUDE_PROJECT_DIR` is ignored for the other hosts — it
  * may be inherited from a Claude Code session that launched them.
@@ -153,17 +153,17 @@ export const resolveBundleHostProjectDir = (
 // what resolves a nested launch (cursor-agent started from a Claude Code
 // session sees both tools' ids).
 
-/** The producers the reporter can attribute a report to. @public */
+/** @description The producers the reporter can attribute a report to. @public */
 export type ReporterHost =
   typeof CLAUDE_SOURCE | typeof CODEX_SOURCE | typeof CURSOR_SOURCE;
 
-/** A candidate session attributed to a producer the reporter knows. @public */
+/** @description A candidate session attributed to a producer the reporter knows. @public */
 export interface ReporterHostCandidate extends ReporterSessionCandidate {
   readonly source: ReporterHost;
 }
 
 /**
- * Where a report goes. `attributed` names the session and producer to stamp;
+ * @description Where a report goes. `attributed` names the session and producer to stamp;
  * `unattributable` means the shell belongs to an agent no adapter can attribute
  * a report to yet, and the report must not be written: stamping it with another
  * producer's id is the mislabel this resolver exists to prevent.
@@ -182,7 +182,7 @@ export type ReporterSession =
     };
 
 /**
- * Agents whose shells the reporter can recognise but not attribute: each marks
+ * @description Agents whose shells the reporter can recognise but not attribute: each marks
  * its shell tool's environment, none exports a session id to it (read from the
  * shipped code: Gemini CLI 0.25.2 `shellExecutionService` sets only
  * `GEMINI_CLI=1`; OpenCode 1.19.5 sets `OPENCODE=1`, `AGENT=1` and
@@ -196,7 +196,7 @@ const UNATTRIBUTABLE_HOST_MARKERS: ReadonlyArray<
   ['opencode', 'OPENCODE'],
 ];
 
-/** The first unattributable agent the environment names, or null. @public */
+/** @description The first unattributable agent the environment names, or null. @public */
 export const detectUnattributableHost = (
   env: NodeJS.ProcessEnv,
 ): string | null => {
@@ -213,7 +213,7 @@ const isReporterHost = (value: string): value is ReporterHost => {
 };
 
 /**
- * Every session id the environment offers, innermost-likely first: Codex and
+ * @description Every session id the environment offers, innermost-likely first: Codex and
  * Cursor before Claude Code, because the common nesting is a Claude Code
  * session launching another agent (whose shell then inherits
  * `CLAUDE_CODE_SESSION_ID`), and the order only matters when no candidate holds
@@ -242,7 +242,7 @@ export const listReporterSessionCandidates = (
 };
 
 /**
- * Resolve the session and producer for one report.
+ * @description Resolve the session and producer for one report.
  *
  * An explicit session (`--session` or `OPENTHROTTLE_TELEMETRY_SESSION_ID`)
  * always wins; its source is the explicit `--source` /
@@ -315,11 +315,11 @@ export const resolveReporterSession = ({
 // POST at its source. Fail-open in the direction of capturing: any doubt —
 // unreadable or invalid settings, no plugin root — means "not shadowed".
 
-/** The bundle name both registrations point at, unless the caller names another hook's. */
+/** @description The bundle name both registrations point at, unless the caller names another hook's. */
 const CAPTURE_BUNDLE = 'skill-usage-capture';
 
 /**
- * True when THIS process is the plugin's copy of a hook: Claude Code sets
+ * @description True when THIS process is the plugin's copy of a hook: Claude Code sets
  * `CLAUDE_PLUGIN_ROOT` for plugin hooks, and the running script lives under it.
  */
 const runningFromPlugin = (
@@ -334,7 +334,7 @@ const runningFromPlugin = (
   return relative !== '' && !relative.startsWith('..');
 };
 
-/** True when the repo's own settings register the hook bundle `bundle`. */
+/** @description True when the repo's own settings register the hook bundle `bundle`. */
 const repoRegistersBundle = (repoRoot: string, bundle: string): boolean => {
   try {
     const raw = fs.readFileSync(
@@ -354,7 +354,7 @@ const repoRegistersBundle = (repoRoot: string, bundle: string): boolean => {
 };
 
 /**
- * Whether this hook invocation should stand down because the repository's
+ * @description Whether this hook invocation should stand down because the repository's
  * own registration of the same hook will handle it.
  *
  * @public

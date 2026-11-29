@@ -16,7 +16,7 @@ import { PlanRunConfigRepositoriesHydrator } from '../PlanRunConfigRepositoriesH
 
 const CHECKOUT_ID = '11111111-1111-4111-8111-111111111111';
 
-/** Overloaded identity helper to launder a loose seed as the generated type. */
+/** @description Overloaded identity helper to launder a loose seed as the generated type. */
 function asRepositories(
   value: unknown,
 ): Awaited<PlanRunConfigRepositoriesHydratorProps['repositories']>;
@@ -52,7 +52,7 @@ interface HarnessProps {
 }
 
 /**
- * Renders the hydrator against a seeded store, plus a probe for the atoms it
+ * @description Renders the hydrator against a seeded store, plus a probe for the atoms it
  * writes and a button that dirties the branch the way the user typing does.
  */
 const Harness = (props: HarnessProps): React.ReactElement => {

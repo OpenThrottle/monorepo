@@ -3,7 +3,7 @@ import type {
   DesktopNotifyResult,
 } from '@openthrottle/openthrottle-desktop-bridge';
 
-/** The slice of Electron's `Notification` the notifier uses; injected for tests. */
+/** @description The slice of Electron's `Notification` the notifier uses; injected for tests. */
 export interface NativeNotificationHandle {
   readonly onClick: (listener: () => void) => void;
   readonly onClose: (listener: () => void) => void;

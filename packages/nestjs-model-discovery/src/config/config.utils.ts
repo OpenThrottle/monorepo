@@ -14,7 +14,7 @@ import {
 } from './config.constants.ts';
 import type { ModelDiscoveryConfig } from './config.types.ts';
 
-/** Parse a positive (or, when `allowZero`, non-negative) integer env value. */
+/** @description Parse a positive (or, when `allowZero`, non-negative) integer env value. */
 function intFromEnv(
   value: string | undefined,
   fallback: number,
@@ -27,7 +27,7 @@ function intFromEnv(
 }
 
 /**
- * Whether to warm the discovery cache on boot. An explicit value wins; unset
+ * @description Whether to warm the discovery cache on boot. An explicit value wins; unset
  * (or blank) means on, except under a test runner.
  */
 function warmOnBootFromEnv(env: NodeJS.ProcessEnv): boolean {
@@ -43,7 +43,7 @@ function warmOnBootFromEnv(env: NodeJS.ProcessEnv): boolean {
 }
 
 /**
- * Build a {@link ModelDiscoveryConfig} from an env-like object. Validates the
+ * @description Build a {@link ModelDiscoveryConfig} from an env-like object. Validates the
  * env against {@link configValidationSchema} first, throwing on malformed
  * values instead of silently coercing them to defaults.
  */

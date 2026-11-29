@@ -7,11 +7,11 @@ import type { DetailLevel } from '../types/index.ts';
  * sharing a report — keep it true to what the queries actually select.
  */
 
-/** Top-level heading of `report.md`. */
+/** @description Top-level heading of `report.md`. */
 export const REPORT_TITLE = '# OpenThrottle Usage Report';
 
 /**
- * A one-line, honest note about what `detailLevel` actually changed about this run. Every level
+ * @description A one-line, honest note about what `detailLevel` actually changed about this run. Every level
  * says the same thing today (nothing varies by detail level yet) because no metric query branches
  * on it — this exists so the Markdown report never implies more was captured than the aggregate
  * default.
@@ -27,7 +27,7 @@ export const DETAIL_LEVEL_DESCRIPTIONS: Readonly<Record<DetailLevel, string>> =
       'detail level, so this run’s output is identical to aggregate.',
   };
 
-/** The "What is in this file" section of `report.md`, minus the per-run detail-level line. */
+/** @description The "What is in this file" section of `report.md`, minus the per-run detail-level line. */
 export const WHAT_IS_IN_THIS_FILE_COPY = {
   heading: '## What is in this file',
   identity:
@@ -49,10 +49,10 @@ export const WHAT_IS_IN_THIS_FILE_COPY = {
     'paths, or any provider `raw_usage` blob.',
 } as const;
 
-/** Wording shared by both connection failure paths so callers/tests can match on a stable prefix. */
+/** @description Wording shared by both connection failure paths so callers/tests can match on a stable prefix. */
 export const POSTGRES_CONNECTION_FAILURE_PREFIX = `🚨 ot-telemetry could not reach a read-only Postgres connection.`;
 
-/** Printed to stderr after a successful run. */
+/** @description Printed to stderr after a successful run. */
 export const RUN_COMPLETE_COPY = {
   nothingUploaded: `ot-telemetry: nothing was uploaded — this is a local-only read.`,
   wrote: (outDir: string): string =>

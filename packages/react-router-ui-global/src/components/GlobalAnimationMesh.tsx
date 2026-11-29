@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useGlobalAnimationMesh } from '../hooks/useGlobalAnimationMesh';
 
 /**
- * Default lower-edge fade so the lattice reads as texture under content rather
+ * @description Default lower-edge fade so the lattice reads as texture under content rather
  * than a hard-edged grid. Overridable via the `maskImage` prop.
  */
 const DEFAULT_MASK_IMAGE = `linear-gradient(to bottom, black 35%, transparent 92%)`;

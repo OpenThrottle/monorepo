@@ -13,7 +13,7 @@ const scan = (scannedAt: string): RepositoriesDiscovery => {
   };
 };
 
-/** A promise the test settles by hand, so ordering is explicit rather than raced. */
+/** @description A promise the test settles by hand, so ordering is explicit rather than raced. */
 const deferred = (): {
   readonly promise: Promise<RepositoriesDiscovery>;
   readonly reject: (error: Error) => void;

@@ -6,7 +6,7 @@
  */
 
 /**
- * How the CLI was billed for a run.
+ * @description How the CLI was billed for a run.
  * @public
  */
 export const EVAL_AUTH_MODE = {
@@ -18,7 +18,7 @@ export type EvalAuthModeKey = keyof typeof EVAL_AUTH_MODE;
 export type EvalAuthModeValue = (typeof EVAL_AUTH_MODE)[EvalAuthModeKey];
 
 /**
- * Run lifecycle. `usage_limited` is a resumable pause, not a failure.
+ * @description Run lifecycle. `usage_limited` is a resumable pause, not a failure.
  * @public
  */
 export const EVAL_RUN_STATUS = {

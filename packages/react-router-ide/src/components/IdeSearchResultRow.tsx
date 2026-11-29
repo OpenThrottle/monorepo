@@ -13,7 +13,7 @@ export interface IdeSearchResultRowProps {
 }
 
 /**
- * A single text-search result: `path:line:column` metadata plus the matched line
+ * @description A single text-search result: `path:line:column` metadata plus the matched line
  * with the matched substring highlighted. Presentational; activation is reported
  * via `onSelect`.
  *

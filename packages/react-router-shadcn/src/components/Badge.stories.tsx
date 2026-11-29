@@ -4,7 +4,7 @@ import type { BadgeProps } from './Badge';
 import { Badge } from './Badge';
 
 /**
- * `cva()` does not expose its variant map at runtime, so these lists are
+ * @description `cva()` does not expose its variant map at runtime, so these lists are
  * declared rather than derived. They are typed against the component's own
  * props: an invalid option is a type error. The exhaustive list of valid ones
  * shows up in the Docs API table, which docgen reads off `BadgeProps`.
@@ -59,7 +59,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * Every `color` x `size` combination, so a regression in any one
+ * @description Every `color` x `size` combination, so a regression in any one
  * of them is visible without clicking through the controls.
  *
  * Groups beyond the first two (variant) are exercised through the

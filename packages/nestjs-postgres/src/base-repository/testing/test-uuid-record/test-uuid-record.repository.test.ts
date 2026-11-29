@@ -32,7 +32,7 @@ const isLiveFlagOperator = (value: unknown): boolean => {
   );
 };
 
-/** Matches the `is_deleted IS NOT TRUE` operator wherever it appears in a call. */
+/** @description Matches the `is_deleted IS NOT TRUE` operator wherever it appears in a call. */
 const LIVE_FLAG = {
   asymmetricMatch: isLiveFlagOperator,
   toAsymmetricMatcher: () => {

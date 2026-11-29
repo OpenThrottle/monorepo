@@ -104,7 +104,7 @@ const logger = createLogger();
 const POLL_MS = 500;
 const PROGRESS_EVERY_MS = 15_000;
 const STOP_GRACE_MS = 10_000;
-/** How long an `Waiting for ... in another nx process` line may sit before it is called a stuck lock. */
+/** @description How long an `Waiting for ... in another nx process` line may sit before it is called a stuck lock. */
 const LOCK_GRACE_MS = 3_000;
 
 const sleep = (ms: number): Promise<void> => {
@@ -117,7 +117,7 @@ const isErrnoException = (error: unknown): error is NodeJS.ErrnoException => {
   return error instanceof Error && 'code' in error;
 };
 
-/** True when `pid` exists (EPERM still means it exists). */
+/** @description True when `pid` exists (EPERM still means it exists). */
 export const isAlive = (pid: number): boolean => {
   try {
     process.kill(pid, 0);
@@ -128,7 +128,7 @@ export const isAlive = (pid: number): boolean => {
   }
 };
 
-/** True when anything in process group `pgid` is still alive. */
+/** @description True when anything in process group `pgid` is still alive. */
 const isGroupAlive = (pgid: number): boolean => {
   try {
     process.kill(-pgid, 0);
@@ -148,7 +148,7 @@ const processCwd = (pid: number): string | undefined => {
 const processCommand = (pid: number): string => { return run('ps', ['-o', 'command=', '-p', String(pid)], { allowFailure: true }).stdout; }; // prettier-ignore
 
 /**
- * True when `pid` demonstrably belongs to the worktree at `root`: its working
+ * @description True when `pid` demonstrably belongs to the worktree at `root`: its working
  * directory is inside it, or its command line names it. This is the guard in
  * front of every signal, so a recycled pid or a foreign listener on a port is
  * never killed.
@@ -206,7 +206,7 @@ const probeLines = (root: string, target: ServeTarget, port: number): void => {
 };
 
 /**
- * Signal a process group and its descendants (some tools put their children in
+ * @description Signal a process group and its descendants (some tools put their children in
  * their own group), escalating from SIGTERM to SIGKILL. Returns once the group
  * is gone or the grace period ran out.
  */
@@ -253,7 +253,7 @@ const removePidfile = (root: string, target: ServeTarget): void => {
   rmSync(pidfilePath(root, target), { force: true });
 };
 
-/** The processes that make `target` look up: a live, worktree-owned pidfile pid. */
+/** @description The processes that make `target` look up: a live, worktree-owned pidfile pid. */
 const liveRecord = (
   root: string,
   target: ServeTarget,
@@ -263,7 +263,7 @@ const liveRecord = (
   return record !== undefined && isAlive(record.pid) && ownedByWorktree(record.pid, root) ? record : undefined; // prettier-ignore
 };
 
-/** Pids of every live helper-launched process tree in this worktree. */
+/** @description Pids of every live helper-launched process tree in this worktree. */
 const trackedPids = (root: string): Set<number> => {
   const table = processTable();
   const tracked = new Set<number>();
@@ -282,7 +282,7 @@ const trackedPids = (root: string): Set<number> => {
 };
 
 /**
- * Clear a stale Nx lock: kill any nx process in THIS worktree that still holds
+ * @description Clear a stale Nx lock: kill any nx process in THIS worktree that still holds
  * one of `target`'s tasks without being a helper-launched process (an orphan:
  * its launcher died, nothing serves through it, yet its rows block every new
  * `dev`), together with its children, and delete its rows. See
@@ -308,7 +308,7 @@ const reapOrphanedNx = async (
   return owners.length > 0;
 };
 
-/** Wait for the port; returns an exit code. Failure paths print the log tail. */
+/** @description Wait for the port; returns an exit code. Failure paths print the log tail. */
 const waitForPort = async (
   root: string,
   target: ServeTarget,
@@ -381,7 +381,7 @@ const waitForPort = async (
   return 1;
 };
 
-/** Start (or find, or keep waiting for) one target. Returns the exit code. */
+/** @description Start (or find, or keep waiting for) one target. Returns the exit code. */
 export const start = async (
   root: string,
   target: ServeTarget,
@@ -501,7 +501,7 @@ export const start = async (
   return code;
 };
 
-/** Stop one target's process group, then whatever still listens on its port. */
+/** @description Stop one target's process group, then whatever still listens on its port. */
 const stopTarget = async (
   root: string,
   target: ServeTarget,
@@ -549,7 +549,7 @@ const stopTarget = async (
   return stoppedAnything;
 };
 
-/** Stop one target, or both. Returns the exit code (non-zero if something still listens). */
+/** @description Stop one target, or both. Returns the exit code (non-zero if something still listens). */
 export const stop = async (
   root: string,
   target: ServeTarget | undefined,
@@ -583,11 +583,11 @@ export const stop = async (
   return failed ? 1 : 0;
 };
 
-/** How many processes `--orphans` prints per worktree before summarizing the rest. */
+/** @description How many processes `--orphans` prints per worktree before summarizing the rest. */
 const ORPHAN_PROCESSES_SHOWN = 5;
 
 /**
- * This repo's worktree directory (`<root>/<org>/<repo>`), asked of the ot-worktree skill's own
+ * @description This repo's worktree directory (`<root>/<org>/<repo>`), asked of the ot-worktree skill's own
  * root ladder so the answer can never drift from where `worktree:new` puts them.
  */
 const worktreeBaseDir = (primary: string): string | undefined => {
@@ -606,7 +606,7 @@ const worktreeBaseDir = (primary: string): string | undefined => {
   return result.exitCode === 0 && result.stdout !== '' ? result.stdout : undefined; // prettier-ignore
 };
 
-/** Elapsed time per pid, as `ps -o etime=` prints it (`[[dd-]hh:]mm:ss`). */
+/** @description Elapsed time per pid, as `ps -o etime=` prints it (`[[dd-]hh:]mm:ss`). */
 const elapsedTimes = (pids: readonly number[]): Map<number, string> => {
   const times = new Map<number, string>();
 
@@ -627,7 +627,7 @@ const elapsedTimes = (pids: readonly number[]): Map<number, string> => {
   return times;
 };
 
-/** `server.log 245.0 MB, developer.log 1.2 kB`, for the logs still on disk. */
+/** @description `server.log 245.0 MB, developer.log 1.2 kB`, for the logs still on disk. */
 const logSizes = (path: string): string => {
   return SERVE_TARGETS.flatMap((target) => {
     try {
@@ -661,7 +661,7 @@ const printOrphan = (orphan: OrphanWorktree): void => {
 };
 
 /**
- * Report processes still running from worktrees git no longer registers. Signals nothing.
+ * @description Report processes still running from worktrees git no longer registers. Signals nothing.
  * Returns 1 when it finds any, so a script can gate on it.
  */
 export const orphans = (cwd: string): number => {
@@ -699,7 +699,7 @@ export const orphans = (cwd: string): number => {
   return 1;
 };
 
-/** The checkout containing `cwd` (git's top level); `cwd` itself outside a repo. */
+/** @description The checkout containing `cwd` (git's top level); `cwd` itself outside a repo. */
 const checkoutRoot = (cwd: string): string => {
   const result = run('git', ['rev-parse', '--show-toplevel'], {
     allowFailure: true,

@@ -67,7 +67,7 @@ export type VerifyEmbedderResult =
 
 export const HUGGING_FACE_ID = 'nomic-ai/nomic-embed-text-v1.5';
 
-/** Pinned Hugging Face commit: a moved `main` can never change the bytes this verifies. */
+/** @description Pinned Hugging Face commit: a moved `main` can never change the bytes this verifies. */
 export const REVISION = 'e9b6763023c676ca8431644204f50c2b100d9aab';
 
 export const MODEL_FILES: readonly ModelFile[] = [

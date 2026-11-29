@@ -6,7 +6,7 @@ import { dirname, join } from 'path';
 import type { GeneratorDetail, GeneratorItem } from './generators.types.ts';
 
 /**
- * Locate `@tools/generators` on disk.
+ * @description Locate `@tools/generators` on disk.
  *
  * Uses `import.meta.resolve`, not `require.resolve`: this file is ESM, where
  * `require` does not exist. It resolves through the same `exports` map and

@@ -22,7 +22,7 @@ import type { ObservedPlan, ObservedPr } from './memory-reconcile.ts';
 import { observedPrState } from './memory-reconcile.ts';
 
 /**
- * Phrases marking work still owed on an entry whose plan has landed.
+ * @description Phrases marking work still owed on an entry whose plan has landed.
  *
  * Drawn from the real index: "leak-audit #290 + owner revoke owed", "visual pass
  * BLOCKED", "re-land or retire", "chalk fix stranded on a backup branch". An
@@ -43,7 +43,7 @@ const OWED_FOLLOWUP_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * Markers that an entry's durable value is its **gotcha**, not its plan status.
+ * @description Markers that an entry's durable value is its **gotcha**, not its plan status.
  *
  * The explicit exception the rule needs. `- [Client/node boundary guard](…) —
  * a69a8b4c DONE, PR #476 OPEN; Vite emits NO warning` is worth keeping visible
@@ -80,7 +80,7 @@ export interface DemotionReport {
   readonly held: readonly DemotionBlocked[];
 }
 
-/** Does the hook carry a gotcha — a clause asserting something beyond the bookkeeping? */
+/** @description Does the hook carry a gotcha — a clause asserting something beyond the bookkeeping? */
 export const carriesGotcha = (hook: string): boolean => {
   const clauses = hook
     .split(/[;]/)
@@ -112,7 +112,7 @@ export interface DemotionInput {
 }
 
 /**
- * Propose demotions. An entry qualifies only when ALL of:
+ * @description Propose demotions. An entry qualifies only when ALL of:
  * every plan it names is COMPLETED, every PR it names is merged or closed, it
  * names at least one of those, it carries no owed follow-up, and its durable
  * value is not a gotcha.

@@ -156,7 +156,7 @@ export const MOCK_TRAJECTORY: AtifTrajectory = {
   subagent_trajectories: [MOCK_SUBAGENT, MOCK_ORPHAN_SUBAGENT],
 };
 
-/** A 600-step document, for the batched-rendering spec. */
+/** @description A 600-step document, for the batched-rendering spec. */
 export const MOCK_LONG_TRAJECTORY: AtifTrajectory = {
   agent: { name: 'codex', version: '0.50.0' },
   schema_version: 'ATIF-v1.8',

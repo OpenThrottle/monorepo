@@ -12,7 +12,7 @@ export type PostgresProfilingMode =
   (typeof POSTGRES_PROFILING_MODES)[keyof typeof POSTGRES_PROFILING_MODES];
 
 /**
- * Per-method overrides. Whether ANALYZE runs is an environment decision
+ * @description Per-method overrides. Whether ANALYZE runs is an environment decision
  * (`POSTGRES_PROFILING_ANALYZE`), so a method can only opt out of it, never force it on.
  */
 export interface PostgresProfilingMethodOverrides {
@@ -20,7 +20,7 @@ export interface PostgresProfilingMethodOverrides {
   readonly analyze?: false;
 }
 
-/** One `Class.method` entry from `POSTGRES_PROFILING_TARGETS`; either segment may be `*`. */
+/** @description One `Class.method` entry from `POSTGRES_PROFILING_TARGETS`; either segment may be `*`. */
 export interface PostgresProfilingTarget {
   readonly className: string;
   readonly methodName: string;
@@ -92,7 +92,7 @@ export type PostgresProfilingInnerLoggerOption = Extract<
   { type: 'postgres' }
 >['logger'];
 
-/** One node of the plan tree. The index signature keeps fields not listed here. */
+/** @description One node of the plan tree. The index signature keeps fields not listed here. */
 export interface PostgresExplainPlanNode {
   readonly [field: string]: unknown;
   readonly 'Actual Loops'?: number;
@@ -116,7 +116,7 @@ export interface PostgresExplainPlanNode {
   readonly 'Total Cost': number;
 }
 
-/** The single object inside `QUERY PLAN` for `EXPLAIN (FORMAT JSON)`. */
+/** @description The single object inside `QUERY PLAN` for `EXPLAIN (FORMAT JSON)`. */
 export interface PostgresExplainOutput {
   readonly [field: string]: unknown;
   readonly 'Execution Time'?: number;
@@ -166,7 +166,7 @@ export interface PostgresExplainSummary {
   readonly totalCost: number;
 }
 
-/** Carries the SQL text only; bound parameters stay out of logs and plan files. */
+/** @description Carries the SQL text only; bound parameters stay out of logs and plan files. */
 export interface PostgresExplainPlanEntry {
   readonly className: string;
   /** Whole-call duration of the decorated method, shared by every statement explained from that call. */

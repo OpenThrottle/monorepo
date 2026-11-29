@@ -44,12 +44,12 @@ import type {
   SkillAvailabilityRuleInputArgs,
 } from './skill-availability.types.ts';
 
-/** Narrows a stored posture string to the resolver's tri-safe posture (defaults to allow). */
+/** @description Narrows a stored posture string to the resolver's tri-safe posture (defaults to allow). */
 const toPosture = (value: string): SkillAvailabilityPosture => {
   return value === 'deny' ? 'deny' : 'allow';
 };
 
-/** Narrows a stored environment string (or null) to the resolver's environment union. */
+/** @description Narrows a stored environment string (or null) to the resolver's environment union. */
 const toEnvironment = (
   value: string | null,
 ): SkillAvailabilityEnvironment | null => {

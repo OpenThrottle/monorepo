@@ -9,7 +9,7 @@ import {
 const OPT_OUT = /component-shape:\s*opt-out/;
 
 /**
- * `authored` = the base standard (docs/monorepo/component-primitive-shape.md):
+ * @description `authored` = the base standard (docs/monorepo/component-primitive-shape.md):
  * one exported component matching the file name + its `*Props` + the markers.
  * `primitive` = the shadcn variant (docs/monorepo/component-shape-shadcn-variant.md):
  * a file/folder may multi-export a primitive family (VR5); every exported
@@ -36,7 +36,7 @@ const createRule = ESLintUtils.RuleCreator(
     `https://github.com/OpenThrottle/monorepo/blob/main/docs/monorepo/component-primitive-shape.md#${name}`,
 );
 
-/** Unwraps `memo(...)` / `forwardRef(...)` / `React.memo(...)` to the inner function. */
+/** @description Unwraps `memo(...)` / `forwardRef(...)` / `React.memo(...)` to the inner function. */
 const unwrapComponent = (
   node: TSESTree.Expression,
 ): TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression | null => {
@@ -58,7 +58,7 @@ const unwrapComponent = (
   return null;
 };
 
-/** True when `node` is a `forwardRef(...)` / `React.forwardRef(...)` call. */
+/** @description True when `node` is a `forwardRef(...)` / `React.forwardRef(...)` call. */
 const isForwardRefCall = (node: TSESTree.Expression): boolean => {
   if (node.type !== 'CallExpression') return false;
   const callee = node.callee;
@@ -79,7 +79,7 @@ const isPascalCase = (name: string): boolean => {
 const SHORT_CIRCUIT_MARKER = '🔌 Short Circuit';
 
 /**
- * True when an initializer evaluates to JSX: an element or fragment, or a
+ * @description True when an initializer evaluates to JSX: an element or fragment, or a
  * conditional / logical expression with a JSX operand (`cond ? <A /> : null`,
  * `cond && <A />`). Parentheses leave no AST node, so `(<A />)` is covered.
  */
@@ -98,7 +98,7 @@ const isJsxInitializer = (node: TSESTree.Expression): boolean => {
   return false;
 };
 
-/** An exported component part discovered in the module body. */
+/** @description An exported component part discovered in the module body. */
 interface ComponentPart {
   readonly exportNode: TSESTree.ExportNamedDeclaration;
   readonly fn:

@@ -8,7 +8,7 @@ import {
 } from '~/routing/dashboard/data/onboarding-state';
 
 /**
- * Coerce a persisted record into a valid {@link OnboardingState}: a non-boolean
+ * @description Coerce a persisted record into a valid {@link OnboardingState}: a non-boolean
  * `dismissed` drops back to the default rather than corrupting the blob.
  */
 const coerceOnboardingState = (
@@ -45,7 +45,7 @@ export function normalizeOnboardingState(raw: unknown): OnboardingState {
 }
 
 /**
- * SSR-guarded JSON storage that normalizes on read. On the server (no `window`)
+ * @description SSR-guarded JSON storage that normalizes on read. On the server (no `window`)
  * it is a no-op store, so the atom hydrates to the default and the browser
  * re-reads localStorage on mount.
  */

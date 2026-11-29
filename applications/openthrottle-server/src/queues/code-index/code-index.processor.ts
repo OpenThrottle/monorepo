@@ -23,10 +23,10 @@ import type { CodeIndexJob, CodeIndexJobResult } from './code-index.types.ts';
 
 const CONCURRENCY = 1;
 
-/** How many skipped chunks a finished job names in its warning; the count is always logged. */
+/** @description How many skipped chunks a finished job names in its warning; the count is always logged. */
 const SKIPPED_CHUNKS_LOGGED = 20;
 
-/** The signals that start a Nest shutdown (main.ts `enableShutdownHooks`). */
+/** @description The signals that start a Nest shutdown (main.ts `enableShutdownHooks`). */
 const SHUTDOWN_SIGNALS = ['SIGINT', 'SIGTERM'] as const;
 
 /**

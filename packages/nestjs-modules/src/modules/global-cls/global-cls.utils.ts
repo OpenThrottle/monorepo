@@ -37,7 +37,7 @@ export const globalClsUserFromJwtLike = (
  * be unit-tested directly.
  */
 /**
- * Request header carrying an active work-ledger session id for ambient attribution. The value is
+ * @description Request header carrying an active work-ledger session id for ambient attribution. The value is
  * client-supplied, so it is trusted only when the session exists and its actor matches the
  * authenticated request principal; on a mismatch or unknown id the server ignores it and opens an
  * instant session instead — it never errors. That rule is G11 in
@@ -46,7 +46,7 @@ export const globalClsUserFromJwtLike = (
 const HEADER_OT_SESSION_ID = 'x-ot-session-id';
 
 /**
- * Request header naming the agent environment a caller runs in (`ci | headless | interactive`), set by
+ * @description Request header naming the agent environment a caller runs in (`ci | headless | interactive`), set by
  * the openthrottle-mcp stdio server from its launch environment. Stored raw: the consumer owns the
  * vocabulary and must validate it, treating an unknown value as "no environment".
  */

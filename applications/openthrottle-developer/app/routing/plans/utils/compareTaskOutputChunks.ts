@@ -1,6 +1,6 @@
 import type { PlanOutputChunkFragment } from '@openthrottle/openthrottle-developer-codegen';
 
-/** Order by createdAt, then id, so renders are stable regardless of arrival order. */
+/** @description Order by createdAt, then id, so renders are stable regardless of arrival order. */
 export const compareTaskOutputChunks = (
   a: PlanOutputChunkFragment,
   b: PlanOutputChunkFragment,

@@ -16,7 +16,7 @@ import {
 } from './jsonl.ts';
 
 /**
- * Record a start-correlation entry (identifiers + timestamp only — NO args)
+ * @description Record a start-correlation entry (identifiers + timestamp only — NO args)
  * under `<telemetry dir>/starts/<session_id>.jsonl`. Skips (does not error)
  * when session_id or skill_name is missing.
  *
@@ -63,7 +63,7 @@ export const recordSkillStart = ({
 };
 
 /**
- * List open start-correlation entries for a session. Missing file → [];
+ * @description List open start-correlation entries for a session. Missing file → [];
  * malformed lines are skipped. Fail-open (never throws).
  *
  * @public
@@ -109,7 +109,7 @@ export const listStartsForSession = ({
 };
 
 /**
- * Drain resolved starts for a session. When `resolvedKeys` is provided, only
+ * @description Drain resolved starts for a session. When `resolvedKeys` is provided, only
  * matching entries are removed and the rest retained; when omitted, every entry
  * is drained. The session file is unlinked once empty. Fail-open; returns the
  * count drained.
@@ -249,7 +249,7 @@ export const claimLatestStart = ({
 };
 
 /**
- * One session a deliberate reporter could be running in: the producer that
+ * @description One session a deliberate reporter could be running in: the producer that
  * owns it and the id that producer exported to the shell.
  *
  * @public

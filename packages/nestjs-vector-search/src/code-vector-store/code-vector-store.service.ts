@@ -13,13 +13,13 @@ import { DataSource } from 'typeorm';
 import { CODE_EMBEDDER } from '../code-embedder/code-embedder.token.ts';
 import type { CodeEmbedder } from '../code-embedder/code-embedder.types.ts';
 
-/** Columns bound per upserted row. */
+/** @description Columns bound per upserted row. */
 const UPSERT_COLUMNS = 10;
 
-/** Rows upserted per INSERT statement (10 columns/row; well under pg's parameter cap). */
+/** @description Rows upserted per INSERT statement (10 columns/row; well under pg's parameter cap). */
 const UPSERT_BATCH_SIZE = 200;
 
-/** Raw row shape returned by {@link CodeVectorStore.query} (subset of code_embeddings + similarity). */
+/** @description Raw row shape returned by {@link CodeVectorStore.query} (subset of code_embeddings + similarity). */
 interface CodeMatchRow {
   readonly content: string;
   readonly end_line: number | string;

@@ -32,14 +32,14 @@ import type {
  * looser match).
  */
 
-/** Invocation count for one (skill_name, scope) pair. */
+/** @description Invocation count for one (skill_name, scope) pair. */
 export interface SkillUsageBySkillRow {
   readonly count: number;
   readonly scope: string;
   readonly skillName: string;
 }
 
-/** Spread of invocations-per-session over every session seen in the window. */
+/** @description Spread of invocations-per-session over every session seen in the window. */
 export interface SessionInvocationStats {
   readonly distinctSessionCount: number;
   readonly max: number | null;
@@ -48,7 +48,7 @@ export interface SessionInvocationStats {
   readonly p90: number | null;
 }
 
-/** One UTC calendar day's invocation count. */
+/** @description One UTC calendar day's invocation count. */
 export interface DailyInvocationCount {
   readonly count: number;
   readonly date: string;
@@ -64,14 +64,14 @@ export interface SkillUsageMetrics {
   readonly totalInWindow: number;
 }
 
-/** Outcome mix (`success` / `abandoned` / `error` / …) for one skill. */
+/** @description Outcome mix (`success` / `abandoned` / `error` / …) for one skill. */
 export interface SkillOutcomeMixRow {
   readonly count: number;
   readonly outcome: string;
   readonly skillName: string;
 }
 
-/** Duration percentiles for one skill, from rows that reported a `duration_ms`. */
+/** @description Duration percentiles for one skill, from rows that reported a `duration_ms`. */
 export interface SkillDurationStats {
   readonly medianMs: number | null;
   readonly p90Ms: number | null;
@@ -81,7 +81,7 @@ export interface SkillDurationStats {
 }
 
 /**
- * Every event in the window bucketed by what outcome evidence it has. The three
+ * @description Every event in the window bucketed by what outcome evidence it has. The three
  * counts partition `skill_usage.totalInWindow`, so the outcome picture always
  * reconciles against the invocation count.
  *
@@ -117,7 +117,7 @@ export interface SkillUsageOutcomeMetrics {
 }
 
 /** Cap the leaderboard so a noisy window stays shareable. */
-/** `AND is_fixture = FALSE` when the column exists (migration 125), else nothing. */
+/** @description `AND is_fixture = FALSE` when the column exists (migration 125), else nothing. */
 function fixtureExclusionClause(probe: CapabilityProbe): string {
   return probe.hasColumns('skill_usage_events', ['is_fixture'])
     ? 'AND e.is_fixture = FALSE'
@@ -125,7 +125,7 @@ function fixtureExclusionClause(probe: CapabilityProbe): string {
 }
 
 /**
- * `AND capture_model = 'reported_v1'` when the column exists (migration 124),
+ * @description `AND capture_model = 'reported_v1'` when the column exists (migration 124),
  * else nothing. Excludes the pre-fix rows wholesale — their `success` was a
  * hardcoded default and their `duration_ms` is session-tail length, not a
  * measurement — matching how the production Usage aggregation already treats
@@ -249,7 +249,7 @@ async function dailyInvocations(
 }
 
 /**
- * `metrics.skill_usage` — invocation counts per (skill_name, scope), the
+ * @description `metrics.skill_usage` — invocation counts per (skill_name, scope), the
  * distinct-session count and invocations-per-session spread, hook_event_name
  * / agent_type / privacy_level distributions, and a daily time series.
  * Excludes `is_fixture` rows (migration 125's bring-up probes) when the
@@ -386,7 +386,7 @@ async function outcomesBySource(
 }
 
 /**
- * Buckets every event in the window by the outcome evidence correlated to it:
+ * @description Buckets every event in the window by the outcome evidence correlated to it:
  * a genuinely reported outcome, only a pre-fix `legacy_assumed_success` row, or
  * nothing at all. One pass, and the three counts sum to the window's event
  * total. See the module doc for the correlation rule.
@@ -442,7 +442,7 @@ async function measureEventOutcomeCoverage(
 }
 
 /**
- * `metrics.skill_usage_outcomes` — outcome mix per skill and overall,
+ * @description `metrics.skill_usage_outcomes` — outcome mix per skill and overall,
  * duration percentiles per skill, the outcome `source` distribution (when
  * migration 112 has run), and the count of start events with no correlated
  * outcome row. Excludes `legacy_assumed_success` capture-model rows wholesale

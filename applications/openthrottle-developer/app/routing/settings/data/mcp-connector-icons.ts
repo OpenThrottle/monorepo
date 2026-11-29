@@ -18,7 +18,7 @@ import {
   SquareKanbanIcon,
 } from 'lucide-react';
 
-/** Icon for each known catalog `iconHint`. */
+/** @description Icon for each known catalog `iconHint`. */
 export const MCP_CONNECTOR_ICON: Record<string, LucideIcon> = {
   atlassian: SquareKanbanIcon,
   figma: PenToolIcon,
@@ -32,5 +32,5 @@ export const MCP_CONNECTOR_ICON: Record<string, LucideIcon> = {
   stripe: CreditCardIcon,
 };
 
-/** Icon for an `iconHint` the map does not know. */
+/** @description Icon for an `iconHint` the map does not know. */
 export const MCP_CONNECTOR_FALLBACK_ICON: LucideIcon = PlugIcon;

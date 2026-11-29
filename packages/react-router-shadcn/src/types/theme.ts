@@ -1,10 +1,10 @@
 import type { THEME_TOKEN_NAMES } from '../data/theme-tokens';
 
-/** A CSS custom-property name (without the leading `--`) a theme must define. */
+/** @description A CSS custom-property name (without the leading `--`) a theme must define. */
 export type ThemeTokenName = (typeof THEME_TOKEN_NAMES)[number];
 
 /**
- * A complete set of token values (any valid CSS color string, e.g.
+ * @description A complete set of token values (any valid CSS color string, e.g.
  * `hsl(0 0% 100%)`), one per {@link ThemeTokenName}.
  */
 export type ThemeTokens = Readonly<Record<ThemeTokenName, string>>;

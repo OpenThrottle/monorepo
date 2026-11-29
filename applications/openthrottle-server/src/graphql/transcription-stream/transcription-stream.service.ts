@@ -31,34 +31,34 @@ import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
 import { TRANSCRIPTION_STREAM_CHUNK_FIELD } from './transcription-stream.constants.ts';
 import type { TranscriptionStreamChunkPayload } from './transcription-stream.types.ts';
 
-/** Reap a session when no audio chunk has arrived for this long. */
+/** @description Reap a session when no audio chunk has arrived for this long. */
 const IDLE_REAP_MS = 15_000;
-/** Absolute session lifetime cap. */
+/** @description Absolute session lifetime cap. */
 const HARD_CAP_MS = 5 * 60_000;
 /**
- * Flush after END_OF_AUDIO: finalize once WhisperLive has been quiet for this
+ * @description Flush after END_OF_AUDIO: finalize once WhisperLive has been quiet for this
  * long. CPU inference can lag realtime by several seconds, so a fixed short
  * window truncates the transcript — wait for the segment stream to go quiet.
  */
 const STOP_FLUSH_QUIET_MS = 2_000;
-/** Absolute cap on the post-stop flush wait. */
+/** @description Absolute cap on the post-stop flush wait. */
 const STOP_FLUSH_MAX_MS = 15_000;
-/** Poll cadence while waiting for the flush quiet period. */
+/** @description Poll cadence while waiting for the flush quiet period. */
 const STOP_FLUSH_POLL_MS = 250;
-/** How long to wait for the socket to open + SERVER_READY before failing start. */
+/** @description How long to wait for the socket to open + SERVER_READY before failing start. */
 const CONNECT_TIMEOUT_MS = 15_000;
 
 /**
- * Model requested when WHISPER_MODEL is unset. tiny.en is the only model the
+ * @description Model requested when WHISPER_MODEL is unset. tiny.en is the only model the
  * voice spike (OT 197756b3) measured inside the ≤2s first-partial gate on
  * Docker CPU; base.en lags realtime and truncates.
  */
 const DEFAULT_WHISPER_MODEL = 'tiny.en';
 
-/** WhisperLive end-of-utterance marker — MUST go out as a binary frame. */
+/** @description WhisperLive end-of-utterance marker — MUST go out as a binary frame. */
 const END_OF_AUDIO = new TextEncoder().encode('END_OF_AUDIO');
 
-/** One WhisperLive segment; the non-completed tail revises on later messages. */
+/** @description One WhisperLive segment; the non-completed tail revises on later messages. */
 interface WhisperSegment {
   readonly completed?: boolean;
   readonly end: string;
@@ -476,7 +476,7 @@ export class TranscriptionStreamService {
   }
 }
 
-/** Decode base64-encoded little-endian Int16 PCM into normalized Float32. */
+/** @description Decode base64-encoded little-endian Int16 PCM into normalized Float32. */
 function decodeInt16Base64ToFloat32(audioBase64: string): Float32Array {
   const bytes = Buffer.from(audioBase64, 'base64');
   if (bytes.byteLength === 0 || bytes.byteLength % 2 !== 0) {
@@ -492,7 +492,7 @@ function decodeInt16Base64ToFloat32(audioBase64: string): Float32Array {
   return pcm;
 }
 
-/** Parse a WhisperLive JSON text frame; binary/unparseable frames yield null. */
+/** @description Parse a WhisperLive JSON text frame; binary/unparseable frames yield null. */
 function parseWhisperMessage(data: unknown): Record<string, unknown> | null {
   if (typeof data !== 'string') {
     return null;

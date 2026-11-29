@@ -35,7 +35,7 @@ import { TEST_COVERAGE_ALLOWLIST } from './audit-test-coverage.allowlist.ts';
 
 const ROOT = process.cwd();
 
-/** Union of one-per-file categories, classified purely by on-disk location. */
+/** @description Union of one-per-file categories, classified purely by on-disk location. */
 export const CATEGORIES = [
   'routes',
   'components',
@@ -46,17 +46,17 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** Gated (warn now → strict later). */
+/** @description Gated (warn now → strict later). */
 export const ENFORCED_CATEGORIES: readonly Category[] = [
   'routes',
   'components',
   'hooks',
   'utils',
 ];
-/** Reported but never gated, even under --strict. */
+/** @description Reported but never gated, even under --strict. */
 export const INFORMATIONAL_CATEGORIES: readonly Category[] = ['config', 'data'];
 
-/** Category folders discovered anywhere under an app or package source tree. */
+/** @description Category folders discovered anywhere under an app or package source tree. */
 const CATEGORY_FOLDERS: readonly Category[] = [
   'components',
   'hooks',
@@ -65,26 +65,26 @@ const CATEGORY_FOLDERS: readonly Category[] = [
   'data',
 ];
 
-/** Shared exclusion set, reused verbatim from the sibling audit scripts. */
+/** @description Shared exclusion set, reused verbatim from the sibling audit scripts. */
 const EXCLUDE =
   /(?:\/__tests__\/|\/__generated__\/|\/dist\/|\.test\.[cm]?tsx?$|\.spec\.[cm]?tsx?$|\.stories\.tsx$|\.example\.tsx$|-test-utils\.tsx$|\.server\.tsx?$|\.graphql$|\.d\.ts$|\/index\.tsx?$|\/root\.tsx$)/;
 
-/** First-line opt-out pragma. */
+/** @description First-line opt-out pragma. */
 const OPT_OUT = /test-coverage:\s*opt-out/;
 
-/** Generator placeholder assertion shipped by the hook + util templates. */
+/** @description Generator placeholder assertion shipped by the hook + util templates. */
 const STUB_MARKER = 'FIXME: should be defined';
 
-/** A repo-relative path that is itself a spec file. */
+/** @description A repo-relative path that is itself a spec file. */
 const TEST_FILE = /\.test\.[cm]?tsx?$/;
 
-/** Globs covering every source AND spec file the audit reasons over. */
+/** @description Globs covering every source AND spec file the audit reasons over. */
 const ALL_GLOBS = [
   'applications/*/app/**/*.{ts,tsx}',
   'packages/*/src/**/*.{ts,tsx}',
 ];
 
-/** File-level coverage status, in precedence order. */
+/** @description File-level coverage status, in precedence order. */
 export type CoverageStatus = 'opt-out' | 'stub' | 'tested' | 'missing';
 
 export interface CoverageEntry {
@@ -131,7 +131,7 @@ const escapeRegExp = (value: string): string => {
 };
 
 /**
- * Classify a repo-relative path into exactly one category, or null when it is
+ * @description Classify a repo-relative path into exactly one category, or null when it is
  * excluded or lives outside every category. Pure path logic — no filesystem.
  */
 export const classify = (relativePath: string): Category | null => {
@@ -176,7 +176,7 @@ const testBasenameMatches = (base: string, testBasename: string): boolean => {
 };
 
 /**
- * Core analysis. Pure over its inputs so it is unit-testable without the disk:
+ * @description Core analysis. Pure over its inputs so it is unit-testable without the disk:
  * `paths` is every repo-relative source + spec path; `readFile` returns a path's
  * contents (used for the first-line opt-out pragma and the stub marker).
  */
@@ -241,7 +241,7 @@ export const analyzeCoverage = (
   return entries.sort((a, b) => a.file.localeCompare(b.file));
 };
 
-/** Fold entries into per-project, per-category rollups (sorted, deterministic). */
+/** @description Fold entries into per-project, per-category rollups (sorted, deterministic). */
 export const rollup = (entries: readonly CoverageEntry[]): CategoryRollup[] => {
   const rollups = new Map<
     string,

@@ -81,7 +81,7 @@ const tableForEntity = (entity: Entity): string => {
 };
 
 /**
- * The DI field names this codebase consistently uses for the Plan/Task data access: the
+ * @description The DI field names this codebase consistently uses for the Plan/Task data access: the
  * deprecated services (whose `getRepository()` hands out the TypeORM repository) and the
  * `BaseRepository` subclasses that replace them.
  */
@@ -91,33 +91,33 @@ const entityForServiceBindingName = (name: string): Entity | null => {
   return null;
 };
 
-/** The two `BaseRepository` subclasses over the plans and tasks tables, matched by class name. */
+/** @description The two `BaseRepository` subclasses over the plans and tasks tables, matched by class name. */
 const entityForRepositoryClassName = (name: string): Entity | null => {
   if (name === 'PlansRepository') return 'plan';
   if (name === 'TasksRepository') return 'task';
   return null;
 };
 
-/** `BaseRepository` write methods that take `(where | id, partial)`, partial in position 1. */
+/** @description `BaseRepository` write methods that take `(where | id, partial)`, partial in position 1. */
 const PARTIAL_SECOND_ARGUMENT_METHODS: ReadonlySet<string> = new Set([
   'update',
   'updateMany',
   'updateManyReturning',
 ]);
 
-/** The two entity class names this rule cares about (matched against the imported/local name). */
+/** @description The two entity class names this rule cares about (matched against the imported/local name). */
 const entityForImportedName = (name: string): Entity | null => {
   if (name === 'Plan') return 'plan';
   if (name === 'Task') return 'task';
   return null;
 };
 
-/** Unwraps `await <expr>` to `<expr>`. */
+/** @description Unwraps `await <expr>` to `<expr>`. */
 const unwrapAwait = (node: TSESTree.Node): TSESTree.Node => {
   return node.type === 'AwaitExpression' ? unwrapAwait(node.argument) : node;
 };
 
-/** True when an object-literal has a (non-computed) `status` key. */
+/** @description True when an object-literal has a (non-computed) `status` key. */
 const hasStatusKey = (object: TSESTree.ObjectExpression): boolean => {
   return object.properties.some(
     (property) =>
@@ -129,7 +129,7 @@ const hasStatusKey = (object: TSESTree.ObjectExpression): boolean => {
 };
 
 /**
- * Walks outward from `node` to the nearest NAMED enclosing function or method
+ * @description Walks outward from `node` to the nearest NAMED enclosing function or method
  * — an anonymous closure (a bare callback, a `manager.transaction(async
  * (manager) => { … })` argument) is transparent: its status write is
  * attributed to the named function/method that contains it, which is what a

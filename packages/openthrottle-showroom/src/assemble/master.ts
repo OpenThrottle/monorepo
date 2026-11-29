@@ -74,7 +74,7 @@ export const ffmpeg = async (args: readonly string[]): Promise<void> => {
 };
 
 /**
- * Hold the last frame of a beat whose narration runs longer than its action.
+ * @description Hold the last frame of a beat whose narration runs longer than its action.
  *
  * A `duration` applies to the file line BEFORE it, so the held frame is repeated
  * first and given its own duration second. Emitting the duration first yields two

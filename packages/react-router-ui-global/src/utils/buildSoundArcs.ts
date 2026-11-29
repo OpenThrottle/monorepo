@@ -29,10 +29,10 @@ export interface BuildSoundArcsOptions {
 
 type Point = readonly [number, number];
 
-/** The four control points of one cubic bezier arc. */
+/** @description The four control points of one cubic bezier arc. */
 export type CubicPoints = readonly [Point, Point, Point, Point];
 
-/** Lead stroke — lower-left off-screen to upper-right. */
+/** @description Lead stroke — lower-left off-screen to upper-right. */
 const FRONT: SoundArc = {
   opacity: 0.55,
   phase: 0,
@@ -45,7 +45,7 @@ const FRONT: SoundArc = {
   weight: 1,
 };
 
-/** Farthest stroke of the original 3-arc stack — used for opacity / weight. */
+/** @description Farthest stroke of the original 3-arc stack — used for opacity / weight. */
 const BACK: SoundArc = {
   opacity: 0.28,
   phase: 2.7,
@@ -65,7 +65,7 @@ const DEFAULT_NOISE = 0.022;
 const DEFAULT_SEED = 0x51ed;
 
 /**
- * Full-span Y coverage at |distribution| = 1, first-to-last. Sized so the
+ * @description Full-span Y coverage at |distribution| = 1, first-to-last. Sized so the
  * ribbon can eat most of the box when cranked up. Negative values use the
  * same span in the opposite direction.
  */
@@ -73,7 +73,7 @@ const SPAN_START = 1;
 const SPAN_END = 1;
 
 /**
- * Slight X drift on the handles so a wide stack still reads as a sweep.
+ * @description Slight X drift on the handles so a wide stack still reads as a sweep.
  */
 const HANDLE_DX = 0.16;
 

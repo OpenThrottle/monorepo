@@ -186,7 +186,7 @@ const versionAt = (ref: string, root: string): string | undefined => {
 };
 
 /**
- * Refuses to version before the first `baseline` (returns false), and tags any
+ * @description Refuses to version before the first `baseline` (returns false), and tags any
  * project added since then at the commit that introduced its package.json, so
  * a new app's first release starts at its creation rather than walking all of
  * history. `push` sends those tags to origin (the release workflow passes it).
@@ -301,7 +301,7 @@ interface PublishContext {
   readonly projects: readonly ReleaseProject[];
 }
 
-/** Tag and release every project whose version the release commit `sha` changed. */
+/** @description Tag and release every project whose version the release commit `sha` changed. */
 const publishCommit = (
   sha: string,
   context: PublishContext,
@@ -358,7 +358,7 @@ const publishCommit = (
 };
 
 /**
- * The release commits to publish, oldest first: `--ref` alone, or every
+ * @description The release commits to publish, oldest first: `--ref` alone, or every
  * release commit among the last `--scan` first-parent commits of HEAD.
  * Scanning matters because GitHub cancels a pending run when a newer one
  * queues behind it, so the run for a release commit may never happen.

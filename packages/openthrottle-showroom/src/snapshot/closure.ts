@@ -29,7 +29,7 @@ export interface WindowedRoot {
 }
 
 /**
- * One row kept out of the snapshot by decision, not by the window. The row is
+ * @description One row kept out of the snapshot by decision, not by the window. The row is
  * never added, and every selected row that references it (transitively) is
  * removed with it, so the snapshot still loads with its FK checks intact.
  */
@@ -50,10 +50,10 @@ export interface SnapshotScope {
   windowedRoots: WindowedRoot[];
 }
 
-/** table name → (primary-key key → row) */
+/** @description table name → (primary-key key → row) */
 export type SnapshotRows = Map<string, Map<string, Record<string, unknown>>>;
 
-/** Row access surface, satisfied by the pg implementation and by test fakes. */
+/** @description Row access surface, satisfied by the pg implementation and by test fakes. */
 export interface RowFetcher {
   fetchAll(table: string): Promise<Record<string, unknown>[]>;
   fetchByColumn(
@@ -112,7 +112,7 @@ const requireTable = (schema: DatabaseSchema, name: string): TableSchema => {
 };
 
 /**
- * Tables reachable downward (parent → child) from the roots. Only rows in these
+ * @description Tables reachable downward (parent → child) from the roots. Only rows in these
  * tables are allowed to expand further downward.
  */
 export const computeDownwardTables = (
@@ -403,7 +403,7 @@ const removeRowsReferencingExcluded = (
 };
 
 /**
- * Order tables parents-first (Kahn), alphabetical among ties so the order is
+ * @description Order tables parents-first (Kahn), alphabetical among ties so the order is
  * stable. Self-references are ignored; a cross-table cycle fails loudly.
  */
 export const orderTablesTopologically = (

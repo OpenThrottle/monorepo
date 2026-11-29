@@ -53,7 +53,7 @@ import {
 } from './token-usage.ts';
 
 /**
- * Render an endpoint for a log line. Userinfo is stripped: an endpoint is
+ * @description Render an endpoint for a log line. Userinfo is stripped: an endpoint is
  * operator-supplied and could carry `user:password@`, and a diagnostic is not
  * worth leaking a credential into stderr or a CI log.
  */
@@ -61,11 +61,11 @@ const forLog = (graphqlUrl: string): string => {
   return graphqlUrl.replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/?#]*@/i, '$1***@');
 };
 
-/** Short enough that a dead server never stalls Skill tool use. @public */
+/** @description Short enough that a dead server never stalls Skill tool use. @public */
 export const DEFAULT_POST_TIMEOUT_MS = 750;
 
 /**
- * A start-correlation file older than this whose session is not the current
+ * @description A start-correlation file older than this whose session is not the current
  * one is considered abandoned. Default 6h; override per call via `maxAgeMs`
  * (there is no env override — the previous doc comment named one that no code
  * has ever read).
@@ -75,7 +75,7 @@ export const DEFAULT_POST_TIMEOUT_MS = 750;
 export const DEFAULT_ABANDONED_MS = 6 * 60 * 60 * 1000;
 
 /**
- * POST one usage event to recordSkillUsage. Fail-open result object.
+ * @description POST one usage event to recordSkillUsage. Fail-open result object.
  *
  * @public
  */
@@ -108,7 +108,7 @@ export const postSkillUsageEvent = async ({
 };
 
 /**
- * POST one outcome to recordSkillUsageOutcome. Fail-open result object.
+ * @description POST one outcome to recordSkillUsageOutcome. Fail-open result object.
  *
  * @public
  */
@@ -145,7 +145,7 @@ const resolveTimeout = (timeoutMs?: number): number => {
 };
 
 /**
- * Persist a usage event to OT; on any failure append events JSONL. Always
+ * @description Persist a usage event to OT; on any failure append events JSONL. Always
  * resolves; never throws.
  *
  * @public
@@ -229,7 +229,7 @@ export const persistUsageEvent = async ({
 };
 
 /**
- * Persist an outcome event to OT; on any failure append outcomes JSONL. Always
+ * @description Persist an outcome event to OT; on any failure append outcomes JSONL. Always
  * resolves; never throws.
  *
  * @public
@@ -313,7 +313,7 @@ export const persistOutcomeEvent = async ({
 };
 
 /**
- * Persist token-usage records to OT in batches of at most
+ * @description Persist token-usage records to OT in batches of at most
  * `MAX_TOKEN_USAGE_BATCH` rows and `MAX_TOKEN_USAGE_BATCH_BYTES`; whatever cannot be delivered is buffered, never
  * lost. Always resolves; never throws.
  *
@@ -450,7 +450,7 @@ interface CompletionResult {
 }
 
 /**
- * Resolve the open starts for a session into `session_ended` outcomes, persist
+ * @description Resolve the open starts for a session into `session_ended` outcomes, persist
  * each, and drain the resolved starts (deduped so a repeated completion never
  * double-emits). Fail-open.
  *
@@ -572,7 +572,7 @@ export const completeOpenStartsForSession = async ({
 };
 
 /**
- * Sweep abandoned starts: files whose session is NOT the current one and whose
+ * @description Sweep abandoned starts: files whose session is NOT the current one and whose
  * mtime is older than `maxAgeMs`. Emit one `abandoned` outcome per open start,
  * stamped at detection time with a null `duration_ms`, then remove the file.
  * Fail-open; returns the count swept.
@@ -710,7 +710,7 @@ export const sweepAbandonedStarts = async ({
 };
 
 /**
- * Opportunistic/scheduled drain of the buffered files (events, outcomes and
+ * @description Opportunistic/scheduled drain of the buffered files (events, outcomes and
  * token usage) to OT. Time-boxed via `budgetMs`, shared across the three
  * streams. Respects OPENTHROTTLE_TELEMETRY_OFFLINE + a missing URL (both →
  * no-op). Token-usage lines are sent in batches, not one POST per line.
@@ -819,7 +819,7 @@ export const drainBufferedUsage = async ({
 };
 
 /**
- * Say so on stderr when a drain dead-lettered anything. Silence is how the
+ * @description Say so on stderr when a drain dead-lettered anything. Silence is how the
  * 2026-09 outcome rejection went unnoticed for six weeks.
  */
 const reportDeadLetters = (label: string, tally: DrainFileResult): void => {
@@ -831,7 +831,7 @@ const reportDeadLetters = (label: string, tally: DrainFileResult): void => {
 };
 
 /**
- * `reason ×n; reason ×n`, most frequent first — or `none`.
+ * @description `reason ×n; reason ×n`, most frequent first — or `none`.
  *
  * @public
  */
@@ -843,7 +843,7 @@ export const formatDrainReasons = (tally: DrainFileResult): string => {
 };
 
 /**
- * One drain summary line for a stream.
+ * @description One drain summary line for a stream.
  *
  * @public
  */
@@ -855,7 +855,7 @@ export const formatDrainFileResult = (
 };
 
 /**
- * One-line summary of the buffers, e.g.
+ * @description One-line summary of the buffers, e.g.
  * `buffered before: events=3 outcomes=1 token-usage=0 trajectories=0
  * dead-letter=0 oldest=2026-11-12T10:00:00.000Z (26h ago)`.
  *

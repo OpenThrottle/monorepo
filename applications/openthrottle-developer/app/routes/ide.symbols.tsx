@@ -5,7 +5,7 @@ import { GetWorkspaceSettingsDocument } from '~/__generated__/graphql';
 import { resolveSelectedRepository } from '~/routing/ide/utils/repositories';
 
 /**
- * Resource route (loader-only) for the lazy symbols tier: returns the workspace's
+ * @description Resource route (loader-only) for the lazy symbols tier: returns the workspace's
  * exported symbols for the selected repository. Hit by a fetcher when the Symbols
  * tab opens. The ts-morph engine call runs in a dynamically-imported `.server`
  * module so it never reaches the client bundle.

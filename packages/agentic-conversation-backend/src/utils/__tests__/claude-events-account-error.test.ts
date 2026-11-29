@@ -8,7 +8,7 @@ import { mapClaudeEvent } from '../claude-events.ts';
 
 const FIXTURES = join(import.meta.dirname, 'fixtures');
 
-/** Every chunk a recorded `stream-json` fixture maps to, in order. */
+/** @description Every chunk a recorded `stream-json` fixture maps to, in order. */
 const chunksOf = (name: string): readonly ConversationStreamChunk[] => {
   return readFileSync(join(FIXTURES, `${name}.ndjson`), 'utf8')
     .split('\n')

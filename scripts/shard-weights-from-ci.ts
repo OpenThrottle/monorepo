@@ -34,7 +34,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
  * figures and new CI figures stay in one unit.
  */
 
-/** One `ph: "X"` event from an Nx `TaskProfilingLifeCycle` trace. */
+/** @description One `ph: "X"` event from an Nx `TaskProfilingLifeCycle` trace. */
 export interface ProfileTask {
   /** Microseconds. */
   readonly duration: number;
@@ -43,7 +43,7 @@ export interface ProfileTask {
   readonly target: string;
 }
 
-/** Statuses that mean the task actually executed, rather than restored. */
+/** @description Statuses that mean the task actually executed, rather than restored. */
 const EXECUTED_STATUSES: readonly string[] = ['failure', 'success'];
 
 const WEIGHTED_TARGETS: readonly string[] = ['lint', 'test', 'typecheck'];

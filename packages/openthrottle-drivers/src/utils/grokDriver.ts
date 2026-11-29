@@ -97,7 +97,7 @@ const capabilities: DriverCapabilities = {
 };
 
 /**
- * `grok models` prints an `Available models:` header then bulleted `  * <id> (default)` rows
+ * @description `grok models` prints an `Available models:` header then bulleted `  * <id> (default)` rows
  * (verified against 0.2.112). Capture the id after the bullet, strip a trailing ` (default)`.
  * Listing requires login, so this tolerantly yields `[]` when logged out.
  */

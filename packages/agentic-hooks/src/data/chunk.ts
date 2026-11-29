@@ -5,7 +5,7 @@
  */
 
 /**
- * Split `items` into ordered batches of at most `maxItems` whose summed
+ * @description Split `items` into ordered batches of at most `maxItems` whose summed
  * `sizeOf` stays within `maxBytes`. An item bigger than the whole budget still
  * gets a batch of its own — whether it is too big is the receiver's call, not
  * the splitter's.

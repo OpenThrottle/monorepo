@@ -30,14 +30,14 @@ import {
 import type { ComposerDefaultAgent } from '~/routing/home/utils/seedComposerDefaultAgent';
 
 /**
- * The registered-checkout option type is single-sourced in
+ * @description The registered-checkout option type is single-sourced in
  * `@openthrottle/react-router-chat-state`; re-exported here so existing
  * `~/routing/home/utils/models.server` importers keep their import path.
  */
 export type { RepositoryOption };
 
 /**
- * Fetch the agent-CLI discovery payload once. Returns `null` on failure so each
+ * @description Fetch the agent-CLI discovery payload once. Returns `null` on failure so each
  * derived list degrades to `[]` independently and the composer still renders.
  */
 async function fetchAgentClis(
@@ -55,7 +55,7 @@ async function fetchAgentClis(
   }
 }
 
-/** Fetch the local-model discovery payload once. `null` on failure (see above). */
+/** @description Fetch the local-model discovery payload once. `null` on failure (see above). */
 async function fetchLocalModels(
   request: Request,
 ): Promise<LocalModelsDiscoveryFragment | null> {

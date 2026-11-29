@@ -23,7 +23,7 @@ vi.mock('@openthrottle/nestjs-redis', () => {
 });
 
 /**
- * Read the graphql-ws block off a built driver config, asserting the
+ * @description Read the graphql-ws block off a built driver config, asserting the
  * subscription block is shaped the way the secure default declares it.
  */
 const getGraphqlWs = (

@@ -1,5 +1,5 @@
 /**
- * Hours after which the oldest buffered record counts as stale. Matches the
+ * @description Hours after which the oldest buffered record counts as stale. Matches the
  * developer app's CAPTURE_HEALTH_STALE_AFTER_HOURS
  * (openthrottle-developer/app/routing/usage/data/capture-health.ts) so
  * /usage has one definition of stale; not imported across app boundaries.
@@ -24,7 +24,7 @@ export type TelemetryCoverageWarningKindsKey =
 export type TelemetryCoverageWarningKindsValue =
   (typeof TELEMETRY_COVERAGE_WARNING_KINDS)[TelemetryCoverageWarningKindsKey];
 
-/** Short, factual, server-owned messages; the UI owns its longer copy. */
+/** @description Short, factual, server-owned messages; the UI owns its longer copy. */
 export const TELEMETRY_COVERAGE_WARNING_MESSAGES = {
   BUFFER_GROWING: `Buffered records rose across the last three heartbeats.`,
   BUFFER_STALE: `The oldest buffered record is more than 24 hours old.`,

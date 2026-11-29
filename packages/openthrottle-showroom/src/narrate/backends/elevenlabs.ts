@@ -13,14 +13,14 @@ import { writeFileSync } from 'node:fs';
 import type { RenderRequest, TtsBackend } from '../types.ts';
 
 /**
- * Won the 2026-08 listen but not adopted: "Will", a friendly young-male premade narration
+ * @description Won the 2026-08 listen but not adopted: "Will", a friendly young-male premade narration
  * voice. Won the 2026-08 phone-speaker bake-off (over Brian and Liam here,
  * and over the Fish Audio contenders). Pinned so takes are reproducible —
  * change only via a new bake-off. See ../NARRATION.md.
  */
 export const DEFAULT_ELEVENLABS_VOICE = 'bIHbv24MWmeRgasZH58o';
 
-/** Quality-tier model, pinned for reproducibility and recorded per take. */
+/** @description Quality-tier model, pinned for reproducibility and recorded per take. */
 export const DEFAULT_ELEVENLABS_MODEL = 'eleven_multilingual_v2';
 
 const KEY_HINT = `Set ELEVENLABS_API_KEY in the repo root .env and export it before running (set -a; source .env; set +a). See packages/openthrottle-showroom/NARRATION.md`;

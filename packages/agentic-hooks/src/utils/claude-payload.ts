@@ -8,11 +8,11 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 
 import type { NormalizedInvocation } from '../types.ts';
 
-/** Producer id stamped onto every event this adapter emits. @public */
+/** @description Producer id stamped onto every event this adapter emits. @public */
 export const CLAUDE_SOURCE = 'claude-code';
 
 /**
- * The session id Claude Code exports to its Bash tool, or null outside one.
+ * @description The session id Claude Code exports to its Bash tool, or null outside one.
  * `CLAUDE_CODE_SESSION_ID` is what the Bash tool actually sees; the older
  * `CLAUDE_SESSION_ID` is kept as a fallback. It equals the hook payload's
  * `session_id`, so a reporter can claim the start the capture hook recorded.
@@ -26,7 +26,7 @@ export const readClaudeShellSessionId = (
 };
 
 /**
- * Parse a Claude Code hook payload into a NormalizedInvocation, or null when
+ * @description Parse a Claude Code hook payload into a NormalizedInvocation, or null when
  * the payload is not a skill invocation this adapter handles.
  *
  * @public
@@ -106,7 +106,7 @@ export const normalizeClaudePayload = (
 };
 
 /**
- * The fields of a Claude Code `Stop`/`SubagentStop` payload the completion
+ * @description The fields of a Claude Code `Stop`/`SubagentStop` payload the completion
  * emitter needs: session-scoped correlation plus where the transcripts live.
  *
  * @public
@@ -142,7 +142,7 @@ export const resolvesSkillStarts = (hookEventName: string): boolean => {
 };
 
 /**
- * Parse a Claude Code `Stop`/`SubagentStop`/`SessionEnd` payload into the
+ * @description Parse a Claude Code `Stop`/`SubagentStop`/`SessionEnd` payload into the
  * fields the completion emitter needs (session-scoped correlation, transcript
  * paths).
  * Returns null when there is no usable session id.

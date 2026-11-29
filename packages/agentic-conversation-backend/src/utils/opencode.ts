@@ -52,7 +52,7 @@ import {
 } from './opencode-mcp-config.ts';
 
 /**
- * Resolve the binary: explicit env override, else `opencode` off PATH.
+ * @description Resolve the binary: explicit env override, else `opencode` off PATH.
  */
 function resolveOpencodeBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[OPENCODE_BIN_ENV]?.trim();
@@ -64,7 +64,7 @@ function resolveOpencodeBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Build a minimal allowlisted environment for the spawned child. `extra` (the
+ * @description Build a minimal allowlisted environment for the spawned child. `extra` (the
  * run's `mcpEnv` — OT MCP token + API URLs — plus `OPENCODE_CONFIG`) is merged
  * on top: the host env stays allowlisted, and only the explicit server-provided
  * keys are admitted.
@@ -77,7 +77,7 @@ function buildScrubbedEnv(
 }
 
 /**
- * Latest user message in the run, persona-prefixed when a system prompt is set
+ * @description Latest user message in the run, persona-prefixed when a system prompt is set
  * (opencode has no `--system-prompt` flag).
  */
 function composePrompt(run: ConversationBackendRun): string {
@@ -95,7 +95,7 @@ function composePrompt(run: ConversationBackendRun): string {
   return latestUser;
 }
 
-/** `local/<modelId>` when a custom endpoint provider is defined, else the raw model. */
+/** @description `local/<modelId>` when a custom endpoint provider is defined, else the raw model. */
 function resolveModel(
   run: ConversationBackendRun,
   endpoint: LocalEndpoint | undefined,
@@ -114,7 +114,7 @@ interface LocalEndpoint {
 }
 
 /**
- * The discovered local endpoint, only when the run names a URL and a model. A run that carries
+ * @description The discovered local endpoint, only when the run names a URL and a model. A run that carries
  * attachments declares the model image-capable: the server refuses attachments for a local model
  * its endpoint does not list in `visionModels`, so any that arrive here were cleared for it.
  */
@@ -134,7 +134,7 @@ function resolveEndpoint(
   };
 }
 
-/** Child env: the run's `mcpEnv` plus `OPENCODE_CONFIG` when a config was written. */
+/** @description Child env: the run's `mcpEnv` plus `OPENCODE_CONFIG` when a config was written. */
 function resolveChildEnv(
   run: ConversationBackendRun,
   mcpConfigFile: OpencodeMcpConfigFile | null,
@@ -294,7 +294,7 @@ async function* streamOpencode(
 }
 
 /**
- * Backend for the opencode CLI.
+ * @description Backend for the opencode CLI.
  *
  * @public
  */

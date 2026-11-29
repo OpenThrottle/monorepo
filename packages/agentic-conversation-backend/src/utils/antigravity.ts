@@ -49,7 +49,7 @@ import { withFileMentions } from './file-mentions.ts';
 import { CONVERSATION_KEEPALIVE_CHUNK, withKeepalive } from './keepalive.ts';
 import { NdjsonBuffer } from './NdjsonBuffer.ts';
 
-/** Resolve the binary: explicit env override, else `agy` off PATH. */
+/** @description Resolve the binary: explicit env override, else `agy` off PATH. */
 function resolveAntigravityBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[ANTIGRAVITY_BIN_ENV]?.trim();
   return override !== undefined && override !== ''
@@ -58,7 +58,7 @@ function resolveAntigravityBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Assemble the prompt for one turn: persona (no `--system` flag exists), then the latest user
+ * @description Assemble the prompt for one turn: persona (no `--system` flag exists), then the latest user
  * message with its file mentions injected. Prior turns are replayed as a transcript ONLY when we
  * are not resuming a conversation — with `--conversation` the CLI already holds the history, so
  * replaying it would duplicate context.
@@ -107,7 +107,7 @@ export function buildAntigravityPrompt(run: ConversationBackendRun): string {
 }
 
 /**
- * Env override: how long agy may stay silent before it starts replying, in ms.
+ * @description Env override: how long agy may stay silent before it starts replying, in ms.
  *
  * @public
  */
@@ -129,13 +129,13 @@ const DEFAULT_STARTUP_TIMEOUT_MS = 300_000;
  */
 const MAX_STARTUP_KEEPALIVE_MS = 30_000;
 
-/** Termination reason for the per-turn idle timer once agy is replying. */
+/** @description Termination reason for the per-turn idle timer once agy is replying. */
 const IDLE_TIMEOUT_REASON = 'idle timeout';
 
-/** Termination reason for the startup allowance running out before agy replied. */
+/** @description Termination reason for the startup allowance running out before agy replied. */
 const STARTUP_TIMEOUT_REASON = 'startup timeout';
 
-/** Read the startup allowance: a positive integer from the env, else the default. */
+/** @description Read the startup allowance: a positive integer from the env, else the default. */
 function resolveStartupTimeoutMs(env: NodeJS.ProcessEnv = process.env): number {
   const parsed = Number.parseInt(
     env[ANTIGRAVITY_STARTUP_TIMEOUT_MS_ENV] ?? '',
@@ -170,7 +170,7 @@ function describeTermination(
   return reason;
 }
 
-/** One item on the adapter's read queue: a stdout read, or a startup keepalive tick. */
+/** @description One item on the adapter's read queue: a stdout read, or a startup keepalive tick. */
 type AntigravityRead =
   { readonly data: Buffer; readonly kind: 'data' } | { readonly kind: 'tick' };
 
@@ -376,7 +376,7 @@ async function* streamAntigravity(
 }
 
 /**
- * Backend for the antigravity (Google Antigravity) CLI.
+ * @description Backend for the antigravity (Google Antigravity) CLI.
  *
  * @public
  */

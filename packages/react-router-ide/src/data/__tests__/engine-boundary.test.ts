@@ -46,7 +46,7 @@ function collectSourceFiles(dir: string): Array<string> {
 }
 
 /**
- * Match `import …`/`export …` statements that pull from the engine. The capture
+ * @description Match `import …`/`export …` statements that pull from the engine. The capture
  * group preserves whatever follows the `import`/`export` keyword so we can tell
  * a type-only statement (`import type …`) from a value one.
  */

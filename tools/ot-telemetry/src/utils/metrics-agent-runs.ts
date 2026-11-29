@@ -18,7 +18,7 @@ import type {
  * `external_ref` column, per the task's privacy requirement.
  */
 
-/** Invocation count for one `(driver, run_kind, status)` triple. */
+/** @description Invocation count for one `(driver, run_kind, status)` triple. */
 export interface PlanRunGroupRow {
   readonly count: number;
   readonly driver: string;
@@ -26,14 +26,14 @@ export interface PlanRunGroupRow {
   readonly status: string;
 }
 
-/** COMPLETED share of runs for one `driver`, over the window. */
+/** @description COMPLETED share of runs for one `driver`, over the window. */
 export interface PlanRunSuccessRateRow {
   readonly driver: string;
   readonly successRate: number | null;
   readonly totalCount: number;
 }
 
-/** Runs-per-plan spread, over every plan (a plan with zero runs counts as 0). Unwindowed, like `tasksPerPlan`. */
+/** @description Runs-per-plan spread, over every plan (a plan with zero runs counts as 0). Unwindowed, like `tasksPerPlan`. */
 export interface RunsPerPlanStats {
   readonly max: number | null;
   readonly median: number | null;
@@ -65,7 +65,7 @@ async function queryPlanRunGroups(
   return rows;
 }
 
-/** COMPLETED is the only success status `register_plan_run`/`settle_plan_run` write; see plan-runs.ts. */
+/** @description COMPLETED is the only success status `register_plan_run`/`settle_plan_run` write; see plan-runs.ts. */
 async function querySuccessRateByDriver(
   client: pg.Pool,
   window: ReportWindow,
@@ -127,7 +127,7 @@ async function queryRunsPerPlan(client: pg.Pool): Promise<RunsPerPlanStats> {
 }
 
 /**
- * `metrics.plan_runs` — the plan-run usage number: runs grouped by
+ * @description `metrics.plan_runs` — the plan-run usage number: runs grouped by
  * driver/run kind/status, a per-driver success rate (share of runs whose
  * status is `COMPLETED`), and the runs-per-plan distribution.
  */
@@ -167,7 +167,7 @@ export const planRunsMetricQuery: MetricQuery<PlanRunsMetrics> = {
   },
 };
 
-/** Session count, median duration, and sweeper-closed share for one `(tool_name, tool_version, model)` triple. */
+/** @description Session count, median duration, and sweeper-closed share for one `(tool_name, tool_version, model)` triple. */
 export interface WorkSessionGroupRow {
   readonly medianDurationSeconds: number | null;
   readonly model: string | null;
@@ -209,7 +209,7 @@ async function queryWorkSessionGroups(
 }
 
 /**
- * `metrics.work_sessions` — session count, median started_at→ended_at
+ * @description `metrics.work_sessions` — session count, median started_at→ended_at
  * duration, and the sweeper-closed (abandoned) share, grouped by tool_name,
  * tool_version, and model. Never selects `summary` or `external_ref`.
  */
@@ -241,7 +241,7 @@ export const workSessionsMetricQuery: MetricQuery<WorkSessionsMetrics> = {
   },
 };
 
-/** Messages-per-conversation spread, over conversations created in the window. */
+/** @description Messages-per-conversation spread, over conversations created in the window. */
 export interface MessagesPerConversationStats {
   readonly max: number | null;
   readonly median: number | null;
@@ -298,7 +298,7 @@ async function queryMessagesPerConversation(
 }
 
 /**
- * `metrics.agent_conversations` — conversation count and messages-per-
+ * @description `metrics.agent_conversations` — conversation count and messages-per-
  * conversation spread, over conversations created in the window. Never
  * selects `title` (`agent_conversations`) or `content` (`agent_conversation_
  * messages`).
@@ -357,7 +357,7 @@ async function queryRunStatusMix(
 }
 
 /**
- * `metrics.scheduled_agent_jobs` — how many jobs are currently enabled
+ * @description `metrics.scheduled_agent_jobs` — how many jobs are currently enabled
  * (`scheduled_agent_jobs`, unwindowed snapshot) and the run status mix for
  * runs created in the window (`scheduled_agent_job_runs`). Never selects
  * `name` or `prompt`.

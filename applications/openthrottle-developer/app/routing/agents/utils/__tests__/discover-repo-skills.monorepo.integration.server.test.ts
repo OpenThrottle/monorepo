@@ -27,7 +27,7 @@ const SKILL_LAYOUT_DIRS = [
 ] as const;
 
 /**
- * The required slugs are canonical skills that live at `skills/<slug>` and reach
+ * @description The required slugs are canonical skills that live at `skills/<slug>` and reach
  * the fan-out only as ot-skill-sync symlinks — which are gitignored and absent on a
  * fresh checkout (CI runs no ot-skill-sync). Only assert their presence once the
  * fan-out is actually materialized; otherwise there is nothing to integrate

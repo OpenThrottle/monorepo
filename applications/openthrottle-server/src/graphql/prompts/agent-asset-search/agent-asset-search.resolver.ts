@@ -36,7 +36,7 @@ const DEFAULT_PROMPT_TYPES: readonly CustomPromptTypeValue[] = [
   CUSTOM_PROMPT_TYPE.PERSONAS,
 ];
 
-/** Maps a stored prompt_type string back to the enum without an `as` cast. */
+/** @description Maps a stored prompt_type string back to the enum without an `as` cast. */
 const PROMPT_TYPE_BY_VALUE: Record<string, CustomPromptTypeValue> =
   Object.fromEntries(
     Object.values(CUSTOM_PROMPT_TYPE).map((value) => [value, value]),

@@ -1,7 +1,7 @@
 import { ENV_SOURCE } from './environment';
 
 /**
- * Each of our applications will share the same core environment variables.
+ * @description Each of our applications will share the same core environment variables.
  * We simply swap the values as needed, per application.
  */
 export const APP_ENV = ENV_SOURCE.APP_ENV;

@@ -62,19 +62,19 @@ export const getRoutePathVariables = (name: string): RoutePathVariables => {
 const { startCase } = lodash;
 
 /**
- * Product capitalization that survives sentence-casing verbatim.
+ * @description Product capitalization that survives sentence-casing verbatim.
  * @see applications/openthrottle-developer/AGENTS.md (## Page titles)
  */
 const RESERVED_WORDS: readonly string[] = ['api', 'faq', 'ide', 'mcp', 'pr'];
 
-/** Flat-route segments that carry no meaning in a page title. */
+/** @description Flat-route segments that carry no meaning in a page title. */
 const IGNORED_SEGMENTS: readonly string[] = ['_index', '_layout'];
 
-/** Leaf segments that read as an action against their parent section. */
+/** @description Leaf segments that read as an action against their parent section. */
 const ACTION_SEGMENTS: readonly string[] = ['create', 'edit', 'new'];
 
 /**
- * Sentence-cases a flat-route segment: `pull-requests` -> `Pull requests`,
+ * @description Sentence-cases a flat-route segment: `pull-requests` -> `Pull requests`,
  * `mcp` -> `MCP`.
  */
 const humanizeSegment = (segment: string): string => {
@@ -92,7 +92,7 @@ const humanizeSegment = (segment: string): string => {
 };
 
 /**
- * Turns a route param segment into the entity it names: `$planId` -> `Plan`,
+ * @description Turns a route param segment into the entity it names: `$planId` -> `Plan`,
  * `$repositoryId` -> `Repository`.
  */
 const humanizeParamSegment = (segment: string): string => {
@@ -103,7 +103,7 @@ const humanizeParamSegment = (segment: string): string => {
 };
 
 /**
- * Param names that say nothing about the entity they identify; a route keyed
+ * @description Param names that say nothing about the entity they identify; a route keyed
  * on one is titled after its parent section instead (`components.$uuid` ->
  * `Component`, not `Uuid`).
  */
@@ -118,7 +118,7 @@ const isParamSegment = (segment: string) => {
 };
 
 /**
- * Derives human-facing title parts from a flat-route filename, so a generated
+ * @description Derives human-facing title parts from a flat-route filename, so a generated
  * route is born with a readable browser-tab title instead of the PascalCase
  * scaffold identifier.
  *

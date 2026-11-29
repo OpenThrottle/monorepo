@@ -18,7 +18,7 @@ const readFileMock = vi.mocked(readFile);
 const writeFileMock = vi.mocked(writeFile);
 const chmodMock = vi.mocked(chmod);
 
-/** An ENOENT rejection, as `node:fs` raises for a missing file. */
+/** @description An ENOENT rejection, as `node:fs` raises for a missing file. */
 function enoent(): NodeJS.ErrnoException {
   const error: NodeJS.ErrnoException = new Error('missing');
   error.code = 'ENOENT';
@@ -26,14 +26,14 @@ function enoent(): NodeJS.ErrnoException {
   return error;
 }
 
-/** The string contents handed to the most recent writeFile call. */
+/** @description The string contents handed to the most recent writeFile call. */
 function lastWritten(): string {
   const calls = writeFileMock.mock.calls;
 
   return String(calls[calls.length - 1]?.[1]);
 }
 
-/** The `KEY=VALUE` lines of a rendered file, in order (comments dropped). */
+/** @description The `KEY=VALUE` lines of a rendered file, in order (comments dropped). */
 function keyLines(contents: string): string[] {
   return contents
     .split('\n')

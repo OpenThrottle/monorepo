@@ -46,7 +46,7 @@ const statusChange = (id: string, to: string): LinkedArtifactRow => {
   });
 };
 
-/** The panel reads planId from route params, so the stub must supply one. */
+/** @description The panel reads planId from route params, so the stub must supply one. */
 const renderPanel = (props: LinkedArtifactsPanelProps): RenderResult => {
   const Component = () => {
     return <LinkedArtifactsPanel {...props} />;

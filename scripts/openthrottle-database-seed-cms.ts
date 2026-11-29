@@ -40,7 +40,7 @@ const logger = createLogger();
  * NODE_ENV=production or when the Postgres host is not local.
  */
 
-/** Hosts that count as "local": loopback names/addresses and the compose service name. */
+/** @description Hosts that count as "local": loopback names/addresses and the compose service name. */
 const LOCAL_POSTGRES_HOSTS: ReadonlySet<string> = new Set([
   '::1',
   '127.0.0.1',
@@ -48,12 +48,12 @@ const LOCAL_POSTGRES_HOSTS: ReadonlySet<string> = new Set([
   'postgres',
 ]);
 
-/** Absolute path to the seed file, resolved from the current working directory. */
+/** @description Absolute path to the seed file, resolved from the current working directory. */
 export function defaultCmsSeedPath(): string {
   return join(process.cwd(), 'databases', 'cms', 'seeds', 'cms.sql');
 }
 
-/** Connection URL of the `cms` database, derived from the primary URL and `env`. */
+/** @description Connection URL of the `cms` database, derived from the primary URL and `env`. */
 export function cmsDatabaseUrl(
   primaryUrl: string,
   env: NodeJS.ProcessEnv = process.env,
@@ -68,7 +68,7 @@ export function cmsDatabaseUrl(
 }
 
 /**
- * Production guard. Returns a human-readable refusal reason, or `undefined` when
+ * @description Production guard. Returns a human-readable refusal reason, or `undefined` when
  * seeding is allowed (NODE_ENV is not `production` AND the host is local).
  */
 export function cmsSeedRefusal(

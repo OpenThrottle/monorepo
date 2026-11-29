@@ -31,7 +31,7 @@ export interface LinkedArtifactGroupModel<T extends GroupableArtifact> {
   type: string;
 }
 
-/** Position in the curated order; unranked types sort after all ranked ones. */
+/** @description Position in the curated order; unranked types sort after all ranked ones. */
 const rankOf = (type: string): number => {
   const index = LINKED_ARTIFACT_GROUP_ORDER.indexOf(type);
   return index === -1 ? LINKED_ARTIFACT_GROUP_ORDER.length : index;

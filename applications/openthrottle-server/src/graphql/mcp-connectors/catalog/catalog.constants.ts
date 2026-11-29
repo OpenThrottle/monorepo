@@ -1,12 +1,12 @@
 import type { McpConnectorCatalogEntry } from './catalog.types.ts';
-/** Registry/host each connector is sourced from. */
+/** @description Registry/host each connector is sourced from. */
 export const MCP_CONNECTOR_PROVIDERS = [
   'anthropic-directory',
   'mcp-registry',
   'vendor-remote',
 ] as const;
 
-/** Transport the connector's MCP server speaks. */
+/** @description Transport the connector's MCP server speaks. */
 export const MCP_CONNECTOR_TRANSPORTS = [
   'local-stdio',
   'remote-http',
@@ -14,7 +14,7 @@ export const MCP_CONNECTOR_TRANSPORTS = [
 ] as const;
 
 /**
- * The curated top-10, alphabetized by key. Provider spread: 6 anthropic-directory,
+ * @description The curated top-10, alphabetized by key. Provider spread: 6 anthropic-directory,
  * 2 vendor-remote, 2 mcp-registry. Auth spread: 8 oauth, 2 api_token.
  */
 export const MCP_CONNECTOR_CATALOG: readonly McpConnectorCatalogEntry[] = [

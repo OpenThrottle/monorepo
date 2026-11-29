@@ -4,7 +4,7 @@ import type { ChatDraftsState } from '../data/chat-drafts-state';
 import { normalizeChatDraftsState } from './normalizeChatDraftsState';
 
 /**
- * SSR-guarded JSON storage that normalizes on read: a no-op store on the
+ * @description SSR-guarded JSON storage that normalizes on read: a no-op store on the
  * server, localStorage in the browser. No cross-tab `subscribe`, matching the
  * toolbar atom.
  */

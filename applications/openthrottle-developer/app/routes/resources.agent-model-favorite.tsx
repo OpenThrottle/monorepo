@@ -3,7 +3,7 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import type { Route } from '@/app/routes/+types/resources.agent-model-favorite';
 import { SetAgentModelFavoriteDocument } from '~/__generated__/graphql';
 
-/** JSON shape returned by the toggle (mirrors SetAgentModelFavoriteResult + a client error slot). */
+/** @description JSON shape returned by the toggle (mirrors SetAgentModelFavoriteResult + a client error slot). */
 export interface AgentModelFavoriteActionResult {
   readonly driver: string;
   readonly errorMessage: string | null;
@@ -12,7 +12,7 @@ export interface AgentModelFavoriteActionResult {
 }
 
 /**
- * Resource route action backing the /settings/agents per-MODEL favorite toggle —
+ * @description Resource route action backing the /settings/agents per-MODEL favorite toggle —
  * `POST /resources/agent-model-favorite` with `driver` + `model` + `favorite` fields. The server
  * re-validates the driver against the drivers registry and enforces the SETTINGS_WRITE permission,
  * so a forged post from a user without permission is rejected server-side. On failure the caller

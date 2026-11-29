@@ -14,7 +14,7 @@ export type ToolArgumentKindsKey = keyof typeof TOOL_ARGUMENT_KINDS;
 export type ToolArgumentKindsValue =
   (typeof TOOL_ARGUMENT_KINDS)[ToolArgumentKindsKey];
 
-/** Input keys that hold the argument, tried in order, per kind. Event shapes differ per CLI. */
+/** @description Input keys that hold the argument, tried in order, per kind. Event shapes differ per CLI. */
 export const TOOL_ARGUMENT_FIELDS: Readonly<
   Record<ToolArgumentKindsValue, readonly string[]>
 > = {
@@ -31,7 +31,7 @@ export const TOOL_ARGUMENT_FIELDS: Readonly<
   pattern: ['pattern', 'Pattern', 'query'],
 };
 
-/** Lower-cased tool name to the kind of argument it shows; any other tool stays a bare name. */
+/** @description Lower-cased tool name to the kind of argument it shows; any other tool stays a bare name. */
 export const TOOL_ARGUMENT_KIND_BY_TOOL: Readonly<
   Record<string, ToolArgumentKindsValue>
 > = {
@@ -53,7 +53,7 @@ export const TOOL_ARGUMENT_KIND_BY_TOOL: Readonly<
   write_file: TOOL_ARGUMENT_KINDS.path,
 };
 
-/** Longest rendered argument per kind, in characters. */
+/** @description Longest rendered argument per kind, in characters. */
 export const TOOL_ARGUMENT_MAX_LENGTH: Readonly<
   Record<ToolArgumentKindsValue, number>
 > = {
@@ -62,7 +62,7 @@ export const TOOL_ARGUMENT_MAX_LENGTH: Readonly<
   pattern: 60,
 };
 
-/** Hard cap on a whole `→ <tool> <argument>` line. */
+/** @description Hard cap on a whole `→ <tool> <argument>` line. */
 export const TOOL_LINE_MAX_LENGTH = 100;
 
 export const TOOL_LINE_ELLIPSIS = '…';

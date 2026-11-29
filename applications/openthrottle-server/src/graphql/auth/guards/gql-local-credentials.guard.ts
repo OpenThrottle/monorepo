@@ -7,10 +7,10 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { GqlExecutionContext } from '@nestjs/graphql';
 import { LoggerService } from '@openthrottle/nestjs-modules';
 
-/** RFC 5321 maximum total email length. */
+/** @description RFC 5321 maximum total email length. */
 const MAX_EMAIL_LENGTH = 320;
 
-/** Upper bound for an accepted password; longer values are rejected before hashing. */
+/** @description Upper bound for an accepted password; longer values are rejected before hashing. */
 const MAX_PASSWORD_LENGTH = 256;
 
 @Injectable()

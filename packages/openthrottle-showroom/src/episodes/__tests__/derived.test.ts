@@ -24,7 +24,7 @@ import {
 import type { Variant } from '../types.ts';
 
 /**
- * Episode 05's shipping narration, cue for cue. The times are the beat times the
+ * @description Episode 05's shipping narration, cue for cue. The times are the beat times the
  * markdown table carries; under the typed format they are the variant's own.
  */
 const CONNECT_OT_MCP: Variant = {

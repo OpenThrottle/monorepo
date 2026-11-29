@@ -22,7 +22,7 @@ export const Default: Story = {
   ),
 };
 
-/** In flowing copy, which is where the left border and spacing have to work. */
+/** @description In flowing copy, which is where the left border and spacing have to work. */
 export const InProse: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

@@ -5,7 +5,7 @@ import { BUILD_STATUS } from './chart-fixtures.stories-data';
 import { SimplePieChart } from './SimplePieChart';
 
 /**
- * Naming the instantiated type keeps the args strongly typed; the plain
+ * @description Naming the instantiated type keeps the args strongly typed; the plain
  * `satisfies Meta<typeof SimplePieChart>` form collapses the row generic to its
  * default and rejects the fixture.
  */
@@ -26,7 +26,7 @@ export default meta;
 
 type Story = StoryObj<SimplePieChartStory>;
 
-/** `variant` defaults to `donut`; slice colors come from the chart tokens. */
+/** @description `variant` defaults to `donut`; slice colors come from the chart tokens. */
 export const Default: Story = {
   render: (args) => (
     <div className="h-64 w-[32rem]">
@@ -44,7 +44,7 @@ export const Pie: Story = {
   ),
 };
 
-/** `innerRadiusRatio` widens or narrows the donut hole. */
+/** @description `innerRadiusRatio` widens or narrows the donut hole. */
 export const ThinDonut: Story = {
   args: { innerRadiusRatio: 0.75 },
   render: (args) => (

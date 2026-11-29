@@ -17,7 +17,7 @@ export const PLANS_PROJECT_SORT_ORDER_SCOPE: SortOrderScope = {
   tiebreakColumn: 'created_at',
 };
 
-/** Page size `listFiltered` serves when the caller sends no `limit`. */
+/** @description Page size `listFiltered` serves when the caller sends no `limit`. */
 export const LIST_PLANS_FILTERED_DEFAULT_LIMIT = 20;
 
 /**

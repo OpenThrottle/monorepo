@@ -28,7 +28,7 @@ import type {
 } from './plan-runs-stale-sweep.types.ts';
 
 const CONCURRENCY = 1;
-/** How many recent runs to inspect when deciding whether a plan still has a live run. */
+/** @description How many recent runs to inspect when deciding whether a plan still has a live run. */
 const RECONCILE_RUN_LOOKBACK = 20;
 
 /**

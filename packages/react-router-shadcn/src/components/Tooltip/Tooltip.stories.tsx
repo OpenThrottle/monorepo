@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `TooltipProvider` is required — it owns the shared open/close delay for every
+ * @description `TooltipProvider` is required — it owns the shared open/close delay for every
  * tooltip beneath it. Apps usually mount one high in the tree; each story mounts
  * its own so it stands alone. Content is portalled, so it only enters the DOM on
  * hover or focus.
@@ -37,7 +37,7 @@ export const Default: Story = {
   ),
 };
 
-/** `defaultOpen` pins it open so the Docs page shows the content. */
+/** @description `defaultOpen` pins it open so the Docs page shows the content. */
 export const Open: Story = {
   render: () => (
     <TooltipProvider>
@@ -51,7 +51,7 @@ export const Open: Story = {
   ),
 };
 
-/** Placement is a `TooltipContent` prop; the arrow follows automatically. */
+/** @description Placement is a `TooltipContent` prop; the arrow follows automatically. */
 export const Sides: Story = {
   render: () => (
     <TooltipProvider>
@@ -70,7 +70,7 @@ export const Sides: Story = {
 };
 
 /**
- * `delayDuration` on the provider governs how long a pointer must rest before
+ * @description `delayDuration` on the provider governs how long a pointer must rest before
  * the tooltip opens — set to 0 here, the default is longer.
  */
 export const NoDelay: Story = {

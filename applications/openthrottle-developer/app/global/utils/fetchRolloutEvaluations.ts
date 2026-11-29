@@ -29,7 +29,7 @@ const buildRolloutEvaluationsUrl = (args: {
 };
 
 /**
- * Fetches evaluated flags for the given applicationKey (+ optional anonymousId).
+ * @description Fetches evaluated flags for the given applicationKey (+ optional anonymousId).
  */
 export const fetchRolloutEvaluations: RolloutFetchEvaluations = async (
   args,

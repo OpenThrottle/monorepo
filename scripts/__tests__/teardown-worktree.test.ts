@@ -23,7 +23,7 @@ import {
 import { pidfilePath, renderPidRecord } from '../utils/worktree-serve.ts';
 
 /**
- * The guard rail these tests exist for: teardown runs `docker compose down`, and the one thing it
+ * @description The guard rail these tests exist for: teardown runs `docker compose down`, and the one thing it
  * must never do is bring down the primary checkout's stack while a developer is working in it.
  */
 describe('resolveWorktreeComposeProject', () => {
@@ -133,7 +133,7 @@ describe('teardownComposeArgs', () => {
 });
 
 /**
- * Shared-worktree teardown deletes BullMQ keys from the PRIMARY's Redis, so the pattern it scans is
+ * @description Shared-worktree teardown deletes BullMQ keys from the PRIMARY's Redis, so the pattern it scans is
  * the whole safety story: exactly this worktree's prefix, colon-terminated, never anything wider.
  */
 describe('resolveWorktreeQueuePrefix', () => {

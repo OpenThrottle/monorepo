@@ -12,7 +12,7 @@ export interface RolloutProviderProps<
 }
 
 /**
- * Root provider that hydrates typed rollout evaluations for nested hooks.
+ * @description Root provider that hydrates typed rollout evaluations for nested hooks.
  *
  * @public
  */

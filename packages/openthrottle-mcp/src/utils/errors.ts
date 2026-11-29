@@ -21,7 +21,7 @@ function errorContent(message: string): {
 }
 
 /**
- * Structural view of a Zod issue that works for both the `zod/v3` compat
+ * @description Structural view of a Zod issue that works for both the `zod/v3` compat
  * schemas (generated `*InputSchema()`) and the native `zod` schemas the ad-hoc
  * tool parameters use — we only read fields common to both.
  */
@@ -36,7 +36,7 @@ interface ZodIssueLike {
   readonly type?: string;
 }
 
-/** Structural view of a `ZodError` (v3 or v4) — just its issue list. */
+/** @description Structural view of a `ZodError` (v3 or v4) — just its issue list. */
 interface ZodErrorLike {
   readonly issues: ReadonlyArray<ZodIssueLike>;
 }
@@ -48,7 +48,7 @@ const isZodErrorLike = (
 };
 
 /**
- * Humanize a field path segment to sentence case (camelCase / snake_case →
+ * @description Humanize a field path segment to sentence case (camelCase / snake_case →
  * "Start iso"). Mirrors `humanizeFieldLabel` in
  * `@openthrottle/react-router-graphql` (which openthrottle-mcp cannot import —
  * it is a web/source-first package). Kept small and in sync intentionally; a
@@ -65,7 +65,7 @@ const humanizeLabel = (path: ReadonlyArray<PropertyKey>): string => {
   return words === '' ? last : words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-/** First humanized message per dot-joined field path, joined with `; `. */
+/** @description First humanized message per dot-joined field path, joined with `; `. */
 const formatZodError = (error: ZodErrorLike): string => {
   const byPath = new Map<string, string>();
   for (const issue of error.issues) {
@@ -210,7 +210,7 @@ export function sanitizedMessageForCategory(category: ErrorCategory): string {
   return sanitizedMessageByCategory[category];
 }
 
-/** Max length of a surfaced application-error detail (keeps the one-liner, bounds any leakage). */
+/** @description Max length of a surfaced application-error detail (keeps the one-liner, bounds any leakage). */
 const MAX_APP_ERROR_DETAIL_LEN = 300;
 
 /**

@@ -1,7 +1,7 @@
 import { act } from '@testing-library/react';
 
 /**
- * Fires a `paste` or `drop` carrying files at an element. jsdom has no
+ * @description Fires a `paste` or `drop` carrying files at an element. jsdom has no
  * ClipboardEvent / DragEvent / DataTransfer, so the payload is attached as the
  * property React reads (`clipboardData` / `dataTransfer`).
  */

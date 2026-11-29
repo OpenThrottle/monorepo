@@ -17,7 +17,7 @@ import {
 } from '~/__generated__/graphql';
 import { AddProjectSkillTagInputSchema } from '~/__generated__/schemas';
 
-/** Skill-tag forms label their `slug` field as "Skill slug" in error copy. */
+/** @description Skill-tag forms label their `slug` field as "Skill slug" in error copy. */
 const SKILL_TAG_LABELS = { slug: 'Skill slug' } as const;
 
 export const SKILL_RECORD_TAG_INTENTS = {

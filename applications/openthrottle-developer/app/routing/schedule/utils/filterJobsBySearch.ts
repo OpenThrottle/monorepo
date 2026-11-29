@@ -1,7 +1,7 @@
 import type { ScheduledJobCardFragment } from '~/__generated__/graphql';
 import { describeScheduleCadence } from '~/routing/schedule/utils/describeScheduleCadence';
 
-/** Client-side filter until the schedule list supports server-side search. */
+/** @description Client-side filter until the schedule list supports server-side search. */
 export const filterJobsBySearch = (
   jobs: ScheduledJobCardFragment[],
   search: string,

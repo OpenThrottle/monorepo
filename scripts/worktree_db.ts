@@ -25,10 +25,10 @@ import { configureIsolatedDb, seedIsolatedDatabase } from './utils/worktree-db-i
 
 const logger = createLogger();
 
-/** The commands this script understands. */
+/** @description The commands this script understands. */
 export const COMMANDS = ['isolate'] as const;
 
-/** Run `isolate` for the worktree at `root`; returns the process exit code. */
+/** @description Run `isolate` for the worktree at `root`; returns the process exit code. */
 export const isolate = (root: string): number => {
   const result = configureIsolatedDb(root);
 

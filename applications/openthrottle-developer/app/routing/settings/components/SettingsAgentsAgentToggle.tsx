@@ -10,7 +10,7 @@ import { useFetcher, useRevalidator } from 'react-router';
 import type { action as agentEnabledAction } from '~/routes/resources.agent-enabled';
 import { SETTINGS_AGENTS_COPY } from '~/routing/settings/data/copy';
 
-/** Resource-route action path backing the per-agent enable/disable toggle. */
+/** @description Resource-route action path backing the per-agent enable/disable toggle. */
 const AGENT_ENABLED_ACTION = '/resources/agent-enabled';
 
 export interface SettingsAgentsAgentToggleProps {

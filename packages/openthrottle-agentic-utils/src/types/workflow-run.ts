@@ -1,5 +1,5 @@
 /**
- * Align structured logs using `correlationId` (and optionally `queueJobId`,
+ * @description Align structured logs using `correlationId` (and optionally `queueJobId`,
  * `queueName`) so aggregators can join with queue metrics such as `WORKFLOW_EVENT`.
  */
 export interface WorkflowCorrelation {

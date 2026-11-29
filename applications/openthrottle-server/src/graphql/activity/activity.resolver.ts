@@ -31,14 +31,14 @@ function getTimestamp(row: ActivityRow): Date {
 }
 
 /**
- * Items returned when the caller does not paginate. Matches the ceiling already
+ * @description Items returned when the caller does not paginate. Matches the ceiling already
  * applied to an explicit `limit`, so an unpaginated request behaves like asking
  * for the first (largest allowed) page rather than for the entire range.
  */
 const ACTIVITY_DEFAULT_LIMIT = 500;
 
 /**
- * Absolute ceiling on rows read from any single leg, whatever offset is asked
+ * @description Absolute ceiling on rows read from any single leg, whatever offset is asked
  * for. Deep offset pagination is inherently expensive, and the real callers
  * never go there — the dashboard does not paginate at all and `limit` is capped
  * at 500 — so this exists purely so a pathological `offset` cannot turn into an

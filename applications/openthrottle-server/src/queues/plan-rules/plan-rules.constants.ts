@@ -1,10 +1,10 @@
-/** Queue name for tag→action rule evaluation. */
+/** @description Queue name for tag→action rule evaluation. */
 export const PLAN_RULES_QUEUE_NAME = 'plan-rules';
 
-/** Job name for one plan evaluation pass. */
+/** @description Job name for one plan evaluation pass. */
 export const PLAN_RULES_EVALUATE_JOB_NAME = 'evaluate';
 
-/** Worker concurrency: evaluations are cheap DB reads + ledger writes. */
+/** @description Worker concurrency: evaluations are cheap DB reads + ledger writes. */
 export const PLAN_RULES_WORKER_CONCURRENCY = 2;
 /**
  * @description What caused an evaluation pass. Informational (logged and kept
@@ -22,5 +22,5 @@ export type PlanRulesTriggerKindsKey = keyof typeof PLAN_RULES_TRIGGER_KINDS;
 export type PlanRulesTriggerKindsValue =
   (typeof PLAN_RULES_TRIGGER_KINDS)[PlanRulesTriggerKindsKey];
 
-/** Token standing in for a null environment inside a dedup id. */
+/** @description Token standing in for a null environment inside a dedup id. */
 export const PLAN_RULES_NULL_ENVIRONMENT_TOKEN = 'none';

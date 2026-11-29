@@ -29,7 +29,7 @@ import type {
   ResolveOtWorktreeScriptParams,
 } from './ot-worktree-script.types.ts';
 
-/** True when `path` is a regular file this process can read. */
+/** @description True when `path` is a regular file this process can read. */
 const isReadableFile = (path: string): boolean => {
   try {
     if (!statSync(path).isFile()) return false;

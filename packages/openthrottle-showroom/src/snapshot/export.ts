@@ -67,11 +67,11 @@ export const SNAPSHOT_SCOPE: SnapshotScope = {
   ],
 };
 
-/** The manifest file listing exported tables in load order, with row counts. */
+/** @description The manifest file listing exported tables in load order, with row counts. */
 export const SNAPSHOT_TABLES_FILE = '_tables.json';
 
 /**
- * Declared as a type alias, not an interface, so it carries the implicit index
+ * @description Declared as a type alias, not an interface, so it carries the implicit index
  * signature `stableStringifyManifest` needs to serialize it.
  */
 export type SnapshotTableSummary = {

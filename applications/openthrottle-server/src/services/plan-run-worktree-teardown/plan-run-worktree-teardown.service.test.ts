@@ -93,7 +93,7 @@ const ok = (callback: ExecCallback, stdout: string): void => {
   callback(null, { stderr: '', stdout });
 };
 
-/** Answers git, bash (destroy.sh) and pnpm calls from one description of the worktree's state. */
+/** @description Answers git, bash (destroy.sh) and pnpm calls from one description of the worktree's state. */
 const withGit = (state: GitState): void => {
   mockExecFile.mockImplementation(
     (
@@ -149,7 +149,7 @@ const withGit = (state: GitState): void => {
   );
 };
 
-/** Paths in `linked` are linked worktrees (`.git` is a file); the base checkout has a `.git` dir. */
+/** @description Paths in `linked` are linked worktrees (`.git` is a file); the base checkout has a `.git` dir. */
 const withDisk = (linked: readonly string[]): void => {
   mockStatSync.mockImplementation((path: string) => {
     const owner = path.endsWith('/.git')
@@ -203,7 +203,7 @@ const build = (options: {
   return { deleteWorktreeCheckout, service };
 };
 
-/** Every non-git command the service spawned, as `<file> <args>`. */
+/** @description Every non-git command the service spawned, as `<file> <args>`. */
 const commandCalls = (): string[] => {
   return mockExecFile.mock.calls
     .filter((call) => call[0] !== 'git')
@@ -213,7 +213,7 @@ const commandCalls = (): string[] => {
     });
 };
 
-/** The worktree's package.json: monorepo-shaped (defines worktree:serve), or absent (foreign). */
+/** @description The worktree's package.json: monorepo-shaped (defines worktree:serve), or absent (foreign). */
 const withPackageJson = (manifest: object | null): void => {
   mockReadFileSync.mockImplementation(() => {
     if (manifest === null) {

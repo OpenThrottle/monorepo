@@ -25,7 +25,7 @@ const SCENARIO: Scenario = {
 const NOTES = `# Replay fixture notes\n\nThis file exists so a tool-use scenario has something to read.\n`;
 
 /**
- * The shared scenarios every backend records. Prompts are deliberately tiny
+ * @description The shared scenarios every backend records. Prompts are deliberately tiny
  * and deterministic so a re-record diff shows protocol change, not model drift.
  *
  * @public

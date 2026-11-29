@@ -37,7 +37,7 @@ const escapeRegex = (char: string): string => {
 };
 
 /**
- * A regular expression for one path segment of a zsh glob, or null when the
+ * @description A regular expression for one path segment of a zsh glob, or null when the
  * segment holds no unescaped glob character (it is a literal name).
  *
  * @public
@@ -76,7 +76,7 @@ export const globSegmentToRegExp = (segment: string): RegExp | null => {
   return new RegExp(`^${source}$`);
 };
 
-/** Split a pattern at unescaped slashes. */
+/** @description Split a pattern at unescaped slashes. */
 const splitSegments = (pattern: string): readonly string[] => {
   const segments: string[] = [];
   let current = '';
@@ -107,7 +107,7 @@ const isMissing = (err: unknown): boolean => {
 };
 
 /**
- * Whether `pattern`, resolved against `cwd`, matches anything. Throws
+ * @description Whether `pattern`, resolved against `cwd`, matches anything. Throws
  * {@link GlobBudgetExceeded} past `maxEntries` directory entries.
  */
 const globHasMatch = async (
@@ -200,7 +200,7 @@ const globHasMatch = async (
 };
 
 /**
- * A bounded filesystem {@link GlobMatcher}.
+ * @description A bounded filesystem {@link GlobMatcher}.
  *
  * @public
  */

@@ -8,7 +8,7 @@ import {
 } from '../auth-principal/auth-principal.utils.ts';
 import { getRequestFromExecutionContext } from '../get-request-from-execution-context/get-request-from-execution-context.utils.ts';
 
-/** Fields selectable via `@CurrentUser('sub')` on {@link AuthPrincipal}. */
+/** @description Fields selectable via `@CurrentUser('sub')` on {@link AuthPrincipal}. */
 export type CurrentUserProperty = 'sub' | 'kind';
 
 /**

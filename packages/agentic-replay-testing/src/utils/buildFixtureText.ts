@@ -17,7 +17,7 @@ export type FixtureTextResult =
   | { readonly ok: true; readonly text: string };
 
 /**
- * Build the fixture text for one capture recorded in `cwd`. Pass ONE sanitizer
+ * @description Build the fixture text for one capture recorded in `cwd`. Pass ONE sanitizer
  * for every turn of a scenario, so an id one turn reports and the next sends
  * back maps to the same placeholder in both transcripts.
  *

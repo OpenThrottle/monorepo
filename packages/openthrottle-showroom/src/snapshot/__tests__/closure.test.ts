@@ -10,7 +10,7 @@ import {
 import type { DatabaseSchema, TableSchema } from '../schema.ts';
 
 /**
- * A miniature of the real graph: `plans` is the windowed root; `tasks` (with a
+ * @description A miniature of the real graph: `plans` is the windowed root; `tasks` (with a
  * self-FK) and `plan_runs` hang below it; `projects` and `users` are
  * integrity-only parents; `mcp_connector_connections` hangs below `users` and
  * must NEVER be pulled just because a user was — that asymmetry is the whole
@@ -153,7 +153,7 @@ const createFetcher = (
 const DELETED_AT = '2026-01-20T00:00:00Z';
 
 /**
- * In the window: a live plan on a soft-deleted project, and a soft-deleted plan
+ * @description In the window: a live plan on a soft-deleted project, and a soft-deleted plan
  * whose tasks were cascade-deleted with it, plus one live task the cascade
  * missed.
  */

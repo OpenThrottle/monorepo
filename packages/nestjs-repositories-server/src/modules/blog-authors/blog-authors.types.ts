@@ -6,7 +6,7 @@ import type { BlogAuthor } from './blog-author.entity.ts';
 import type { BlogAuthorsRepository } from './blog-authors.repository.ts';
 
 /**
- * Scalar/column fields of {@link BlogAuthor} (no relations).
+ * @description Scalar/column fields of {@link BlogAuthor} (no relations).
  * @public
  */
 export type BlogAuthorData = Pick<
@@ -23,7 +23,7 @@ export type BlogAuthorData = Pick<
 >;
 
 /**
- * Input for {@link BlogAuthorsRepository.upsertAuthor}. The write replaces the author's fields:
+ * @description Input for {@link BlogAuthorsRepository.upsertAuthor}. The write replaces the author's fields:
  * an omitted or `null` bio / avatar clears the column. `userId` is deliberately not settable.
  * @public
  */

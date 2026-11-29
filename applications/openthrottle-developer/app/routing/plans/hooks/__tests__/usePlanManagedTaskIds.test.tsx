@@ -13,7 +13,7 @@ interface RuleApplication {
 }
 
 /**
- * The ledger is a deferred loader key, so the hook reads it through a promise
+ * @description The ledger is a deferred loader key, so the hook reads it through a promise
  * and the managed set starts empty until that promise settles.
  */
 interface LoaderData {

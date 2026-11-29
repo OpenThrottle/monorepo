@@ -24,10 +24,10 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import type { BashGuardContext, BashGuardResult } from '../index.ts';
 import { evaluateBashGuard, formatBashGuardFindings } from '../index.ts';
 
-/** The rendered allow. Also the entrypoint's answer on any internal failure. */
+/** @description The rendered allow. Also the entrypoint's answer on any internal failure. */
 export const CURSOR_SHELL_ALLOW = `${JSON.stringify({ permission: 'allow' })}\n`;
 
-/** The command and directory of a `beforeShellExecution` payload. */
+/** @description The command and directory of a `beforeShellExecution` payload. */
 export interface CursorShellCall {
   readonly command: string;
   readonly cwd: string | null;
@@ -37,7 +37,7 @@ const readNonEmpty = (value: unknown): string | null => {
   return typeof value === 'string' && value !== '' ? value : null;
 };
 
-/** The shell call in a `beforeShellExecution` payload, or null. */
+/** @description The shell call in a `beforeShellExecution` payload, or null. */
 export const readCursorShellCall = (raw: unknown): CursorShellCall | null => {
   if (!isRecord(raw) || typeof raw.command !== 'string') return null;
   const event = raw.hook_event_name;
@@ -47,7 +47,7 @@ export const readCursorShellCall = (raw: unknown): CursorShellCall | null => {
   return { command: raw.command, cwd };
 };
 
-/** The `beforeShellExecution` stdout for a guard result. Never empty. */
+/** @description The `beforeShellExecution` stdout for a guard result. Never empty. */
 export const renderCursorBashGuard = (result: BashGuardResult): string => {
   if (result.decision === 'allow') return CURSOR_SHELL_ALLOW;
   const message = formatBashGuardFindings(result.findings);
@@ -63,7 +63,7 @@ export const renderCursorBashGuard = (result: BashGuardResult): string => {
 };
 
 /**
- * Decide a Cursor `beforeShellExecution` payload end to end. A payload that is
+ * @description Decide a Cursor `beforeShellExecution` payload end to end. A payload that is
  * not a shell call is allowed; the directory falls back to `fallbackCwd`.
  */
 export const decideCursorBashGuard = async (

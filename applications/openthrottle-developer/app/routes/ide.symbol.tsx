@@ -5,7 +5,7 @@ import { GetWorkspaceSettingsDocument } from '~/__generated__/graphql';
 import { resolveSelectedRepository } from '~/routing/ide/utils/repositories';
 
 /**
- * Resource route (loader-only) for a single symbol's definition + references.
+ * @description Resource route (loader-only) for a single symbol's definition + references.
  * Hit by the `useSymbolDetails` fetcher with `?repositoryId=&path=&line=&name=`
  * when a symbol is clicked. The ts-morph engine call runs in a dynamically-imported
  * `.server` module so it never reaches the client bundle.

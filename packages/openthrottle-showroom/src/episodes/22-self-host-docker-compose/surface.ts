@@ -51,16 +51,16 @@ const repositoryFile = (name: string): string => {
   );
 };
 
-/** The real production compose file, byte for byte. */
+/** @description The real production compose file, byte for byte. */
 export const COMPOSE_FILE_TEXT = repositoryFile('docker-compose.yml');
 
 const ENV_DEFAULT_TEXT = repositoryFile('.env.default');
 
-/** The compose profile the episode brings up. */
+/** @description The compose profile the episode brings up. */
 export const COMPOSE_PROFILE = 'prod';
 
 /**
- * Services whose image ships a `HEALTHCHECK` instead of the compose file
+ * @description Services whose image ships a `HEALTHCHECK` instead of the compose file
  * declaring one. The test pins both facts (`Dockerfile.NestJS` and the
  * `service_healthy` conditions) so this cannot drift quietly.
  */
@@ -123,7 +123,7 @@ const describeService = (
 };
 
 /**
- * Parse the compose file's `services:` block just far enough to answer the
+ * @description Parse the compose file's `services:` block just far enough to answer the
  * questions the surface asks. A line parser, not a YAML parser: this package has
  * no YAML dependency, and the file's layout (two-space services, four-space keys)
  * is stable and checked by the test.
@@ -164,7 +164,7 @@ export const parseComposeServices = (text: string): ComposeService[] => {
 
 const allServices = parseComposeServices(COMPOSE_FILE_TEXT);
 
-/** `docker compose --profile prod config --services`, in file order. */
+/** @description `docker compose --profile prod config --services`, in file order. */
 export const PROFILE_SERVICES: readonly ComposeService[] = allServices.filter(
   (service) => {
     return (
@@ -177,11 +177,11 @@ export const PROFILE_SERVICES: readonly ComposeService[] = allServices.filter(
 const PROJECT_DISPLAY_NAME =
   /^name:\s*'([^']+)'/m.exec(COMPOSE_FILE_TEXT)?.[1] ?? '';
 
-/** Compose lowercases the project name to form network and container names. */
+/** @description Compose lowercases the project name to form network and container names. */
 const projectName = PROJECT_DISPLAY_NAME.toLowerCase();
 
 /**
- * Services in start order: a service comes after everything it depends on, waves in file
+ * @description Services in start order: a service comes after everything it depends on, waves in file
  * order. This is the order compose reports them in.
  */
 export const startOrder = (
@@ -215,7 +215,7 @@ export const startOrder = (
 };
 
 /**
- * The state `docker compose up -d` ends on for one container. See the file doc
+ * @description The state `docker compose up -d` ends on for one container. See the file doc
  * for the rule; `Exited` is any service something waits on with
  * `service_completed_successfully`.
  */
@@ -254,7 +254,7 @@ const containerLine = (service: ComposeService): string => {
 };
 
 /**
- * The two stretches of `up` output. The data stores and the one-shot migration go
+ * @description The two stretches of `up` output. The data stores and the one-shot migration go
  * first (nothing waits on anything but them), then the apps that wait on those.
  */
 const upHeader = `[+] Running ${String(ordered.length + 1)}/${String(ordered.length + 1)}`;
@@ -285,14 +285,14 @@ const envValue = (key: string): string => {
   return match?.[1] ?? '';
 };
 
-/** The port the `developer` service publishes (`.env.default`, interpolated by its `ports:` line). */
+/** @description The port the `developer` service publishes (`.env.default`, interpolated by its `ports:` line). */
 export const DEVELOPER_PORT = envValue('OPENTHROTTLE_DEVELOPER_PORT');
 
 const EXCERPT_KEYS = /^ {4}(depends_on|healthcheck|image|ports|profiles):/;
 const NESTED_KEYS = /^ {4}(depends_on|healthcheck|ports):/;
 
 /**
- * One service's slice of the compose file, as the real lines for its name,
+ * @description One service's slice of the compose file, as the real lines for its name,
  * `image`, `depends_on` (with conditions), `healthcheck`, `ports` and `profiles`.
  * Lines are copied, never rewritten; `…` marks a skipped run.
  */

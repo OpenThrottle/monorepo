@@ -52,7 +52,7 @@ export const Default: Story = {
   ),
 };
 
-/** Checkbox and radio items are controlled, so the story holds their state. */
+/** @description Checkbox and radio items are controlled, so the story holds their state. */
 export const CheckboxAndRadioItems: Story = {
   render: function CheckboxAndRadioItemsStory() {
     const [showPassed, setShowPassed] = React.useState(true);
@@ -90,7 +90,7 @@ export const CheckboxAndRadioItems: Story = {
   },
 };
 
-/** A submenu — `DropdownMenuSub` wraps its own trigger and content. */
+/** @description A submenu — `DropdownMenuSub` wraps its own trigger and content. */
 export const WithSubmenu: Story = {
   render: () => (
     <DropdownMenu>

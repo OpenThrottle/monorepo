@@ -38,7 +38,7 @@ export const DEFAULT_TRAJECTORY_LIMITS: TrajectoryLimits = {
   totalBytes: 4 * 1024 * 1024,
 };
 
-/** Room kept for the elision marker so a capped observation still fits its limit. */
+/** @description Room kept for the elision marker so a capped observation still fits its limit. */
 const MARKER_RESERVE_BYTES = 40;
 
 const encoder = new TextEncoder();

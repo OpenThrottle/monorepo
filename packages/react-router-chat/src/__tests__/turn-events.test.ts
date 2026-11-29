@@ -319,7 +319,7 @@ describe('foldPersistedTurnEvents', () => {
 });
 
 /**
- * One case per real driver metadata shape, so the resolver is pinned against
+ * @description One case per real driver metadata shape, so the resolver is pinned against
  * what each backend in `openthrottle-agentic-utils` actually emits rather than
  * an invented shape. The `name` literal must never surface as a tool name.
  */
@@ -461,7 +461,7 @@ describe('tool-name resolution', () => {
 });
 
 /**
- * claude streams a tool's arguments as `input_json_delta` chunks carrying only
+ * @description claude streams a tool's arguments as `input_json_delta` chunks carrying only
  * `{ index, partialJson }` — no callId, no name. Folding each into its own event
  * is what made a five-file read render 31 cards, 26 of them headed `tool`.
  */
@@ -556,7 +556,7 @@ describe('applyTurnToolResult with identity-less chunks', () => {
   });
 });
 
-/** The tool events' fields only, for compact assertions. */
+/** @description The tool events' fields only, for compact assertions. */
 const toolCards = (
   events: ReturnType<typeof applyTurnToolCall>,
 ): ReadonlyArray<Record<string, unknown>> => {

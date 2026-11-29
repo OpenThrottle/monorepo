@@ -25,13 +25,13 @@ import { RolloutService } from './rollout-flags.service.ts';
 import { principalIdToBucket } from './rollout-flags.utils.ts';
 
 const FIXED_NOW = new Date('2026-01-15T12:00:00.000Z');
-/** Last 8 hex → parseInt % 100 === 53 (`11111111`). */
+/** @description Last 8 hex → parseInt % 100 === 53 (`11111111`). */
 const userId = '11111111-1111-4111-8111-111111111111';
-/** Last 8 hex → parseInt % 100 === 6 (`22222222`). */
+/** @description Last 8 hex → parseInt % 100 === 6 (`22222222`). */
 const serviceAccountId = '22222222-2222-4222-8222-222222222222';
-/** Last 8 hex `00000000` → bucket 0. */
+/** @description Last 8 hex `00000000` → bucket 0. */
 const bucket0Id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaa00000000';
-/** Last 8 hex `00000063` → bucket 99. */
+/** @description Last 8 hex `00000063` → bucket 99. */
 const bucket99Id = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbb00000063';
 
 const userPrincipal: AuthPrincipal = {

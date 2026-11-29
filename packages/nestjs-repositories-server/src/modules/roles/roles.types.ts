@@ -6,7 +6,7 @@ import type { Role } from './role.entity.ts';
 import type { RolesRepository } from './roles.repository.ts';
 
 /**
- * Scalar/column fields of Role (no relations, no `deletedAt`).
+ * @description Scalar/column fields of Role (no relations, no `deletedAt`).
  * @public
  */
 export type RoleData = Pick<

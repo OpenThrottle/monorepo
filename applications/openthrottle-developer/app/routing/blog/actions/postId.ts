@@ -37,7 +37,7 @@ import {
   toBlogPostUnpublishResult,
 } from '~/routing/blog/utils/lifecycle';
 
-/** Reads the JSON body; `null` when it is missing or not JSON. */
+/** @description Reads the JSON body; `null` when it is missing or not JSON. */
 const readJsonBody = async (request: Request): Promise<unknown> => {
   try {
     return await request.json();
@@ -83,7 +83,7 @@ const runLifecycleMutation = async (
 };
 
 /**
- * Runs one lifecycle action (publish or schedule, unpublish, archive). Demands
+ * @description Runs one lifecycle action (publish or schedule, unpublish, archive). Demands
  * `blog:write` before anything else: the route's own gate only asks for
  * `blog:draft`, and these actions publish.
  */
@@ -117,7 +117,7 @@ const runLifecycleAction = async (
 };
 
 /**
- * Saves the editor's changes. `updateBlogPost` always runs (an empty patch
+ * @description Saves the editor's changes. `updateBlogPost` always runs (an empty patch
  * still performs the stale check), then `setBlogPostTags` when the tag set
  * changed.
  */

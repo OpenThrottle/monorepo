@@ -22,7 +22,7 @@ export interface DocsLandingProps {
 }
 
 /**
- * Card-grid overview of the docs section: an optional intro (rendered from a
+ * @description Card-grid overview of the docs section: an optional intro (rendered from a
  * Markdown entry, so it is present in SSR HTML) followed by one card per nav
  * group listing that group's pages. Pure from its props — the route decides
  * whether to render it (the `landing` flag) or fall back to the plain index page.

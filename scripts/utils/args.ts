@@ -9,19 +9,19 @@
  * conventions (`--strict`, `--json`, `--check`) while making them testable.
  */
 
-/** The script's own arguments (everything after the script path). */
+/** @description The script's own arguments (everything after the script path). */
 export const scriptArgs = (argv: string[] = process.argv): string[] => {
   return argv.slice(2);
 };
 
-/** True when the boolean flag is present (`--strict`). */
+/** @description True when the boolean flag is present (`--strict`). */
 export const hasFlag = (
   name: string,
   args: string[] = scriptArgs(),
 ): boolean => { return args.includes(`--${name}`) || args.some((arg) => arg.startsWith(`--${name}=`)); }; // prettier-ignore
 
 /**
- * The value of a `--name=value` or `--name value` flag, or undefined when
+ * @description The value of a `--name=value` or `--name value` flag, or undefined when
  * absent (or present with no value).
  */
 export const flagValue = (
@@ -42,7 +42,7 @@ export const flagValue = (
 };
 
 /**
- * Arguments that are not flags and not a flag's value. A bare token after
+ * @description Arguments that are not flags and not a flag's value. A bare token after
  * `--flag` is ambiguous without a spec, so callers list their value-taking
  * flags in `valueFlags`; only those consume the following token. (Prefer the
  * unambiguous `--flag=value` form in new scripts.)

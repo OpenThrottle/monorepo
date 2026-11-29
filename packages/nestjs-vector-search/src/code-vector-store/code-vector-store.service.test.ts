@@ -23,7 +23,7 @@ function defaultConfig(): EmbeddingConfig {
 
 const CONFIG = defaultConfig();
 
-/** A well-formed 768-dim embedding (matches the code_embeddings column width). */
+/** @description A well-formed 768-dim embedding (matches the code_embeddings column width). */
 function buildEmbedding(): number[] {
   return Array.from({ length: 768 }, (_unused, i) => i / 768);
 }

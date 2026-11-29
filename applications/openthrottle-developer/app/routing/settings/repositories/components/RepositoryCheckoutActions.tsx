@@ -11,7 +11,7 @@ import {
 } from '~/routing/settings/repositories/data/copy';
 import { REMOVE_PLAN_RUN_WORKTREE_INTENT } from '~/routing/settings/repositories/utils/missing-rows';
 
-/** The worktree on disk behind a checkout the server says is safe to remove. */
+/** @description The worktree on disk behind a checkout the server says is safe to remove. */
 export interface RemovableWorktree {
   branch: string | null;
   path: string;

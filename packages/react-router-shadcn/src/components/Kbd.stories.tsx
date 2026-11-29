@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** `KbdGroup` spaces a chord so the keys read as one shortcut. */
+/** @description `KbdGroup` spaces a chord so the keys read as one shortcut. */
 export const Chord: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

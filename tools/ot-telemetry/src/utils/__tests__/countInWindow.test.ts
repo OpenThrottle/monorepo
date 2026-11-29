@@ -17,7 +17,7 @@ function fakeProbe(hasDailyStats: boolean): CapabilityProbe {
   };
 }
 
-/** A real (never-connecting) Pool whose `.query` returns a scripted sequence of results, one per call. */
+/** @description A real (never-connecting) Pool whose `.query` returns a scripted sequence of results, one per call. */
 function poolReturning(
   results: ReadonlyArray<{ rows: readonly unknown[] }>,
 ): pg.Pool {

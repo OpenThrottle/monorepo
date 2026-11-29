@@ -13,7 +13,7 @@ const buildViewAction = (
 };
 
 /**
- * Maps notification severity to sonner toast method; optional action to open payload.link.
+ * @description Maps notification severity to sonner toast method; optional action to open payload.link.
  *
  * @public
  */

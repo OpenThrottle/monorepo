@@ -9,7 +9,7 @@ import { Factory } from 'fishery';
 import type { ProjectRepository } from './project-repository.entity.ts';
 
 /**
- * Factory for building ProjectRepository-shaped objects (plain data for mocks / tests).
+ * @description Factory for building ProjectRepository-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ projectId }).
  * @public
  */

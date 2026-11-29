@@ -43,7 +43,7 @@ export const SKILLS_ONBOARDING = {
 } satisfies GlobalFeatureOnboardingContent;
 
 /**
- * Page chrome for the `/skills` index — the heading and the line under it. The
+ * @description Page chrome for the `/skills` index — the heading and the line under it. The
  * "how it works" pitch lives in {@link SKILLS_ONBOARDING}; this is only the
  * standing description of what the list below shows.
  */
@@ -58,7 +58,7 @@ export const SKILLS_EMPTY_COPY = {
 } as const;
 
 /**
- * Copy for the GlobalToolbarSearch control on the skills index toolbar. The
+ * @description Copy for the GlobalToolbarSearch control on the skills index toolbar. The
  * control commits to `?search=` and the route filters entries client-side; the
  * label/placeholder live here so specs assert the same constants the UI renders.
  */
@@ -68,7 +68,7 @@ export const SKILLS_SEARCH_COPY = {
 } as const;
 
 /**
- * Copy for the effective-first "Model invocation" column and the skill detail
+ * @description Copy for the effective-first "Model invocation" column and the skill detail
  * cards. The override indicator marks a skill whose resolved (effective) state
  * diverges from its static frontmatter value.
  */
@@ -78,7 +78,7 @@ export const SKILLS_MODEL_INVOCATION_COPY = {
 } as const;
 
 /**
- * Copy for the /skills/:slug detail route (read view). The empty-content notice
+ * @description Copy for the /skills/:slug detail route (read view). The empty-content notice
  * covers a discovered entry whose file could not be read back. Two distinct
  * disabled-edit reasons: `editDisabledTooltip` for a deployed view with no
  * monorepo root, `editExternalTooltip` for an externally sourced skill (the more
@@ -97,7 +97,7 @@ export const SKILL_DETAIL_COPY = {
 } as const;
 
 /**
- * Copy for record-level skill tags (project_skills.tags) and DB-only orphans.
+ * @description Copy for record-level skill tags (project_skills.tags) and DB-only orphans.
  * Tags are edited against the caller's vocabulary; they are not written to
  * SKILL.md. Orphans stay until an explicit remove.
  */
@@ -110,7 +110,7 @@ export const SKILL_RECORD_TAGS_COPY = {
 } as const;
 
 /**
- * Copy for the per-skill usage detail card on /skills/:slug (last 30 days,
+ * @description Copy for the per-skill usage detail card on /skills/:slug (last 30 days,
  * single skill). Formatting helpers live in `data/skill-usage-detail.ts`; the
  * "missing outcomes are normal" hint is reused from the /usage `SKILL_USAGE_COPY`.
  */
@@ -136,7 +136,7 @@ export const SKILL_USAGE_DETAIL_COPY = {
 } as const;
 
 /**
- * Copy for the aggregate usage sections on the /skills index route (all skills,
+ * @description Copy for the aggregate usage sections on the /skills index route (all skills,
  * 30-day window). The "Usage over time" + "Top skills" headings and the empty
  * message are shared with the /usage route (SKILL_USAGE_COPY) — only the index
  * section heading, intro, and unavailable notice live here.
@@ -149,7 +149,7 @@ export const SKILLS_INDEX_USAGE_COPY = {
 } as const;
 
 /**
- * Copy for the /skills/:slug "Run skill" modal (interactive stream v1). The run
+ * @description Copy for the /skills/:slug "Run skill" modal (interactive stream v1). The run
  * button mirrors the schedule detail Run-now affordance; the modal composes a
  * `/<slug> <args>` invocation and streams the result via the shared chat path.
  */
@@ -173,7 +173,7 @@ export const SKILL_RUN_COPY = {
 } as const;
 
 /**
- * Copy for the skill write-back action. Every refusal names why the save was
+ * @description Copy for the skill write-back action. Every refusal names why the save was
  * rejected without writing; the ingest note reminds that server-side rows
  * (`projectSkills`) refresh on the next agent-asset ingest run, not on save.
  * `externalSkillError` covers the provenance gate: OpenThrottle-authored,
@@ -192,7 +192,7 @@ export const SKILL_WRITE_COPY = {
 } as const;
 
 /**
- * Copy for the create-a-skill route and its server action.
+ * @description Copy for the create-a-skill route and its server action.
  *
  * The refusal wording for the three collision cases is deliberately the same
  * wording `skills/ot-skill-sync/scripts/personal.sh` uses at the command line:
@@ -244,7 +244,7 @@ export const SKILL_CREATE_COPY = {
 } as const;
 
 /**
- * The consequence line the create form shows beneath the destination buttons —
+ * @description The consequence line the create form shows beneath the destination buttons —
  * one per destination, so the control explains what the choice DOES rather than
  * only naming it.
  */
@@ -260,7 +260,7 @@ export const SKILL_CREATE_DESTINATION_CONSEQUENCE: Readonly<
 };
 
 /**
- * Copy for the "Source" provenance column and the toolbar source filter.
+ * @description Copy for the "Source" provenance column and the toolbar source filter.
  * Backend `SkillSource` is `openthrottle | external`; the UI adds a third
  * local-only kind (`personal`, from `isPersonal`) so a skill from your own
  * directory is not labeled External. See `getSkillSourceKind`.
@@ -285,7 +285,7 @@ export const SKILLS_SOURCE_COPY = {
 } as const;
 
 /**
- * Copy for the skill-availability authoring surface (posture, rules, vocabulary). All of this
+ * @description Copy for the skill-availability authoring surface (posture, rules, vocabulary). All of this
  * concerns model auto-invocation only — human `/skill` invocation is never gated. Rename/remove
  * caveats are deliberately honest: those operations touch the workspace vocabulary alone and never
  * rewrite skill frontmatter or the rules that already reference a tag.
@@ -340,7 +340,7 @@ export const SKILL_AVAILABILITY_COPY = {
 } as const;
 
 /**
- * Page chrome for the standalone `/skills/vocabulary` route. The tag-manager
+ * @description Page chrome for the standalone `/skills/vocabulary` route. The tag-manager
  * widget still reads its own strings from `SKILL_AVAILABILITY_COPY.vocabulary`
  * (the two components import that block directly); this const only holds the
  * route-level title/description and the toolbar link that reaches it.

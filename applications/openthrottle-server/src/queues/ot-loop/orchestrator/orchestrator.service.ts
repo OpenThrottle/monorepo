@@ -159,7 +159,7 @@ interface CloseInput {
   readonly workSessionId: string | null | undefined;
 }
 
-/** What the review step decided: close with this outcome and report, or end the run with this result. */
+/** @description What the review step decided: close with this outcome and report, or end the run with this result. */
 type ReviewStep =
   | {
       readonly closing: ClosableOutcome;

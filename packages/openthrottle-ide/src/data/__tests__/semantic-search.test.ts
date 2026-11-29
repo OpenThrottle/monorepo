@@ -9,7 +9,7 @@ function chunk(path: string, content: string): CodeChunk {
   return { content, endLine: 1, id: `${path}:${content}`, path, startLine: 1 };
 }
 
-/** A store seeded with fixed matches; records the topK it was asked for. */
+/** @description A store seeded with fixed matches; records the topK it was asked for. */
 function seededStore(matches: VectorMatch[]): VectorStore & {
   readonly topKCalls: number[];
 } {

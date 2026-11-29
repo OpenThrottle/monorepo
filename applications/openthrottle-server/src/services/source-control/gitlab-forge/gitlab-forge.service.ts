@@ -42,7 +42,7 @@ const toRecords = (value: unknown): Record<string, unknown>[] => {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 };
 
-/** Lines a unified diff adds or removes, ignoring the `+++` / `---` file headers. */
+/** @description Lines a unified diff adds or removes, ignoring the `+++` / `---` file headers. */
 const countDiffLines = (
   diff: string,
 ): { additions: number; deletions: number } => {

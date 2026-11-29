@@ -14,7 +14,7 @@ const ok = (stdout: string): GitRunResult => {
 };
 const failed: GitRunResult = { ok: false, stdout: '' };
 
-/** A scripted git: the first rule whose prefix matches the argv answers. */
+/** @description A scripted git: the first rule whose prefix matches the argv answers. */
 function scriptGit(rules: ReadonlyArray<readonly [string, GitRunResult]>) {
   return (_root: string, args: readonly string[]): Promise<GitRunResult> => {
     const line = args.join(' ');

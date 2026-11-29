@@ -22,7 +22,7 @@ const options: UseAddFolderDialogOptions = {
 const value: { current: UseAddFolderDialogResult | null } = { current: null };
 
 /**
- * The one probe component (react/no-multi-comp): threads the route's action
+ * @description The one probe component (react/no-multi-comp): threads the route's action
  * `error` into the hook via `actionError` — mirroring how the route surfaces a
  * failed add — and renders an `addFolder` submit so tests can trigger the
  * navigation edge the close-on-success effect keys off of.

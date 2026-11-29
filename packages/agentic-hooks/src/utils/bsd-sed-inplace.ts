@@ -18,13 +18,13 @@ import type { BashGuardRule, BashSegment } from './bash-guard-types.ts';
 import { BASH_RULE_ALLOW } from './bash-guard-types.ts';
 import { stripCommandPrefixes } from './shell-words.ts';
 
-/** BSD sed options that take the following word as their value. */
+/** @description BSD sed options that take the following word as their value. */
 const VALUE_FLAGS: ReadonlySet<string> = new Set(['-e', '-f']);
 
-/** `-i` alone, or a cluster of value-less flags ending in it (`-Ei`, `-ni`). */
+/** @description `-i` alone, or a cluster of value-less flags ending in it (`-Ei`, `-ni`). */
 const INPLACE_FLAG = /^-[Ealnrsu]*i$/;
 
-/** A separate word BSD sed would sensibly take as a suffix (`.bak`, `.orig`). */
+/** @description A separate word BSD sed would sensibly take as a suffix (`.bak`, `.orig`). */
 const SUFFIX_WORD = /^\.[\w.-]*$/;
 
 const isSedBinary = (word: string | undefined): boolean => {
@@ -32,7 +32,7 @@ const isSedBinary = (word: string | undefined): boolean => {
 };
 
 /**
- * How one simple command uses `sed -i`, read the way BSD sed's getopt would:
+ * @description How one simple command uses `sed -i`, read the way BSD sed's getopt would:
  * not at all (`none`), with a suffix argument BSD accepts (`suffixed`), or
  * in the GNU form with none (`suffixless`).
  *

@@ -9,7 +9,7 @@ import {
 } from '~/__generated__/graphql';
 
 /**
- * Resource route action backing the admin header chat's streaming turn —
+ * @description Resource route action backing the admin header chat's streaming turn —
  * `POST /resources/conversation-stream`. The action body is single-sourced in
  * `@openthrottle/react-router-chat` ({@link createConversationStreamAction});
  * this route only supplies the app's generated Start/Cancel documents.

@@ -15,7 +15,7 @@ export const PROJECTS_ROW_ACTIONS_COPY = {
   view: `View project`,
 } as const;
 
-/** Fallback names for a project row whose name is missing. */
+/** @description Fallback names for a project row whose name is missing. */
 export const PROJECTS_TABLE_COPY = {
   untitled: `Untitled`,
   untitledProject: `Untitled project`,

@@ -25,7 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The empty-state family, composed the way a route uses it: media, title,
+ * @description The empty-state family, composed the way a route uses it: media, title,
  * description, then the action that resolves the emptiness.
  */
 export const Default: Story = {
@@ -46,7 +46,7 @@ export const Default: Story = {
 };
 
 /**
- * `EmptyMedia` is the only part with a `cva` map: `icon` gives the muted
+ * @description `EmptyMedia` is the only part with a `cva` map: `icon` gives the muted
  * rounded tile, `default` leaves the media bare.
  */
 export const MediaVariants: Story = {
@@ -69,7 +69,7 @@ export const MediaVariants: Story = {
   ),
 };
 
-/** Title only — the minimum that still reads as an intentional empty state. */
+/** @description Title only — the minimum that still reads as an intentional empty state. */
 export const TitleOnly: Story = {
   render: () => (
     <Empty className="w-96">

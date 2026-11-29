@@ -19,7 +19,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 
 type Metadata = Readonly<Record<string, unknown>>;
 
-/** Keys on a codex `item` that describe the item rather than the call. */
+/** @description Keys on a codex `item` that describe the item rather than the call. */
 const CODEX_ITEM_BOOKKEEPING = new Set([
   'aggregated_output',
   'exit_code',
@@ -45,7 +45,7 @@ const asText = (value: unknown): string => {
   return value === undefined || value === null ? '' : JSON.stringify(value);
 };
 
-/** Cursor names a tool with a KEY (`{ editToolCall: {…} }`); this returns that inner record. */
+/** @description Cursor names a tool with a KEY (`{ editToolCall: {…} }`); this returns that inner record. */
 const cursorToolBody = (toolCall: unknown): Metadata | undefined => {
   if (!isRecord(toolCall)) {
     return undefined;

@@ -1,4 +1,4 @@
-/** Reads the stored conversation id (trimmed), or null when absent or storage is unavailable. */
+/** @description Reads the stored conversation id (trimmed), or null when absent or storage is unavailable. */
 export const readConversationIdFromStorage = (key: string): string | null => {
   if (typeof sessionStorage === 'undefined') {
     return null;
@@ -12,7 +12,7 @@ export const readConversationIdFromStorage = (key: string): string | null => {
   }
 };
 
-/** Stores the conversation id; swallows storage failures (the id stays in memory only). */
+/** @description Stores the conversation id; swallows storage failures (the id stays in memory only). */
 export const writeConversationIdToStorage = (key: string, id: string): void => {
   if (typeof sessionStorage === 'undefined') {
     return;
@@ -25,7 +25,7 @@ export const writeConversationIdToStorage = (key: string, id: string): void => {
   }
 };
 
-/** Clears the stored conversation id; ignores storage failures. */
+/** @description Clears the stored conversation id; ignores storage failures. */
 export const clearConversationIdFromStorage = (key: string): void => {
   if (typeof sessionStorage === 'undefined') {
     return;

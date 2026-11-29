@@ -5,7 +5,7 @@ export interface TimelineDetailRowProps {
   readonly value: React.ReactNode;
 }
 
-/** One label/value line in the timeline detail panel. */
+/** @description One label/value line in the timeline detail panel. */
 export const TimelineDetailRow = (
   props: TimelineDetailRowProps,
 ): React.ReactElement => {

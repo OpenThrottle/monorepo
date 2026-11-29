@@ -2,7 +2,7 @@
  * @description App-layer ports for Stripe checkout and webhooks. Wire implementations via {@link StripeModule.forRootAsync}.
  */
 
-/** Payload passed to upsert from webhook handlers. */
+/** @description Payload passed to upsert from webhook handlers. */
 export interface StripeSubscriptionUpsertPayload {
   readonly cancelAtPeriodEnd: boolean;
   readonly currentPeriodEnd: Date | null;
@@ -13,7 +13,7 @@ export interface StripeSubscriptionUpsertPayload {
   readonly userId: string;
 }
 
-/** Partial update from webhook handlers. */
+/** @description Partial update from webhook handlers. */
 export interface StripeSubscriptionUpdatePayload {
   readonly currentPeriodEnd?: Date | null;
   readonly status?: string;

@@ -11,7 +11,7 @@ import type {
 } from './data-retention.types.ts';
 
 /**
- * The processor reads enforcement from the environment on every run, so each test
+ * @description The processor reads enforcement from the environment on every run, so each test
  * sets DATA_RETENTION_ENFORCE explicitly rather than relying on ambient state.
  */
 describe('DataRetentionProcessor', () => {

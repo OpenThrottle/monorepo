@@ -23,7 +23,7 @@ import type {
   NativeFolderPickResult,
   NativePickerContext,
 } from './native-folder-picker.types.ts';
-/** Loopback peer addresses accepted as "same machine" (raw TCP peer). */
+/** @description Loopback peer addresses accepted as "same machine" (raw TCP peer). */
 const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 
 /**
@@ -192,7 +192,7 @@ const readErrorStdout = (error: unknown): string => {
   return '';
 };
 
-/** Applies the shared path-safety posture, returning the canonical path or null. */
+/** @description Applies the shared path-safety posture, returning the canonical path or null. */
 const canonicalizeSafely = (path: string): string | null => {
   if (path.includes('\0') || !isAbsolute(path)) return null;
   try {

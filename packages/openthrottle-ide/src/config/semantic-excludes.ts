@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /**
- * Ripgrep globs the semantic code index leaves out on top of `.gitignore`: files that are
+ * @description Ripgrep globs the semantic code index leaves out on top of `.gitignore`: files that are
  * committed but are not code a person would search for — lockfiles, license texts, generated and
  * minified output, snapshots, line-delimited data dumps, and binary or media files. They crowd code
  * out of the top results; a lockfile is hundreds of chunks, and one data-dump line can be a
@@ -42,7 +42,7 @@ export const DEFAULT_SEMANTIC_EXCLUDE_GLOBS: readonly string[] = [
   'pnpm-lock.yaml',
 ];
 
-/** Attributes that mark a path as not hand-written code in GitHub's Linguist. */
+/** @description Attributes that mark a path as not hand-written code in GitHub's Linguist. */
 const NON_CODE_ATTRIBUTES = new Set([
   'linguist-generated',
   'linguist-generated=true',
@@ -51,7 +51,7 @@ const NON_CODE_ATTRIBUTES = new Set([
 ]);
 
 /**
- * Paths the workspace's root `.gitattributes` marks `linguist-generated` or `linguist-vendored`,
+ * @description Paths the workspace's root `.gitattributes` marks `linguist-generated` or `linguist-vendored`,
  * as ripgrep globs. Both use gitignore pattern rules, so a pattern carries over unchanged. A
  * missing or unreadable file yields no globs.
  */
@@ -77,7 +77,7 @@ async function gitattributesNonCodeGlobs(root: string): Promise<string[]> {
 }
 
 /**
- * The exclude globs for semantically indexing the workspace at `root`:
+ * @description The exclude globs for semantically indexing the workspace at `root`:
  * {@link DEFAULT_SEMANTIC_EXCLUDE_GLOBS} plus whatever its `.gitattributes` marks generated or
  * vendored. Pass the result as `WorkspaceConfig.exclude` to both `hashWorkspace` and
  * `indexWorkspace`, so a snapshot diff sees the same file set the index does.

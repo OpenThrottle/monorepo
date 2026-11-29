@@ -24,5 +24,5 @@ export interface ProfileExecutionRedactionOptions {
   readonly maxStringLength?: number;
 }
 
-/** A pluggable redactor that sanitizes an arbitrary value before it is captured. */
+/** @description A pluggable redactor that sanitizes an arbitrary value before it is captured. */
 export type ProfileExecutionRedactor = (value: unknown) => unknown;

@@ -5,13 +5,13 @@ import type {
   MCP_CONNECTOR_TRANSPORTS,
 } from './catalog.constants.ts';
 
-/** Source registry/host of a catalog connector. */
+/** @description Source registry/host of a catalog connector. */
 export type McpConnectorProvider = (typeof MCP_CONNECTOR_PROVIDERS)[number];
 
-/** Transport of a catalog connector's MCP server. */
+/** @description Transport of a catalog connector's MCP server. */
 export type McpConnectorTransport = (typeof MCP_CONNECTOR_TRANSPORTS)[number];
 
-/** One curated connector's static metadata. */
+/** @description One curated connector's static metadata. */
 export type McpConnectorCatalogEntry = {
   readonly authType: McpConnectorAuthType;
   readonly category: string;

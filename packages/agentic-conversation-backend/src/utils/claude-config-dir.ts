@@ -1,7 +1,7 @@
 import { CHAT_BASE_ENV_KEYS } from './host-env.ts';
 
 /**
- * Env var pointing headless chat spawns at a dedicated claude config directory
+ * @description Env var pointing headless chat spawns at a dedicated claude config directory
  * (`CLAUDE_CONFIG_DIR`) that loads NO user plugins. Every headless `--print`
  * turn otherwise re-runs the host user's plugin SessionStart hooks (verified:
  * warp + vercel) and injects their CLAUDE.md before the model answers — pure
@@ -18,11 +18,11 @@ import { CHAT_BASE_ENV_KEYS } from './host-env.ts';
  */
 export const CLAUDE_CONFIG_DIR_ENV = 'OPENTHROTTLE_CLAUDE_CONFIG_DIR';
 
-/** The env key claude itself reads to relocate its config/plugins directory. */
+/** @description The env key claude itself reads to relocate its config/plugins directory. */
 export const CLAUDE_CONFIG_DIR_KEY = 'CLAUDE_CONFIG_DIR';
 
 /**
- * Non-secret host env every claude child inherits: login identity + locale.
+ * @description Non-secret host env every claude child inherits: login identity + locale.
  * `USER` is load-bearing on macOS — without it the CLI cannot find the
  * subscription login in the Keychain and reports `loggedIn: false` (verified
  * 2.1.270). Shared by the chat spawn and discovery's auth probe so the probe
@@ -31,7 +31,7 @@ export const CLAUDE_CONFIG_DIR_KEY = 'CLAUDE_CONFIG_DIR';
 export const CLAUDE_HOST_ENV_KEYS = CHAT_BASE_ENV_KEYS;
 
 /**
- * The dedicated plugin-free config dir for headless chat, or undefined to leave
+ * @description The dedicated plugin-free config dir for headless chat, or undefined to leave
  * claude on its default (`~/.claude` via HOME). The OT override wins over any
  * inherited `CLAUDE_CONFIG_DIR` so chat turns can isolate independently of the
  * server's own claude config.
@@ -44,7 +44,7 @@ export function resolveClaudeConfigDirOverride(
 }
 
 /**
- * The config dir a chat spawn would actually run against, in the SAME
+ * @description The config dir a chat spawn would actually run against, in the SAME
  * precedence the chat backend applies: `OPENTHROTTLE_CLAUDE_CONFIG_DIR`, else
  * the inherited `CLAUDE_CONFIG_DIR`, else undefined (claude's default under
  * HOME). Discovery's auth probe uses this so it reports the account chat uses.

@@ -58,29 +58,29 @@ import {
 } from './claude-transcript-skills.ts';
 
 /**
- * Appended to `invocation_path` on every backfilled skill row. Not part of any
+ * @description Appended to `invocation_path` on every backfilled skill row. Not part of any
  * unique key, so it distinguishes backfilled rows without defeating the dedupe
  * against live ones. @public
  */
 export const BACKFILL_PATH_SUFFIX = ':backfill';
 
-/** The day live skill capture went dark (OT plan e7b74d81). @public */
+/** @description The day live skill capture went dark (OT plan e7b74d81). @public */
 export const DEFAULT_BACKFILL_SINCE = '2026-09-23T00:00:00.000Z';
 
-/** Bytes consumed from a transcript per read. */
+/** @description Bytes consumed from a transcript per read. */
 const CHUNK_BYTES = 8 * 1024 * 1024;
 
-/** Skill events in flight at once. */
+/** @description Skill events in flight at once. */
 const SKILL_CONCURRENCY = 8;
 
-/** A session's main transcript: a top-level `<session id>.jsonl`. */
+/** @description A session's main transcript: a top-level `<session id>.jsonl`. */
 const MAIN_FILE = /\.jsonl$/;
 
-/** Day-keyed or project-keyed counts, sorted by key when printed. @public */
+/** @description Day-keyed or project-keyed counts, sorted by key when printed. @public */
 export type CountMap = Readonly<Record<string, number>>;
 
 /**
- * Per-project tallies.
+ * @description Per-project tallies.
  *
  * @public
  */
@@ -91,7 +91,7 @@ export interface ProjectStats {
 }
 
 /**
- * Everything a scan found, ready to print or send.
+ * @description Everything a scan found, ready to print or send.
  *
  * @public
  */
@@ -144,7 +144,7 @@ const listMainTranscripts = (projectDir: string): readonly string[] => {
   }
 };
 
-/** The session a transcript belongs to, from its path alone. */
+/** @description The session a transcript belongs to, from its path alone. */
 const sessionIdOf = (filePath: string): string => {
   const { dir, name } = path.parse(filePath);
   return path.basename(dir) === 'subagents'
@@ -234,7 +234,7 @@ const dedupeKey = (candidate: SkillCandidate): string => {
 };
 
 /**
- * Read this repository's transcripts and build the rows a backfill would send.
+ * @description Read this repository's transcripts and build the rows a backfill would send.
  * Touches nothing but the transcript files it is allowed to read; sends and
  * writes nothing. Never throws on an unreadable file.
  *
@@ -378,7 +378,7 @@ export const scanBackfill = ({
 };
 
 /**
- * Where a backfill posts to. `null` when there is no endpoint to post to or
+ * @description Where a backfill posts to. `null` when there is no endpoint to post to or
  * telemetry is switched offline: a backfill must not quietly turn into a pile
  * of buffered rows, so the caller refuses instead.
  *
@@ -407,7 +407,7 @@ export const resolveBackfillEndpoint = ({
 };
 
 /**
- * What a send did. `recordSkillUsage` answers with the surviving row on a
+ * @description What a send did. `recordSkillUsage` answers with the surviving row on a
  * conflict, so a skill event the server already had is indistinguishable from a
  * new one from here: `accepted` counts both. The token stream reports true
  * inserted/skipped counts.
@@ -486,7 +486,7 @@ const sendSkillEvents = async ({
 };
 
 /**
- * Post a plan's rows: skill events one mutation each (bounded concurrency),
+ * @description Post a plan's rows: skill events one mutation each (bounded concurrency),
  * token rows through `persistTokenUsage` (row- and byte-capped batches). Transient
  * failures buffer to the telemetry directory for `skill-usage-drain`; permanent
  * rejections are dead-lettered. Never reads transcripts.

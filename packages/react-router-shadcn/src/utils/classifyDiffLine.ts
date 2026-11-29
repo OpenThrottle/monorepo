@@ -1,6 +1,6 @@
 import type { DiffLineKind } from '../data/diff-view';
 
-/** Headers git prints before the first hunk of a file. */
+/** @description Headers git prints before the first hunk of a file. */
 const META_PREFIXES = [
   'diff --git ',
   'index ',
@@ -50,7 +50,7 @@ export const classifyDiffLine = (
   return 'context';
 };
 
-/** A patch line with its resolved kind. */
+/** @description A patch line with its resolved kind. */
 export interface ClassifiedDiffLine {
   readonly kind: DiffLineKind;
   readonly text: string;

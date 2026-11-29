@@ -28,7 +28,7 @@ import type { PullDetailDto } from './github.types.ts';
 import type { PullListItemDto } from './github.types.ts';
 import type { PullReviewDto, PullReviewState } from './github.types.ts';
 
-/** GitHub REST API pull request list item (subset we use). */
+/** @description GitHub REST API pull request list item (subset we use). */
 interface GitHubPullItem {
   readonly base?: { readonly ref: string } | null;
   readonly created_at: string;
@@ -42,7 +42,7 @@ interface GitHubPullItem {
   readonly user: { readonly login: string } | null;
 }
 
-/** GitHub REST API single PR response (GET .../pulls/{number}) includes diff stats. */
+/** @description GitHub REST API single PR response (GET .../pulls/{number}) includes diff stats. */
 interface GitHubPullDetail {
   readonly additions: number;
   readonly changed_files: number;
@@ -54,7 +54,7 @@ interface GitHubPullDetail {
   readonly user: { readonly login: string } | null;
 }
 
-/** GitHub REST API issue/PR list item (GET .../issues); PRs include pull_request. */
+/** @description GitHub REST API issue/PR list item (GET .../issues); PRs include pull_request. */
 interface GitHubIssueItem {
   readonly labels: ReadonlyArray<{ readonly name: string }>;
   readonly number: number;
@@ -62,14 +62,14 @@ interface GitHubIssueItem {
   readonly state: 'open' | 'closed';
 }
 
-/** GitHub REST API review (GET .../pulls/{number}/reviews). */
+/** @description GitHub REST API review (GET .../pulls/{number}/reviews). */
 interface GitHubReviewItem {
   readonly state: PullReviewState;
   readonly submitted_at: string;
 }
 
 const GITHUB_API_BASE = 'https://api.github.com';
-/** HTTP statuses that are safe to retry with backoff. */
+/** @description HTTP statuses that are safe to retry with backoff. */
 const RETRYABLE_STATUSES: ReadonlySet<number> = new Set([
   429, 500, 502, 503, 504,
 ]);
@@ -703,7 +703,7 @@ export class GitHubService {
   }
 }
 
-/** Type guard: value exposes a `Headers`-like `get(name)` accessor. */
+/** @description Type guard: value exposes a `Headers`-like `get(name)` accessor. */
 function hasHeaderGetter(
   value: unknown,
 ): value is { get(name: string): string | null } {
@@ -715,7 +715,7 @@ function hasHeaderGetter(
   );
 }
 
-/** Reads a header defensively so test stubs without a `Headers` object work. */
+/** @description Reads a header defensively so test stubs without a `Headers` object work. */
 function readHeader(res: Response, name: string): string | null {
   const headers: unknown = res.headers;
   if (hasHeaderGetter(headers)) {
@@ -731,7 +731,7 @@ function parseHeaderInt(raw: string | null): number {
   return Number.NaN;
 }
 
-/** Parses `X-RateLimit-Remaining` / `X-RateLimit-Reset` into structured info. */
+/** @description Parses `X-RateLimit-Remaining` / `X-RateLimit-Reset` into structured info. */
 function parseRateLimit(res: Response): GitHubRateLimitInfo {
   const remainingRaw = readHeader(res, 'x-ratelimit-remaining');
   const resetRaw = readHeader(res, 'x-ratelimit-reset');
@@ -744,7 +744,7 @@ function parseRateLimit(res: Response): GitHubRateLimitInfo {
 }
 
 /**
- * True when a response should be retried: a 5xx, a secondary-rate-limit 429,
+ * @description True when a response should be retried: a 5xx, a secondary-rate-limit 429,
  * or a 403 that carries a rate-limit signal (GitHub's abuse/primary-limit
  * responses use 403 with `Retry-After` or `X-RateLimit-Remaining: 0`).
  */
@@ -762,7 +762,7 @@ function isRetryableResponse(res: Response): boolean {
 }
 
 /**
- * Computes the backoff (ms) before the next attempt, preferring a server hint
+ * @description Computes the backoff (ms) before the next attempt, preferring a server hint
  * (`Retry-After` seconds, or `X-RateLimit-Reset` epoch seconds) and otherwise
  * using exponential backoff with jitter. Always clamped to
  * {@link GITHUB_RETRY_MAX_DELAY_MS}.
@@ -796,14 +796,14 @@ function backoffDelayMs(
   return clampDelay(exponential + jitter);
 }
 
-/** Clamps a delay to [0, {@link GITHUB_RETRY_MAX_DELAY_MS}]. */
+/** @description Clamps a delay to [0, {@link GITHUB_RETRY_MAX_DELAY_MS}]. */
 function clampDelay(ms: number): number {
   if (ms < 0) return 0;
   return Math.min(ms, GITHUB_RETRY_MAX_DELAY_MS);
 }
 
 /**
- * Raises a {@link BadGatewayException} (502) when a GitHub response does not
+ * @description Raises a {@link BadGatewayException} (502) when a GitHub response does not
  * match the minimal shape we read. This turns a GitHub error object or schema
  * drift into a typed, attributable upstream error instead of an opaque runtime
  * crash (e.g. `data.map is not a function` or reading a field off `undefined`)
@@ -815,7 +815,7 @@ function shapeError(context: string): never {
   );
 }
 
-/** Validates that the value is an array, returning it as `unknown[]`. */
+/** @description Validates that the value is an array, returning it as `unknown[]`. */
 function parseUnknownArray(value: unknown): unknown[] {
   if (!Array.isArray(value)) {
     shapeError('list response');
@@ -823,7 +823,7 @@ function parseUnknownArray(value: unknown): unknown[] {
   return value;
 }
 
-/** Type guard: the minimal fields of a single PR list/detail item we map. */
+/** @description Type guard: the minimal fields of a single PR list/detail item we map. */
 function isPullItem(value: unknown): value is GitHubPullItem {
   return (
     isRecord(value) &&
@@ -835,7 +835,7 @@ function isPullItem(value: unknown): value is GitHubPullItem {
   );
 }
 
-/** Validates the minimal fields of a single PR list/detail item we map. */
+/** @description Validates the minimal fields of a single PR list/detail item we map. */
 function parsePullItem(value: unknown): GitHubPullItem {
   if (!isPullItem(value)) {
     shapeError('pull request');
@@ -843,12 +843,12 @@ function parsePullItem(value: unknown): GitHubPullItem {
   return value;
 }
 
-/** Validates an array of PR list items. */
+/** @description Validates an array of PR list items. */
 function parsePullItemArray(value: unknown): GitHubPullItem[] {
   return parseUnknownArray(value).map((item) => parsePullItem(item));
 }
 
-/** Type guard: the diff-stat fields read from the single-PR detail endpoint. */
+/** @description Type guard: the diff-stat fields read from the single-PR detail endpoint. */
 function isPullDetail(value: unknown): value is GitHubPullDetail {
   return (
     isRecord(value) &&
@@ -859,7 +859,7 @@ function isPullDetail(value: unknown): value is GitHubPullDetail {
   );
 }
 
-/** Validates the diff-stat fields read from the single-PR detail endpoint. */
+/** @description Validates the diff-stat fields read from the single-PR detail endpoint. */
 function parsePullDetail(value: unknown): GitHubPullDetail {
   if (!isPullDetail(value)) {
     shapeError('pull request detail');
@@ -867,7 +867,7 @@ function parsePullDetail(value: unknown): GitHubPullDetail {
   return value;
 }
 
-/** Type guard: a single issue/PR item (labels array + number + state) we map. */
+/** @description Type guard: a single issue/PR item (labels array + number + state) we map. */
 function isIssueItem(value: unknown): value is GitHubIssueItem {
   return (
     isRecord(value) &&
@@ -876,7 +876,7 @@ function isIssueItem(value: unknown): value is GitHubIssueItem {
   );
 }
 
-/** Validates a single issue/PR item (labels array + number + state) we map. */
+/** @description Validates a single issue/PR item (labels array + number + state) we map. */
 function parseIssueItem(value: unknown): GitHubIssueItem {
   if (!isIssueItem(value)) {
     shapeError('issue');
@@ -884,12 +884,12 @@ function parseIssueItem(value: unknown): GitHubIssueItem {
   return value;
 }
 
-/** Validates an array of issue/PR items. */
+/** @description Validates an array of issue/PR items. */
 function parseIssueItemArray(value: unknown): GitHubIssueItem[] {
   return parseUnknownArray(value).map((item) => parseIssueItem(item));
 }
 
-/** Type guard: a single review item (state + submitted_at) we map. */
+/** @description Type guard: a single review item (state + submitted_at) we map. */
 function isReviewItem(value: unknown): value is GitHubReviewItem {
   return (
     isRecord(value) &&
@@ -900,7 +900,7 @@ function isReviewItem(value: unknown): value is GitHubReviewItem {
   );
 }
 
-/** Validates a single review item (state + submitted_at) we map. */
+/** @description Validates a single review item (state + submitted_at) we map. */
 function parseReviewItem(value: unknown): GitHubReviewItem {
   if (!isReviewItem(value)) {
     shapeError('review');
@@ -908,7 +908,7 @@ function parseReviewItem(value: unknown): GitHubReviewItem {
   return value;
 }
 
-/** Validates an array of review items. */
+/** @description Validates an array of review items. */
 function parseReviewItemArray(value: unknown): GitHubReviewItem[] {
   return parseUnknownArray(value).map((item) => parseReviewItem(item));
 }
@@ -930,7 +930,7 @@ function toPullListItemDto(p: GitHubPullItem): PullListItemDto {
 }
 
 /**
- * Validates one item from GET .../commits. Returns null for anything without a sha and a
+ * @description Validates one item from GET .../commits. Returns null for anything without a sha and a
  * message — a malformed entry should be skipped, not fail the whole page.
  */
 function parseCommitSummary(value: unknown): CommitSummaryDto | null {

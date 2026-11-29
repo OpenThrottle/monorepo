@@ -30,7 +30,7 @@ export interface WorkLedgerHarvestSummary {
  * what lets the ledger adopt work nobody recorded at the time.
  */
 
-/** A plan (and optionally task) reference read off one commit message. */
+/** @description A plan (and optionally task) reference read off one commit message. */
 export interface PlanTrailerRef {
   /** Raw trailer value: a full uuid, or a short prefix of one. */
   readonly planRef: string;

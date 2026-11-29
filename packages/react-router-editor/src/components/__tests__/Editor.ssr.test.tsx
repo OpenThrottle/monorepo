@@ -3,7 +3,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 /**
- * Locks in the SSR-safety contract: when rendered outside a browser
+ * @description Locks in the SSR-safety contract: when rendered outside a browser
  * (`IS_BROWSER === false`), both `Editor` and `EditorWindow` short-circuit to
  * `null` rather than touching Monaco, which is browser-only.
  */

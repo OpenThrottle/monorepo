@@ -48,7 +48,7 @@ import {
 } from './cursor-agent-argv.ts';
 
 /**
- * How to launch one ACP-speaking agent CLI.
+ * @description How to launch one ACP-speaking agent CLI.
  *
  * @public
  */
@@ -93,7 +93,7 @@ export interface AcpAgentSpec {
   ) => string | undefined;
 }
 
-/** cursor-agent's env builder takes no extras; merge the run's mcpEnv on top. */
+/** @description cursor-agent's env builder takes no extras; merge the run's mcpEnv on top. */
 function cursorAcpEnv(
   host: NodeJS.ProcessEnv,
   extra: Readonly<Record<string, string>> | undefined,
@@ -101,13 +101,13 @@ function cursorAcpEnv(
   return { ...buildCursorAgentEnv(host), ...extra };
 }
 
-/** cursor-agent and agy read the host login themselves and need no `authenticate`. */
+/** @description cursor-agent and agy read the host login themselves and need no `authenticate`. */
 function noAuthentication(): undefined {
   return undefined;
 }
 
 /**
- * cursor's `agent` mode is the only one with tools, so every posture maps to
+ * @description cursor's `agent` mode is the only one with tools, so every posture maps to
  * it; the posture itself is enforced by answering permission requests. Pinning
  * it keeps a session out of `plan`/`ask` whatever its default becomes.
  */
@@ -115,7 +115,7 @@ function cursorSessionMode(): string {
   return 'agent';
 }
 
-/** agy's env builder already merges the run's mcpEnv. */
+/** @description agy's env builder already merges the run's mcpEnv. */
 function antigravityAcpEnv(
   host: NodeJS.ProcessEnv,
   extra: Readonly<Record<string, string>> | undefined,
@@ -124,7 +124,7 @@ function antigravityAcpEnv(
 }
 
 /**
- * agy's modes line up with the composer postures: `default` asks before edits
+ * @description agy's modes line up with the composer postures: `default` asks before edits
  * and commands (supervised, and the no-mode default, whose requests are then
  * refused), `accept-edits` stops asking for edits, and `auto` asks only before
  * irreversible actions, which fullAccess then allows anyway.
@@ -143,7 +143,7 @@ function antigravitySessionMode(
 }
 
 /**
- * ACP launch specs keyed by driver id. A driver missing here cannot be routed
+ * @description ACP launch specs keyed by driver id. A driver missing here cannot be routed
  * through ACP, whatever the feature flag says.
  *
  * @public

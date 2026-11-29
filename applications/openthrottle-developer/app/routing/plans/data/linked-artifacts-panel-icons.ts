@@ -26,5 +26,5 @@ export const LINKED_ARTIFACT_ICONS: Readonly<Record<string, LucideIcon>> = {
   unknown: TagIcon,
 };
 
-/** Fallback for a view model whose icon key is not in the map. */
+/** @description Fallback for a view model whose icon key is not in the map. */
 export const LINKED_ARTIFACT_FALLBACK_ICON: LucideIcon = TagIcon;

@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SHADCN_ROOT = join(HERE, '../../../packages/react-router-shadcn');
 
 /**
- * Docgen needs BOTH of these to see components that live outside this app, and
+ * @description Docgen needs BOTH of these to see components that live outside this app, and
  * getting either wrong produces the same silent failure — "Skipping docgen …
  * because it is not included in the active TypeScript project", empty prop
  * tables, and empty variant selects:

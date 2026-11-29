@@ -1,7 +1,7 @@
 import type { ChatContextWindowTonesValue } from '../utils/chat-context-window';
 
 /**
- * Fill-bar colour per {@link ChatContextWindowTonesValue}, from the shared theme
+ * @description Fill-bar colour per {@link ChatContextWindowTonesValue}, from the shared theme
  * tokens. Literal classes so Tailwind keeps them.
  * @public
  */

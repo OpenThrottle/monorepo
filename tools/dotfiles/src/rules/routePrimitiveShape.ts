@@ -26,7 +26,7 @@ import { MARKERS } from './primitive-shape-shared.ts';
  */
 
 /**
- * The React Router route module export surface. Everything else that is a value
+ * @description The React Router route module export surface. Everything else that is a value
  * (not a type) export is an R1 violation. Keep in sync with the R1 table in
  * docs/monorepo/route-primitive-shape.md.
  */
@@ -68,7 +68,7 @@ type RenderFn =
   | TSESTree.FunctionDeclaration
   | TSESTree.FunctionExpression;
 
-/** Unwraps `memo(...)` / `React.memo(...)` to the inner render function. */
+/** @description Unwraps `memo(...)` / `React.memo(...)` to the inner render function. */
 const unwrapFunction = (node: TSESTree.Node): RenderFn | null => {
   if (
     node.type === 'ArrowFunctionExpression' ||

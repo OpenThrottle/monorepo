@@ -39,17 +39,17 @@ type FetchFn = typeof globalThis.fetch;
 // the client request itself.
 const realFetch: FetchFn = globalThis.fetch.bind(globalThis);
 
-/** Send a request to the proxy using the real (unstubbed) fetch. */
+/** @description Send a request to the proxy using the real (unstubbed) fetch. */
 function request(url: string, init?: RequestInit): Promise<Response> {
   return realFetch(url, init);
 }
 
-/** Install a typed stub for the global fetch without a type assertion. */
+/** @description Install a typed stub for the global fetch without a type assertion. */
 function installFetch(fn: FetchFn): void {
   globalThis.fetch = fn;
 }
 
-/** Resolve a server's `http://127.0.0.1:<port>` base URL without a cast. */
+/** @description Resolve a server's `http://127.0.0.1:<port>` base URL without a cast. */
 function baseUrlFor(server: http.Server): string {
   const address = server.address();
   if (address === null || typeof address === 'string') {
@@ -71,7 +71,7 @@ function close(server: http.Server): Promise<void> {
   });
 }
 
-/** Build a JSON Response stub for an upstream fetch. */
+/** @description Build a JSON Response stub for an upstream fetch. */
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     headers: { 'Content-Type': 'application/json' },
@@ -79,7 +79,7 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-/** Read the proxy response body as a record without using a type assertion. */
+/** @description Read the proxy response body as a record without using a type assertion. */
 async function readJsonRecord(res: Response): Promise<Record<string, unknown>> {
   const value: unknown = await res.json();
   if (!isRecord(value)) {
@@ -89,7 +89,7 @@ async function readJsonRecord(res: Response): Promise<Record<string, unknown>> {
   return value;
 }
 
-/** Read `data` from a `/v1/models` response as an array of records. */
+/** @description Read `data` from a `/v1/models` response as an array of records. */
 function readDataArray(
   body: Record<string, unknown>,
 ): Record<string, unknown>[] {

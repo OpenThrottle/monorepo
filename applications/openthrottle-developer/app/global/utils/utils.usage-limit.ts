@@ -1,4 +1,4 @@
-/** The slice of a run row needed to tell which runs a later run continues. */
+/** @description The slice of a run row needed to tell which runs a later run continues. */
 interface ResumableRun {
   readonly resumeOfRunId?: string | null;
 }

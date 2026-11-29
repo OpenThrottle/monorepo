@@ -5,13 +5,13 @@
 
 import type { DocsFeatureFlagKey } from '~/global/config/docs-feature-flags';
 
-/** Flips a single docs feature flag, persisting the merged result. */
+/** @description Flips a single docs feature flag, persisting the merged result. */
 export type SetDocsFeatureFlag = (
   key: DocsFeatureFlagKey,
   enabled: boolean,
 ) => void;
 
-/** How `formatDateTime` renders a date. */
+/** @description How `formatDateTime` renders a date. */
 export interface FormatDateTimeOptions {
   /** A pinned IANA zone (`UTC`), or `undefined` for the viewer's local zone. */
   readonly timeZone: string | undefined;
@@ -19,11 +19,11 @@ export interface FormatDateTimeOptions {
   readonly withTimeZoneName: boolean;
 }
 
-/** Setter returned by `usePersistentSetting`: a value or a functional updater. */
+/** @description Setter returned by `usePersistentSetting`: a value or a functional updater. */
 export type PersistentSettingSetter<T> = (next: T | ((prev: T) => T)) => void;
 
 /**
- * Resolves a toast message from an action result: either a static string or a
+ * @description Resolves a toast message from an action result: either a static string or a
  * function deriving the message from the result (returning a falsy value to
  * suppress the toast).
  */

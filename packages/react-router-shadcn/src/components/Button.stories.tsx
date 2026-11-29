@@ -4,7 +4,7 @@ import type { ButtonProps } from './Button';
 import { Button } from './Button';
 
 /**
- * `cva()` returns a bare class-building function — it does not expose its
+ * @description `cva()` returns a bare class-building function — it does not expose its
  * variant map at runtime — so the matrix lists are declared here and typed
  * against the component's own props. An invalid value is a type error; the
  * exhaustive list of valid ones is what the Controls `select` shows, and that
@@ -59,7 +59,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /**
- * Every `variant` x `size` combination at a glance, so a regression in any one
+ * @description Every `variant` x `size` combination at a glance, so a regression in any one
  * of them is visible without clicking through the controls.
  */
 export const VariantMatrix: Story = {

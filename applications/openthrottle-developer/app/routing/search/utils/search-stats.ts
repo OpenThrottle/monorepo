@@ -1,7 +1,7 @@
 import type { SearchCorpusCoverageFragment } from '~/__generated__/graphql';
 import { SEARCH_STATS_COPY } from '~/routing/search/data/copy';
 
-/** Embedding coverage for one entity, zero when the server reports none for it. */
+/** @description Embedding coverage for one entity, zero when the server reports none for it. */
 export interface SearchCorpusCount {
   readonly embedded: number;
   readonly total: number;

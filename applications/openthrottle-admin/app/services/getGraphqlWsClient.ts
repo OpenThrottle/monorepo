@@ -16,14 +16,14 @@ import { IS_BROWSER } from '@openthrottle/react-router-utils';
 let cached: GraphqlWsClient | null = null;
 
 /**
- * http(s)://host -> ws(s)://host/graphql
+ * @description http(s)://host -> ws(s)://host/graphql
  */
 function toWsUrl(httpUrl: string): string {
   return `${httpUrl.replace(/\/+$/, '').replace(/^http/, 'ws')}/graphql`;
 }
 
 /**
- * Fetch a short-lived ws token from the same-origin resource route (cookie auto-sent).
+ * @description Fetch a short-lived ws token from the same-origin resource route (cookie auto-sent).
  */
 async function fetchConnectionParams(): Promise<{ authToken: string }> {
   const urlSockets = '/auth/ws-token';

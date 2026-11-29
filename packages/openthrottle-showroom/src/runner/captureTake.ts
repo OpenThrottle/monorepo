@@ -110,7 +110,7 @@ const readClipDumps = (
   return sources;
 };
 
-/** The recording options every take shares, so a take sees what an episode sees. */
+/** @description The recording options every take shares, so a take sees what an episode sees. */
 const recordingOptions = (
   options: CaptureTakeOptions,
   workDir: string,

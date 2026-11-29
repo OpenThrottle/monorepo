@@ -11,7 +11,7 @@ interface StatusConfig {
 }
 
 /**
- * Icon + color + label per tool-call status. Kept out of {@link ChatToolCall}
+ * @description Icon + color + label per tool-call status. Kept out of {@link ChatToolCall}
  * per the repo's component/data split.
  * @public
  */

@@ -11,7 +11,7 @@ import {
 } from '../../types/conversation-backend.ts';
 import { createAntigravityEventMapper } from '../createAntigravityEventMapper.ts';
 
-/** Captured `init` event (tools list truncated; `conversation_id` is top-level). */
+/** @description Captured `init` event (tools list truncated; `conversation_id` is top-level). */
 const INIT = {
   conversation_id: '0da4b6ff-9d67-4d0e-a715-2d8bb8d9d895',
   event: 'init',

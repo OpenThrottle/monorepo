@@ -15,11 +15,11 @@ import type { Page } from 'playwright';
 import { installCursor, moveCursorTo, setClickRing } from './cursor.ts';
 import type { DemoStep } from './types.ts';
 
-/** ~50 wpm with per-character jitter. Instant fill reads as fake. */
+/** @description ~50 wpm with per-character jitter. Instant fill reads as fake. */
 const TYPING_BASE_MS = 48;
 const TYPING_JITTER_MS = 55;
 
-/** How long the cursor takes to cross to a new target. */
+/** @description How long the cursor takes to cross to a new target. */
 const CURSOR_TRAVEL_MS = 520;
 
 export interface ActionContext {
@@ -31,7 +31,7 @@ export interface ActionContext {
 }
 
 /**
- * Where to point the cursor.
+ * @description Where to point the cursor.
  *
  * Retried, because a tab or panel mid-transition can report no box for a frame or two
  * even though it is on its way to being visible. Failing the whole take on that is
@@ -65,7 +65,7 @@ const centreOf = async (
 };
 
 /**
- * Wait for hydration, not merely for an element to exist. Clicking a React form's
+ * @description Wait for hydration, not merely for an element to exist. Clicking a React form's
  * submit button before mount does nothing at all: no error, no navigation, no
  * request. The env script is written by the document, so its presence plus a
  * settled network is the cheapest reliable signal the app is interactive.

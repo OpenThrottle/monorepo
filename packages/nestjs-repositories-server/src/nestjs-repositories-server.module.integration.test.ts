@@ -37,7 +37,7 @@ import { NestjsRepositoriesServerModule } from './nestjs-repositories-server.mod
  * the host, so a host run overrides it.
  */
 
-/** A TypeORM column's metadata, without reaching into typeorm's internals. */
+/** @description A TypeORM column's metadata, without reaching into typeorm's internals. */
 type EntityColumn = DataSource['entityMetadatas'][number]['columns'][number];
 
 interface DbColumn {

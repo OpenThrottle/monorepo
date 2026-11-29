@@ -20,11 +20,11 @@ import {
  * cannot quietly reintroduce the hole.
  */
 
-/** The sentinel key. Chosen to collide with no real parameter on any tool. */
+/** @description The sentinel key. Chosen to collide with no real parameter on any tool. */
 const UNKNOWN_KEY = '__definitely_not_a_real_parameter__';
 
 /**
- * Structural view of a zod issue that reads the same on the `zod/v3` compat schemas
+ * @description Structural view of a zod issue that reads the same on the `zod/v3` compat schemas
  * (generated `*InputSchema()`) and the native zod v4 schemas the ad-hoc tool
  * parameters use — mirroring `ZodIssueLike` in `src/utils/errors.ts`.
  */
@@ -48,7 +48,7 @@ interface SchemaLike {
 }
 
 /**
- * Deliberately does NOT require `.shape`: what matters here is that the registered
+ * @description Deliberately does NOT require `.shape`: what matters here is that the registered
  * schema rejects the key, not which wrapper it arrives in. That registered schemas are
  * plain objects (so `tools/list` advertises their properties) is asserted separately in
  * `tool-registry.advertised-parameters.test.ts`.

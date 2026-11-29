@@ -23,7 +23,7 @@ import { parseJson } from './utils/json';
 import { parseMcpServers } from './utils/session-mcp-servers';
 
 /**
- * Server-reported phase carried on a live-only `keepalive` ping's `metadataJson`
+ * @description Server-reported phase carried on a live-only `keepalive` ping's `metadataJson`
  * (`{ model?, tool? }`). A named tool → running that tool; otherwise a model →
  * waiting for it. Returns null when the ping carries nothing usable, so the
  * client falls back to its elapsed-based guess.
@@ -51,7 +51,7 @@ const serverPhaseFromKeepalive = (
 };
 
 /**
- * The subset of a streamed conversation chunk the reducer reads. Kept as a
+ * @description The subset of a streamed conversation chunk the reducer reads. Kept as a
  * hand-written structural type (not a generated GraphQL type) so this pure
  * accumulation logic can live in the presentational package and be shared by
  * every consuming app; each app's generated
@@ -70,7 +70,7 @@ export interface ChatStreamChunk {
 }
 
 /**
- * The subscription payload shape the stream reads: one `conversationStreamChunkAdded`
+ * @description The subscription payload shape the stream reads: one `conversationStreamChunkAdded`
  * chunk per event. Structural, so each app's generated subscription result is
  * assignable.
  * @public
@@ -79,28 +79,28 @@ export interface ConversationStreamSubscriptionData {
   readonly conversationStreamChunkAdded: ChatStreamChunk;
 }
 
-/** Variables for the conversation-stream subscription. @public */
+/** @description Variables for the conversation-stream subscription. @public */
 export interface ConversationStreamSubscriptionVariables {
   readonly [key: string]: unknown;
   readonly conversationId: string;
 }
 
 /**
- * Chunk `kind` of a persisted turn's first chunk: the user message that started
+ * @description Chunk `kind` of a persisted turn's first chunk: the user message that started
  * it (`delta` is its text, `metadataJson` carries `{ userMessageId }`). Lets a
  * tab show a prompt another tab sent.
  * @public
  */
 export const CHAT_STREAM_USER_MESSAGE_KIND = 'user_message';
 
-/** The user message that started a streamed turn. @public */
+/** @description The user message that started a streamed turn. @public */
 export interface ChatStreamPrompt {
   readonly body: string;
   /** The persisted user message id. */
   readonly id: string;
 }
 
-/** Accumulated streaming state folded from {@link ChatStreamChunk}s. @public */
+/** @description Accumulated streaming state folded from {@link ChatStreamChunk}s. @public */
 export interface StreamState {
   /** Accumulated assistant body keyed by messageId (flat markdown fallback). */
   readonly bodies: ReadonlyMap<string, string>;
@@ -144,7 +144,7 @@ export const INITIAL_STREAM_STATE: StreamState = {
 };
 
 /**
- * Pure reducer: fold one streamed chunk into the accumulation state. Dedupes by
+ * @description Pure reducer: fold one streamed chunk into the accumulation state. Dedupes by
  * `messageId:sortOrder`; accumulates text into the flat body and every kind into
  * the structured `events` timeline; the terminal `done` chunk records usage,
  * fails any still-running tool on error, and flips `isStreaming` off.
@@ -358,7 +358,7 @@ export function reduceStreamChunk(
 }
 
 /**
- * Merge loader history with accumulated streamed assistant messages (seed wins
+ * @description Merge loader history with accumulated streamed assistant messages (seed wins
  * by id, so a persisted assistant row replaces its in-flight stream once the
  * loader revalidates).
  * @public

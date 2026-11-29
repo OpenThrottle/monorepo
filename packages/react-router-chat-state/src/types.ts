@@ -7,7 +7,7 @@ import type {
 import type { ChatOptionsResponse } from './utils/chat-discovery-options';
 
 /**
- * A client-side discovery-options cache (module-scope + sessionStorage) the host
+ * @description A client-side discovery-options cache (module-scope + sessionStorage) the host
  * app may provide so a warm mount reuses the last good `/resources/chat-options`
  * result. Optional — omit it and the controller always probes the route.
  * @public
@@ -18,7 +18,7 @@ export interface HeaderChatOptionsCache {
 }
 
 /**
- * Live per-agent runtime facts from agent-CLI discovery that refine a backend's
+ * @description Live per-agent runtime facts from agent-CLI discovery that refine a backend's
  * static capability descriptor: whether chat runs over ACP (`approvals`),
  * whether Supervised gates file edits (`editApprovals`), whether it accepts
  * image attachments (`imageInput`) and the agent's auth
@@ -33,12 +33,12 @@ export interface ChatAgentRuntime {
   readonly imageInput: boolean;
 }
 
-/** An uploaded chip that also remembers the server id sent with the turn. @public */
+/** @description An uploaded chip that also remembers the server id sent with the turn. @public */
 export interface ComposerAttachmentReadyEntry extends ChatComposerAttachmentReady {
   readonly attachmentId: string;
 }
 
-/** One composer chip; assignable to the package's `ChatComposerAttachment`. @public */
+/** @description One composer chip; assignable to the package's `ChatComposerAttachment`. @public */
 export type ComposerAttachmentEntry =
   | ChatComposerAttachmentFailed
   | ChatComposerAttachmentUploading

@@ -19,7 +19,7 @@
  */
 
 /**
- * Default ceiling on concurrent in-flight provider requests. Bounds fan-out
+ * @description Default ceiling on concurrent in-flight provider requests. Bounds fan-out
  * so a batch (e.g. embedding many documents) cannot saturate the provider or
  * exhaust quota in a single burst.
  *
@@ -28,7 +28,7 @@
 export const DEFAULT_MAX_CONCURRENCY = 5;
 
 /**
- * Default number of retries per provider call. Lower than LangChain's default
+ * @description Default number of retries per provider call. Lower than LangChain's default
  * of 6 so a hung or repeatedly-failing call fails fast instead of multiplying
  * latency and token/cost spend through prolonged exponential backoff.
  *

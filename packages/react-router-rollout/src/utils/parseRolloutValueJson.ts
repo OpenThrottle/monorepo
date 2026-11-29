@@ -4,7 +4,7 @@ import type { RolloutFlagValueByKind } from '../types';
 import { isRolloutFlagValueForKind } from './assertRolloutFlagCatalog';
 
 /**
- * Parse a server `valueJson` string into a typed value for the given kind.
+ * @description Parse a server `valueJson` string into a typed value for the given kind.
  * Returns `undefined` when JSON parse fails or the value does not match kind.
  *
  * @public

@@ -50,7 +50,7 @@ const capabilities: DriverCapabilities = {
 };
 
 /**
- * `opencode models` prints one `provider/model` id per line (verified against 1.18.5). Every
+ * @description `opencode models` prints one `provider/model` id per line (verified against 1.18.5). Every
  * non-empty trimmed line is a model id.
  */
 const discoverModels: DriverModelListing = {

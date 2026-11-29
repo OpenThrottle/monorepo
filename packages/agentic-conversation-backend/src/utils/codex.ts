@@ -46,7 +46,7 @@ import { withKeepalive } from './keepalive.ts';
 import { NdjsonBuffer } from './NdjsonBuffer.ts';
 
 /**
- * Resolve the binary: explicit env override, else `codex` off PATH.
+ * @description Resolve the binary: explicit env override, else `codex` off PATH.
  */
 function resolveCodexBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[CODEX_BIN_ENV]?.trim();
@@ -56,7 +56,7 @@ function resolveCodexBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Build a minimal allowlisted environment for the spawned child. `extra` (the
+ * @description Build a minimal allowlisted environment for the spawned child. `extra` (the
  * run's `mcpEnv`) is merged on top: the host env stays allowlisted, and only the
  * explicit server-provided keys are admitted.
  */
@@ -68,7 +68,7 @@ function buildScrubbedEnv(
 }
 
 /**
- * Latest user message in the run, persona-prefixed when a system prompt is set
+ * @description Latest user message in the run, persona-prefixed when a system prompt is set
  * (codex exec has no `--system-prompt` flag).
  */
 function composePrompt(run: ConversationBackendRun): string {
@@ -85,7 +85,7 @@ function composePrompt(run: ConversationBackendRun): string {
 }
 
 /**
- * Parse one JSONL line into chunks, tolerating non-JSON lines (skipped).
+ * @description Parse one JSONL line into chunks, tolerating non-JSON lines (skipped).
  */
 function lineToChunks(
   mapper: CodexEventMapper,
@@ -226,7 +226,7 @@ async function* streamCodex(
 }
 
 /**
- * Backend for the codex (OpenAI Codex) CLI.
+ * @description Backend for the codex (OpenAI Codex) CLI.
  *
  * @public
  */

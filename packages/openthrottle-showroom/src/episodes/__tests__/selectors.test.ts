@@ -34,7 +34,7 @@ import { repositoryRoot } from '../../runner/format.ts';
 import { FLOWS } from '../flows.ts';
 
 /**
- * Directories whose rendered markup a flow is allowed to target.
+ * @description Directories whose rendered markup a flow is allowed to target.
  *
  * This package is deliberately NOT among them. The flows live under `packages/`
  * too, and a flow's own `[data-testid="X"]` selector string matches the same
@@ -94,7 +94,7 @@ const renderedTestIds = (): ReadonlySet<string> => {
   return found;
 };
 
-/** Every selector string a flow puts in front of Playwright. */
+/** @description Every selector string a flow puts in front of Playwright. */
 const targetedTestIds = (flowId: string): readonly string[] => {
   const flow = FLOWS[flowId];
   const selectors: string[] = Object.values(flow?.regionOfInterest ?? {});
@@ -143,7 +143,7 @@ describe('flow selectors', () => {
   });
 });
 
-/** Sanity: `statSync` proves the source roots exist rather than silently empty. */
+/** @description Sanity: `statSync` proves the source roots exist rather than silently empty. */
 describe('source roots', () => {
   test.each(SOURCE_ROOTS)('%s is a directory', (root) => {
     expect(statSync(root).isDirectory()).toBe(true);

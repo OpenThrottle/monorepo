@@ -38,7 +38,7 @@ import {
 } from './background-activity-registry.utils.ts';
 
 /**
- * Creates the activity when absent (startedAt = now, done = 0, one baseline sample), then
+ * @description Creates the activity when absent (startedAt = now, done = 0, one baseline sample), then
  * refreshes its label and every expiry. An existing activity keeps startedAt, done and total.
  * KEYS: hash, samples, index. ARGV: id, kind, label, total ('' = unknown), now, ttl.
  * Returns 1 when it created the activity.
@@ -60,7 +60,7 @@ return created
 `;
 
 /**
- * Adds to a known total. KEYS: hash. ARGV: by, ttl. Returns 0 when the activity is absent or
+ * @description Adds to a known total. KEYS: hash. ARGV: by, ttl. Returns 0 when the activity is absent or
  * its total is unknown.
  */
 const GROW_SCRIPT = `
@@ -73,7 +73,7 @@ return 1
 `;
 
 /**
- * Sets total = done + remaining, for a producer that re-measured what is left.
+ * @description Sets total = done + remaining, for a producer that re-measured what is left.
  * KEYS: hash. ARGV: remaining, ttl. Returns 0 when the activity is absent.
  */
 const REBASE_SCRIPT = `
@@ -87,7 +87,7 @@ return 1
 `;
 
 /**
- * Adds to done and records a sample. KEYS: hash, samples, index. ARGV: by, now, ttl, last
+ * @description Adds to done and records a sample. KEYS: hash, samples, index. ARGV: by, now, ttl, last
  * sample index. Returns nil when the activity is absent, else { done, total ('' = unknown) }.
  */
 const PROGRESS_SCRIPT = `

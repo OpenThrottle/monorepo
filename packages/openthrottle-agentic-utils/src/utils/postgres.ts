@@ -2,24 +2,24 @@ import { toErrorMessage } from '@openthrottle/nodejs-utils';
 import pg from 'pg';
 
 /**
- * Env var set by BullMQ workers when spawning a nested plan run so plan
+ * @description Env var set by BullMQ workers when spawning a nested plan run so plan
  * lookup uses the same OpenThrottle DB as the server even when `cwd` is another repo
  * whose tooling overwrites `POSTGRES_URL`.
  */
 export const OPENTHROTTLE_POSTGRES_URL_ENV = `OPENTHROTTLE_POSTGRES_URL`;
 
 /**
- * Hint appended when Postgres connectivity check fails (detail is interpolated).
+ * @description Hint appended when Postgres connectivity check fails (detail is interpolated).
  */
 export const POSTGRES_UNREACHABLE_HINT = `\n   Check POSTGRES_URL (or POSTGRES_*) and network connectivity.\n`;
 
 /**
- * Thrown by {@link getPostgresUrl} when required Postgres env vars are missing or invalid.
+ * @description Thrown by {@link getPostgresUrl} when required Postgres env vars are missing or invalid.
  */
 export const POSTGRES_URL_MISSING_ERROR = `🚨 Required Postgres environment variables are not set`;
 
 /**
- * Resolves Postgres connection string from env.
+ * @description Resolves Postgres connection string from env.
  * Precedence: {@link OPENTHROTTLE_POSTGRES_URL_ENV} → `POSTGRES_URL` → `POSTGRES_*` pieces.
  * @throws When required vars are missing or `POSTGRES_PORT` is invalid.
  */
@@ -51,23 +51,23 @@ export function getPostgresUrl(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Env var holding a full connection URL for the `cms` database. Overrides the
+ * @description Env var holding a full connection URL for the `cms` database. Overrides the
  * URL derived from the primary connection.
  */
 export const CMS_POSTGRES_URL_ENV = `CMS_POSTGRES_URL`;
 
-/** Env var naming the `cms` database on the primary server. */
+/** @description Env var naming the `cms` database on the primary server. */
 export const CMS_POSTGRES_DB_ENV = `CMS_POSTGRES_DB`;
 
-/** Database name used for `cms` when {@link CMS_POSTGRES_DB_ENV} is unset. */
+/** @description Database name used for `cms` when {@link CMS_POSTGRES_DB_ENV} is unset. */
 export const CMS_DEFAULT_DATABASE_NAME = `cms`;
 
-/** Outcome of {@link getCmsPostgresUrl}. */
+/** @description Outcome of {@link getCmsPostgresUrl}. */
 export type CmsPostgresUrlResult =
   | { readonly error: string; readonly ok: false }
   | { readonly ok: true; readonly url: string };
 
-/** {@link getPostgresUrl} as a result instead of a throw. */
+/** @description {@link getPostgresUrl} as a result instead of a throw. */
 function resolvePrimaryPostgresUrl(
   env: NodeJS.ProcessEnv,
 ): CmsPostgresUrlResult {
@@ -129,7 +129,7 @@ export function getPostgresLoggingLevel(
 }
 
 /**
- * Verifies Postgres is reachable (connect + `SELECT 1`). Throws when the
+ * @description Verifies Postgres is reachable (connect + `SELECT 1`). Throws when the
  * connection string is missing or the check fails.
  */
 export async function ensurePostgresReachable(
@@ -156,12 +156,12 @@ export async function ensurePostgresReachable(
 }
 
 /**
- * Fallback when a Postgres URL cannot be parsed for log redaction.
+ * @description Fallback when a Postgres URL cannot be parsed for log redaction.
  */
 export const UNPARSEABLE_POSTGRES_URL_LOG_LABEL = `(unparseable POSTGRES_URL)`;
 
 /**
- * Returns a Postgres URL safe for logs (password stripped). Falls back if parsing fails.
+ * @description Returns a Postgres URL safe for logs (password stripped). Falls back if parsing fails.
  */
 export function sanitizePostgresUrlForLogs(connectionString: string): string {
   try {

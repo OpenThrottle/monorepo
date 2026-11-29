@@ -9,7 +9,7 @@ import {
 } from '~/global/utils/attachment-proxy.server';
 
 /**
- * Resource route action behind the composer's image upload —
+ * @description Resource route action behind the composer's image upload —
  * `POST /resources/attachments` (multipart, field `file`). A same-origin proxy
  * to openthrottle-server's `POST /attachments`: the browser never holds the API
  * token, this action reads it from the auth cookie and forwards the file with a

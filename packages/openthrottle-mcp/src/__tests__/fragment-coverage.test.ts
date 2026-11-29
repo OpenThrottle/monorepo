@@ -40,7 +40,7 @@ import { describe, expect, it } from 'vitest';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-/** `packages/openthrottle-mcp/src/__tests__` → repo root. */
+/** @description `packages/openthrottle-mcp/src/__tests__` → repo root. */
 const WORKSPACE_ROOT = path.resolve(HERE, '../../../..');
 
 const FRAGMENTS_PATH = path.join(HERE, '../graphql/fragments.graphql');
@@ -51,7 +51,7 @@ const SCHEMA_PATH = path.join(
 );
 
 /**
- * Scalar/enum fields a covered fragment intentionally does not select. Every
+ * @description Scalar/enum fields a covered fragment intentionally does not select. Every
  * entry needs a reason: the point of the allowlist is that skipping a field
  * became a decision someone wrote down, not an omission nobody noticed.
  */
@@ -67,7 +67,7 @@ const EXCLUSIONS: Record<string, Record<string, string>> = {
   TaskObject: {},
 };
 
-/** Schema types whose scalar surface the shared fragments must cover. */
+/** @description Schema types whose scalar surface the shared fragments must cover. */
 const COVERED = [
   { fragment: 'Plan', type: 'PlanObject' },
   { fragment: 'Task', type: 'TaskObject' },
@@ -76,7 +76,7 @@ const COVERED = [
 const schema = buildSchema(readFileSync(SCHEMA_PATH, 'utf8'));
 const documents = parse(readFileSync(FRAGMENTS_PATH, 'utf8'));
 
-/** Top-level field names a fragment selects (spreads are not used here). */
+/** @description Top-level field names a fragment selects (spreads are not used here). */
 const selectionsOf = (fragmentName: string): string[] => {
   const definition = documents.definitions.find(
     (node) =>
@@ -99,7 +99,7 @@ const selectionsOf = (fragmentName: string): string[] => {
 };
 
 /**
- * Scalar/enum field names on a schema object type. `getNamedType` unwraps
+ * @description Scalar/enum field names on a schema object type. `getNamedType` unwraps
  * non-null and list wrappers, so `[String!]!` counts as a scalar field while
  * `[TaskObject!]!` does not.
  */

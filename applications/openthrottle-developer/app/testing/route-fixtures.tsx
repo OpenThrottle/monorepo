@@ -16,7 +16,7 @@ import {
   RouterProvider,
 } from 'react-router';
 
-/** Wrap a tree in the shared app providers used across component tests. */
+/** @description Wrap a tree in the shared app providers used across component tests. */
 const withProviders = (node: React.ReactElement): React.ReactElement => {
   return <TooltipProvider>{node}</TooltipProvider>;
 };

@@ -25,7 +25,7 @@ vi.mock('@openthrottle/react-router-utils', async (importOriginal) => ({
 type PlanDetailMatches = Route.ComponentProps['matches'];
 type PlanDetailLoaderData = Route.ComponentProps['loaderData'];
 
-/** Build a fully-typed `matches` tuple for the PlanDetail component (which ignores it). */
+/** @description Build a fully-typed `matches` tuple for the PlanDetail component (which ignores it). */
 const buildPlanDetailMatches = (
   loaderData: PlanDetailLoaderData,
 ): PlanDetailMatches => {

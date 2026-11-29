@@ -3,7 +3,7 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import type { Route } from '@/app/routes/+types/resources.agent-models-enabled';
 import { SetAgentModelsEnabledDocument } from '~/__generated__/graphql';
 
-/** JSON shape returned by the bulk toggle (mirrors SetAgentModelsEnabledResult + a client error slot). */
+/** @description JSON shape returned by the bulk toggle (mirrors SetAgentModelsEnabledResult + a client error slot). */
 export interface AgentModelsEnabledActionResult {
   readonly driver: string;
   readonly enabled: boolean;
@@ -11,7 +11,7 @@ export interface AgentModelsEnabledActionResult {
 }
 
 /**
- * Resource route action backing the /settings/agents per-agent select-all / deselect-all affordance —
+ * @description Resource route action backing the /settings/agents per-agent select-all / deselect-all affordance —
  * `POST /resources/agent-models-enabled` with `driver` + `enabled` + a JSON-encoded `models` list.
  * One mutation flips exactly the listed models (every model, or only those a filter shows) at once
  * (vs. one request per model), so a 200-model agent is a single round trip. The server re-validates the driver against the drivers registry and

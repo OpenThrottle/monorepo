@@ -15,7 +15,7 @@ import { chunkFile, chunkWorkspace } from './chunk.ts';
 import type { EmbeddingsProvider } from './embeddings.ts';
 import type { SnapshotDiff } from './workspace.ts';
 
-/** A {@link CodeChunk} paired with its embedding vector, ready to persist. */
+/** @description A {@link CodeChunk} paired with its embedding vector, ready to persist. */
 export interface StoredChunk {
   /** The chunk being stored. */
   chunk: CodeChunk;
@@ -24,7 +24,7 @@ export interface StoredChunk {
 }
 
 /**
- * The persistence boundary for code-chunk vectors. Per the design spike,
+ * @description The persistence boundary for code-chunk vectors. Per the design spike,
  * openthrottle-ide owns this interface and ships a pgvector-backed
  * implementation against the `code_embeddings` table; tests pass an in-memory
  * stub. Every method is scoped by `workspaceRoot` so one store can serve many
@@ -51,7 +51,7 @@ export interface VectorStore {
   upsert: (workspaceRoot: string, records: StoredChunk[]) => Promise<void>;
 }
 
-/** A stored chunk returned by {@link VectorStore.query}, with its similarity score. */
+/** @description A stored chunk returned by {@link VectorStore.query}, with its similarity score. */
 export interface VectorMatch {
   /** The matched chunk. */
   chunk: CodeChunk;
@@ -59,7 +59,7 @@ export interface VectorMatch {
   score: number;
 }
 
-/** Options controlling {@link indexWorkspace}. */
+/** @description Options controlling {@link indexWorkspace}. */
 export interface IndexWorkspaceOptions extends ChunkOptions {
   /**
    * When provided, run in incremental mode: only `added`/`changed` files are
@@ -83,7 +83,7 @@ export interface IndexWorkspaceOptions extends ChunkOptions {
 }
 
 /**
- * A chunk {@link indexWorkspace} left out because embedding or storing it failed on its own.
+ * @description A chunk {@link indexWorkspace} left out because embedding or storing it failed on its own.
  *
  * @public
  */
@@ -98,7 +98,7 @@ export interface SkippedChunk {
   readonly startLine: number;
 }
 
-/** Outcome of an {@link indexWorkspace} run. */
+/** @description Outcome of an {@link indexWorkspace} run. */
 export interface IndexWorkspaceResult {
   /** Number of files whose vectors were deleted (removed, plus changed in incremental mode). */
   deletedPaths: number;
@@ -108,11 +108,11 @@ export interface IndexWorkspaceResult {
   readonly skipped: readonly SkippedChunk[];
 }
 
-/** Default number of chunk texts embedded per provider request. */
+/** @description Default number of chunk texts embedded per provider request. */
 export const DEFAULT_EMBEDDING_BATCH_SIZE = 64;
 
 /**
- * Chunk, embed, and persist a workspace's source into the vector store.
+ * @description Chunk, embed, and persist a workspace's source into the vector store.
  *
  * Full mode (no `diff`): clears the workspace's vectors, then chunks every
  * tracked file and upserts their embeddings. Incremental mode (`diff` given):
@@ -164,7 +164,7 @@ export async function indexWorkspace(
   return { deletedPaths: stalePaths.length, embedded, skipped };
 }
 
-/** Read and chunk a specific set of workspace-relative paths (incremental mode). */
+/** @description Read and chunk a specific set of workspace-relative paths (incremental mode). */
 async function chunkPaths(
   resolved: ResolvedWorkspaceConfig,
   paths: string[],
@@ -192,14 +192,14 @@ async function chunkPaths(
   return perFile.flat();
 }
 
-/** What {@link embedAndUpsert} stored and what it left out. */
+/** @description What {@link embedAndUpsert} stored and what it left out. */
 interface EmbedAndUpsertResult {
   readonly embedded: number;
   readonly skipped: readonly SkippedChunk[];
 }
 
 /**
- * Embed one batch and upsert it. Throws when the provider or the store fails, or the provider
+ * @description Embed one batch and upsert it. Throws when the provider or the store fails, or the provider
  * returns a vector count that does not match the batch.
  */
 async function embedAndUpsertBatch(
@@ -230,7 +230,7 @@ async function embedAndUpsertBatch(
 }
 
 /**
- * Retry a failed batch one chunk at a time, so a single chunk the provider or store rejects is
+ * @description Retry a failed batch one chunk at a time, so a single chunk the provider or store rejects is
  * skipped instead of failing the run. When every chunk of a multi-chunk batch fails, the cause is
  * not one chunk (the provider or the database is down), so the batch's error is rethrown.
  */
@@ -264,7 +264,7 @@ async function retryChunkByChunk(
   return { embedded: batch.length - skipped.length, skipped };
 }
 
-/** How {@link embedAndUpsert} embeds and where it stores. */
+/** @description How {@link embedAndUpsert} embeds and where it stores. */
 interface EmbedAndUpsertOptions {
   readonly batchSize: number;
   readonly provider: EmbeddingsProvider;
@@ -273,7 +273,7 @@ interface EmbedAndUpsertOptions {
 }
 
 /**
- * Embed chunk content in fixed-size batches and upsert each batch. Batches run
+ * @description Embed chunk content in fixed-size batches and upsert each batch. Batches run
  * sequentially (chained, not a bare loop) to bound provider concurrency. A batch
  * that fails is retried chunk by chunk ({@link retryChunkByChunk}). An aborted
  * `signal` stops it before the next batch.
@@ -313,7 +313,7 @@ async function embedAndUpsert(
   }, Promise.resolve(empty));
 }
 
-/** A semantic search hit: where the match is, how close it is, and its text. */
+/** @description A semantic search hit: where the match is, how close it is, and its text. */
 export interface SemanticMatch {
   /** The matched chunk's raw source text. */
   content: string;
@@ -327,7 +327,7 @@ export interface SemanticMatch {
   startLine: number;
 }
 
-/** Options controlling {@link semanticSearch}. */
+/** @description Options controlling {@link semanticSearch}. */
 export interface SemanticSearchOptions {
   /** Produces the query embedding (the same client used to index). */
   provider: EmbeddingsProvider;
@@ -337,11 +337,11 @@ export interface SemanticSearchOptions {
   topK?: number;
 }
 
-/** Default number of matches returned by {@link semanticSearch}. */
+/** @description Default number of matches returned by {@link semanticSearch}. */
 export const DEFAULT_TOP_K = 10;
 
 /**
- * Run a top-k semantic search over a workspace's indexed code. Embeds the query
+ * @description Run a top-k semantic search over a workspace's indexed code. Embeds the query
  * with the same provider used to index, runs a vector similarity search against
  * the store, and returns matches sorted by descending similarity. Returns an
  * empty array when the provider yields no embedding for the query.

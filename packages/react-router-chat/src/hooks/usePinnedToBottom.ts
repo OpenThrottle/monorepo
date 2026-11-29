@@ -33,7 +33,7 @@ export interface UsePinnedToBottomResult {
 }
 
 /**
- * Explicit pin-to-bottom for a streaming thread, replacing the guesswork of
+ * @description Explicit pin-to-bottom for a streaming thread, replacing the guesswork of
  * scroll-on-every-change. The view follows the bottom while pinned, and the
  * only thing that unpins it is the user scrolling away — never a scroll we
  * performed ourselves, and never a token arriving. Sending a message (a change

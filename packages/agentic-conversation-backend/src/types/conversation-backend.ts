@@ -16,7 +16,7 @@ import { DRIVER_REASONING_EFFORTS } from '@openthrottle/openthrottle-drivers';
 import type { ChatCompletionMessage } from '../utils/streamChatCompletion.ts';
 
 /**
- * Permission postures a CLI backend can run under, mirroring the developer-app
+ * @description Permission postures a CLI backend can run under, mirroring the developer-app
  * composer's `ChatPermissionMode` (`@openthrottle/react-router-chat`). Carried
  * as the raw UI enum end-to-end and resolved to concrete CLI flags inside each
  * backend's argv/config builder (never in the resolver/service, which stay
@@ -37,7 +37,7 @@ export const CONVERSATION_PERMISSION_MODES = {
 export type ConversationPermissionModesKey =
   keyof typeof CONVERSATION_PERMISSION_MODES;
 /**
- * One of the {@link CONVERSATION_PERMISSION_MODES} values.
+ * @description One of the {@link CONVERSATION_PERMISSION_MODES} values.
  *
  * @public
  */
@@ -45,7 +45,7 @@ export type ConversationPermissionModesValue =
   (typeof CONVERSATION_PERMISSION_MODES)[ConversationPermissionModesKey];
 
 /**
- * Narrow an untrusted transport string (GraphQL input) to a
+ * @description Narrow an untrusted transport string (GraphQL input) to a
  * {@link ConversationPermissionModesValue}, or `undefined` when it is absent or not a
  * recognized mode. Keeps the resolver transport-only: it forwards the raw input
  * through this one guard rather than mapping to CLI flags itself.
@@ -67,7 +67,7 @@ export function toConversationPermissionMode(
 }
 
 /**
- * Reasoning-effort levels the composer can request, mirroring the developer-app
+ * @description Reasoning-effort levels the composer can request, mirroring the developer-app
  * composer's `ChatReasoningLevel` (`@openthrottle/react-router-chat`). Carried as
  * the raw UI enum end-to-end and mapped to each backend's real vocabulary inside
  * its argv/request builder (claude `--effort`, grok `--reasoning-effort`, codex
@@ -80,14 +80,14 @@ export function toConversationPermissionMode(
 export const CONVERSATION_REASONING_EFFORTS = DRIVER_REASONING_EFFORTS;
 
 /**
- * One of the {@link CONVERSATION_REASONING_EFFORTS} values.
+ * @description One of the {@link CONVERSATION_REASONING_EFFORTS} values.
  *
  * @public
  */
 export type ConversationReasoningEffort = DriverReasoningEffortsValue;
 
 /**
- * Narrow an untrusted transport string (GraphQL input) to a
+ * @description Narrow an untrusted transport string (GraphQL input) to a
  * {@link ConversationReasoningEffort}, or `undefined` when it is absent or not a
  * recognized level. Keeps the resolver transport-only, exactly like
  * {@link toConversationPermissionMode}.
@@ -109,7 +109,7 @@ export function toConversationReasoningEffort(
 }
 
 /**
- * Service tiers the composer can request, mirroring the developer-app composer's
+ * @description Service tiers the composer can request, mirroring the developer-app composer's
  * `ChatServiceTier`. `standard` = default queue; `fast` = priority/low-latency.
  * Only backends that can actually route by tier honor it (cursor-agent, via the
  * model-string `[fast=…]` suffix); the rest ignore it.
@@ -124,7 +124,7 @@ export const CONVERSATION_SERVICE_TIERS = {
 export type ConversationServiceTiersKey =
   keyof typeof CONVERSATION_SERVICE_TIERS;
 /**
- * One of the {@link CONVERSATION_SERVICE_TIERS} values.
+ * @description One of the {@link CONVERSATION_SERVICE_TIERS} values.
  *
  * @public
  */
@@ -132,7 +132,7 @@ export type ConversationServiceTiersValue =
   (typeof CONVERSATION_SERVICE_TIERS)[ConversationServiceTiersKey];
 
 /**
- * Narrow an untrusted transport string (GraphQL input) to a
+ * @description Narrow an untrusted transport string (GraphQL input) to a
  * {@link ConversationServiceTiersValue}, or `undefined` when it is absent or not a
  * recognized tier. Keeps the resolver transport-only.
  *
@@ -153,7 +153,7 @@ export function toConversationServiceTier(
 }
 
 /**
- * Event kinds a backend can emit. `text` is plain assistant output; the rest
+ * @description Event kinds a backend can emit. `text` is plain assistant output; the rest
  * describe richer agentic events (reasoning, tool use, token accounting, the
  * backend's session handle). Values are snake_case to match the wire payload.
  *
@@ -195,7 +195,7 @@ export const CONVERSATION_STREAM_CHUNK_KINDS = {
 export type ConversationStreamChunkKindsKey =
   keyof typeof CONVERSATION_STREAM_CHUNK_KINDS;
 /**
- * One of the {@link CONVERSATION_STREAM_CHUNK_KINDS} values.
+ * @description One of the {@link CONVERSATION_STREAM_CHUNK_KINDS} values.
  *
  * @public
  */
@@ -203,7 +203,7 @@ export type ConversationStreamChunkKindsValue =
   (typeof CONVERSATION_STREAM_CHUNK_KINDS)[ConversationStreamChunkKindsKey];
 
 /**
- * Terminal-chunk metadata key listing what a turn was refused permission for, as readable labels
+ * @description Terminal-chunk metadata key listing what a turn was refused permission for, as readable labels
  * (`string[]`). Set only when something was refused. A refusal can end a turn with no answer text
  * (agy does), so the chat renders these as a notice that explains why. agy's stream-json path
  * fills it from `result.denied_actions`. The ACP path fills it from the calls this client refused.
@@ -213,7 +213,7 @@ export type ConversationStreamChunkKindsValue =
 export const CONVERSATION_DENIED_ACTIONS_KEY = 'deniedActions';
 
 /**
- * `tool_result` metadata key, set to `true` when the call never ran. After a refused permission agy
+ * @description `tool_result` metadata key, set to `true` when the call never ran. After a refused permission agy
  * cancels the rest of the turn (`CancelCascadeInvocation`), so calls it had already batched come
  * back `failed` (ACP) or `DONE` with no output (stream-json) without running. The chat renders
  * such a card as "not run" rather than as a failure or a success.
@@ -223,7 +223,7 @@ export const CONVERSATION_DENIED_ACTIONS_KEY = 'deniedActions';
 export const CONVERSATION_TOOL_NOT_RUN_KEY = 'notRun';
 
 /**
- * Error text on a `tool_result` card for a call that was refused permission, the same on every
+ * @description Error text on a `tool_result` card for a call that was refused permission, the same on every
  * path: agy's ACP path sends no text of its own for one, and its stream-json path sends a raw
  * `permission check failed … user denied permission` message.
  *
@@ -232,7 +232,7 @@ export const CONVERSATION_TOOL_NOT_RUN_KEY = 'notRun';
 export const CONVERSATION_TOOL_DENIED_ERROR = `Permission denied: the tool call was refused.`;
 
 /**
- * One emitted piece of a streamed turn. `delta` carries incremental text for
+ * @description One emitted piece of a streamed turn. `delta` carries incremental text for
  * `kind: 'text'` (empty on the terminal chunk); non-text kinds use `metadata`
  * for their structured payload. `done` is true exactly once, on the terminal
  * chunk. `error` is set when the stream failed.
@@ -253,7 +253,7 @@ export interface ConversationStreamChunk {
 }
 
 /**
- * An image the user attached to the turn, already validated and stored on the
+ * @description An image the user attached to the turn, already validated and stored on the
  * server's disk. Backends that accept image input read the file at `path`.
  *
  * @public
@@ -268,7 +268,7 @@ export interface ConversationAttachment {
 }
 
 /**
- * Everything a backend needs to produce one streamed turn. OpenAI uses
+ * @description Everything a backend needs to produce one streamed turn. OpenAI uses
  * `messages` + `baseUrl`; CLI backends (added later) extend this with their own
  * fields (working directory, session handle, system prompt). All backends honor
  * `signal` for cancellation.
@@ -371,7 +371,7 @@ export interface ConversationBackendRun {
 }
 
 /**
- * A streaming conversation source. Implementations map their native output onto
+ * @description A streaming conversation source. Implementations map their native output onto
  * {@link ConversationStreamChunk}; the consumer never sees backend specifics.
  *
  * @public

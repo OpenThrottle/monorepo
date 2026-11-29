@@ -21,7 +21,7 @@
  * text is the literal TTS input, and a beat's action is the literal flow step.
  */
 
-/** Publishing status. `ready` and `published` require an empty `blockedOn`. */
+/** @description Publishing status. `ready` and `published` require an empty `blockedOn`. */
 export const EPISODE_STATUSES = {
   draft: 'draft',
   published: 'published',
@@ -42,7 +42,7 @@ export type EpisodeFormatsKey = keyof typeof EPISODE_FORMATS;
 export type EpisodeFormatsValue = (typeof EPISODE_FORMATS)[EpisodeFormatsKey];
 
 /**
- * `replay` marks a video that depends on a live agent run — a real model call,
+ * @description `replay` marks a video that depends on a live agent run — a real model call,
  * non-deterministic in content and duration. Those record against a pre-baked
  * run in the demo seed instead, so a take is reproducible.
  */
@@ -55,7 +55,7 @@ export type RecordingModesKey = keyof typeof RECORDING_MODES;
 export type RecordingModesValue = (typeof RECORDING_MODES)[RecordingModesKey];
 
 /**
- * The four playlists from `docs/marketing/publishing.md`. Long-form goes in the
+ * @description The four playlists from `docs/marketing/publishing.md`. Long-form goes in the
  * playlist matching its subject rather than a separate "long videos" bin —
  * viewers sort by topic, not duration.
  */
@@ -70,7 +70,7 @@ export type PlaylistsKey = keyof typeof PLAYLISTS;
 export type PlaylistsValue = (typeof PLAYLISTS)[PlaylistsKey];
 
 /**
- * One beat: a moment on screen.
+ * @description One beat: a moment on screen.
  *
  * **A beat carries the picture, not the words.** That split is not a guess — all
  * five of episode 05's variant files have a byte-identical action column and
@@ -90,7 +90,7 @@ export interface Beat {
 }
 
 /**
- * One narration cue: when it starts, and the words.
+ * @description One narration cue: when it starts, and the words.
  *
  * A tuple rather than a key into `beats`, because **a variant owns its own
  * timings**. Two takes on the same picture do not have to speak at the same
@@ -103,7 +103,7 @@ export interface Beat {
 export type NarrationCue = readonly [t: string, text: string];
 
 /**
- * One take on the words, over the shared picture.
+ * @description One take on the words, over the shared picture.
  *
  * Ids are kebab slugs naming the *thesis* (`payoff-first`, `problem-first`), not
  * ordinals. `v0`/`v1` told a reader nothing about why four of them existed.
@@ -131,14 +131,14 @@ export interface Variant {
   readonly thesis?: string;
 }
 
-/** A long-form chapter marker. Shorts have none. */
+/** @description A long-form chapter marker. Shorts have none. */
 export interface Chapter {
   readonly label: string;
   /** `mm:ss`; the first chapter is always `00:00`. */
   readonly t: string;
 }
 
-/** Upload metadata. Never retyped at upload time — this is the source. */
+/** @description Upload metadata. Never retyped at upload time — this is the source. */
 export interface YouTubeMetadata {
   /** Long-form only; the first entry must be at `00:00`. */
   readonly chapters?: readonly Chapter[];
@@ -170,7 +170,7 @@ export interface YouTubeMetadata {
   readonly title: string;
 }
 
-/** How the episode gets made. */
+/** @description How the episode gets made. */
 export interface ProductionMetadata {
   /**
    * App features this episode needs that do not exist yet. Non-empty blocks
@@ -183,7 +183,7 @@ export interface ProductionMetadata {
   readonly titleCard: readonly [string, string];
 }
 
-/** Where the episode sits in the season. */
+/** @description Where the episode sits in the season. */
 export interface ReleaseMetadata {
   readonly order: number;
   readonly playlist: PlaylistsValue;
@@ -199,7 +199,7 @@ export interface ReleaseMetadata {
  * directory, the flow beside it, and the output directory the stages write to.
  */
 /**
- * One thing an episode's flow needs to exist in the demo database before it can
+ * @description One thing an episode's flow needs to exist in the demo database before it can
  * be filmed honestly. A schema that loads is not the same as a workspace worth
  * recording: an episode that pans across the plans table needs plans in it, and
  * finding that out mid-take is the expensive way to learn it.

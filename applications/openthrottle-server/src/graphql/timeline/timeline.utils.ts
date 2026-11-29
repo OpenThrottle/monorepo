@@ -61,7 +61,7 @@ const byDriver = (facts: TimelineLaneFacts): TimelineLane => {
 };
 
 /**
- * Resolve the lane a row lands in.
+ * @description Resolve the lane a row lands in.
  *
  * `override` wins over the grouping only under BY_PLAN, where the fixed lanes
  * exist because the source has no plan to group by. Under the other modes the

@@ -1,14 +1,14 @@
 import type { ChatTokenUsage } from '../types';
 import { formatTokenCount, formatUsageCost } from '../usage';
 
-/** One label/value pair in the tooltip breakdown. */
+/** @description One label/value pair in the tooltip breakdown. */
 export interface UsageRow {
   readonly label: string;
   readonly value: string;
 }
 
 /**
- * Build the ordered breakdown rows for whichever fields the backend reported.
+ * @description Build the ordered breakdown rows for whichever fields the backend reported.
  * Kept out of {@link ChatTurnUsageSummary} per the repo's component/utils split.
  * @public
  */
@@ -49,7 +49,7 @@ export const buildRows = (usage: ChatTokenUsage): readonly UsageRow[] => {
 };
 
 /**
- * Compact badge label: `↑ 1.2k · ↓ 340`, falling back to total or cost alone.
+ * @description Compact badge label: `↑ 1.2k · ↓ 340`, falling back to total or cost alone.
  * Kept out of {@link ChatTurnUsageSummary} per the repo's component/utils split.
  * @public
  */

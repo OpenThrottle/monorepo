@@ -1,7 +1,7 @@
 import type { LifecycleHooksChildJobsOptions } from '../types/workflow-lifecycle.ts';
 
 /**
- * When false, plan-run hooks run in-process (rollback for child-job orchestration).
+ * @description When false, plan-run hooks run in-process (rollback for child-job orchestration).
  * Default: child BullMQ jobs on the orchestrator path.
  *
  * Precedence when callers pass {@link LifecycleHooksChildJobsOptions.lifecycleHooksChildJobs}:

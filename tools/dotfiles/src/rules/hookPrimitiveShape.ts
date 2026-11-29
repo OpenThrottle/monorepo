@@ -30,13 +30,13 @@ type HookFunction =
   | TSESTree.FunctionDeclaration
   | TSESTree.FunctionExpression;
 
-/** The only type names a hook file may export, derived from the hook name. */
+/** @description The only type names a hook file may export, derived from the hook name. */
 interface AllowedNames {
   readonly options: string;
   readonly result: string;
 }
 
-/** An exported `use*` binding discovered in the module body. */
+/** @description An exported `use*` binding discovered in the module body. */
 interface ExportedHook {
   readonly fn: HookFunction | null;
   readonly name: string;
@@ -52,7 +52,7 @@ const isHookName = (name: string): boolean => {
   return HOOK_NAME.test(name);
 };
 
-/** `useFoo` → `UseFoo`. */
+/** @description `useFoo` → `UseFoo`. */
 const toPascalCase = (name: string): string => {
   return `${name.slice(0, 1).toUpperCase()}${name.slice(1)}`;
 };
@@ -67,7 +67,7 @@ const isFunctionInit = (
   );
 };
 
-/** Type-only declarations carry no runtime value, so module scope may hold them. */
+/** @description Type-only declarations carry no runtime value, so module scope may hold them. */
 const isTypeOnlyStatement = (stmt: TSESTree.ProgramStatement): boolean => {
   switch (stmt.type) {
     case 'ClassDeclaration':

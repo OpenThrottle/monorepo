@@ -24,7 +24,7 @@ import type {
 
 const DEFAULT_BASE_BRANCH = 'main';
 
-/** Maximum length for the slugified plan title portion of the branch name. */
+/** @description Maximum length for the slugified plan title portion of the branch name. */
 const MAX_SLUG_LENGTH = 50;
 
 /**
@@ -49,7 +49,7 @@ function slugifyForBranch(title: string): string {
     .replace(/-$/, '');
 }
 
-/** Length of the uniqueness suffix appended to slugified plan titles. */
+/** @description Length of the uniqueness suffix appended to slugified plan titles. */
 const UNIQUENESS_SUFFIX_LENGTH = 6;
 
 /**

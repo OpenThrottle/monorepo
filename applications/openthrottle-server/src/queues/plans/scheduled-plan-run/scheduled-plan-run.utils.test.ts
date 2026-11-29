@@ -9,7 +9,7 @@ import {
 const NOW = new Date('2026-11-01T12:00:00.000Z');
 const MINUTE_MS = 60 * 1_000;
 const HOUR_MS = 60 * MINUTE_MS;
-/** The scheduled instant `lateByMs` before {@link NOW} (negative: still in the future). */
+/** @description The scheduled instant `lateByMs` before {@link NOW} (negative: still in the future). */
 const scheduledLateBy = (lateByMs: number): Date => {
   return new Date(NOW.getTime() - lateByMs);
 };

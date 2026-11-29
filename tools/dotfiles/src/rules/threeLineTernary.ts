@@ -36,7 +36,7 @@ type MessageIds = 'tooManyLines' | 'wrappedCondition';
 const MAX_LINES = 3;
 
 /**
- * Parents that introduce their value with an operator (`=`, `:`, `=>`, `+=`, …)
+ * @description Parents that introduce their value with an operator (`=`, `:`, `=>`, `+=`, …)
  * a wrapped ternary's condition must stay on the line of.
  */
 const INTRODUCING_PARENTS: ReadonlySet<AST_NODE_TYPES> = new Set([

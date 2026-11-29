@@ -1,7 +1,7 @@
 import { parse as parseYaml } from 'yaml';
 
 /**
- * The two recognized top-level content sections. See the docs/FAQ content
+ * @description The two recognized top-level content sections. See the docs/FAQ content
  * convention (docs/openthrottle/docs-faq-convention.md §1).
  */
 export const DOCS_SECTION = {
@@ -14,7 +14,7 @@ export type DocsSectionKey = keyof typeof DOCS_SECTION;
 export type DocsSectionValue = (typeof DOCS_SECTION)[DocsSectionKey];
 
 /**
- * The raw module map an app produces from its own content folder, e.g.
+ * @description The raw module map an app produces from its own content folder, e.g.
  * `import.meta.glob('./docs-content/ ** /*.md', { eager: true, query: '?raw', import: 'default' })`.
  * Keys are file paths; values are raw Markdown sources. The app owns the glob;
  * this package never globs (a package-side glob would resolve against the
@@ -25,7 +25,7 @@ export type DocsSectionValue = (typeof DOCS_SECTION)[DocsSectionKey];
 export type DocsContentModules = Readonly<Record<string, string>>;
 
 /**
- * One normalized content entry — a docs page or an FAQ entry — after frontmatter
+ * @description One normalized content entry — a docs page or an FAQ entry — after frontmatter
  * parsing and path derivation. The rendering layer (routes/nav/layouts) is built
  * on top of these.
  *
@@ -77,7 +77,7 @@ const toOptionalString = (value: unknown): string | null => {
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
 /**
- * Split a `---`-delimited YAML frontmatter block from the Markdown body. Uses
+ * @description Split a `---`-delimited YAML frontmatter block from the Markdown body. Uses
  * the pure-JS `yaml` parser (not `gray-matter`, which relies on Node's `Buffer`
  * and breaks in the browser, where this manifest is also built).
  */
@@ -95,7 +95,7 @@ const parseFrontmatter = (
 };
 
 /**
- * Parse and normalize an app-provided content module map into a flat list of
+ * @description Parse and normalize an app-provided content module map into a flat list of
  * {@link DocEntry}. Frontmatter is parsed with the pure-JS `yaml` parser; route paths, slugs,
  * groups, ordering, and draft flags follow the content convention
  * (docs/openthrottle/docs-faq-convention.md). Entries are returned sorted within

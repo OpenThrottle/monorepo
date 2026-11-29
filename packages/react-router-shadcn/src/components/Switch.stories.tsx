@@ -26,7 +26,7 @@ export const States: Story = {
   ),
 };
 
-/** Bound to a `Label` by id, so the label text is a click target too. */
+/** @description Bound to a `Label` by id, so the label text is a click target too. */
 export const WithLabel: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

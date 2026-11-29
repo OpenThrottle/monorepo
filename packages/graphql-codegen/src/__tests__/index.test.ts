@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { defineCodegen } from '../index';
 
 /**
- * `defineCodegen` builds a config object without touching the filesystem or a
+ * @description `defineCodegen` builds a config object without touching the filesystem or a
  * running server (the schema path is only `resolve`d, never read), so these
  * tests assert the emitted Zod block's plugin knobs directly.
  */

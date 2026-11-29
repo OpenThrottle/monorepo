@@ -14,7 +14,7 @@ export interface SettingsAgentsAuthWarningsProps {
 }
 
 /**
- * Prominent alerts for agents whose active credential needs attention, chiefly an `ANTHROPIC_API_KEY`
+ * @description Prominent alerts for agents whose active credential needs attention, chiefly an `ANTHROPIC_API_KEY`
  * that overrides the Claude subscription (runs would bill the API key).
  */
 export const SettingsAgentsAuthWarnings = (

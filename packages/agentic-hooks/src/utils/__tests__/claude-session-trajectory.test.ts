@@ -69,7 +69,7 @@ const fakeServer = (behavior: Behavior = 'accept'): FakeServer => {
   return { fetchImpl, posted };
 };
 
-/** A later `begin_task_session`: closes whichever segment was open. */
+/** @description A later `begin_task_session`: closes whichever segment was open. */
 const boundaryLine = (taskId: string): string => {
   return `${JSON.stringify({
     isSidechain: false,
@@ -90,7 +90,7 @@ const boundaryLine = (taskId: string): string => {
   })}\n`;
 };
 
-/** A second `register_plan_run` call and its result, registering `runId`. */
+/** @description A second `register_plan_run` call and its result, registering `runId`. */
 const registerLines = (runId: string): string => {
   const use = {
     isSidechain: false,

@@ -40,25 +40,25 @@ import {
   writeTrajectoryUploadState,
 } from '../index.ts';
 
-/** `source` stamped on every trajectory this path uploads. @public */
+/** @description `source` stamped on every trajectory this path uploads. @public */
 export const SESSION_TRAJECTORY_SOURCE = 'session_upload';
 
-/** `driver` stamped on every trajectory this path uploads. @public */
+/** @description `driver` stamped on every trajectory this path uploads. @public */
 export const SESSION_TRAJECTORY_DRIVER = 'claude';
 
-/** Most bytes of the main transcript read per Stop. @public */
+/** @description Most bytes of the main transcript read per Stop. @public */
 export const MAX_SESSION_SCAN_BYTES_PER_STOP = 32 * 1024 * 1024;
 
-/** Most bytes read from any one subagent transcript. @public */
+/** @description Most bytes read from any one subagent transcript. @public */
 export const MAX_SUBAGENT_TRANSCRIPT_BYTES = 4 * 1024 * 1024;
 
-/** Longest a Stop spends sending trajectories before leaving the rest. @public */
+/** @description Longest a Stop spends sending trajectories before leaving the rest. @public */
 export const DEFAULT_SESSION_TRAJECTORY_BUDGET_MS = 4000;
 
 const SAFE_AGENT_ID = /^[A-Za-z0-9_-]+$/;
 
 /**
- * What one capture pass did.
+ * @description What one capture pass did.
  *
  * @public
  */
@@ -125,7 +125,7 @@ const loadSubagents = (
 };
 
 /**
- * Upload the closed task segments the session transcript gained since the last
+ * @description Upload the closed task segments the session transcript gained since the last
  * Stop. Never throws.
  *
  * @public

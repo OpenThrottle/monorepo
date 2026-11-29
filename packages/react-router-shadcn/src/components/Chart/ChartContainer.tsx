@@ -12,7 +12,7 @@ export interface ChartContainerProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 /**
- * Wraps a Recharts chart and provides config via context and CSS variables (--color-{key}).
+ * @description Wraps a Recharts chart and provides config via context and CSS variables (--color-{key}).
  * Set min-h-[value] for responsive height. Use with ResponsiveContainer or chart responsive prop.
  */
 export const ChartContainer = (

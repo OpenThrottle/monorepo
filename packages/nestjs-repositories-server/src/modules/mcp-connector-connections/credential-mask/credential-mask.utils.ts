@@ -3,9 +3,9 @@
  * persisted; only this masked hint (for display) plus a bcrypt hash are kept.
  */
 
-/** Chars of the token head kept visible in the masked hint. */
+/** @description Chars of the token head kept visible in the masked hint. */
 const VISIBLE_HEAD = 4;
-/** Chars of the token tail kept visible in the masked hint. */
+/** @description Chars of the token tail kept visible in the masked hint. */
 const VISIBLE_TAIL = 4;
 
 /**

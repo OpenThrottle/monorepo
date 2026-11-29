@@ -69,7 +69,7 @@ import {
   parseAttachedPromptDetails,
 } from './plan-context-availability.utils.ts';
 
-/** nx_project_name of the dogfood project (the projectSkills anchor). */
+/** @description nx_project_name of the dogfood project (the projectSkills anchor). */
 const DOGFOOD_NX_PROJECT_NAME = 'OpenThrottle/monorepo';
 
 @Injectable()

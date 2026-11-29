@@ -43,7 +43,7 @@ const logger = createLogger();
 
 export type VoiceAction = 'logs' | 'start' | 'stop';
 
-/** What a voice action turns into. Pure data, so the decision is unit-testable. */
+/** @description What a voice action turns into. Pure data, so the decision is unit-testable. */
 export type VoicePlan =
   /** Run `docker compose <args>` in this checkout, as the inline scripts always did. */
   | { readonly args: readonly string[]; readonly kind: 'own-compose' }
@@ -52,14 +52,14 @@ export type VoicePlan =
   /** Never stop the shared whisper. */
   | { readonly kind: 'shared-stop-skipped' };
 
-/** The compose arguments after `--profile voice`, per action. */
+/** @description The compose arguments after `--profile voice`, per action. */
 const VOICE_ACTION_ARGS: Record<VoiceAction, readonly string[]> = {
   logs: ['logs', 'whisper', '-f'],
   start: ['up', '-d', '--wait', 'whisper'],
   stop: ['stop', 'whisper'],
 };
 
-/** The compose arguments the primary checkout always ran. */
+/** @description The compose arguments the primary checkout always ran. */
 export const OWN_VOICE_COMPOSE_ARGS: Record<VoiceAction, readonly string[]> = {
   logs: ['compose', '--profile', 'voice', ...VOICE_ACTION_ARGS.logs],
   start: ['compose', '--profile', 'voice', ...VOICE_ACTION_ARGS.start],
@@ -67,7 +67,7 @@ export const OWN_VOICE_COMPOSE_ARGS: Record<VoiceAction, readonly string[]> = {
 };
 
 /**
- * Decide what to do. Only the primary owns whisper; any worktree, shared OR
+ * @description Decide what to do. Only the primary owns whisper; any worktree, shared OR
  * isolated database, uses the primary's.
  */
 export const planVoiceAction = (
@@ -85,7 +85,7 @@ export const planVoiceAction = (
   return { kind: 'shared-primary', tail: VOICE_ACTION_ARGS[action] };
 };
 
-/** `docker compose` arguments pinned to the primary's file, directory and project. */
+/** @description `docker compose` arguments pinned to the primary's file, directory and project. */
 export const primaryVoiceArgs = (
   primaryDir: string,
   project: string,
@@ -117,7 +117,7 @@ const dockerCompose = (args: readonly string[]): number => {
   return outcome.status ?? 1;
 };
 
-/** Run one voice action for the checkout at `cwd`; returns the process exit code. */
+/** @description Run one voice action for the checkout at `cwd`; returns the process exit code. */
 export const runVoiceAction = (action: VoiceAction, cwd: string): number => {
   const envFile = readEnvFile(join(cwd, '.env'));
   const mode = resolveWorktreeDbMode(
@@ -163,7 +163,7 @@ export const runVoiceAction = (action: VoiceAction, cwd: string): number => {
   return dockerCompose(primaryVoiceArgs(primaryDir, project, plan.tail));
 };
 
-/** Narrow a CLI argument to a voice action. */
+/** @description Narrow a CLI argument to a voice action. */
 export const parseVoiceAction = (
   value: string | undefined,
 ): VoiceAction | undefined => {

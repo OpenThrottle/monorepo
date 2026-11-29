@@ -5,7 +5,7 @@ import {
   REQUIRED_BOOTSTRAP_KEYS,
 } from '../check-bootstrap-secrets.ts';
 
-/** A record with every required key set to a non-empty value. */
+/** @description A record with every required key set to a non-empty value. */
 function completeEntries(): Record<string, string> {
   return Object.fromEntries(
     REQUIRED_BOOTSTRAP_KEYS.map((key) => [key, `value-${key}`]),

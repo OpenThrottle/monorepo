@@ -10,7 +10,7 @@ import { planStatusValues } from '~/routing/plans/types';
 
 export const DEFAULT_PLAN_STATUS = 'PENDING' as const;
 
-/** Default statuses when none are in the URL (aligns with API PlansListFilters). */
+/** @description Default statuses when none are in the URL (aligns with API PlansListFilters). */
 export const DEFAULT_STATUSES: readonly PlanStatusKey[] = [
   'BACKLOG',
   // 'COMPLETED',
@@ -28,7 +28,7 @@ export const DEFAULT_STATUSES: readonly PlanStatusKey[] = [
 export const ALL_STATUSES_PARAM = 'all';
 
 /**
- * Display order for the plans filter (distinct from the DB enum order): the
+ * @description Display order for the plans filter (distinct from the DB enum order): the
  * Active / Resolved groups in `data/`, flattened.
  */
 const PLAN_STATUS_FILTER_ORDER: readonly PlanStatusKey[] =
@@ -44,13 +44,13 @@ export const PLAN_STATUS_FILTER_OPTIONS: readonly {
 
 export type PlanStatusFilterValue = PlanStatusKey;
 
-/** All valid status values as a string array (for multi-select options). */
+/** @description All valid status values as a string array (for multi-select options). */
 export const STATUS_OPTIONS: readonly PlanStatusKey[] =
   PLAN_STATUS_FILTER_OPTIONS.map((opt) => opt.value);
 
 export const VALID_STATUSES: ReadonlySet<string> = new Set(STATUS_OPTIONS);
 
-/** Type guard: narrows an arbitrary string to a valid {@link PlanStatusFilterValue}. */
+/** @description Type guard: narrows an arbitrary string to a valid {@link PlanStatusFilterValue}. */
 export function isPlanStatusFilterValue(
   value: string,
 ): value is PlanStatusFilterValue {
@@ -107,7 +107,7 @@ export const isAllStatusSelection = (statuses: readonly string[]): boolean => {
   return statuses.length === 0 || isSameStatusSet(statuses, STATUS_OPTIONS);
 };
 
-/** True when a selection is exactly {@link DEFAULT_STATUSES}, in any order. */
+/** @description True when a selection is exactly {@link DEFAULT_STATUSES}, in any order. */
 export const isDefaultStatusSelection = (
   statuses: readonly string[],
 ): boolean => {

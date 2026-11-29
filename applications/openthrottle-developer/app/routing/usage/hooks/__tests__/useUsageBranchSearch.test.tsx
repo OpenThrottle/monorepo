@@ -21,7 +21,7 @@ interface RenderedSearch {
 }
 
 /**
- * Render the hook behind a routes stub whose `/resources/usage-branches`
+ * @description Render the hook behind a routes stub whose `/resources/usage-branches`
  * loader is driven by `respond`, recording each requested URL.
  */
 const renderSearch = (

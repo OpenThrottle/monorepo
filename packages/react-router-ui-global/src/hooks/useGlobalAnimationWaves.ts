@@ -10,7 +10,7 @@ import { cubicAt } from '../utils/cubicAt';
 import { cubicDerivativeAt } from '../utils/cubicDerivativeAt';
 
 /**
- * Tunables for the sound-wave arcs. Every field is optional; omitting one
+ * @description Tunables for the sound-wave arcs. Every field is optional; omitting one
  * falls back to {@link DEFAULT_GLOBAL_ANIMATION_WAVES}, so passing `{}`
  * reproduces the default look exactly.
  */
@@ -56,7 +56,7 @@ export interface UseGlobalAnimationWavesOptions {
 }
 
 /**
- * Velocity-reactive "sound wave" arcs — an animated, canvas-based backdrop.
+ * @description Velocity-reactive "sound wave" arcs — an animated, canvas-based backdrop.
  *
  * Stacked flowing arcs sweep across the canvas (`n`). A travelling sine wave
  * ripples along each one; its amplitude swells with how fast the pointer is

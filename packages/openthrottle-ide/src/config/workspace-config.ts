@@ -2,7 +2,7 @@ import { realpath } from 'node:fs/promises';
 import { isAbsolute, resolve, sep } from 'node:path';
 
 /**
- * Describes a code workspace to be scanned. This is the single configuration
+ * @description Describes a code workspace to be scanned. This is the single configuration
  * object threaded through the enumeration, hashing, and search layers so that
  * an agent only has to declare the workspace once.
  *
@@ -34,7 +34,7 @@ export interface WorkspaceConfig {
 }
 
 /**
- * A {@link WorkspaceConfig} with all optional fields filled in and `root`
+ * @description A {@link WorkspaceConfig} with all optional fields filled in and `root`
  * normalized to an absolute path. Produced by {@link resolveWorkspaceConfig}.
  *
  * @public
@@ -46,11 +46,11 @@ export interface ResolvedWorkspaceConfig {
   root: string;
 }
 
-/** Default exclude globs applied to every workspace, regardless of `.gitignore`. */
+/** @description Default exclude globs applied to every workspace, regardless of `.gitignore`. */
 export const DEFAULT_EXCLUDE_GLOBS: readonly string[] = ['.git'];
 
 /**
- * Normalize a {@link WorkspaceConfig} into a {@link ResolvedWorkspaceConfig},
+ * @description Normalize a {@link WorkspaceConfig} into a {@link ResolvedWorkspaceConfig},
  * resolving `root` to an absolute path and applying defaults.
  *
  * @public
@@ -67,7 +67,7 @@ export function resolveWorkspaceConfig(
 }
 
 /**
- * Resolve a caller-supplied, workspace-relative path against `resolved.root`
+ * @description Resolve a caller-supplied, workspace-relative path against `resolved.root`
  * and verify the result stays inside the root. This is the engine's FS-scoping
  * boundary: every read driven by an attacker-reachable path must route through
  * here so a traversal (`../../etc/passwd`) or an absolute segment
@@ -98,7 +98,7 @@ export function resolveInsideRoot(
 }
 
 /**
- * Resolve every symlink in `absolutePath` (and in `root`) and verify the real,
+ * @description Resolve every symlink in `absolutePath` (and in `root`) and verify the real,
  * canonical target still lives inside the workspace root.
  *
  * {@link resolveInsideRoot} only guards *lexical* traversal (`../`, absolute
@@ -130,7 +130,7 @@ export async function isRealPathInsideRoot(
 }
 
 /**
- * Filter a list of workspace-relative paths down to those whose canonical
+ * @description Filter a list of workspace-relative paths down to those whose canonical
  * (`realpath`-resolved) location stays inside `resolved.root`, dropping any
  * symlink that escapes. Used by the enumeration layers when `followSymlinks`
  * is enabled — see {@link isRealPathInsideRoot} for the per-path check and its

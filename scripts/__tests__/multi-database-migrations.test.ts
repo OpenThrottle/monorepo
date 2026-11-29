@@ -137,7 +137,7 @@ describe('parseDatabaseFlag / selectDatabases', () => {
   });
 });
 
-/** A fake admin connection: `existing` names the databases the server already has. */
+/** @description A fake admin connection: `existing` names the databases the server already has. */
 const fakeAdmin = (
   existing: readonly string[],
   createError: unknown = undefined,
@@ -197,7 +197,7 @@ describe('ensureDatabaseExists', () => {
   });
 });
 
-/** A fake migrator recording calls; `failOn` makes that database's migrate throw. */
+/** @description A fake migrator recording calls; `failOn` makes that database's migrate throw. */
 const fakeMigrator = (
   failOn: string | undefined = undefined,
 ): DatabaseMigrator & { readonly calls: string[] } => {

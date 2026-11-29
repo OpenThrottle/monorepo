@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { CodeEmbedding } from './code-embedding.entity.ts';
 
 /**
- * Factory for building CodeEmbedding-shaped objects (plain data for mocks / tests).
+ * @description Factory for building CodeEmbedding-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ path: '...' }) or .buildList(3, { workspaceRoot: '...' }).
  */
 export const codeEmbeddingsFactory = Factory.define<CodeEmbedding>(() => ({

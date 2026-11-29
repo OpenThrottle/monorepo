@@ -23,7 +23,7 @@
  */
 import { z } from 'zod/v3';
 
-/** Form-only keys stripped from every submission unless a caller overrides. */
+/** @description Form-only keys stripped from every submission unless a caller overrides. */
 const DEFAULT_ALLOWED_EXTRAS: ReadonlyArray<string> = ['intent'];
 
 /**
@@ -71,7 +71,7 @@ export interface FormDataParseSuccess<T> {
 export type FormDataParseResult<T> =
   FormDataParseFailure | FormDataParseSuccess<T>;
 
-/** Trim a submitted value; non-strings (File) and empty strings become null. */
+/** @description Trim a submitted value; non-strings (File) and empty strings become null. */
 const normalizeScalar = (value: FormDataEntryValue | null): string | null => {
   if (typeof value !== 'string') {
     return null;
@@ -92,7 +92,7 @@ const isObjectLike = (value: unknown): value is Record<string, unknown> => {
 };
 
 /**
- * Assign `value` at a dot/bracket path (`input.tag` or `input[tag]`) into
+ * @description Assign `value` at a dot/bracket path (`input.tag` or `input[tag]`) into
  * `target`, creating intermediate objects. A flat key (no separator) is a
  * plain top-level assignment.
  */
@@ -172,7 +172,7 @@ export const humanizeFieldLabel = (
 };
 
 /**
- * Compute the humanized override message for a single Zod issue, or `undefined`
+ * @description Compute the humanized override message for a single Zod issue, or `undefined`
  * to fall through to Zod's default. Shared by {@link createZodErrorMap} (at
  * parse time) and {@link formatZodError} (post-parse aggregation) so both
  * produce identical copy.
@@ -367,9 +367,9 @@ export const parseFormData = <TSchema extends z.ZodTypeAny>(
   };
 };
 
-/** Form string values (case-insensitive) that coerce to `true`. */
+/** @description Form string values (case-insensitive) that coerce to `true`. */
 const TRUE_TOKENS: ReadonlySet<string> = new Set(['1', 'on', 'true', 'yes']);
-/** Form string values (case-insensitive) that coerce to `false`. */
+/** @description Form string values (case-insensitive) that coerce to `false`. */
 const FALSE_TOKENS: ReadonlySet<string> = new Set(['0', 'false', 'no', 'off']);
 
 /**

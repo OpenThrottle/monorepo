@@ -44,7 +44,7 @@ const logger = createLogger();
  * workspace's connection resolution, logger and shared-DB worktree guard into it.
  */
 
-/** Options for {@link guardSharedMigrations}; every field has a production default. */
+/** @description Options for {@link guardSharedMigrations}; every field has a production default. */
 export interface GuardSharedMigrationsOptions {
   readonly cwd: string;
   readonly databases: readonly DatabaseDefinition[];
@@ -54,12 +54,12 @@ export interface GuardSharedMigrationsOptions {
   readonly sourceFor: (database: DatabaseDefinition) => MigrationSource;
 }
 
-/** The on-disk migration source for `database`. */
+/** @description The on-disk migration source for `database`. */
 const diskSourceFor = (database: DatabaseDefinition): MigrationSource => {
   return createFsMigrationSource(migrationsDirFor(database));
 };
 
-/** The database name `env` would migrate `database` in, or `undefined` when it resolves no connection. */
+/** @description The database name `env` would migrate `database` in, or `undefined` when it resolves no connection. */
 const targetDatabaseName = (
   database: DatabaseDefinition,
   env: NodeJS.ProcessEnv,
@@ -74,7 +74,7 @@ const targetDatabaseName = (
 };
 
 /**
- * Whether a run connecting with `env` would migrate `database` in the shared
+ * @description Whether a run connecting with `env` would migrate `database` in the shared
  * database: the one this worktree's own `.env` files point at. A run aimed
  * elsewhere (a throwaway scratch database a test just created) is not what the
  * guard protects. Databases are compared by name, so a host alias
@@ -99,7 +99,7 @@ export function targetsSharedDatabase(
 }
 
 /**
- * Shared-DB guard for the CLI entrypoints (`database:migrate`, `ensure-migrations`):
+ * @description Shared-DB guard for the CLI entrypoints (`database:migrate`, `ensure-migrations`):
  * in a `OT_WORKTREE_DB=shared` worktree, refuses when this checkout carries a
  * migration file, in any of `databases`, absent from the local `origin/main`
  * ref. Runs before any database connection, so a refusal applies nothing.
@@ -142,7 +142,7 @@ export async function guardSharedMigrations(
 }
 
 /**
- * The databases `argv` asks for: all of them, or the one `--database <name>`
+ * @description The databases `argv` asks for: all of them, or the one `--database <name>`
  * names. `undefined` when that name matches no registered database.
  */
 export function databasesFromArgv(
@@ -151,7 +151,7 @@ export function databasesFromArgv(
   return selectDatabases(parseDatabaseFlag(argv));
 }
 
-/** Open a connected `pg.Client` for `url`. */
+/** @description Open a connected `pg.Client` for `url`. */
 export async function connectClient(url: string): Promise<Client> {
   const client = new Client({ connectionString: url });
   await client.connect();

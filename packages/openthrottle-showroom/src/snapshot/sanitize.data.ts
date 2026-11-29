@@ -9,17 +9,17 @@
  * repo is public and the workspace is expected to become public.
  */
 
-/** The domain the leak scan allows; every scrubbed email lands on it. */
+/** @description The domain the leak scan allows; every scrubbed email lands on it. */
 export const DEMO_EMAIL_DOMAIN = 'atlasworks.example';
 
-/** Home directories collapse to this prefix; the rest of the path is kept. */
+/** @description Home directories collapse to this prefix; the rest of the path is kept. */
 export const DEMO_HOME_PREFIX = '/home/demo';
 
-/** Every `*.local` machine hostname collapses to this one. */
+/** @description Every `*.local` machine hostname collapses to this one. */
 export const DEMO_HOSTNAME = 'demo-workstation.local';
 
 /**
- * Third-party organisation names to rewrite inside free text, real → fictional.
+ * @description Third-party organisation names to rewrite inside free text, real → fictional.
  *
  * This is NOT the same call as GitHub usernames and repository names, which are
  * kept: those belong to the public OpenThrottle project, and the workspace is

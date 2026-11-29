@@ -8,7 +8,7 @@ export type GithubOrg = (typeof GITHUB_ORGS)[number];
 export type GithubRepo = (typeof GITHUB_REPOSITORIES)[GithubOrg][number];
 
 /**
- * Repositories per org. Typed as a non-empty list because every org has at
+ * @description Repositories per org. Typed as a non-empty list because every org has at
  * least one — which is what makes `GITHUB_REPOSITORIES[org][0]` a safe default
  * rather than a possibly-undefined lookup.
  */

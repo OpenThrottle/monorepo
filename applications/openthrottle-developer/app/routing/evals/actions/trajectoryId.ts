@@ -18,7 +18,7 @@ import type {
 } from '~/routing/evals/types';
 import { parseTrajectoryVerdict } from '~/routing/evals/utils/parsers';
 
-/** What the label actions need from a route's action args. */
+/** @description What the label actions need from a route's action args. */
 interface TrajectoryLabelActionArgs {
   readonly request: Request;
 }

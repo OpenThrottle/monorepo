@@ -32,11 +32,11 @@ import {
   skillNameFromSkillFilePath,
 } from './skill-file.ts';
 
-/** Producer id stamped onto every event this adapter emits. @public */
+/** @description Producer id stamped onto every event this adapter emits. @public */
 export const CODEX_SOURCE = 'codex';
 
 /**
- * The session id Codex exports to its shell tool, or null outside one.
+ * @description The session id Codex exports to its shell tool, or null outside one.
  * Measured on `codex-cli 0.167.0`: every shell command sees `CODEX_SESSION_ID`
  * and `CODEX_THREAD_ID`, both equal to the thread id, which is the hook
  * payload's `session_id` (the rollout file is named for it). That equality is
@@ -50,7 +50,7 @@ export const readCodexShellSessionId = (
   return env.CODEX_SESSION_ID || env.CODEX_THREAD_ID || null;
 };
 
-/** Matches a prompt that opens with `/<command-name>`, capturing the name. */
+/** @description Matches a prompt that opens with `/<command-name>`, capturing the name. */
 const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)\s*([\s\S]*)$/;
 
 const readString = (value: unknown): string | null => {
@@ -58,7 +58,7 @@ const readString = (value: unknown): string | null => {
 };
 
 /**
- * `cat <path>` with exactly one path argument, optionally quoted, and nothing
+ * @description `cat <path>` with exactly one path argument, optionally quoted, and nothing
  * else on the line — the only command shape Codex was measured using to load a
  * skill. Shell metacharacters anywhere mean a compound command, which this
  * deliberately does not try to read.
@@ -66,7 +66,7 @@ const readString = (value: unknown): string | null => {
 const SKILL_CAT_PATTERN = /^\s*cat\s+(?:'([^']+)'|"([^"]+)"|([^\s'"]+))\s*$/;
 const SHELL_METACHARACTERS = /[;&|<>`$\n]/;
 
-/** The path a Codex `Bash` command reads with a bare `cat`, or null. */
+/** @description The path a Codex `Bash` command reads with a bare `cat`, or null. */
 const catTargetPath = (command: string): string | null => {
   if (SHELL_METACHARACTERS.test(command)) {
     return null;
@@ -134,7 +134,7 @@ const normalizeSlashCommand = (
 };
 
 /**
- * Parse a Codex hook payload into a NormalizedInvocation, or null when the
+ * @description Parse a Codex hook payload into a NormalizedInvocation, or null when the
  * payload is not a skill invocation this adapter handles.
  *
  * @public
@@ -157,7 +157,7 @@ export const normalizeCodexPayload = (
 };
 
 /**
- * Parse a Codex `SessionEnd` payload into the fields the completion emitter
+ * @description Parse a Codex `SessionEnd` payload into the fields the completion emitter
  * needs. `SessionEnd` rather than `Stop`: Codex has both, and `Stop` is the
  * per-turn event. Returns null when there is no usable session id.
  *

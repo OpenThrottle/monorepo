@@ -35,7 +35,7 @@ import type {
 } from './cms-layouts.object.ts';
 import type { CmsLayoutAudience } from './cms-layouts.types.ts';
 
-/** The typename a layout's root fragment is created with. */
+/** @description The typename a layout's root fragment is created with. */
 const CMS_LAYOUT_ROOT_TYPENAME = 'Layout';
 
 /**

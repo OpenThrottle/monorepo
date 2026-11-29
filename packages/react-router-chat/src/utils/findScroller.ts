@@ -1,6 +1,6 @@
 const OVERFLOW_SCROLLS = new Set(['auto', 'overlay', 'scroll']);
 
-/** Walks up from `start` to the nearest element whose `overflow-y` scrolls, or null. */
+/** @description Walks up from `start` to the nearest element whose `overflow-y` scrolls, or null. */
 export const findScroller = (start: HTMLElement | null): HTMLElement | null => {
   for (
     let element: HTMLElement | null = start;

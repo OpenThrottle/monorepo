@@ -40,11 +40,11 @@ import { pickChatHostEnv } from './host-env.ts';
 import { withKeepalive } from './keepalive.ts';
 import { NdjsonBuffer } from './NdjsonBuffer.ts';
 
-/** The stderr line grok prints for each tool a headless run could not approve. */
+/** @description The stderr line grok prints for each tool a headless run could not approve. */
 const PERMISSION_REQUIRED_PREFIX = 'permission required:';
 
 /**
- * Add grok's own `permission required: …` stderr lines (which name the exact
+ * @description Add grok's own `permission required: …` stderr lines (which name the exact
  * command, not just the tool) to a terminal error, so the user sees what was
  * blocked. Anything without such a line is returned unchanged.
  */
@@ -76,7 +76,7 @@ function withPermissionDetail(
 }
 
 /**
- * Resolve the binary: explicit env override, else `grok` off PATH.
+ * @description Resolve the binary: explicit env override, else `grok` off PATH.
  */
 function resolveGrokBin(env: NodeJS.ProcessEnv = process.env): string {
   const override = env[GROK_BIN_ENV]?.trim();
@@ -86,7 +86,7 @@ function resolveGrokBin(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /**
- * Build a minimal allowlisted environment for the spawned child. `extra` (the
+ * @description Build a minimal allowlisted environment for the spawned child. `extra` (the
  * run's `mcpEnv`) is merged on top: the host env stays allowlisted, and only the
  * explicit server-provided keys are admitted.
  */
@@ -98,7 +98,7 @@ function buildScrubbedEnv(
 }
 
 /**
- * The latest user message in the run. Persona is injected via
+ * @description The latest user message in the run. Persona is injected via
  * `--system-prompt-override` (argv), not the prompt, so no prefixing here.
  */
 function latestUserMessage(run: ConversationBackendRun): string {
@@ -112,7 +112,7 @@ function latestUserMessage(run: ConversationBackendRun): string {
 }
 
 /**
- * Child env layered on top of the run's `mcpEnv`: the discovered local
+ * @description Child env layered on top of the run's `mcpEnv`: the discovered local
  * endpoint (when `run.baseUrl` is set) plus a placeholder xAI key.
  */
 function resolveExtraEnv(
@@ -275,7 +275,7 @@ async function* streamGrok(
 }
 
 /**
- * Backend for the grok (xAI Grok) CLI.
+ * @description Backend for the grok (xAI Grok) CLI.
  *
  * @public
  */

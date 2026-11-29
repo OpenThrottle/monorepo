@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Dialog renders through a portal, so its content is NOT inside the story's
+ * @description Dialog renders through a portal, so its content is NOT inside the story's
  * DOM subtree until it opens — which is exactly why it is worth having here:
  * portal and overlay behaviour is the part jsdom tests exercise least well.
  * Click the trigger to mount the overlay.
@@ -56,7 +56,7 @@ export const Default: Story = {
 };
 
 /**
- * `defaultOpen` mounts the dialog immediately, so the Docs page and any
+ * @description `defaultOpen` mounts the dialog immediately, so the Docs page and any
  * screenshot show the open state without an interaction step.
  */
 export const Open: Story = {
@@ -80,7 +80,7 @@ export const Open: Story = {
 };
 
 /**
- * Content taller than the viewport: the dialog is capped to it, `DialogBody`
+ * @description Content taller than the viewport: the dialog is capped to it, `DialogBody`
  * scrolls, and the header, footer and close button stay in place.
  */
 export const ScrollingContent: Story = {

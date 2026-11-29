@@ -10,7 +10,7 @@ import {
 import type { DatabaseSchema } from '../schema.ts';
 
 /**
- * Each test reproduces one schema-drift failure mode against a mocked
+ * @description Each test reproduces one schema-drift failure mode against a mocked
  * reflection — the done-when of the manifest task. The messages are asserted
  * because their whole value is telling the next migration author what to do.
  */

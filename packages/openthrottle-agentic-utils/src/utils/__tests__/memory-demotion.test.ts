@@ -22,7 +22,7 @@ const mergedPr = (number: number): ObservedPr => {
   };
 };
 
-/** Run the rule over a single index line, the way the CLI does. */
+/** @description Run the rule over a single index line, the way the CLI does. */
 const judge = (
   line: string,
   options: {

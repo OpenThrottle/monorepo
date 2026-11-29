@@ -13,11 +13,11 @@ import OpenAI from 'openai';
 
 import { resolveAgentTimeouts } from './cursor-agent-teardown.ts';
 
-/** A chat message role the local model understands. */
+/** @description A chat message role the local model understands. */
 export type ChatRole = 'assistant' | 'system' | 'user';
 
 /**
- * A single chat message handed to {@link streamChatCompletion}.
+ * @description A single chat message handed to {@link streamChatCompletion}.
  *
  * @public
  */
@@ -35,7 +35,7 @@ export interface ChatCompletionMessage {
 }
 
 /**
- * Options for {@link streamChatCompletion}.
+ * @description Options for {@link streamChatCompletion}.
  *
  * @public
  */
@@ -58,7 +58,7 @@ export interface StreamChatCompletionOptions {
 }
 
 /**
- * One emitted piece of a streamed completion.
+ * @description One emitted piece of a streamed completion.
  *
  * @public
  */
@@ -69,7 +69,7 @@ export interface ChatCompletionChunk {
   readonly done: boolean;
 }
 
-/** Narrow our public message to the SDK's discriminated param union without `as`. */
+/** @description Narrow our public message to the SDK's discriminated param union without `as`. */
 function toMessageParam(
   message: ChatCompletionMessage,
 ): OpenAI.Chat.Completions.ChatCompletionMessageParam {
@@ -98,7 +98,7 @@ function toMessageParam(
 }
 
 /**
- * Stream a chat completion from an OpenAI-compatible local endpoint, yielding
+ * @description Stream a chat completion from an OpenAI-compatible local endpoint, yielding
  * incremental text deltas followed by a single terminal `{ delta: '', done:
  * true }`. Errors from the SDK (including abort) propagate to the consumer.
  *

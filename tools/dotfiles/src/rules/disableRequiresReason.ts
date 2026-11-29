@@ -21,7 +21,7 @@ type MessageIds = 'missingReason';
 const DIRECTIVE_PATTERN =
   /^\s*(eslint-disable(?:-next-line|-line)?)(?=\s|$)([\s\S]*)$/;
 
-/** ESLint's own separator between a directive and its description. */
+/** @description ESLint's own separator between a directive and its description. */
 const DESCRIPTION_SEPARATOR = /\s-{2,}\s/;
 
 /**

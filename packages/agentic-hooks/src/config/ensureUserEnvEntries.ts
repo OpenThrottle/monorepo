@@ -32,23 +32,23 @@ import { toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import { parseEnvLine, userConfigDir } from './env.ts';
 
-/** The comment line that marks the line below it as writer-owned. @public */
+/** @description The comment line that marks the line below it as writer-owned. @public */
 export const USER_ENV_MANAGED_MARKER = '# managed by openthrottle-server';
 
-/** Keys that set the GraphQL endpoint, canonical (the one written) first. @public */
+/** @description Keys that set the GraphQL endpoint, canonical (the one written) first. @public */
 export const USER_ENV_ENDPOINT_KEYS = Object.freeze([
   'OPENTHROTTLE_GRAPHQL_URL',
   'OPENTHROTTLE_WORKER_GRAPHQL_URL',
   'OPENTHROTTLE_SERVER_APP_URL',
 ] as const);
 
-/** Keys that set the ingest auth token, canonical (the one written) first. @public */
+/** @description Keys that set the ingest auth token, canonical (the one written) first. @public */
 export const USER_ENV_TOKEN_KEYS = Object.freeze([
   'OPENTHROTTLE_MCP_AUTH_TOKEN',
   'OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN',
 ] as const);
 
-/** What happened to one concern. @public */
+/** @description What happened to one concern. @public */
 export const USER_ENV_CHANGES = Object.freeze({
   /** Absent before; appended as a managed line. */
   ADDED: 'added',
@@ -64,7 +64,7 @@ export const USER_ENV_CHANGES = Object.freeze({
 export type UserEnvChange =
   (typeof USER_ENV_CHANGES)[keyof typeof USER_ENV_CHANGES];
 
-/** The values the writer wants present. @public */
+/** @description The values the writer wants present. @public */
 export interface UserEnvEntries {
   readonly authToken: string;
   readonly graphqlUrl: string;
@@ -99,7 +99,7 @@ const isManaged = (lines: readonly string[], index: number): boolean => {
   return index > 0 && lines[index - 1]?.trim() === USER_ENV_MANAGED_MARKER;
 };
 
-/** Apply the rule for one concern to `lines`, in place. */
+/** @description Apply the rule for one concern to `lines`, in place. */
 const applyConcern = (lines: string[], concern: Concern): UserEnvChange => {
   const [canonicalKey] = concern.keys;
   const managedIndexes: number[] = [];
@@ -156,7 +156,7 @@ const toLines = (text: string): string[] => {
 };
 
 /**
- * Write `text` to `envPath` atomically at mode 600, through a symlink rather than
+ * @description Write `text` to `envPath` atomically at mode 600, through a symlink rather than
  * over it — a dotfiles-managed `~/.openthrottle/.env` stays a symlink.
  */
 const resolveWriteTarget = (envPath: string): string => {
@@ -187,7 +187,7 @@ const isSingleLine = (value: string): boolean => {
   return value.trim() !== '' && !/[\r\n]/.test(value);
 };
 
-/** What the file holds for one concern, as the writer's rules see it. @public */
+/** @description What the file holds for one concern, as the writer's rules see it. @public */
 export type UserEnvConcernState =
   | { readonly kind: 'managed'; readonly value: string }
   | { readonly kind: 'missing' }
@@ -210,7 +210,7 @@ export type InspectUserEnvEntriesResult =
   UserEnvEntriesFailure | UserEnvInspectionSuccess;
 
 /**
- * Read one concern under the same rule {@link applyConcern} writes by: the
+ * @description Read one concern under the same rule {@link applyConcern} writes by: the
  * first unmarked key of the concern makes it the user's; otherwise the managed
  * canonical line is ours; otherwise it is missing.
  */
@@ -240,7 +240,7 @@ const inspectConcern = (
 };
 
 /**
- * Read `~/.openthrottle/.env` (or `<configDir>/.env`) without changing it, and
+ * @description Read `~/.openthrottle/.env` (or `<configDir>/.env`) without changing it, and
  * say for the endpoint and the token whether each is writer-managed, set by the
  * user or missing. A missing file is two `missing` concerns, not a failure.
  * The values are returned for the caller to check; never log them.
@@ -269,7 +269,7 @@ export const inspectUserEnvEntries = (
 };
 
 /**
- * Ensure `~/.openthrottle/.env` (or `<configDir>/.env`) carries the endpoint and
+ * @description Ensure `~/.openthrottle/.env` (or `<configDir>/.env`) carries the endpoint and
  * token, under the fill-in rule in this module's JSDoc. Returns what happened per
  * concern; a failure is a result, never a throw.
  *

@@ -53,7 +53,7 @@ describe('the flow registry', () => {
 });
 
 /**
- * Episodes the recordability audit cleared to film, whose flow is not written
+ * @description Episodes the recordability audit cleared to film, whose flow is not written
  * yet. Every one of these is `recordable` in RECORDABILITY.md — none is waiting
  * on the app, so none has an honest `blockedOn` to offer, and blocking them to
  * make this file green would be a lie told to a test.

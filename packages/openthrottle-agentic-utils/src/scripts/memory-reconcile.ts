@@ -78,7 +78,7 @@ const isGhPr = (value: unknown): value is GhPr => {
 };
 
 /**
- * Fetch every PR once rather than per reference. One `gh` call is both faster and
+ * @description Fetch every PR once rather than per reference. One `gh` call is both faster and
  * far less likely to trip rate limiting than 50 of them.
  */
 const fetchPrs = (repo: string | null): ReadonlyMap<number, ObservedPr> => {
@@ -119,7 +119,7 @@ const fetchPrs = (repo: string | null): ReadonlyMap<number, ObservedPr> => {
 };
 
 /**
- * Fetch every plan once and let the reconciler match by id prefix.
+ * @description Fetch every plan once and let the reconciler match by id prefix.
  *
  * The index writes plan ids in the 8-hex short form, which is not addressable by
  * `get_plan` — a first version fetched by id and resolved 0 of 60 references,
@@ -144,7 +144,7 @@ const fetchPlans = async (): Promise<readonly ObservedPlan[] | null> => {
 };
 
 /**
- * Read the index's sibling `*.md` files, splitting out any archive among them.
+ * @description Read the index's sibling `*.md` files, splitting out any archive among them.
  *
  * An archive is recognised by name suffix rather than a hardcoded filename, so a
  * second archive can be added without editing this tool — and without every file

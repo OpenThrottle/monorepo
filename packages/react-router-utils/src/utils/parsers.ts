@@ -3,7 +3,7 @@ import {
   DEFAULT_PAGINATION_PAGE,
 } from '../config/defaults';
 
-/** Options for {@link parsePaginationLimit} and {@link parsePagination}. */
+/** @description Options for {@link parsePaginationLimit} and {@link parsePagination}. */
 export interface ParsePaginationOptions {
   /** Fallback when `limit` is missing or invalid. Defaults to `DEFAULT_PAGINATION_LIMIT`. */
   readonly defaultLimit?: number;
@@ -15,7 +15,7 @@ export interface ParsePaginationOptions {
   readonly minLimit?: number;
 }
 
-/** Offset-based pagination derived from `?page=` / `?limit=`. */
+/** @description Offset-based pagination derived from `?page=` / `?limit=`. */
 export interface ParsedPagination {
   readonly limit: number;
   readonly offset: number;

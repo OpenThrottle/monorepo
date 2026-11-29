@@ -81,10 +81,10 @@ const logger = createLogger();
 
 const ROOT = process.cwd();
 
-/** Which half of the phantom-dependency surface a run reports. */
+/** @description Which half of the phantom-dependency surface a run reports. */
 type AuditMode = 'third-party' | 'workspace';
 
-/** Files whose imports are read. Anything else (JSON, MD, SQL) is skipped. */
+/** @description Files whose imports are read. Anything else (JSON, MD, SQL) is skipped. */
 const SOURCE_EXTENSIONS: ReadonlySet<string> = new Set([
   '.cjs',
   '.css',
@@ -98,7 +98,7 @@ const SOURCE_EXTENSIONS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Node's own modules, in both the bare (`path`) and prefixed (`node:path`)
+ * @description Node's own modules, in both the bare (`path`) and prefixed (`node:path`)
  * spellings. Read from the running Node rather than hardcoded so the list
  * cannot go stale.
  */
@@ -107,21 +107,21 @@ const NODE_BUILTINS: ReadonlySet<string> = new Set(
 );
 
 /**
- * Tooling config at a project root. These consume `@tools/dotfiles` by design —
+ * @description Tooling config at a project root. These consume `@tools/dotfiles` by design —
  * it is a root dependency, and requiring 70 projects to redeclare it would be
  * noise, not a finding.
  */
 const TOOLING_CONFIG = /^(?:eslint|prettier|vite|vitest)\.config\.[cm]?[jt]s$/;
 
-/** The one package tooling config may consume without declaring it. */
+/** @description The one package tooling config may consume without declaring it. */
 const TOOLING_PACKAGE = '@tools/dotfiles';
 
-/** Scaffolding templates, not compiled source. Mirrors the eslint ignore. */
+/** @description Scaffolding templates, not compiled source. Mirrors the eslint ignore. */
 const GENERATOR_TEMPLATES =
   /^tools\/generators\/src\/generators\/[^/]+\/files\//;
 
 /**
- * Test files and test infrastructure, which argue for `devDependencies` rather
+ * @description Test files and test infrastructure, which argue for `devDependencies` rather
  * than `dependencies`. Beyond the obvious `__tests__/`, `tests/` and
  * `*.test.*` spellings this covers two shapes that are test-only in substance
  * but not in name:
@@ -139,23 +139,23 @@ const GENERATOR_TEMPLATES =
 const TEST_FILE =
   /(?:^|\/)(?:__tests__|tests|testing)\/|(?:^|\/)vitest\.setup\.[cm]?[jt]sx?$|\.(?:spec|test)\.[cm]?[jt]sx?$/;
 
-/** A project-root tsconfig, whose `paths` declare that project's aliases. */
+/** @description A project-root tsconfig, whose `paths` declare that project's aliases. */
 const TSCONFIG_FILE = /^tsconfig(?:\.[^/]+)?\.json$/;
 
 /**
- * CSS `@import '...'`. TypeScript's own scanner handles every other file type;
+ * @description CSS `@import '...'`. TypeScript's own scanner handles every other file type;
  * a stylesheet has no `preProcessFile` equivalent.
  */
 const CSS_IMPORT = /@import\s+(?:url\(\s*)?['"]([^'"]+)['"]/g;
 
 /**
- * `vi.mock('pkg')` and friends. These are real module references — Vitest
+ * @description `vi.mock('pkg')` and friends. These are real module references — Vitest
  * resolves the specifier — but they are call arguments, so TypeScript's
  * `preProcessFile` does not report them.
  */
 const MOCK_CALL = /\b(?:vi|jest)\.(?:do)?[mM]ock\s*\(\s*['"]([^'"]+)['"]/g;
 
-/** How deep a relative `extends` chain is followed before giving up. */
+/** @description How deep a relative `extends` chain is followed before giving up. */
 const MAX_EXTENDS_DEPTH = 8;
 
 interface WorkspaceProject {
@@ -543,7 +543,7 @@ const audit = (mode: AuditMode): readonly Finding[] => {
     );
 };
 
-/** Everything the report says that differs between the two modes. */
+/** @description Everything the report says that differs between the two modes. */
 const COPY: Readonly<
   Record<
     AuditMode,

@@ -15,7 +15,7 @@ import PlanDetail from '../plans.$planId._index';
 type PlanDetailMatches = Route.ComponentProps['matches'];
 type PlanDetailLoaderData = Route.ComponentProps['loaderData'];
 
-/** Build a fully-typed `matches` tuple for the PlanDetail component (which ignores it). */
+/** @description Build a fully-typed `matches` tuple for the PlanDetail component (which ignores it). */
 const buildPlanDetailMatches = (
   loaderData: PlanDetailLoaderData,
 ): PlanDetailMatches => {

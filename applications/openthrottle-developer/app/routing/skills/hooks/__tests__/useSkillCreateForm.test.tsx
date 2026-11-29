@@ -9,7 +9,7 @@ import type { UseSkillCreateFormResult } from '../useSkillCreateForm';
 import { useSkillCreateForm } from '../useSkillCreateForm';
 
 /**
- * The hook calls `useFetcher`, so it needs a router above it. `renderHook`'s
+ * @description The hook calls `useFetcher`, so it needs a router above it. `renderHook`'s
  * `wrapper` cannot supply one — `createRoutesStub` renders its own routes and
  * takes no children — so the hook runs inside a stub route and hands its result
  * back through a probe. The getter re-reads the box on every assertion, so it

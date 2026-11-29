@@ -1,5 +1,5 @@
 /**
- * The environments a caller can resolve skill availability for. Callers declare
+ * @description The environments a caller can resolve skill availability for. Callers declare
  * their own — the server cannot sniff a caller's process env (a plan run passes
  * `headless`, the developer app `interactive`, CI `ci`). `interactive` is the
  * default when a context omits `environment`. See
@@ -16,14 +16,14 @@ export const SKILL_AVAILABILITY_ENVIRONMENTS = [
 export type SkillAvailabilityEnvironment =
   (typeof SKILL_AVAILABILITY_ENVIRONMENTS)[number];
 
-/** The default environment applied when a context omits `environment`. */
+/** @description The default environment applied when a context omits `environment`. */
 const DEFAULT_SKILL_AVAILABILITY_ENVIRONMENT: SkillAvailabilityEnvironment = `interactive`;
 
 /** @public */
 export type SkillAvailabilityPosture = 'allow' | 'deny';
 
 /**
- * Resolution context. `environment` defaults to `interactive` when omitted.
+ * @description Resolution context. `environment` defaults to `interactive` when omitted.
  *
  * `editor` and `role` are **reserved-inert**: accepted so callers and storage
  * can carry them forward without a signature change, but the v1 resolver
@@ -41,7 +41,7 @@ export interface SkillAvailabilityContext {
 }
 
 /**
- * A single per-project availability rule. Empty allow/deny arrays are legal.
+ * @description A single per-project availability rule. Empty allow/deny arrays are legal.
  * `environment` is `null` for an environment-agnostic rule (applies to every
  * environment) or a specific environment to scope the rule to it.
  * @public
@@ -70,7 +70,7 @@ export interface SkillAvailabilityRule {
 }
 
 /**
- * A project's rule set. At most one exists per project; callers pass
+ * @description A project's rule set. At most one exists per project; callers pass
  * `undefined` when the project has none (⇒ passthrough, invariant 3).
  * @public
  */
@@ -85,7 +85,7 @@ export interface SkillAvailabilityRuleSet {
 }
 
 /**
- * A skill's resolver input: slug, static `tags`, and the tri-state static
+ * @description A skill's resolver input: slug, static `tags`, and the tri-state static
  * `disable-model-invocation` flag (`undefined` when the key is omitted).
  * Structurally a subset of `ProjectSkillInput`, so those rows are assignable.
  * @public
@@ -99,7 +99,7 @@ export interface SkillAvailabilityInput {
   readonly tags: readonly string[];
 }
 
-/** A single resolved skill in {@link SkillAvailabilityResult}. @public */
+/** @description A single resolved skill in {@link SkillAvailabilityResult}. @public */
 export interface ResolvedSkillAvailability {
   /** The resolved per-context flag; `true` ⇒ auto-invocation suppressed. */
   readonly effectiveDisableModelInvocation: boolean;
@@ -119,7 +119,7 @@ export interface SkillAvailabilityResult {
   readonly warnings: readonly string[];
 }
 
-/** Deterministic, locale-independent lexicographic string comparison. */
+/** @description Deterministic, locale-independent lexicographic string comparison. */
 const compareStrings = (a: string, b: string): number => {
   if (a < b) {
     return -1;
@@ -130,14 +130,14 @@ const compareStrings = (a: string, b: string): number => {
   return 0;
 };
 
-/** A match produced at the slug rung (rung 1). */
+/** @description A match produced at the slug rung (rung 1). */
 interface SlugMatch {
   readonly envSpecific: boolean;
   readonly polarity: SkillAvailabilityPosture;
   readonly ruleId: string;
 }
 
-/** A match produced at the tag rung (rung 2). */
+/** @description A match produced at the tag rung (rung 2). */
 interface TagMatch {
   readonly envSpecific: boolean;
   readonly polarity: SkillAvailabilityPosture;
@@ -146,7 +146,7 @@ interface TagMatch {
 }
 
 /**
- * Within-rung specificity + polarity resolution, shared by both rungs.
+ * @description Within-rung specificity + polarity resolution, shared by both rungs.
  * (a) if any match came from an environment-specific rule, discard
  * environment-agnostic matches; (b) among survivors, deny wins over allow.
  * Returns the winning polarity and the survivors of that polarity, or
@@ -182,7 +182,7 @@ const resolveWinningMatches = <
 };
 
 /**
- * Groups rules into specificity layers, narrowest first. A rule without
+ * @description Groups rules into specificity layers, narrowest first. A rule without
  * `specificity` sits in layer 0, so an all-unscored rule set is one layer.
  */
 const groupRulesBySpecificity = (
@@ -201,7 +201,7 @@ const groupRulesBySpecificity = (
     .map(([, layer]) => layer);
 };
 
-/** Resolves rung 1 within ONE specificity layer, or `undefined` if not decisive. */
+/** @description Resolves rung 1 within ONE specificity layer, or `undefined` if not decisive. */
 const resolveSlugLayer = (
   slug: string,
   rules: readonly SkillAvailabilityRule[],
@@ -236,7 +236,7 @@ const resolveSlugLayer = (
   };
 };
 
-/** Resolves rung 2 within ONE specificity layer, or `undefined`. */
+/** @description Resolves rung 2 within ONE specificity layer, or `undefined`. */
 const resolveTagLayer = (
   participatingTags: readonly string[],
   rules: readonly SkillAvailabilityRule[],
@@ -278,7 +278,7 @@ type RungDecision =
   { readonly effective: boolean; readonly provenance: string } | undefined;
 
 /**
- * Walks specificity layers narrowest first; the first layer with a decisive
+ * @description Walks specificity layers narrowest first; the first layer with a decisive
  * verdict wins, so a narrower layer overrides a broader layer's opposite
  * verdict while deny-wins still arbitrates inside each layer.
  */
@@ -295,7 +295,7 @@ const firstDecisiveLayer = (
   return undefined;
 };
 
-/** Resolves rung 4 (static frontmatter), always decisive. */
+/** @description Resolves rung 4 (static frontmatter), always decisive. */
 const resolveFrontmatterRung = (
   staticDisableModelInvocation: boolean | undefined,
 ): { readonly effective: boolean; readonly provenance: string } => {

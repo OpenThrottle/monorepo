@@ -17,7 +17,7 @@ import type {
 // this hook covers the open-source click path.
 
 /**
- * Options for {@link useCalendarSelection}. Each handler fires after the
+ * @description Options for {@link useCalendarSelection}. Each handler fires after the
  * matching click, alongside the internal selection update.
  *
  * @public
@@ -32,7 +32,7 @@ export interface UseCalendarSelectionOptions {
 }
 
 /**
- * Result of {@link useCalendarSelection}: the current {@link CalendarSelection},
+ * @description Result of {@link useCalendarSelection}: the current {@link CalendarSelection},
  * a `clear` to reset it, and the `callbacks` to spread into `useSchedule`.
  *
  * @public
@@ -47,7 +47,7 @@ export interface UseCalendarSelectionResult {
 }
 
 /**
- * Track the most recent calendar click (empty slot / day / event) as domain
+ * @description Track the most recent calendar click (empty slot / day / event) as domain
  * values, for building click-to-create and event-selection UIs. Spread the
  * returned `callbacks` into `useSchedule`:
  *

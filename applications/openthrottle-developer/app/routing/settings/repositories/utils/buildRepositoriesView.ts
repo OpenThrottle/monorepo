@@ -22,7 +22,7 @@ import { buildRepositoryRows } from '~/routing/settings/repositories/utils/rows'
 import { filterRepositoryRows } from '~/routing/settings/repositories/utils/search';
 import { sortRepositoryRows } from '~/routing/settings/repositories/utils/sorting';
 
-/** The largest page the URL may ask for. */
+/** @description The largest page the URL may ask for. */
 const MAX_LIMIT = 100;
 
 export interface BuildRepositoriesViewParams {

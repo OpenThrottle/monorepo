@@ -23,7 +23,7 @@ import {
 } from '../types/job-run-lifecycle-hooks.ts';
 
 /**
- * The hook-identity fields of a materialized task (subset of the Task entity;
+ * @description The hook-identity fields of a materialized task (subset of the Task entity;
  * kept local so this package need not depend on the server entity).
  */
 export interface MaterializedHookTask {
@@ -34,7 +34,7 @@ export interface MaterializedHookTask {
   readonly skillSlug: string | null;
 }
 
-/** Repo-relative prefix used to resolve a skill slug to its SKILL.md. */
+/** @description Repo-relative prefix used to resolve a skill slug to its SKILL.md. */
 const DEFAULT_SKILL_PREFIX = JOB_RUN_HOOK_SKILL_PATH_PREFIXES[0];
 
 /**

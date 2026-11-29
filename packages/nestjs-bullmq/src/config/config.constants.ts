@@ -35,10 +35,10 @@ export const redisConfig = registerAs('redis', () => {
 
   return { ...connection, queuePrefix: resolveQueuePrefix() };
 });
-/** When a job is detected stalled, move back to waiting (retry). After this many stalls it moves to failed. */
+/** @description When a job is detected stalled, move back to waiting (retry). After this many stalls it moves to failed. */
 const DEFAULT_MAX_STALLED_COUNT = 1;
 
-/** How often (ms) the worker checks for stalled jobs. */
+/** @description How often (ms) the worker checks for stalled jobs. */
 const DEFAULT_STALLED_INTERVAL_MS = 30_000;
 
 /**
@@ -50,7 +50,7 @@ const DEFAULT_STALLED_INTERVAL_MS = 30_000;
  * Plans queue uses longer lockDuration via its own constants; other queues can import these.
  */
 
-/** Lock TTL in Redis (ms). Worker renews every lockDuration/2. After process exit, lock expires and job can be detected as stalled. */
+/** @description Lock TTL in Redis (ms). Worker renews every lockDuration/2. After process exit, lock expires and job can be detected as stalled. */
 const DEFAULT_LOCK_DURATION_MS = 60_000;
 
 /**

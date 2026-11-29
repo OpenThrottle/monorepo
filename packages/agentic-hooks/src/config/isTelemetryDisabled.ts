@@ -6,7 +6,7 @@
 import { readUserEnvFile } from './env.ts';
 
 /**
- * The key that turns capture off entirely, from `process.env` or
+ * @description The key that turns capture off entirely, from `process.env` or
  * `~/.openthrottle/.env`.
  *
  * @public
@@ -19,7 +19,7 @@ const isTruthy = (value: string | undefined): boolean => {
 };
 
 /**
- * Is capture switched off? Every telemetry entrypoint (capture, complete,
+ * @description Is capture switched off? Every telemetry entrypoint (capture, complete,
  * outcome, drain and the coverage heartbeat, for every producer) calls this
  * first and returns when it is true. Guard and workflow hooks are not
  * telemetry and never call it. Fails open to "enabled" if the user file cannot

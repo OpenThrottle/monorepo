@@ -13,7 +13,7 @@ import { fromEngineEvent } from '../utils/events';
 // swappable behind the barrel.
 
 /**
- * Props passed to a {@link CalendarEventSlot}: the event being rendered, in the
+ * @description Props passed to a {@link CalendarEventSlot}: the event being rendered, in the
  * engine-agnostic {@link CalendarEvent} shape.
  *
  * @public
@@ -24,7 +24,7 @@ export interface CalendarEventSlotProps {
 }
 
 /**
- * A custom renderer for an event in a calendar view. Receives the event as a
+ * @description A custom renderer for an event in a calendar view. Receives the event as a
  * domain {@link CalendarEvent}.
  *
  * @public
@@ -32,7 +32,7 @@ export interface CalendarEventSlotProps {
 export type CalendarEventSlot = ComponentType<CalendarEventSlotProps>;
 
 /**
- * A custom renderer for a header region. Receives no props — render branding,
+ * @description A custom renderer for a header region. Receives no props — render branding,
  * actions, etc.; the engine's internal app handle is intentionally not exposed.
  *
  * @public
@@ -40,7 +40,7 @@ export type CalendarEventSlot = ComponentType<CalendarEventSlotProps>;
 export type CalendarHeaderSlot = ComponentType;
 
 /**
- * Custom render slots for a calendar. Event-render slots (and the event modal)
+ * @description Custom render slots for a calendar. Event-render slots (and the event modal)
  * receive the event as a domain {@link CalendarEvent}; header slots render free
  * content. The `eventModal` slot only renders when the event-modal plugin is
  * enabled (on by default).
@@ -72,7 +72,7 @@ export interface CalendarSlots {
   weekAgendaEvent?: CalendarEventSlot;
 }
 
-/** Props Schedule-X hands to an event custom-component (raw engine event). */
+/** @description Props Schedule-X hands to an event custom-component (raw engine event). */
 interface EngineEventSlotProps {
   readonly calendarEvent: CalendarEventExternal;
 }
@@ -102,7 +102,7 @@ const HEADER_SLOT_NAMES = [
 ] as const;
 
 /**
- * Turn the engine-agnostic {@link CalendarSlots} into the Schedule-X
+ * @description Turn the engine-agnostic {@link CalendarSlots} into the Schedule-X
  * `customComponents` map: event slots become wrappers that adapt the engine
  * event to a domain {@link CalendarEvent} before delegating to the consumer's
  * renderer; header slots render free content with no engine props forwarded.

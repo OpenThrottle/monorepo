@@ -37,7 +37,7 @@ export interface ScheduledRunFailureChannel {
   readonly name: string;
 }
 
-/** What a caller knows about the run(s) that went wrong. */
+/** @description What a caller knows about the run(s) that went wrong. */
 export interface ScheduledRunFailureInput {
   readonly errorMessage: string | null;
   readonly reason: ScheduledRunFailureReasonsValue;

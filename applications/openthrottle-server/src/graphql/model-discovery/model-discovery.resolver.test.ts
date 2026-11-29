@@ -43,7 +43,7 @@ const SNAPSHOT: DiscoveryResult = {
 };
 
 /**
- * The extension values of a field off a built schema, failing the test when it
+ * @description The extension values of a field off a built schema, failing the test when it
  * is missing. Checked structurally: `isObjectType` from this test's `graphql`
  * copy rejects types built by Nest's copy ("from another module or realm").
  */

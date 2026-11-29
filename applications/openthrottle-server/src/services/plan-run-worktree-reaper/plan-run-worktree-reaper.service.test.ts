@@ -49,7 +49,7 @@ const NOW = new Date('2026-11-20T00:00:00.000Z');
 const LONG_AGO = new Date('2026-11-01T00:00:00.000Z');
 const RECENT = new Date('2026-11-19T00:00:00.000Z');
 
-/** One fixture worktree: what discovery, gh, git, the plans table and teardown say about it. */
+/** @description One fixture worktree: what discovery, gh, git, the plans table and teardown say about it. */
 interface Fixture {
   readonly name: string;
   readonly plan: { readonly status: string; readonly updatedAt: Date } | null;
@@ -62,7 +62,7 @@ const pathOf = (name: string): string => {
   return `${ROOT}/${name}`;
 };
 
-/** The six plan-run worktrees on disk when the plan was filed (2026-11-06). */
+/** @description The six plan-run worktrees on disk when the plan was filed (2026-11-06). */
 const SNAPSHOT: readonly Fixture[] = [
   {
     name: 'plan-c34e018b',
@@ -133,7 +133,7 @@ type ExecCallback = (
   result?: { stderr: string; stdout: string },
 ) => void;
 
-/** Answers `gh pr view` and the git probes from the fixtures. */
+/** @description Answers `gh pr view` and the git probes from the fixtures. */
 const withCommands = (fixtures: readonly Fixture[]): void => {
   mockExecFile.mockImplementation(
     (

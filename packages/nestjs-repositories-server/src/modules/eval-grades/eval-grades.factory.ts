@@ -12,7 +12,7 @@ import {
 } from './eval-grades.constants.ts';
 
 /**
- * Builds a passing code-grader grade. Override any field via `.build({ ... })`.
+ * @description Builds a passing code-grader grade. Override any field via `.build({ ... })`.
  * @public
  */
 export const evalGradesFactory = Factory.define<EvalGrade>(() => ({

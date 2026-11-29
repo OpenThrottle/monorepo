@@ -32,7 +32,7 @@ import {
 import { resolvePlanRunWorkerGraphqlConfigFromEnv } from '../../ot-loop/ot-loop.utils.ts';
 import type { OpenPlanRunSessionInput } from './work-ledger-run.types.ts';
 
-/** Seeded service account that owns plan-run worker writes (migration 197 names it `plan-runner`). */
+/** @description Seeded service account that owns plan-run worker writes (migration 197 names it `plan-runner`). */
 const PLAN_RUNNER_SERVICE_ACCOUNT_NAME = 'plan-runner';
 const TOOL_NAME = 'plan-runner';
 

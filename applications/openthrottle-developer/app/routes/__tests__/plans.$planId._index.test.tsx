@@ -20,7 +20,7 @@ type PlanDetailMatches = Route.ComponentProps['matches'];
 type PlanDetailLoaderData = Route.ComponentProps['loaderData'];
 
 /**
- * Build a fully-typed `matches` tuple for the PlanDetail component. The component
+ * @description Build a fully-typed `matches` tuple for the PlanDetail component. The component
  * ignores `matches`, so the root entry carries a minimal-but-valid root loader
  * payload and the route entry mirrors the seed loader data.
  */

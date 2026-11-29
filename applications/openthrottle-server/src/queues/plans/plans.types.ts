@@ -53,7 +53,7 @@ export interface RunPlanOrchestratorJobData {
 }
 
 /**
- * ## Plans queue job shape (design)
+ * @description ## Plans queue job shape (design)
  *
  * **Queue:** A single BullMQ queue (`PLANS_QUEUE_NAME`, `plans`): plan status reconciliation,
  * cancellation by `planId`, health, and Bull Board all key off it.
@@ -79,7 +79,7 @@ interface ChildJobMetrics {
 }
 
 /**
- * Job return value: worktree workflow result (with optional task-run metrics and child job metrics) or
+ * @description Job return value: worktree workflow result (with optional task-run metrics and child job metrics) or
  * metrics-only when running in process cwd (legacy path). taskRunMetrics is captured
  * at job start and end so "CPU and memory while running" can be reported.
  * childProcessMetrics and wallClockMetrics are captured from runChildJob for detailed resource usage.
@@ -91,7 +91,7 @@ export type PlanRunJobResult =
 
 export type RunPlanJob = Job<RunPlanJobData, PlanRunJobResult | void>;
 
-/** The task fields `countPlanTasks` reads: status plus the hook identity that routes a task. */
+/** @description The task fields `countPlanTasks` reads: status plus the hook identity that routes a task. */
 export interface PlanTaskOutcomeFields {
   readonly hookRole: string | null;
   readonly hookSource: string | null;
@@ -110,10 +110,10 @@ export interface PlanTaskCounts {
   readonly workable: number;
 }
 
-/** A plan status the server settles a plan with no running job into. */
+/** @description A plan status the server settles a plan with no running job into. */
 export type PlanSettleStatus = 'BLOCKED' | 'COMPLETED' | 'QUEUED';
 
-/** Input to `buildFinishedRunNotification`. */
+/** @description Input to `buildFinishedRunNotification`. */
 export interface FinishedRunNotificationInput {
   readonly counts: PlanTaskCounts;
   readonly planId: string;
@@ -122,7 +122,7 @@ export interface FinishedRunNotificationInput {
   readonly reason: WorkflowFinishedReason;
 }
 
-/** The queue-job-completed notification for a finished run. */
+/** @description The queue-job-completed notification for a finished run. */
 export interface FinishedRunNotification {
   readonly message: string;
   readonly severity: 'success' | 'warning';

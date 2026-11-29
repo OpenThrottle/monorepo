@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { stableStringify, stableStringifyManifest } from '../stable-json.ts';
 
 /**
- * Determinism is the exporter's contract: a re-export against unchanged data
+ * @description Determinism is the exporter's contract: a re-export against unchanged data
  * must be byte-identical, or the committed snapshot diff stops being reviewable.
  */
 describe('stableStringify', () => {
@@ -45,7 +45,7 @@ describe('stableStringify', () => {
 });
 
 /**
- * The manifest is the one part of the snapshot a human reads in a PR, and
+ * @description The manifest is the one part of the snapshot a human reads in a PR, and
  * lint-staged's Prettier pass rewrites `_tables.json` on commit. If the
  * exporter's output drifts from Prettier's shape, every refresh shows a
  * spurious one-line reformat — so the emitted form is pinned here.

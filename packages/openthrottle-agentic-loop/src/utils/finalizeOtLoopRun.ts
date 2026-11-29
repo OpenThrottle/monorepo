@@ -106,7 +106,7 @@ const nulSeparated = (text: string): string[] => {
   return text.split('\0').filter((entry) => entry !== '');
 };
 
-/** Fetch + merge-base: where the squash starts and where HEAD is now. */
+/** @description Fetch + merge-base: where the squash starts and where HEAD is now. */
 const prepareSquash = async (ctx: Context): Promise<Step<Prepared>> => {
   const { baseBranch, git, rev } = ctx;
   const branch = await rev(
@@ -185,7 +185,7 @@ const prepareSquash = async (ctx: Context): Promise<Step<Prepared>> => {
   });
 };
 
-/** The pushed tip of `origin/<branch>` (fetched), `undefined` when the branch was never pushed. */
+/** @description The pushed tip of `origin/<branch>` (fetched), `undefined` when the branch was never pushed. */
 const resolveRemoteBranch = async (
   ctx: Context,
   branch: string,
@@ -276,7 +276,7 @@ const readRange = async (
   });
 };
 
-/** Task ids that already landed: on `origin/<base>`, or on this branch below the squash base. */
+/** @description Task ids that already landed: on `origin/<base>`, or on this branch below the squash base. */
 const readDelivered = async (
   ctx: Context,
   prepared: Prepared,
@@ -382,7 +382,7 @@ const commitSquash = async (
   }
 };
 
-/** Soft-reset to the squash base, verify the diff, commit once. Returns the touched set. */
+/** @description Soft-reset to the squash base, verify the diff, commit once. Returns the touched set. */
 const squashRange = async (
   ctx: Context,
   prepared: Prepared,
@@ -451,7 +451,7 @@ const squashRange = async (
   return succeed(range.value.touched);
 };
 
-/** A never-pushed branch is rebased onto the fetched base; the result is guarded again. */
+/** @description A never-pushed branch is rebased onto the fetched base; the result is guarded again. */
 const rebaseOntoBase = async (
   ctx: Context,
   prepared: Prepared,

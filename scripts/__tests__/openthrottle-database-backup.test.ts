@@ -43,7 +43,7 @@ const postgresOf = (id: string, project: ComposeProjectRef): FakeContainer => {
   };
 };
 
-/** A `docker ps -q` that applies every `--filter label=k=v` the way docker does (AND). */
+/** @description A `docker ps -q` that applies every `--filter label=k=v` the way docker does (AND). */
 const fakeDockerPs = (containers: readonly FakeContainer[]): RunDockerPs => {
   return (args) => {
     const filters = args.flatMap((arg, index) => {
@@ -66,7 +66,7 @@ const fakeDockerPs = (containers: readonly FakeContainer[]): RunDockerPs => {
   };
 };
 
-/** A hand-run container with copied project/service labels but no working_dir (seen: `ot-verify-*`). */
+/** @description A hand-run container with copied project/service labels but no working_dir (seen: `ot-verify-*`). */
 const IMPOSTOR: FakeContainer = {
   id: 'verify000001',
   labels: {
@@ -75,7 +75,7 @@ const IMPOSTOR: FakeContainer = {
   },
 };
 
-/** Several projects each running a `postgres` service, the primary listed LAST. */
+/** @description Several projects each running a `postgres` service, the primary listed LAST. */
 const RUNNING = [
   postgresOf('cms000000001', {
     name: 'openthrottle-multi-database-cms',

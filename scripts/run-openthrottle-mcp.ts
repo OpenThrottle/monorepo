@@ -51,7 +51,7 @@ import { classifyAuthSmoke } from './verify-openthrottle-mcp-env.ts';
 const logger = createLogger({ stream: process.stderr });
 
 /**
- * MCP clients that can't expand `${VAR}` from .mcp.json's env block pass the
+ * @description MCP clients that can't expand `${VAR}` from .mcp.json's env block pass the
  * literal placeholder through when the var is unset in their launching shell.
  * That literal is non-empty, so a bare emptiness guard would send it as a
  * bearer token → server 401. Treat any value containing "${" as unset.
@@ -61,7 +61,7 @@ export const isUnexpandedPlaceholder = (value: string | undefined): boolean => {
 };
 
 /**
- * The first published host port of a running container whose name mentions
+ * @description The first published host port of a running container whose name mentions
  * "server", from `docker ps --format '{{.Names}}\t{{.Ports}}'` output.
  */
 export const parseDockerServerPort = (psOutput: string): string | undefined => {
@@ -80,7 +80,7 @@ export interface ClientWorkspaceInputs {
 }
 
 /**
- * The workspace path to forward to the MCP server as the plan author's folder.
+ * @description The workspace path to forward to the MCP server as the plan author's folder.
  *
  * An explicit OPENTHROTTLE_MCP_WORKSPACE_PATH wins — that is the escape hatch
  * for clients that launch the server from a fixed directory rather than the
@@ -110,7 +110,7 @@ export interface CandidateInputs {
 }
 
 /**
- * Candidate server URLs in priority order (STABLE-FIRST by default; see the
+ * @description Candidate server URLs in priority order (STABLE-FIRST by default; see the
  * module doc), de-duplicated, always ending on the canonical fallback.
  */
 export const buildCandidateUrls = (inputs: CandidateInputs): string[] => {
@@ -142,7 +142,7 @@ export type NodeEngineVerdict =
   | { readonly kind: 'unreadable'; readonly range: string | undefined }
   | { readonly kind: 'unsupported'; readonly range: string };
 
-/** The root package.json `engines.node` range, if it declares one. */
+/** @description The root package.json `engines.node` range, if it declares one. */
 export const readEnginesNodeRange = (
   manifestPath: string,
 ): string | undefined => {

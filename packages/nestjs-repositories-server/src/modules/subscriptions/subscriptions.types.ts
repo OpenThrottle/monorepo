@@ -6,7 +6,7 @@ import type { Subscription } from './subscription.entity.ts';
 import type { SubscriptionsRepository } from './subscriptions.repository.ts';
 
 /**
- * Scalar/column fields of {@link Subscription} (no relations).
+ * @description Scalar/column fields of {@link Subscription} (no relations).
  * @public
  */
 export type SubscriptionData = Pick<

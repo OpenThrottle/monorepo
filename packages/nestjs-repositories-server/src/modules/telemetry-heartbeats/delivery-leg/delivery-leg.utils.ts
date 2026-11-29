@@ -6,7 +6,7 @@ const DELIVERY_LEG_VALUES: readonly string[] = Object.values(
 );
 
 /**
- * Type predicate over {@link TELEMETRY_HEARTBEAT_DELIVERY_LEGS}.
+ * @description Type predicate over {@link TELEMETRY_HEARTBEAT_DELIVERY_LEGS}.
  *
  * @public
  */

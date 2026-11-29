@@ -5,7 +5,7 @@ import type { toPlainDate } from './datetime';
 type EnginePlainDate = ReturnType<typeof toPlainDate>;
 
 /**
- * Move a plain date one view-sized step (day / month / week) in `direction`.
+ * @description Move a plain date one view-sized step (day / month / week) in `direction`.
  */
 export function shiftDate(
   date: EnginePlainDate,

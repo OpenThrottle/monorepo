@@ -5,7 +5,7 @@
  */
 
 /**
- * Injection token for the process-wide {@link PubSubEngine} instance.
+ * @description Injection token for the process-wide {@link PubSubEngine} instance.
  *
  * @public
  */

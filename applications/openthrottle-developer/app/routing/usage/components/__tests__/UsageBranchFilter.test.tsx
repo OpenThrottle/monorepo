@@ -65,7 +65,7 @@ const renderComponent = (props: UsageBranchFilterProps): Rendered => {
   return { component: render(<RoutesStub />), location, searchCalls };
 };
 
-/** Open the popover and return its listbox. */
+/** @description Open the popover and return its listbox. */
 const openListbox = async (rendered: Rendered): Promise<HTMLElement> => {
   const user = userEvent.setup();
   await user.click(rendered.component.getByRole('combobox'));

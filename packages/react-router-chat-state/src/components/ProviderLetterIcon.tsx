@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { ProviderIconProps } from './svg-base';
 
-/** Props for the letter-avatar fallback glyph. @public */
+/** @description Props for the letter-avatar fallback glyph. @public */
 export interface ProviderLetterIconProps extends ProviderIconProps {
   /** Source token the displayed letter is derived from (e.g. a group id). */
   readonly label: string;

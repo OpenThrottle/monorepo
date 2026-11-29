@@ -24,7 +24,7 @@ const ENGINE_NAME_TO_VIEW: Record<string, CalendarViewValue> = {
 };
 
 /**
- * Resolve a {@link CALENDAR_VIEW} to its Schedule-X view object.
+ * @description Resolve a {@link CALENDAR_VIEW} to its Schedule-X view object.
  *
  * @public
  */
@@ -33,7 +33,7 @@ export function toEngineView(view: CalendarViewValue): EngineView {
 }
 
 /**
- * The Schedule-X view name (e.g. `month-grid`) for a {@link CALENDAR_VIEW}, as
+ * @description The Schedule-X view name (e.g. `month-grid`) for a {@link CALENDAR_VIEW}, as
  * used by the calendar-controls `setView`.
  *
  * @public
@@ -43,7 +43,7 @@ export function toEngineViewName(view: CalendarViewValue): string {
 }
 
 /**
- * Map a Schedule-X view name back to a {@link CALENDAR_VIEW} (falls back to the
+ * @description Map a Schedule-X view name back to a {@link CALENDAR_VIEW} (falls back to the
  * default view for an unknown name).
  *
  * @public
@@ -64,7 +64,7 @@ const orderViews = (
 };
 
 /**
- * Resolve the enabled {@link CALENDAR_VIEW}s into the non-empty Schedule-X view
+ * @description Resolve the enabled {@link CALENDAR_VIEW}s into the non-empty Schedule-X view
  * tuple `createCalendar` requires, putting `defaultView` first when provided.
  *
  * @public

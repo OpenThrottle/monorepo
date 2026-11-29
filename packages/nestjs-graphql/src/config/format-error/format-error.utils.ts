@@ -38,13 +38,13 @@ import type {
   FormatErrorLogger,
 } from './format-error.types.ts';
 
-/** Apollo's error code for errors it did not classify (unhandled / thrown). */
+/** @description Apollo's error code for errors it did not classify (unhandled / thrown). */
 const INTERNAL_SERVER_ERROR_CODE = 'INTERNAL_SERVER_ERROR';
 
-/** Generic client-facing message used in place of leaked internal detail. */
+/** @description Generic client-facing message used in place of leaked internal detail. */
 const GENERIC_INTERNAL_ERROR_MESSAGE = 'Internal server error';
 /**
- * HTTP statuses a resolver throws on purpose for the client to read, and the
+ * @description HTTP statuses a resolver throws on purpose for the client to read, and the
  * stable code each one gets. Statuses the Nest Apollo driver already maps
  * (400, 401, 403, 422) are not listed.
  */
@@ -58,7 +58,7 @@ const isProduction = (): boolean => {
 };
 
 /**
- * Build a stripped copy of an error's `extensions`, removing the keys that leak
+ * @description Build a stripped copy of an error's `extensions`, removing the keys that leak
  * internals (`exception`, `stacktrace`). Returns `undefined` when nothing
  * meaningful remains so we don't emit an empty `extensions: {}`.
  */
@@ -83,7 +83,7 @@ function stripSensitiveExtensions(
 }
 
 /**
- * True when Apollo classified this as an unhandled/internal error, i.e. it was
+ * @description True when Apollo classified this as an unhandled/internal error, i.e. it was
  * not a deliberate ApolloError/validation error carrying its own code.
  */
 function isInternalError(formattedError: GraphQLFormattedError): boolean {
@@ -91,7 +91,7 @@ function isInternalError(formattedError: GraphQLFormattedError): boolean {
 }
 
 /**
- * The thrown value behind Apollo's resolver-error wrapper. Reads the
+ * @description The thrown value behind Apollo's resolver-error wrapper. Reads the
  * `originalError` field rather than using Apollo's `unwrapResolverError`,
  * whose `instanceof GraphQLError` check fails whenever Apollo and the caller
  * load different builds (CJS vs ESM) of `graphql`.
@@ -105,7 +105,7 @@ function unwrapOriginalError(error: unknown): unknown {
 }
 
 /**
- * The stable code for an intentional client-facing HttpException (see
+ * @description The stable code for an intentional client-facing HttpException (see
  * {@link CLIENT_FACING_HTTP_CODES}), or `undefined` for anything else.
  */
 function getClientFacingCode(error: unknown): string | undefined {
@@ -119,7 +119,7 @@ function getClientFacingCode(error: unknown): string | undefined {
 }
 
 /**
- * Drop the keys the Nest Apollo driver adds for an unmapped HttpException
+ * @description Drop the keys the Nest Apollo driver adds for an unmapped HttpException
  * (`originalError`, `status`) and set the stable `code`.
  */
 function withClientFacingCode(
@@ -140,7 +140,7 @@ function withClientFacingCode(
 }
 
 /**
- * Re-attach `extensions` only when something survived the strip, so we never
+ * @description Re-attach `extensions` only when something survived the strip, so we never
  * emit an empty `extensions: {}`.
  */
 function attachExtensions(
@@ -155,7 +155,7 @@ function attachExtensions(
 }
 
 /**
- * Create an Apollo `formatError` that scrubs sensitive error details before they
+ * @description Create an Apollo `formatError` that scrubs sensitive error details before they
  * reach the client, logging the original error server-side when masking.
  *
  * @public

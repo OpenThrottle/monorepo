@@ -23,7 +23,7 @@ const result = (
   return { exitCode: 0, stderr: '', stdout: '', ...overrides };
 };
 
-/** A fake runner that answers each call in order and records what it was asked. */
+/** @description A fake runner that answers each call in order and records what it was asked. */
 const scriptedRunner = (
   responses: readonly (PlanRunCommandResult | Error)[],
 ): {

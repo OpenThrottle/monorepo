@@ -26,21 +26,21 @@ import {
 // Pure half of the doctor's `--fix`: decide which `claude plugin …` commands would bring the
 // marketplace plugin up to date, from facts already gathered. No filesystem, process or prompt.
 
-/** The marketplace's name, as recorded in `known_marketplaces.json`. */
+/** @description The marketplace's name, as recorded in `known_marketplaces.json`. */
 const MARKETPLACE_NAME = 'openthrottle';
 
-/** Where the marketplace is added from. */
+/** @description Where the marketplace is added from. */
 const MARKETPLACE_SOURCE = 'OpenThrottle/monorepo';
 
 /**
- * One `claude` invocation, as argv without the binary.
+ * @description One `claude` invocation, as argv without the binary.
  *
  * @public
  */
 export type PluginFixCommand = readonly string[];
 
 /**
- * Nothing to run: the plugin is installed and current, or its version cannot be compared.
+ * @description Nothing to run: the plugin is installed and current, or its version cannot be compared.
  *
  * @public
  */
@@ -49,7 +49,7 @@ export interface PluginFixNone {
 }
 
 /**
- * Commands that install or update the plugin, run in order, stopping at the first failure.
+ * @description Commands that install or update the plugin, run in order, stopping at the first failure.
  *
  * @public
  */
@@ -62,7 +62,7 @@ export interface PluginFixRun {
 export type PluginFixPlan = PluginFixNone | PluginFixRun;
 
 /**
- * Whether `known_marketplaces.json`'s text already lists the OpenThrottle marketplace. Unreadable
+ * @description Whether `known_marketplaces.json`'s text already lists the OpenThrottle marketplace. Unreadable
  * or unrecognized text counts as not known, so the worst case is a redundant `marketplace add`.
  *
  * @public
@@ -80,7 +80,7 @@ export const parseMarketplaceKnown = (rawJson: string | null): boolean => {
 };
 
 /**
- * The commands that fix the `plugin` check, mirroring its verdicts: not installed (or an
+ * @description The commands that fix the `plugin` check, mirroring its verdicts: not installed (or an
  * unreadable registry) installs, adding the marketplace first unless it is already known; an
  * installed version older than the payload's updates; anything else needs nothing.
  *
@@ -115,7 +115,7 @@ export const planPluginFix = ({
 };
 
 /**
- * A command as shown to the user before they consent to it.
+ * @description A command as shown to the user before they consent to it.
  *
  * @public
  */
@@ -136,7 +136,7 @@ export const formatPluginFixCommand = (
 const CLAUDE_BIN_ENV = 'OPENTHROTTLE_CLAUDE_BIN';
 
 /**
- * How `--fix` ended. `no-tty` and `failed` are the two the CLI reports with a non-zero exit.
+ * @description How `--fix` ended. `no-tty` and `failed` are the two the CLI reports with a non-zero exit.
  *
  * @public
  */
@@ -154,7 +154,7 @@ export type PluginFixOutcomeValue =
   (typeof PLUGIN_FIX_OUTCOME)[PluginFixOutcomeKey];
 
 /**
- * Everything `--fix` touches outside its own logic, so tests can drive it without a terminal.
+ * @description Everything `--fix` touches outside its own logic, so tests can drive it without a terminal.
  *
  * @public
  */
@@ -175,7 +175,7 @@ const readTextOrNull = (filePath: string): string | null => {
 };
 
 /**
- * The `claude` binary to run: `OPENTHROTTLE_CLAUDE_BIN` when set, else `claude` on PATH.
+ * @description The `claude` binary to run: `OPENTHROTTLE_CLAUDE_BIN` when set, else `claude` on PATH.
  *
  * @public
  */
@@ -185,7 +185,7 @@ export const resolveClaudeBinary = (env: NodeJS.ProcessEnv): string => {
 };
 
 /**
- * Read both plugin registries under the Claude config dir and plan the fix.
+ * @description Read both plugin registries under the Claude config dir and plan the fix.
  *
  * @public
  */
@@ -211,7 +211,7 @@ export const resolvePluginFixPlan = ({
 };
 
 /**
- * Run a command with inherited stdio, so the CLI's own output and prompts reach the user.
+ * @description Run a command with inherited stdio, so the CLI's own output and prompts reach the user.
  *
  * @public
  */
@@ -224,7 +224,7 @@ export const spawnInherited = (
 };
 
 /**
- * The real terminal: consent needs both stdin and stdout to be a TTY.
+ * @description The real terminal: consent needs both stdin and stdout to be a TTY.
  *
  * @public
  */
@@ -256,7 +256,7 @@ const isYes = (answer: string): boolean => {
 };
 
 /**
- * Show the plan, ask y/N, and run each command in order, stopping at the first non-zero exit.
+ * @description Show the plan, ask y/N, and run each command in order, stopping at the first non-zero exit.
  *
  * @public
  */

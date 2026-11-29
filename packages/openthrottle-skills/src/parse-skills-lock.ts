@@ -11,7 +11,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 /** @public */
 export const SKILLS_LOCK_FILENAME = 'skills-lock.json';
 
-/** One installed skill's lockfile entry, narrowed to the provenance fields. */
+/** @description One installed skill's lockfile entry, narrowed to the provenance fields. */
 export interface SkillsLockEntry {
   readonly source: string;
   readonly sourceType: string;

@@ -43,7 +43,7 @@ export interface PreparedReplay {
 }
 
 /**
- * The session id a replay's first turn uses: the placeholder a caller-minted
+ * @description The session id a replay's first turn uses: the placeholder a caller-minted
  * id was sanitized to, or none when the CLI mints its own.
  *
  * @public
@@ -57,7 +57,7 @@ export function replaySessionStart(
 }
 
 /**
- * Absolute path of a committed transcript.
+ * @description Absolute path of a committed transcript.
  *
  * @public
  */
@@ -66,7 +66,7 @@ export function replayFixturePath(backend: string, stem: string): string {
 }
 
 /**
- * Prepare a replay of the transcript at `fixturePath`, continuing
+ * @description Prepare a replay of the transcript at `fixturePath`, continuing
  * `conversation` (the default suits a single-turn replay of a `caller`
  * backend such as claude). Throws when the transcript is unreadable or names
  * no shared scenario — a fixture bug.

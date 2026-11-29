@@ -9,7 +9,7 @@ import type { EvalRun } from './eval-run.entity.ts';
 import { EVAL_AUTH_MODE, EVAL_RUN_STATUS } from './eval-runs.constants.ts';
 
 /**
- * Builds a pending subscription-auth run with k = 1. Override any field via
+ * @description Builds a pending subscription-auth run with k = 1. Override any field via
  * `.build({ status: EVAL_RUN_STATUS.RUNNING })`.
  * @public
  */

@@ -1,11 +1,11 @@
-/** The OpenThrottle server the desktop app talks to until settings land. */
+/** @description The OpenThrottle server the desktop app talks to until settings land. */
 export const DEFAULT_OT_SERVER_URL = 'http://localhost:6021';
 
-/** The developer Vite dev server `electron-vite dev` points the window at. */
+/** @description The developer Vite dev server `electron-vite dev` points the window at. */
 export const DEFAULT_DEV_URL = 'http://localhost:6020';
 
 /**
- * Env keys `getPublicEnv` requires that the shell does not derive from the
+ * @description Env keys `getPublicEnv` requires that the shell does not derive from the
  * dynamic origin or the configured OT server. Desktop defaults only: real
  * values are never read from a `.env` file and nothing here is a secret.
  */
@@ -24,11 +24,11 @@ export type DesktopEnvDefaultsKey = keyof typeof DESKTOP_ENV_DEFAULTS;
 export type DesktopEnvDefaultsValue =
   (typeof DESKTOP_ENV_DEFAULTS)[DesktopEnvDefaultsKey];
 
-/** How long main waits for the child to report its port, then for the health probe. */
+/** @description How long main waits for the child to report its port, then for the health probe. */
 export const SERVER_START_TIMEOUT_MS = 30_000;
 
-/** Path the child answers before and after the React Router handler is mounted. */
+/** @description Path the child answers before and after the React Router handler is mounted. */
 export const SHELL_HEALTH_PATH = '/__shell/health';
 
-/** Browser-facing paths the child reverse-proxies to the OT server. */
+/** @description Browser-facing paths the child reverse-proxies to the OT server. */
 export const PROXIED_PATHS = ['/graphql', '/health'] as const;

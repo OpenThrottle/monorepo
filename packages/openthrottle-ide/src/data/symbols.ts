@@ -20,7 +20,7 @@ import {
 import { runRipgrep, workspaceRipgrepArgs } from '../utils/ripgrep.ts';
 import { loadProject } from './ts-project.ts';
 
-/** A symbol exported from the workspace, resolved to its declaration site. */
+/** @description A symbol exported from the workspace, resolved to its declaration site. */
 export interface ExportedSymbol {
   /** `true` when this is the module's default export. */
   isDefault: boolean;
@@ -35,7 +35,7 @@ export interface ExportedSymbol {
 }
 
 /**
- * Bounds the work the by-name symbol resolvers ({@link listExports},
+ * @description Bounds the work the by-name symbol resolvers ({@link listExports},
  * {@link findDefinition}, {@link findReferences}) do, so a single request can't
  * pull an unbounded slice of a large monorepo into ts-morph. Both options cap
  * how many files are type-checked per call.
@@ -56,11 +56,11 @@ export interface SymbolScopeOptions {
   maxFiles?: number;
 }
 
-/** Options that scope {@link listExports}. */
+/** @description Options that scope {@link listExports}. */
 export type ListExportsOptions = SymbolScopeOptions;
 
 /**
- * Default cap on the number of workspace script files a single by-name symbol
+ * @description Default cap on the number of workspace script files a single by-name symbol
  * request loads into ts-morph. Bounds worst-case latency/memory on large
  * monorepos where loading the entire tree per request is O(all files) of
  * type-checking. Callers that need the whole tree can raise
@@ -70,11 +70,11 @@ export type ListExportsOptions = SymbolScopeOptions;
  */
 export const DEFAULT_MAX_SYMBOL_FILES = 2000;
 
-/** Script extensions the symbol layer parses. */
+/** @description Script extensions the symbol layer parses. */
 const SCRIPT_FILE_PATTERN = /\.(?:[cm]?[jt]sx?)$/;
 
 /**
- * Enumerate the exported symbols of the workspace (or a glob subset), resolving
+ * @description Enumerate the exported symbols of the workspace (or a glob subset), resolving
  * re-exports and barrels so each symbol's reported origin is its declaration —
  * not the file that re-exports it. Paths are workspace-relative, consistent
  * with {@link listFiles} and {@link searchText}.
@@ -112,7 +112,7 @@ export async function listExports(
   return symbols.sort(compareSymbols);
 }
 
-/** A 1-based source position inside a workspace file. */
+/** @description A 1-based source position inside a workspace file. */
 export interface SymbolPosition {
   /** 1-based column. */
   column: number;
@@ -122,16 +122,16 @@ export interface SymbolPosition {
   path: string;
 }
 
-/** A symbol identified by name rather than a source position. */
+/** @description A symbol identified by name rather than a source position. */
 export interface SymbolName {
   /** The declared/exported name to resolve. */
   name: string;
 }
 
-/** What {@link findDefinition} / {@link findReferences} resolve from. */
+/** @description What {@link findDefinition} / {@link findReferences} resolve from. */
 export type SymbolTarget = SymbolName | SymbolPosition;
 
-/** A resolved declaration site. */
+/** @description A resolved declaration site. */
 export interface DefinitionLocation {
   /** 1-based column of the declaration's name. */
   column: number;
@@ -146,7 +146,7 @@ export interface DefinitionLocation {
 }
 
 /**
- * Resolve the definition location(s) for a symbol, given either a source
+ * @description Resolve the definition location(s) for a symbol, given either a source
  * {@link SymbolPosition} (go-to-definition on an identifier) or a
  * {@link SymbolName}. Resolves imported symbols across files. Returns an empty
  * array — never throws — when nothing resolves.
@@ -304,7 +304,7 @@ function compareLocations(
   return a.path.localeCompare(b.path) || a.line - b.line || a.column - b.column;
 }
 
-/** A single reference to a symbol. */
+/** @description A single reference to a symbol. */
 export interface ReferenceLocation {
   /** 1-based column of the reference. */
   column: number;
@@ -317,7 +317,7 @@ export interface ReferenceLocation {
 }
 
 /**
- * Find every reference to a symbol across the workspace — the declaration site
+ * @description Find every reference to a symbol across the workspace — the declaration site
  * and all usages, in every file — distinguishing writes from reads. The
  * inverse of {@link findDefinition}. Returns an empty array (never throws) when
  * the target resolves to nothing.
@@ -489,7 +489,7 @@ function getDeclaredName(node: Node): string | undefined {
 }
 
 /**
- * Add the workspace's script files to the project so symbol resolution sees
+ * @description Add the workspace's script files to the project so symbol resolution sees
  * the tree. Honors `.gitignore`, the workspace exclude globs, and the optional
  * glob filter; existing source files (e.g. pulled in by import resolution) are
  * reused rather than re-added.

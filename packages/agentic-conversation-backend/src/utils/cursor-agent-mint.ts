@@ -12,20 +12,20 @@
 
 import { stripAnsi } from './cursor-agent-errors.ts';
 
-/** Max characters kept from each captured stream; the rest is elided. */
+/** @description Max characters kept from each captured stream; the rest is elided. */
 export const MAX_CAPTURED_STREAM_CHARS = 2_048;
 
-/** Written in place of anything that looks like a credential. */
+/** @description Written in place of anything that looks like a credential. */
 const REDACTED = '[REDACTED]';
 
 /**
- * Env vars whose *values* are redacted by literal match wherever they appear.
+ * @description Env vars whose *values* are redacted by literal match wherever they appear.
  * A child that echoes its own configuration must never leak the real token.
  */
 const SECRET_ENV_KEYS = ['CURSOR_API_KEY', 'CURSOR_AUTH_TOKEN'] as const;
 
 /**
- * Token-shaped value patterns, redacted regardless of surrounding context.
+ * @description Token-shaped value patterns, redacted regardless of surrounding context.
  * Deliberately conservative: a false positive costs a `[REDACTED]` in a log
  * line, a false negative leaks a credential.
  */
@@ -39,7 +39,7 @@ const SECRET_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * Redact credentials from text destined for a log or an error message.
+ * @description Redact credentials from text destined for a log or an error message.
  *
  * @public
  */
@@ -69,7 +69,7 @@ export function redactCursorSecrets(
 }
 
 /**
- * Render a captured stream for a log line: redacted, truncated, and
+ * @description Render a captured stream for a log line: redacted, truncated, and
  * JSON-escaped so ANSI sequences, BOMs, and CRLFs stay visible instead of
  * being swallowed by the terminal that prints the log.
  *
@@ -93,7 +93,7 @@ export function describeCapturedStream(
 }
 
 /**
- * Everything known about a failed `cursor-agent create-chat` spawn.
+ * @description Everything known about a failed `cursor-agent create-chat` spawn.
  */
 export interface CursorMintFailureDetails {
   /** Resolved binary path (env override or the PATH-looked-up name). */
@@ -111,7 +111,7 @@ export interface CursorMintFailureDetails {
 }
 
 /**
- * Compose the single-line mint failure message. Always carries the evidence —
+ * @description Compose the single-line mint failure message. Always carries the evidence —
  * binary, cwd, duration, and BOTH streams — because a mint failure is otherwise
  * undiagnosable from server logs alone.
  *
@@ -146,15 +146,15 @@ export function formatCursorMintFailure(
  * future cursor release changes the format.
  */
 
-/** Byte-order mark, which some CLIs emit ahead of their first write. */
+/** @description Byte-order mark, which some CLIs emit ahead of their first write. */
 const BOM = '\uFEFF';
 
-/** Canonical UUID, any version — the shape cursor mints today. */
+/** @description Canonical UUID, any version — the shape cursor mints today. */
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Fallback shape for a future cursor release that stops using UUIDs: a single
+ * @description Fallback shape for a future cursor release that stops using UUIDs: a single
  * opaque token of plausible length. Deliberately loose on charset and strict on
  * "one token, no whitespace" — that is what actually separates an id from a
  * banner line like `Update available! 1.2.3`.
@@ -162,7 +162,7 @@ const UUID_PATTERN =
 const OPAQUE_TOKEN_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/;
 
 /**
- * Normalize captured stdout: drop a leading BOM, strip ANSI escapes, and split
+ * @description Normalize captured stdout: drop a leading BOM, strip ANSI escapes, and split
  * on LF/CRLF into trimmed, non-empty candidate lines.
  */
 function toCandidateLines(stdout: string): string[] {
@@ -175,14 +175,14 @@ function toCandidateLines(stdout: string): string[] {
 }
 
 /**
- * True when a line is shaped like a cursor chat id.
+ * @description True when a line is shaped like a cursor chat id.
  */
 function looksLikeChatId(line: string): boolean {
   return UUID_PATTERN.test(line) || OPAQUE_TOKEN_PATTERN.test(line);
 }
 
 /**
- * Extract the chat id from `create-chat` stdout, or `null` when no line looks
+ * @description Extract the chat id from `create-chat` stdout, or `null` when no line looks
  * like one.
  *
  * Prefers a UUID anywhere in the output; only if none is present does it fall

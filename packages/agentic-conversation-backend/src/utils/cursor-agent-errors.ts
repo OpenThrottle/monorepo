@@ -12,7 +12,7 @@
  */
 
 /**
- * ANSI/VT control sequences (CSI, OSC, and single-char escapes).
+ * @description ANSI/VT control sequences (CSI, OSC, and single-char escapes).
  *
  * cursor writes its warnings decorated — the captured invalid-key stderr is
  * `\u001b[33m! Warning: …\u001b[0m` — and that text is forwarded verbatim into
@@ -24,7 +24,7 @@ const ANSI_PATTERN =
 /* eslint-enable no-control-regex */
 
 /**
- * Remove terminal escape sequences from text bound for a UI or a log.
+ * @description Remove terminal escape sequences from text bound for a UI or a log.
  *
  * @public
  */
@@ -34,7 +34,7 @@ export function stripAnsi(text: string): string {
 }
 
 /**
- * The failure kinds we can act on differently. Anything unrecognized is
+ * @description The failure kinds we can act on differently. Anything unrecognized is
  * `unknown`, which is treated as possibly-transient.
  *
  * @public
@@ -52,7 +52,7 @@ export const CURSOR_FAILURE_KINDS = {
 
 export type CursorFailureKindsKey = keyof typeof CURSOR_FAILURE_KINDS;
 /**
- * One of {@link CURSOR_FAILURE_KINDS}.
+ * @description One of {@link CURSOR_FAILURE_KINDS}.
  *
  * @public
  */
@@ -60,7 +60,7 @@ export type CursorFailureKindsValue =
   (typeof CURSOR_FAILURE_KINDS)[CursorFailureKindsKey];
 
 /**
- * Binary missing. Node reports a failed spawn as ENOENT on the `error` event,
+ * @description Binary missing. Node reports a failed spawn as ENOENT on the `error` event,
  * before any of our own message formatting runs.
  */
 const NOT_INSTALLED_PATTERNS: readonly RegExp[] = [
@@ -70,7 +70,7 @@ const NOT_INSTALLED_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * Auth. Covers cursor's own two messages —
+ * @description Auth. Covers cursor's own two messages —
  *   `Error: Authentication required. Please run 'agent login' first, …`
  *   `⚠ Warning: The provided API key is invalid.`
  * — plus the macOS keychain failures cursor maps from osStatus 36 / 44.
@@ -86,7 +86,7 @@ const AUTH_REQUIRED_PATTERNS: readonly RegExp[] = [
   /errSec(?:InteractionNotAllowed|ItemNotFound)/i,
 ];
 
-/** Our own timeout wording from the mint and the stream teardown. */
+/** @description Our own timeout wording from the mint and the stream teardown. */
 const TIMEOUT_PATTERNS: readonly RegExp[] = [/timed out/i, /\btimeout\b/i];
 
 function matchesAny(text: string, patterns: readonly RegExp[]): boolean {
@@ -94,7 +94,7 @@ function matchesAny(text: string, patterns: readonly RegExp[]): boolean {
 }
 
 /**
- * Classify a cursor failure from its message (which, via
+ * @description Classify a cursor failure from its message (which, via
  * `formatCursorMintFailure`, already carries the child's stderr).
  *
  * Order matters: `notInstalled` is checked first because an ENOENT message can
@@ -122,7 +122,7 @@ export function classifyCursorFailure(
 }
 
 /**
- * Whether a second attempt could plausibly succeed.
+ * @description Whether a second attempt could plausibly succeed.
  *
  * `unknown` is retryable on purpose: the cold-start failures this plan chased
  * are transient and do not match any pattern, and one extra spawn is cheap

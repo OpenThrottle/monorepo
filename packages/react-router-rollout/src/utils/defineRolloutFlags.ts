@@ -2,7 +2,7 @@ import type { RolloutFlagCatalog } from '../types';
 import { assertRolloutFlagCatalog } from './assertRolloutFlagCatalog';
 
 /**
- * Declare the app's full flag catalog (key, kind, default). Preserves literal
+ * @description Declare the app's full flag catalog (key, kind, default). Preserves literal
  * key → value types via a `const` type parameter so hooks can infer returns.
  *
  * @example

@@ -18,7 +18,7 @@ import type {
   TokenUsageRangeQuery,
   TokenUsageTotals,
 } from './agent-token-usage.types.ts';
-/** Day after `end` (YYYY-MM-DD) as an ISO instant, for a half-open [start, endExclusive) range. */
+/** @description Day after `end` (YYYY-MM-DD) as an ISO instant, for a half-open [start, endExclusive) range. */
 const exclusiveEndInstant = (end: string): string => {
   const date = new Date(`${end}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() + 1);
@@ -26,10 +26,10 @@ const exclusiveEndInstant = (end: string): string => {
   return date.toISOString();
 };
 
-/** The capture-health grouping key: the producer id, else the provider for pre-source rows. */
+/** @description The capture-health grouping key: the producer id, else the provider for pre-source rows. */
 const CAPTURE_SOURCE_EXPRESSION = "COALESCE(NULLIF(u.source, ''), u.provider)";
 
-/** SUM(expr) → number, coalescing NULL (no rows) to 0. */
+/** @description SUM(expr) → number, coalescing NULL (no rows) to 0. */
 const toNumber = (value: unknown): number => {
   return value == null ? 0 : Number(value);
 };

@@ -18,7 +18,7 @@ import { spokenWords } from '../episodes/derived.ts';
 import { composeDescription } from '../episodes/description.ts';
 import type { Chapter, Variant, VideoEpisode } from '../episodes/types.ts';
 
-/** Facts only the render knows. */
+/** @description Facts only the render knows. */
 export interface RenderFacts {
   readonly cues: number;
   readonly heldSeconds: number;

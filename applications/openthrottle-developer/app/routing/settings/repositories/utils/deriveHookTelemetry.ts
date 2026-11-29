@@ -2,7 +2,7 @@ import type { RepositoryCheckoutInspectionFragment } from '~/__generated__/graph
 import { REPOSITORY_HOOK_TELEMETRY_COPY } from '~/routing/settings/repositories/data/copy';
 
 /**
- * Badge tone per status. `not_wired` is `outline` rather than `destructive`:
+ * @description Badge tone per status. `not_wired` is `outline` rather than `destructive`:
  * nothing is broken there, only unwired for runs the user starts himself.
  */
 const TONE_BY_STATUS = {
@@ -27,7 +27,7 @@ export interface HookTelemetryPresentation {
 }
 
 /**
- * Widened to a string index so an unknown future source code falls through to
+ * @description Widened to a string index so an unknown future source code falls through to
  * itself rather than needing a cast to look it up.
  */
 const ENDPOINT_SOURCE_LABELS: Record<string, string> =

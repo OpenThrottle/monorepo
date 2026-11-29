@@ -35,7 +35,7 @@ const createRule = ESLintUtils.RuleCreator(
 const CONFORMING_NAME = /^(?:mock\.)?[a-z0-9]+(?:[.-][a-z0-9]+)*\.tsx?$/;
 
 /**
- * A stem that repeats its folder: `data`, `data.copy`, `data-copy`,
+ * @description A stem that repeats its folder: `data`, `data.copy`, `data-copy`,
  * `copy.data`, `copy-data`.
  */
 const REDUNDANT_DATA_AFFIX = /^data(?:$|[.-])|[.-]data$/;

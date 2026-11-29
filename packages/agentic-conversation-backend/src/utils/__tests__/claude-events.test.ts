@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { mapClaudeEvent, readClaudeContextTokens } from '../claude-events.ts';
 
-/** The single chunk an event maps to, or null when it maps to none. */
+/** @description The single chunk an event maps to, or null when it maps to none. */
 const mapOne = (
   event: unknown,
 ): ReturnType<typeof mapClaudeEvent>[number] | null => {

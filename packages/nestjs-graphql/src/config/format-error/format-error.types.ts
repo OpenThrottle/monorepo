@@ -1,5 +1,5 @@
 /**
- * Minimal logger surface this module needs (matches LoggerService.error).
+ * @description Minimal logger surface this module needs (matches LoggerService.error).
  *
  * @public
  */
@@ -8,7 +8,7 @@ export interface FormatErrorLogger {
 }
 
 /**
- * Options controlling {@link createFormatError} behavior.
+ * @description Options controlling {@link createFormatError} behavior.
  *
  * @public
  */

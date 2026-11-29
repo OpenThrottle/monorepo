@@ -21,7 +21,7 @@ const execFileAsync = promisify(execFile);
 
 const MAX_BUFFER_BYTES = 16 * 1024 * 1024;
 
-/** `plan-` plus the first 8 hex characters of the plan id — the name the orchestrator provisions. */
+/** @description `plan-` plus the first 8 hex characters of the plan id — the name the orchestrator provisions. */
 const PLAN_RUN_WORKTREE_NAME_PATTERN = /^plan-[0-9a-f]{8}$/;
 
 /**
@@ -107,7 +107,7 @@ export const runCommand = async (
   }
 };
 
-/** `<directory>/package.json` parsed, or undefined when it is absent or not JSON. */
+/** @description `<directory>/package.json` parsed, or undefined when it is absent or not JSON. */
 const readPackageJson = (directory: string): unknown => {
   try {
     const parsed: unknown = JSON.parse(
@@ -135,7 +135,7 @@ export const packageDefinesScript = (
   return typeof Reflect.get(scripts, scriptName) === 'string';
 };
 
-/** The last 2000 characters of command output, trimmed — enough to name a failure. */
+/** @description The last 2000 characters of command output, trimmed — enough to name a failure. */
 export const tailOutput = (value: string): string => {
   return value.trim().slice(-2000);
 };

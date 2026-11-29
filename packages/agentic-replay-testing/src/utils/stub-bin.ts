@@ -29,7 +29,7 @@ export interface WriteNodeBinOptions {
 }
 
 /**
- * Write the bin and return its absolute path.
+ * @description Write the bin and return its absolute path.
  *
  * @public
  */
@@ -84,7 +84,7 @@ export async function withBinEnv<TResult>(
  */
 
 /**
- * Write `<dir>/<name>`, a POSIX shell alias that execs `target` with the
+ * @description Write `<dir>/<name>`, a POSIX shell alias that execs `target` with the
  * running node. Returns its path.
  *
  * @public
@@ -102,7 +102,7 @@ export function writePathAlias(
 }
 
 /**
- * Prepend `dir` to `process.env.PATH` for the duration of `run`. The drivers
+ * @description Prepend `dir` to `process.env.PATH` for the duration of `run`. The drivers
  * engine merges its env over `process.env`, so a child shell resolves the
  * alias first. Process-global, like `withBinEnv`: never overlap two calls.
  *

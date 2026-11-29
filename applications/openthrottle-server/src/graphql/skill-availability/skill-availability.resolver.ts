@@ -30,7 +30,7 @@ import {
   SkillAvailabilityRuleSetObject,
 } from './skill-availability.object.ts';
 
-/** Minimal shape shared by the resolver rule type and the stored entity, for mapping to the object. */
+/** @description Minimal shape shared by the resolver rule type and the stored entity, for mapping to the object. */
 interface RuleLike {
   readonly environment: string | null;
   readonly id: string;

@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Card` is a compound family: the root is a surface, and every part
+ * @description `Card` is a compound family: the root is a surface, and every part
  * (`CardHeader`, `CardTitle`, `CardAction`, …) is a separate export. Showing
  * the root alone would document almost nothing, so the default here is the
  * whole family composed the way apps use it.
@@ -53,7 +53,7 @@ export const Default: Story = {
   ),
 };
 
-/** The minimum useful composition — a title and a body, no footer or action. */
+/** @description The minimum useful composition — a title and a body, no footer or action. */
 export const HeaderAndContentOnly: Story = {
   render: () => (
     <Card className="w-96">
@@ -68,7 +68,7 @@ export const HeaderAndContentOnly: Story = {
 };
 
 /**
- * `CardAction` is grid-placed by `CardHeader` into a trailing column, so it
+ * @description `CardAction` is grid-placed by `CardHeader` into a trailing column, so it
  * stays aligned with the title regardless of how long the description wraps.
  */
 export const WithLongDescription: Story = {

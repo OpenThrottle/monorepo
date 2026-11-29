@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ALL_DRIVERS, getDriver } from '../driver-registry.ts';
 
-/** The vendors' official curl-shell installers (researched per CLI; registry is source of truth). */
+/** @description The vendors' official curl-shell installers (researched per CLI; registry is source of truth). */
 const EXPECTED_CURL_INSTALL: Record<
   string,
   { installerShell: 'bash' | 'sh'; url: string }

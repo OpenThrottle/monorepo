@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 
 import type { PlanRunRuntimeSeed } from '../types/plan-run-settings.ts';
 
-/** How the effective prompt string was obtained (for logging / `--help` semantics). */
+/** @description How the effective prompt string was obtained (for logging / `--help` semantics). */
 export type PlanRunPromptProfileKind = 'named' | 'file' | 'stdin';
 
 interface ResolvedPlanRunPromptProfile {
@@ -32,7 +32,7 @@ export const stripYamlFrontmatter = (content: string): string => {
   return content.slice(end + 5);
 };
 
-/** Separator between concatenated `--prompt-file` bodies (order preserved). */
+/** @description Separator between concatenated `--prompt-file` bodies (order preserved). */
 export const PLAN_RUN_PROMPT_FILE_SEPARATOR = '\n\n';
 
 /**

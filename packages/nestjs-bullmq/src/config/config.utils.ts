@@ -1,9 +1,9 @@
 import type { RedisConnectionOptions } from './config.types.ts';
-/** BullMQ's default key prefix; the main checkout keeps it so existing Redis state stays reachable. */
+/** @description BullMQ's default key prefix; the main checkout keeps it so existing Redis state stays reachable. */
 const DEFAULT_QUEUE_PREFIX = 'bull';
 
 /**
- * Truthy env-string check. Accepts `1`, `true`, `yes`, `on` (case-insensitive).
+ * @description Truthy env-string check. Accepts `1`, `true`, `yes`, `on` (case-insensitive).
  */
 const isEnvTrue = (value: string | undefined): boolean => {
   return (

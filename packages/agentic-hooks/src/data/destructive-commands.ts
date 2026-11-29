@@ -1,5 +1,5 @@
 /**
- * Shell commands risky enough that a pending plan-inbox message should be seen
+ * @description Shell commands risky enough that a pending plan-inbox message should be seen
  * before they run. Each pattern is anchored to a command position (line start,
  * or after `;`, `&`, `|`, `(`, `{`, a newline, `sudo` or `xargs`) so `grep rm`
  * or `form` never matches, and keeps its arguments inside one command
@@ -10,7 +10,7 @@ const GIT = String.raw`git\s+(?:-[cC]\s+\S+\s+)*`;
 const ANY_ARGS = String.raw`[^;&|\n]*`;
 
 /**
- * Patterns for commands that delete, rewrite history, publish or migrate.
+ * @description Patterns for commands that delete, rewrite history, publish or migrate.
  *
  * @public
  */

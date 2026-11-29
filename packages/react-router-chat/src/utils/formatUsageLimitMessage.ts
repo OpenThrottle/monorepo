@@ -1,7 +1,7 @@
 import { CHAT_USAGE_LIMIT_COPY } from '../data/copy';
 
 /**
- * Human line for a usage-limit event: "Usage limit reached — resets <local
+ * @description Human line for a usage-limit event: "Usage limit reached — resets <local
  * time>", or just "Usage limit reached" when the reset time is null or not a
  * parseable date. The time renders in the viewer's locale and timezone.
  * @public

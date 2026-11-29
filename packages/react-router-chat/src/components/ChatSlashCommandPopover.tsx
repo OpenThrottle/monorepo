@@ -25,7 +25,7 @@ export interface ChatSlashCommandPopoverProps {
 }
 
 /**
- * Inline `/`-command listbox anchored under the composer textarea. Presentational
+ * @description Inline `/`-command listbox anchored under the composer textarea. Presentational
  * only: it renders the provider's skills and reports hover/selection; the
  * textarea (not this listbox) keeps focus and drives keyboard navigation, so
  * options commit on `mousedown` to avoid a blur before the click lands. A

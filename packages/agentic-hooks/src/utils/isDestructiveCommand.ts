@@ -4,7 +4,7 @@
 import { DESTRUCTIVE_COMMAND_PATTERNS } from '../data/destructive-commands.ts';
 
 /**
- * True when a shell command line contains a destructive or hard-to-undo
+ * @description True when a shell command line contains a destructive or hard-to-undo
  * command (delete, history rewrite, push, PR creation, migration).
  *
  * @public

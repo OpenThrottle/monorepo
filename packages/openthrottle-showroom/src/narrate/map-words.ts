@@ -13,10 +13,10 @@
 
 import type { WordTiming } from './types.ts';
 
-/** Segments must sum to the take within one frame (30 fps is the loosest format). */
+/** @description Segments must sum to the take within one frame (30 fps is the loosest format). */
 export const FRAME_SECONDS = 1 / 30;
 
-/** Below this a gap between two words is not measurable on the 80 ms grid. */
+/** @description Below this a gap between two words is not measurable on the 80 ms grid. */
 const MEASURABLE_GAP_SECONDS = 0.001;
 
 export interface SentenceSpan {
@@ -55,7 +55,7 @@ const fail = (
   return { failure: { message, sentenceIndex, unmatchedWords }, ok: false };
 };
 
-/** The cut between two sentences: gap midpoint, else the next word's start. */
+/** @description The cut between two sentences: gap midpoint, else the next word's start. */
 const cutBetween = (last: WordTiming, next: WordTiming): number => {
   const gap = next.startSeconds - last.endSeconds;
 

@@ -28,7 +28,7 @@ const WORKTREE = '/Users/matt/Development/openthrottle-worktrees/plan-5e172b67';
 const CREATE_SCRIPT = '/opt/openthrottle/skills/ot-worktree/scripts/create.sh';
 
 /**
- * Answers one promisified execFile call: `git worktree list` yields `list`, `git remote get-url`
+ * @description Answers one promisified execFile call: `git worktree list` yields `list`, `git remote get-url`
  * an origin, everything else `stdout`.
  */
 const respond = (options: {

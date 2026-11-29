@@ -5,9 +5,9 @@
  * nothing on the page showed when data last arrived.
  */
 
-/** Hours without a captured row before a source is flagged as stale. */
+/** @description Hours without a captured row before a source is flagged as stale. */
 export const CAPTURE_HEALTH_STALE_AFTER_HOURS = 24;
 
-/** {@link CAPTURE_HEALTH_STALE_AFTER_HOURS} in milliseconds. */
+/** @description {@link CAPTURE_HEALTH_STALE_AFTER_HOURS} in milliseconds. */
 export const CAPTURE_HEALTH_STALE_AFTER_MS =
   CAPTURE_HEALTH_STALE_AFTER_HOURS * 60 * 60 * 1000;

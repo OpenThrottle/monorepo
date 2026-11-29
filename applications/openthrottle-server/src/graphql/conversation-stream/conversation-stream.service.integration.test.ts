@@ -99,7 +99,7 @@ function buildHarness(): Harness {
   return { appendMessages, published, recordTurnUsage, service };
 }
 
-/** The service input that reproduces a prepared replay's backend run. */
+/** @description The service input that reproduces a prepared replay's backend run. */
 function toServiceRun(prepared: PreparedReplay): StartConversationStreamRun {
   const { run } = prepared;
   return {

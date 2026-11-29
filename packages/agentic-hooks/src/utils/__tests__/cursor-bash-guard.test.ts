@@ -24,7 +24,7 @@ import {
   renderCursorBashGuard,
 } from '../cursor-bash-guard.ts';
 
-/** Portability rules off, so these tests exercise only the stale-PR rule. */
+/** @description Portability rules off, so these tests exercise only the stale-PR rule. */
 const INERT_SHELL = {
   globMatches: async (): Promise<boolean> => true,
   platform: 'linux',

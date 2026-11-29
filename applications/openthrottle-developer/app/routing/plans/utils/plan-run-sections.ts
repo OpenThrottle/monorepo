@@ -13,7 +13,7 @@ import {
 } from '~/routing/plans/utils/plan-run-config-snapshot-ui';
 import { formatPlanRunDriverLabel } from '~/routing/plans/utils/plan-run-options';
 
-/** The slice of a `planRunsByPlanId` row these selectors read. */
+/** @description The slice of a `planRunsByPlanId` row these selectors read. */
 interface SectionRun {
   readonly createdAt: string;
   readonly id: string;
@@ -21,7 +21,7 @@ interface SectionRun {
   readonly status: string;
 }
 
-/** A SCHEDULED run present in the fetched history. */
+/** @description A SCHEDULED run present in the fetched history. */
 export interface UpcomingRunItem<TRun extends SectionRun> {
   readonly id: string;
   readonly kind: 'run';
@@ -30,7 +30,7 @@ export interface UpcomingRunItem<TRun extends SectionRun> {
 }
 
 /**
- * `plan.scheduledRunId` when that run is outside the fetched history window: only its id and fire
+ * @description `plan.scheduledRunId` when that run is outside the fetched history window: only its id and fire
  * time are known.
  */
 export interface UpcomingBackstopItem {
@@ -54,7 +54,7 @@ const ACTIVE_RUN_STATUSES: ReadonlySet<string> = new Set([
   'QUEUED',
 ]);
 
-/** Epoch ms for sorting; unparseable times sort as +Infinity (last). */
+/** @description Epoch ms for sorting; unparseable times sort as +Infinity (last). */
 const toSortTime = (value: string | null | undefined): number => {
   return parseDate(value)?.getTime() ?? Number.POSITIVE_INFINITY;
 };

@@ -67,28 +67,28 @@ import {
   CONNECT_OT_MCP_TEXT,
 } from '../05-connect-ot-mcp/surface.ts';
 
-/** Captured on the recording machine; the test checks them against `engines`. */
+/** @description Captured on the recording machine; the test checks them against `engines`. */
 const NODE_VERSION = 'v26.13.1';
 const PNPM_VERSION = '12.18.0';
 
-/** What `docker ps` prints with nothing running: the header and no rows. */
+/** @description What `docker ps` prints with nothing running: the header and no rows. */
 const DOCKER_PS_HEADER = `CONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES`;
 
-/** `git clone` names the target directory, so the checkout is the fictional one. */
+/** @description `git clone` names the target directory, so the checkout is the fictional one. */
 const REPOSITORY_URL = 'https://github.com/OpenThrottle/monorepo.git';
 
-/** The pre-`cd` prompt: home, written as `~` and never as a path. */
+/** @description The pre-`cd` prompt: home, written as `~` and never as a path. */
 const HOME_PROMPT = '~ ❯';
 
 /**
- * Real `logger.heading` + `logger.detail` shape from `scripts/utils/logger.ts`:
+ * @description Real `logger.heading` + `logger.detail` shape from `scripts/utils/logger.ts`:
  * a bold `▶` heading, then the command the step runs, dimmed and indented.
  */
 const stepHeading = (title: string, command: string): string => {
   return [`▶ ${title}`, '', `  ${command}`].join('\n');
 };
 
-/** `logger.success`: a check mark and the message. */
+/** @description `logger.success`: a check mark and the message. */
 const success = (message: string): string => {
   return `✓ ${message}`;
 };
@@ -107,7 +107,7 @@ const composeLine = (name: string, state: string): string => {
   return ` ✔ ${name.padEnd(composeWidth)}  ${state}`;
 };
 
-/** `docker compose up -d redis postgres` on a machine with nothing running. */
+/** @description `docker compose up -d redis postgres` on a machine with nothing running. */
 const composeUp = [
   '[+] Running 3/3',
   composeLine(composeNetwork, 'Created'),
@@ -115,7 +115,7 @@ const composeUp = [
   composeLine(composePostgres, 'Started'),
 ].join('\n');
 
-/** The same command a few minutes later, when the containers are already up. */
+/** @description The same command a few minutes later, when the containers are already up. */
 const composeAlreadyUp = [
   '[+] Running 2/2',
   composeLine(composeRedis, 'Running'),
@@ -123,7 +123,7 @@ const composeAlreadyUp = [
 ].join('\n');
 
 /**
- * The migration ledger, from the files themselves.
+ * @description The migration ledger, from the files themselves.
  *
  * `migration-runner.ts` logs `Running: <file>` for each pending file and then
  * `Migrations completed (N applied).`; on a fresh database every `.sql` file is
@@ -136,7 +136,7 @@ const migrationFiles = readdirSync(
   .filter((name) => name.endsWith('.sql'))
   .sort();
 
-/** The last stretch is its own part so the beat can scroll to it: "the ledger scrolls". */
+/** @description The last stretch is its own part so the beat can scroll to it: "the ledger scrolls". */
 const MIGRATION_TAIL_LINES = 12;
 const migrationRunning = migrationFiles.map((file) => `Running: ${file}`);
 const migrateHead = [
@@ -165,7 +165,7 @@ const setupMigrate = [
 ].join('\n');
 
 /**
- * `bootstrap-default-user.ts` logs one `Role <name>: assigned.` per role and then
+ * @description `bootstrap-default-user.ts` logs one `Role <name>: assigned.` per role and then
  * `Default user ready: <email>`. The email is the fixture's, see the module doc.
  */
 const setupSeed = [
@@ -190,7 +190,7 @@ const postgresUnreachable = readFileSync(
 ).trimEnd();
 
 /**
- * `authFailBanner` in `scripts/run-openthrottle-mcp.ts`, for the unset-token
+ * @description `authFailBanner` in `scripts/run-openthrottle-mcp.ts`, for the unset-token
  * reason. `Server:` is the default API address from `.env.default`.
  */
 const staleEnvFail = `✗ openthrottle-mcp: refusing to start — OPENTHROTTLE_MCP_AUTH_TOKEN is unset (not in the launching env, this worktree's .env, or the root .env).`;

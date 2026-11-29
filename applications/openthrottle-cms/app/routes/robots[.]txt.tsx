@@ -3,7 +3,7 @@ import { buildRobotsResponse } from '@openthrottle/react-router-utils';
 import type { Route } from '@/app/routes/+types/robots[.]txt';
 
 /**
- * `GET /robots.txt`. New apps default to NOINDEX (assume internal /
+ * @description `GET /robots.txt`. New apps default to NOINDEX (assume internal /
  * authenticated). For a public, indexable app, switch to
  * `buildRobotsResponse({ sitemapPath: '/sitemap.xml' })`, add a sitemap route
  * with `buildSitemapResponse`, and emit canonical + OG/Twitter + JSON-LD via

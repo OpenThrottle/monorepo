@@ -14,7 +14,7 @@ import { logHookError } from '../utils/logging.ts';
 import { defaultCheckpointsDir, sanitizeSessionId } from './jsonl.ts';
 
 /**
- * A checkpoint older than this whose session is not the current one belongs to
+ * @description A checkpoint older than this whose session is not the current one belongs to
  * a session that never came back. Matches the abandoned-starts window.
  *
  * @public
@@ -22,7 +22,7 @@ import { defaultCheckpointsDir, sanitizeSessionId } from './jsonl.ts';
 export const DEFAULT_STALE_CHECKPOINT_MS = 6 * 60 * 60 * 1000;
 
 /**
- * One tracked file's resume point.
+ * @description One tracked file's resume point.
  *
  * @public
  */
@@ -70,7 +70,7 @@ const hasSessionId = (
 };
 
 /**
- * The checkpoint recorded for one file of a session, or null when there is
+ * @description The checkpoint recorded for one file of a session, or null when there is
  * none (first read) or the store is unreadable.
  *
  * @public
@@ -101,7 +101,7 @@ export const readCheckpoint = ({
 };
 
 /**
- * Record how far into `filePath` a session has been read. Replaces any earlier
+ * @description Record how far into `filePath` a session has been read. Replaces any earlier
  * entry for that path and leaves the session's other files alone. Written to a
  * temp file and renamed, so a crash mid-write never leaves half a checkpoint.
  * Returns false (never throws) when it could not be written.
@@ -145,7 +145,7 @@ export const writeCheckpoint = ({
 };
 
 /**
- * Remove the checkpoint files of sessions that went quiet: not the current
+ * @description Remove the checkpoint files of sessions that went quiet: not the current
  * session and untouched for `maxAgeMs`. The same age rule as the abandoned
  * starts sweep. Returns how many were removed. Fail-open.
  *

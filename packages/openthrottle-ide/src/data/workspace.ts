@@ -11,7 +11,7 @@ import {
 import { hashFile } from '../utils/hash.ts';
 import { runRipgrep, workspaceRipgrepArgs } from '../utils/ripgrep.ts';
 
-/** A single file's path and content fingerprint, used for incremental sync. */
+/** @description A single file's path and content fingerprint, used for incremental sync. */
 export interface WorkspaceFileHash {
   /** sha256 hex fingerprint of the file's contents. */
   hash: string;
@@ -20,7 +20,7 @@ export interface WorkspaceFileHash {
 }
 
 /**
- * The set of changes between two {@link hashWorkspace} snapshots. This is the
+ * @description The set of changes between two {@link hashWorkspace} snapshots. This is the
  * Merkle-lite delta downstream layers (symbols, semantic) consume to re-process
  * only what changed instead of the whole tree.
  *
@@ -36,7 +36,7 @@ export interface SnapshotDiff {
 }
 
 /**
- * Diff two workspace snapshots by path and content hash. Pure and
+ * @description Diff two workspace snapshots by path and content hash. Pure and
  * deterministic — it touches no filesystem and the returned path lists are
  * sorted, so equal inputs always produce equal output.
  *
@@ -76,7 +76,7 @@ export function diffSnapshots(
 }
 
 /**
- * Enumerate every tracked file in the workspace, returning workspace-relative
+ * @description Enumerate every tracked file in the workspace, returning workspace-relative
  * paths. Backed by `rg --files`, so `.gitignore` rules and the config's
  * exclude globs are honored — the same scoping an IDE applies to a project.
  *
@@ -89,7 +89,7 @@ export async function listFiles(config: WorkspaceConfig): Promise<string[]> {
 }
 
 /**
- * Enumerate the workspace and compute a content fingerprint for each file.
+ * @description Enumerate the workspace and compute a content fingerprint for each file.
  * The result is the snapshot you diff against a previous scan to find which
  * files changed and need re-processing.
  *

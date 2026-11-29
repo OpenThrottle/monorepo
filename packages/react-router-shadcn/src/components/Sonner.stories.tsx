@@ -16,7 +16,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Toaster` is the one component in the package that reads `next-themes`. There
+ * @description `Toaster` is the one component in the package that reads `next-themes`. There
  * is no `ThemeProvider` here — and there is none in the consuming apps either
  * (`openthrottle-developer` applies themes by writing `data-theme` and `.dark`
  * onto `<html>` directly), so `useTheme()` returns `system` in both. Sonner

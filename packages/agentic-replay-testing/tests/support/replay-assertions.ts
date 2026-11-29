@@ -11,7 +11,7 @@ import { expect } from 'vitest';
 import type { ReplayFixtureResult, ReplayProfile } from '../../src/index.ts';
 import { replayFixture } from '../../src/index.ts';
 
-/** Replay through `profile`, asserting the bin matched the argv strictly. */
+/** @description Replay through `profile`, asserting the bin matched the argv strictly. */
 export async function replayStrict(
   profile: ReplayProfile,
   fixturePath: string,

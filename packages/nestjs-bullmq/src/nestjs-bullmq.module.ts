@@ -11,7 +11,7 @@ import {
 } from './config/config.constants.ts';
 
 /**
- * Root BullMQ defaults. Worker-level options (lockDuration, stalledInterval) are not set here;
+ * @description Root BullMQ defaults. Worker-level options (lockDuration, stalledInterval) are not set here;
  * use {@link defaultWorkerOptions} in each @Processor so jobs recover after restart.
  */
 const defaultJobOptions = {

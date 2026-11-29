@@ -6,7 +6,7 @@ import type { UserFavoriteAgentModel } from './user-favorite-agent-model.entity.
 import type { UserFavoriteAgentModelsRepository } from './user-favorite-agent-models.repository.ts';
 
 /**
- * Scalar/column fields of {@link UserFavoriteAgentModel} (no relations).
+ * @description Scalar/column fields of {@link UserFavoriteAgentModel} (no relations).
  * @public
  */
 export type UserFavoriteAgentModelData = Pick<

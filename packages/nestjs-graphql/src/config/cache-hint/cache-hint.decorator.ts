@@ -4,7 +4,7 @@ import { CACHE_HINT_EXTENSION_KEY } from './cache-hint.constants.ts';
 import type { CacheHint as CacheHintShape } from './cache-hint.types.ts';
 
 /**
- * A per-field cache hint, as Apollo's cache-control plugin accepts it. Declared
+ * @description A per-field cache hint, as Apollo's cache-control plugin accepts it. Declared
  * here, merging with the decorator below, so one `CacheHint` export names both
  * the hint type and the decorator that applies it.
  *

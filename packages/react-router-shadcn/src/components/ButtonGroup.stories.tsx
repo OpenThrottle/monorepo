@@ -24,7 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The group does the seam work itself — child buttons keep their own variants
+ * @description The group does the seam work itself — child buttons keep their own variants
  * while the group strips the inner radii and doubled borders.
  */
 export const Default: Story = {
@@ -56,7 +56,7 @@ export const Orientations: Story = {
   ),
 };
 
-/** `ButtonGroupText` and `ButtonGroupSeparator` for a labelled segment. */
+/** @description `ButtonGroupText` and `ButtonGroupSeparator` for a labelled segment. */
 export const WithTextAndSeparator: Story = {
   render: () => (
     <ButtonGroup>

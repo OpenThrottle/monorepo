@@ -8,7 +8,7 @@ import { BlogPageShell } from './BlogPageShell';
 export interface BlogErrorBoundaryProps {}
 
 /**
- * Shared `ErrorBoundary` for the blog routes. A 404 (unknown or non-public post
+ * @description Shared `ErrorBoundary` for the blog routes. A 404 (unknown or non-public post
  * or tag) renders a friendly not-found state inside the site chrome; anything
  * else falls through to the app-wide error boundary.
  */

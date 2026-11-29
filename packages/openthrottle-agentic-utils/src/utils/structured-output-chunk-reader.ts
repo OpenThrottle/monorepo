@@ -37,7 +37,7 @@ const textChunk = (delta: string): ConversationStreamChunk => {
   return { delta, done: false, kind: CONVERSATION_STREAM_CHUNK_KINDS.text };
 };
 
-/** The text blocks of a consolidated `assistant` event (claude and cursor share the shape). */
+/** @description The text blocks of a consolidated `assistant` event (claude and cursor share the shape). */
 const consolidatedText = (
   event: unknown,
 ): readonly ConversationStreamChunk[] => {
@@ -57,7 +57,7 @@ const consolidatedText = (
 };
 
 /**
- * Plan runs never ask claude or cursor for partial messages, so the consolidated `assistant` event
+ * @description Plan runs never ask claude or cursor for partial messages, so the consolidated `assistant` event
  * is the ONLY place their text appears. The chat mappers skip it deliberately (in chat it repeats
  * the partial deltas already shown), so the plan-run reader adds it back. Cursor's partial events
  * carry `timestamp_ms` and are already mapped; only the consolidated one is added.
@@ -73,7 +73,7 @@ const withConsolidatedText = (
   };
 };
 
-/** opencode reports a failed turn as a top-level `{type:'error', error:{data:{message}}}` event. */
+/** @description opencode reports a failed turn as a top-level `{type:'error', error:{data:{message}}}` event. */
 const opencodeErrorOf = (event: unknown): string | undefined => {
   if (!isRecord(event) || event.type !== 'error') {
     return undefined;

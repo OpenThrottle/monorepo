@@ -5,13 +5,13 @@
 
 import type { Job } from 'bullmq';
 
-/** Job payload. `repositoryId` is a registered WorkspaceLocalRepository; `userId` scopes the lookup. */
+/** @description Job payload. `repositoryId` is a registered WorkspaceLocalRepository; `userId` scopes the lookup. */
 export interface CodeIndexJobPayload {
   readonly repositoryId: string;
   readonly userId: string;
 }
 
-/** Result of a code-index job, for API/UI display. */
+/** @description Result of a code-index job, for API/UI display. */
 export interface CodeIndexJobResult {
   /** Number of files whose vectors were deleted (full mode clears the workspace first). */
   readonly deletedPaths: number;
@@ -23,5 +23,5 @@ export interface CodeIndexJobResult {
   readonly skipped: number;
 }
 
-/** BullMQ job type for the code-index queue. */
+/** @description BullMQ job type for the code-index queue. */
 export type CodeIndexJob = Job<CodeIndexJobPayload, CodeIndexJobResult>;

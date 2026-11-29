@@ -1,4 +1,4 @@
-/** Component statuses `serverHealth` reports: ok | unconfigured | unreachable. */
+/** @description Component statuses `serverHealth` reports: ok | unconfigured | unreachable. */
 export interface ServerHealth {
   readonly api: string;
   readonly database: string;

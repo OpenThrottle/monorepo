@@ -11,7 +11,7 @@ export const encodeBlogPostCursor = (cursor: BlogPostCursor): string => {
   ).toString('base64url');
 };
 
-/** Returns `null` for anything that is not a cursor this module produced. */
+/** @description Returns `null` for anything that is not a cursor this module produced. */
 export const decodeBlogPostCursor = (value: string): BlogPostCursor | null => {
   const [publishedAt, id, ...rest] = Buffer.from(value, 'base64url')
     .toString('utf8')
@@ -26,7 +26,7 @@ export const encodeBlogPostAdminCursor = (
   return encodeBlogPostCursor({ id: cursor.id, publishedAt: cursor.updatedAt });
 };
 
-/** Returns `null` for anything that is not a cursor this module produced. */
+/** @description Returns `null` for anything that is not a cursor this module produced. */
 export const decodeBlogPostAdminCursor = (
   value: string,
 ): BlogPostAdminCursor | null => {

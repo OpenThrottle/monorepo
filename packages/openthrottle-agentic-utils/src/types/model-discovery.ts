@@ -8,7 +8,7 @@
  */
 
 /**
- * Best-effort provider label for a discovered local model server.
+ * @description Best-effort provider label for a discovered local model server.
  *
  * `null` when the server answers `/v1/models` but cannot be fingerprinted to a
  * known provider. We deliberately do NOT default unknown servers to `vllm`.
@@ -18,7 +18,7 @@
 export type ModelProvider = 'lmstudio' | 'ollama';
 
 /**
- * A reachable local model server endpoint and the model ids it serves.
+ * @description A reachable local model server endpoint and the model ids it serves.
  *
  * @public
  */
@@ -42,7 +42,7 @@ export interface ModelEndpoint {
 }
 
 /**
- * Result of a single local model discovery scan.
+ * @description Result of a single local model discovery scan.
  *
  * @public
  */
@@ -56,7 +56,7 @@ export interface DiscoveryResult {
 }
 
 /**
- * Minimal env-like shape the core reads. The pure core never touches
+ * @description Minimal env-like shape the core reads. The pure core never touches
  * `process.env` directly — callers pass this explicitly so it stays testable.
  *
  * @public
@@ -64,7 +64,7 @@ export interface DiscoveryResult {
 export type DiscoveryEnv = Record<string, string | undefined>;
 
 /**
- * Explicit options for {@link discoverModels}. No implicit env reads: resolve
+ * @description Explicit options for {@link discoverModels}. No implicit env reads: resolve
  * hosts/ports up front with {@link resolveHosts} / {@link resolvePorts}.
  *
  * @public

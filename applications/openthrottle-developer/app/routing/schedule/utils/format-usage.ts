@@ -10,7 +10,7 @@ import {
   formatUsageCost,
 } from '@openthrottle/react-router-chat';
 
-/** The per-run token/cost fields the UI surfaces — a structural subset of the run fragments. */
+/** @description The per-run token/cost fields the UI surfaces — a structural subset of the run fragments. */
 export interface RunUsage {
   readonly cacheReadTokens?: number | null;
   readonly cacheWriteTokens?: number | null;
@@ -21,7 +21,7 @@ export interface RunUsage {
   readonly totalTokens?: number | null;
 }
 
-/** A labeled, formatted token/cost line for the detail breakdown + table tooltip. */
+/** @description A labeled, formatted token/cost line for the detail breakdown + table tooltip. */
 export interface RunUsageRow {
   readonly label: string;
   readonly value: string;
@@ -29,7 +29,7 @@ export interface RunUsageRow {
 
 const EM_DASH = '—';
 
-/** True when the run reported at least one token count or a cost. */
+/** @description True when the run reported at least one token count or a cost. */
 export const hasRunUsage = (usage: RunUsage): boolean => {
   return (
     usage.inputTokens != null ||
@@ -42,19 +42,19 @@ export const hasRunUsage = (usage: RunUsage): boolean => {
   );
 };
 
-/** Compact total-token display for the runs table; em dash when unreported. */
+/** @description Compact total-token display for the runs table; em dash when unreported. */
 export const formatRunTotalTokens = (usage: RunUsage): string => {
   return usage.totalTokens == null
     ? EM_DASH
     : formatTokenCount(usage.totalTokens);
 };
 
-/** Cost display for the runs table + detail; em dash when unpriced. */
+/** @description Cost display for the runs table + detail; em dash when unpriced. */
 export const formatRunCost = (usage: RunUsage): string => {
   return formatUsageCost(usage.costUsd ?? undefined) ?? EM_DASH;
 };
 
-/** Per-kind token rows, only for the kinds the backend actually reported (for the detail breakdown). */
+/** @description Per-kind token rows, only for the kinds the backend actually reported (for the detail breakdown). */
 export const runUsageRows = (usage: RunUsage): RunUsageRow[] => {
   const rows: RunUsageRow[] = [];
   const push = (label: string, value: number | null | undefined): void => {
@@ -73,7 +73,7 @@ export const runUsageRows = (usage: RunUsage): RunUsageRow[] => {
   return rows;
 };
 
-/** Single-line usage breakdown for a table cell's `title` tooltip; undefined when no usage. */
+/** @description Single-line usage breakdown for a table cell's `title` tooltip; undefined when no usage. */
 export const runUsageTooltip = (usage: RunUsage): string | undefined => {
   const parts = runUsageRows(usage).map((row) => `${row.label} ${row.value}`);
   const cost = formatUsageCost(usage.costUsd ?? undefined);
@@ -84,7 +84,7 @@ export const runUsageTooltip = (usage: RunUsage): string | undefined => {
   return parts.length > 0 ? parts.join(' · ') : undefined;
 };
 
-/** Pretty-print the run's JSON settings snapshot for display; null when absent/unparseable. */
+/** @description Pretty-print the run's JSON settings snapshot for display; null when absent/unparseable. */
 export const formatSettingsSnapshot = (
   json: string | null | undefined,
 ): string | null => {

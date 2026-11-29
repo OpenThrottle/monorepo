@@ -3,7 +3,7 @@ import type { EntityManager } from 'typeorm';
 
 import type { WorkLedgerCaptureService } from '../work-ledger-capture/work-ledger-capture.service.ts';
 
-/** One row this bulk write actually changed: its id and its status just before the write. */
+/** @description One row this bulk write actually changed: its id and its status just before the write. */
 export interface BulkTaskStatusChangeRow {
   readonly fromStatus: string;
   readonly taskId: string;

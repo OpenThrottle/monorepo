@@ -6,7 +6,7 @@ import {
 import type { RolloutFlagValueByKind, RolloutJsonValue } from '../types';
 
 /**
- * Whether a value is valid for the given kind (mirrors nestjs-rollout checks).
+ * @description Whether a value is valid for the given kind (mirrors nestjs-rollout checks).
  * Narrows `value` to the TypeScript type for that kind.
  *
  * @public
@@ -30,7 +30,7 @@ export const isRolloutFlagValueForKind = <TKey extends RolloutFlagKindValue>(
 };
 
 /**
- * Loose catalog shape for runtime validation (kinds/defaults checked at runtime).
+ * @description Loose catalog shape for runtime validation (kinds/defaults checked at runtime).
  *
  * @public
  */
@@ -45,7 +45,7 @@ export type RolloutFlagCatalogInput = Readonly<
 >;
 
 /**
- * Validate every catalog entry has a known kind and a matching defaultValue.
+ * @description Validate every catalog entry has a known kind and a matching defaultValue.
  * Throws on mismatch. Does not use an `asserts` predicate so typed catalogs
  * keep their inferred key → value mapping after validation.
  *

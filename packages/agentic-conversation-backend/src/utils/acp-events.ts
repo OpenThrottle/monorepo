@@ -39,7 +39,7 @@ import {
   CONVERSATION_TOOL_NOT_RUN_KEY,
 } from '../types/conversation-backend.ts';
 
-/** Accumulated state of one tool call across its updates. */
+/** @description Accumulated state of one tool call across its updates. */
 interface ToolCallState {
   emittedCall: boolean;
   emittedResult: boolean;
@@ -47,7 +47,7 @@ interface ToolCallState {
   readonly toolName: string | null;
 }
 
-/** True for a `rawInput` worth showing: anything but undefined/null/`{}`. */
+/** @description True for a `rawInput` worth showing: anything but undefined/null/`{}`. */
 function hasInput(value: unknown): boolean {
   if (value === undefined || value === null) {
     return false;
@@ -56,7 +56,7 @@ function hasInput(value: unknown): boolean {
   return !isRecord(value) || Object.keys(value).length > 0;
 }
 
-/** The text of a content block, or '' for non-text content. */
+/** @description The text of a content block, or '' for non-text content. */
 function textOf(content: { readonly type: string }): string {
   if ('text' in content && typeof content.text === 'string') {
     return content.text;
@@ -65,11 +65,11 @@ function textOf(content: { readonly type: string }): string {
   return '';
 }
 
-/** Fallback error text for a failed call that carries no readable output. */
+/** @description Fallback error text for a failed call that carries no readable output. */
 const FAILED_TOOL_CALL_ERROR = 'The agent reported a failed tool call.';
 
 /**
- * The joined text of a tool call's `content` array: the text of every
+ * @description The joined text of a tool call's `content` array: the text of every
  * `{ type: 'content' }` item, ignoring diffs, terminals and non-text blocks.
  */
 function contentTextOf(content: unknown): string {
@@ -91,7 +91,7 @@ function contentTextOf(content: unknown): string {
 }
 
 /**
- * A failed call's own reason: its content text, else a string rawOutput, else
+ * @description A failed call's own reason: its content text, else a string rawOutput, else
  * `null` when it reported none.
  */
 function failedReasonOf(rawOutput: unknown, content: unknown): string | null {
@@ -107,7 +107,7 @@ function failedReasonOf(rawOutput: unknown, content: unknown): string | null {
 }
 
 /**
- * The output of a completed call, or `null` when it reported none: the
+ * @description The output of a completed call, or `null` when it reported none: the
  * update's content text, else a string `rawOutput`, else agy's
  * `rawOutput.output` string, else any other non-empty `rawOutput`. agy 1.5.9
  * sends a shell transcript as both content text and `rawOutput.output`, and a
@@ -130,7 +130,7 @@ function completedOutputOf(rawOutput: unknown, content: unknown): unknown {
 }
 
 /**
- * Options for {@link createAcpUpdateMapper}.
+ * @description Options for {@link createAcpUpdateMapper}.
  *
  * @public
  */
@@ -143,7 +143,7 @@ export interface AcpUpdateMapperOptions {
   readonly deniedCallIds: ReadonlySet<string>;
 }
 
-/** One text-like chunk for a non-empty delta, none otherwise. */
+/** @description One text-like chunk for a non-empty delta, none otherwise. */
 function deltaChunks(
   delta: string,
   kind: ConversationStreamChunkKindsValue,
@@ -156,7 +156,7 @@ function deltaChunks(
 }
 
 /**
- * Create a stateful mapper for one ACP turn.
+ * @description Create a stateful mapper for one ACP turn.
  *
  * @public
  */
@@ -309,7 +309,7 @@ export function createAcpUpdateMapper(
   };
 }
 
-/** Error text for a stop reason that did not finish the turn normally. */
+/** @description Error text for a stop reason that did not finish the turn normally. */
 const STOP_REASON_ERRORS: Readonly<Record<string, string>> = {
   cancelled: 'cancelled',
   max_tokens: 'The agent stopped: maximum tokens reached.',
@@ -318,7 +318,7 @@ const STOP_REASON_ERRORS: Readonly<Record<string, string>> = {
 };
 
 /**
- * The terminal chunk for a finished `session/prompt`. `end_turn` is a clean
+ * @description The terminal chunk for a finished `session/prompt`. `end_turn` is a clean
  * finish; every other stop reason is surfaced as the terminal error.
  * `deniedActions` names the calls this client refused during the turn: agy
  * ends such a turn `end_turn` with no answer text, so they ride the terminal

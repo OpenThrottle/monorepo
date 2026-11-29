@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * `Carousel` is a compound family built on embla: the root owns the embla
+ * @description `Carousel` is a compound family built on embla: the root owns the embla
  * instance and keyboard handling, `CarouselContent` is the viewport, and the
  * previous/next buttons read scroll state from context.
  */

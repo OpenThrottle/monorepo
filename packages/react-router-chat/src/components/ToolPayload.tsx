@@ -6,7 +6,7 @@ export interface ToolPayloadProps {
   readonly label: string;
 }
 
-/** One labeled, scroll-bounded JSON payload section (args or result). */
+/** @description One labeled, scroll-bounded JSON payload section (args or result). */
 export const ToolPayload = (props: ToolPayloadProps): React.ReactElement => {
   const { content, label } = props;
 

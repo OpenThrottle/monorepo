@@ -26,7 +26,7 @@ export const Multiple: Story = {
 };
 
 /**
- * Falsy and empty-string entries are filtered before render, so the common
+ * @description Falsy and empty-string entries are filtered before render, so the common
  * `condition && 'message'` pattern is safe to pass straight through.
  */
 export const FiltersFalsyEntries: Story = {
@@ -34,7 +34,7 @@ export const FiltersFalsyEntries: Story = {
 };
 
 /**
- * With nothing left after filtering the component renders `null` — not an
+ * @description With nothing left after filtering the component renders `null` — not an
  * empty bordered box. The canvas below is intentionally blank.
  */
 export const RendersNothingWhenEmpty: Story = {

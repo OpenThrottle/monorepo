@@ -16,7 +16,7 @@ import {
   selectPendingMigrations,
 } from '../../databases/migration-runner.ts';
 
-/** In-memory {@link MigrationStore} recording applies; can simulate a failing migration. */
+/** @description In-memory {@link MigrationStore} recording applies; can simulate a failing migration. */
 class FakeStore implements MigrationStore {
   readonly ledger = new Map<string, string | null>();
   readonly applyLog: string[] = [];

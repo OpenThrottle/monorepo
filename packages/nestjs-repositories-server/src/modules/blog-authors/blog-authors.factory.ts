@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { BlogAuthorData } from './blog-authors.types.ts';
 
 /**
- * Factory for building BlogAuthor-shaped objects (plain data for mocks / tests): a live
+ * @description Factory for building BlogAuthor-shaped objects (plain data for mocks / tests): a live
  * author by default. Override any field via .build({ displayName: '...' }) or
  * .buildList(3, { userId: null }).
  * @public

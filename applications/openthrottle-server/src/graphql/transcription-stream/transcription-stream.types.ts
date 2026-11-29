@@ -1,4 +1,4 @@
-/** A single transcript snapshot published to `transcription:<sessionId>:stream`. */
+/** @description A single transcript snapshot published to `transcription:<sessionId>:stream`. */
 export interface TranscriptionStreamChunkPayload {
   /** True exactly once, on the terminal chunk (stop, idle reap, or hard cap). */
   readonly done: boolean;

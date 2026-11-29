@@ -28,11 +28,11 @@ import {
   skillNameFromSkillFilePath,
 } from './skill-file.ts';
 
-/** Producer id stamped onto every event this adapter emits. @public */
+/** @description Producer id stamped onto every event this adapter emits. @public */
 export const CURSOR_SOURCE = 'cursor';
 
 /**
- * The session id cursor-agent exports to its Shell tool, or null outside one.
+ * @description The session id cursor-agent exports to its Shell tool, or null outside one.
  * Measured on `cursor-agent 2026.11.13-eacade1`: shell commands see
  * `CURSOR_AGENT=1` and `CURSOR_CONVERSATION_ID`, which equals the hook
  * payload's `session_id` / `conversation_id` (the two are the same value on
@@ -51,7 +51,7 @@ export const readCursorShellSessionId = (
 };
 
 /**
- * Reading a `SKILL.md` is the only signal Cursor gives, and it is weaker than
+ * @description Reading a `SKILL.md` is the only signal Cursor gives, and it is weaker than
  * Claude's `Skill` tool call — an agent editing skills reads them too. Recorded
  * under its own `invocation_path` rather than reusing `skill_tool` so the two
  * producers' data stays separable instead of silently comparable.
@@ -63,7 +63,7 @@ export const CURSOR_INVOCATION_PATHS = Object.freeze({
   SLASH: 'slash',
 } as const);
 
-/** Matches a prompt that opens with `/<command-name>`, capturing the name. */
+/** @description Matches a prompt that opens with `/<command-name>`, capturing the name. */
 const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)\s*([\s\S]*)$/;
 
 const readString = (value: unknown): string | null => {
@@ -71,7 +71,7 @@ const readString = (value: unknown): string | null => {
 };
 
 /**
- * Cursor's envelope is identical on every event: a `session_id` plus a
+ * @description Cursor's envelope is identical on every event: a `session_id` plus a
  * `workspace_roots` array. `cwd` is NOT an envelope field — it appears only on
  * the Shell tool's events — so the workspace root is the general answer.
  */
@@ -145,7 +145,7 @@ const normalizeSlashCommand = (
 };
 
 /**
- * Parse a Cursor hook payload into a NormalizedInvocation, or null when the
+ * @description Parse a Cursor hook payload into a NormalizedInvocation, or null when the
  * payload is not a skill invocation this adapter handles.
  *
  * @public
@@ -168,7 +168,7 @@ export const normalizeCursorPayload = (
 };
 
 /**
- * Parse a Cursor `sessionEnd` payload into the fields the completion emitter
+ * @description Parse a Cursor `sessionEnd` payload into the fields the completion emitter
  * needs. `sessionEnd` is the completion signal rather than `stop`: `stop` is
  * Cursor's per-turn event and does not fire in headless runs at all, while
  * `sessionEnd` fires once per session and carries a duration and a final
@@ -200,7 +200,7 @@ export const normalizeCursorSessionEndPayload = (
 };
 
 /**
- * Map Cursor's `sessionEnd` final status onto a skill outcome.
+ * @description Map Cursor's `sessionEnd` final status onto a skill outcome.
  *
  * Only `completed` was observed in the probe; the shipped bundle also raises
  * `aborted`, `error`, `failed`, `cancelled` and `timeout`. `error`/`failed`
@@ -230,7 +230,7 @@ export const cursorOutcomeForFinalStatus = (
 };
 
 /**
- * The working directory a Cursor hook payload reports — `cwd` where the event carries one, else
+ * @description The working directory a Cursor hook payload reports — `cwd` where the event carries one, else
  * `workspace_roots[0]` — or null when the payload is unparsable or carries neither.
  *
  * @public

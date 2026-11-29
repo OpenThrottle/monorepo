@@ -35,13 +35,13 @@ export interface RunResult {
   stdout: string;
 }
 
-/** Render an argv array for human-facing messages. */
+/** @description Render an argv array for human-facing messages. */
 export const renderCommand = (command: string, args: string[]): string => {
   return [command, ...args].join(' ');
 };
 
 /**
- * Run a command synchronously. Throws on non-zero exit (or spawn failure)
+ * @description Run a command synchronously. Throws on non-zero exit (or spawn failure)
  * unless `allowFailure` is true.
  */
 export const run = (

@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { Permission } from './permission.entity.ts';
 
 /**
- * Factory for building Permission-shaped objects (plain data for mocks / tests). Override any
+ * @description Factory for building Permission-shaped objects (plain data for mocks / tests). Override any
  * field via .build({ name: 'users:read' }) or .buildList(3).
  * @public
  */

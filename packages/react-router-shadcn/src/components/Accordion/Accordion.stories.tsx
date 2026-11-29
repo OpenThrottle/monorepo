@@ -6,7 +6,7 @@ import { AccordionTrigger } from './AccordionTrigger';
 import { Accordion } from './index';
 
 /**
- * `Accordion` is Radix's `Accordion.Root` re-exported directly, and its props
+ * @description `Accordion` is Radix's `Accordion.Root` re-exported directly, and its props
  * are a discriminated union on `type` — so each story supplies its own `args`
  * rather than sharing a default. `render` alone will not typecheck: `type` is
  * required, and the two branches accept different `value` shapes.
@@ -47,7 +47,7 @@ export const Default: Story = {
   ),
 };
 
-/** `type="multiple"` lets several items stay open at once. */
+/** @description `type="multiple"` lets several items stay open at once. */
 export const Multiple: Story = {
   args: { defaultValue: ['first', 'second'], type: 'multiple' },
   render: (args) => (

@@ -30,13 +30,13 @@ query PlanRunInvariantTasks($input: TasksByPlanIdInput!) {
 }
 `;
 
-/** `git commit` anywhere in a shell command. */
+/** @description `git commit` anywhere in a shell command. */
 const GIT_COMMIT = /\bgit\b[^\n|;&]*\bcommit\b/;
-/** A `Task-Id:` footer and the id it names. */
+/** @description A `Task-Id:` footer and the id it names. */
 const TASK_ID_FOOTER = /Task-Id:\s*([0-9A-Za-z-]+)/g;
 
 /**
- * The ids of a plan's tasks that OT reports IN_PROGRESS, or null when OT
+ * @description The ids of a plan's tasks that OT reports IN_PROGRESS, or null when OT
  * cannot answer cleanly.
  *
  * @public
@@ -134,7 +134,7 @@ export const decideStrandedAtStop = ({
 };
 
 /**
- * Ask OT which of a plan's tasks are IN_PROGRESS. Anything short of a clean
+ * @description Ask OT which of a plan's tasks are IN_PROGRESS. Anything short of a clean
  * answer is null. Never throws.
  *
  * @public

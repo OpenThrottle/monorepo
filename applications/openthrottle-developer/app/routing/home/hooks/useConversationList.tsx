@@ -5,11 +5,11 @@ import type {
 
 import { useConversationListContext } from '~/global/hooks/useConversationListContext';
 
-/** The shared hook's result, re-typed here so existing importers keep this path. */
+/** @description The shared hook's result, re-typed here so existing importers keep this path. */
 export type UseConversationListResult = SharedConversationListResult;
 
 /**
- * The conversations-list hook is single-sourced in
+ * @description The conversations-list hook is single-sourced in
  * `@openthrottle/react-router-chat`, and the app shares one instance of it
  * (`ConversationListProvider`) so the chat route and the dock see the same
  * rows. This wrapper keeps the import path for existing importers

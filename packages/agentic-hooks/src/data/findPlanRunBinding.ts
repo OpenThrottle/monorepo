@@ -24,7 +24,7 @@ const UPDATE_TASK_SUFFIX = '__update_task';
 const IN_PROGRESS = 'IN_PROGRESS';
 
 /**
- * One tool call as the binding needs to see it.
+ * @description One tool call as the binding needs to see it.
  *
  * @public
  */
@@ -34,7 +34,7 @@ export interface PlanRunToolUse {
 }
 
 /**
- * How one harness's transcript is read: the tool calls on a line, and the run
+ * @description How one harness's transcript is read: the tool calls on a line, and the run
  * id recorded in the events from a `register_plan_run` onward.
  *
  * @public
@@ -45,7 +45,7 @@ export interface PlanRunTranscriptAdapter {
 }
 
 /**
- * The state of the most recent run the session registered.
+ * @description The state of the most recent run the session registered.
  *
  * - `branch` — the register call's `branch` input, null when it gave none.
  * - `currentTaskId` — the id of the latest `update_task` to IN_PROGRESS,
@@ -73,7 +73,7 @@ export interface PlanRunBindingState {
 }
 
 /**
- * A run registered and not yet settled.
+ * @description A run registered and not yet settled.
  *
  * @public
  */
@@ -82,7 +82,7 @@ export interface ActivePlanRunBinding extends PlanRunBindingState {
 }
 
 /**
- * The last run the session registered, already settled. Its task state is the
+ * @description The last run the session registered, already settled. Its task state is the
  * state at the settle.
  *
  * @public
@@ -92,7 +92,7 @@ export interface SettledPlanRunBinding extends PlanRunBindingState {
 }
 
 /**
- * No run was registered in the events read.
+ * @description No run was registered in the events read.
  *
  * @public
  */

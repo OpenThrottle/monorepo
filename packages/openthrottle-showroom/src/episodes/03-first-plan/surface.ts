@@ -23,7 +23,7 @@ import {
 } from '../../fixtures/demo-content.ts';
 import { shellSurface } from '../../surfaces/shell.ts';
 
-/** The rate-limiting plan — the same anchor 01 and 04 use, so the season stays continuous. */
+/** @description The rate-limiting plan — the same anchor 01 and 04 use, so the season stays continuous. */
 export const FIRST_PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 
 const plan = DEMO_PLANS.find((candidate) => candidate.id === FIRST_PLAN_ID);
@@ -50,7 +50,7 @@ const createPlanArguments = JSON.stringify(
 );
 
 /**
- * The tasks go in the order they are meant to run, and carry no `sortOrder`: the
+ * @description The tasks go in the order they are meant to run, and carry no `sortOrder`: the
  * tool appends in array order when it is omitted, which is the behaviour the
  * narration ("in the order you want it done") is describing.
  */

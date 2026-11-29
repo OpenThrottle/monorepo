@@ -37,20 +37,20 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** Banners generators in this repo stamp into the files they write. */
+/** @description Banners generators in this repo stamp into the files they write. */
 export const GENERATED_BANNERS: readonly string[] = [
   'GENERATED — DO NOT EDIT',
   'THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)',
 ];
 
 /**
- * How far into a file a banner still counts as a header. Generators put theirs
+ * @description How far into a file a banner still counts as a header. Generators put theirs
  * on line 1-6; a match past this is a mention, not a declaration.
  */
 export const HEADER_LINES = 15;
 
 /**
- * Paths whose header carries a banner but which must stay unmarked, each with
+ * @description Paths whose header carries a banner but which must stay unmarked, each with
  * the reason. Additions need a defensible answer to "why should a reviewer be
  * shown this by default?".
  */
@@ -58,13 +58,13 @@ export const ATTRIBUTE_EXEMPT_PATHS: Readonly<Record<string, string>> = {
   'applications/openthrottle-server/schema.gql': `the schema diff is the review that enforces deprecate-don't-remove`,
 };
 
-/** A tracked, banner-headed path and whether git marks it generated. */
+/** @description A tracked, banner-headed path and whether git marks it generated. */
 export interface GeneratedPathStatus {
   readonly marked: boolean;
   readonly path: string;
 }
 
-/** True when one of the banners appears in the file's header. */
+/** @description True when one of the banners appears in the file's header. */
 export const hasBannerHeader = (cwd: string, path: string): boolean => {
   let header: string;
   try {
@@ -79,7 +79,7 @@ export const hasBannerHeader = (cwd: string, path: string): boolean => {
 };
 
 /**
- * Tracked files whose header carries a banner. `git grep` narrows the field
+ * @description Tracked files whose header carries a banner. `git grep` narrows the field
  * (rather than a filesystem walk, so untracked scratch files and node_modules
  * cannot produce findings nobody can act on); the header check then discards
  * the generators that merely mention a banner.
@@ -104,7 +104,7 @@ export const findBannerPaths = (cwd: string): string[] => {
 };
 
 /**
- * Resolve `linguist-generated` for each path in one `git check-attr` call.
+ * @description Resolve `linguist-generated` for each path in one `git check-attr` call.
  * Output is one `<path>: linguist-generated: <value>` line per input; `value`
  * is `true` when set and `unspecified` when no glob matches.
  */
@@ -138,7 +138,7 @@ export const checkAttributes = (
   return paths.map((path) => ({ marked: marked.has(path), path }));
 };
 
-/** Banner-headed paths that are neither marked nor exempt. */
+/** @description Banner-headed paths that are neither marked nor exempt. */
 export const findUnmarkedPaths = (
   statuses: readonly GeneratedPathStatus[],
 ): string[] => {
@@ -151,7 +151,7 @@ export const findUnmarkedPaths = (
 };
 
 /**
- * The `.gitattributes` line to add for a path — a folder glob, never the file
+ * @description The `.gitattributes` line to add for a path — a folder glob, never the file
  * name, so the next payload in the same directory is covered without a second
  * commit. This is the `.prettierignore` lesson, encoded.
  */

@@ -41,11 +41,11 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** A root with no embedding newer than this is considered idle. */
+/** @description A root with no embedding newer than this is considered idle. */
 const IDLE_DAYS = 30;
 
 /**
- * Ids belonging to abandoned roots. The inner aggregate decides eligibility per
+ * @description Ids belonging to abandoned roots. The inner aggregate decides eligibility per
  * root; the outer select expands it to rows so the sweep can batch the delete.
  */
 const ABANDONED_EMBEDDING_IDS = `

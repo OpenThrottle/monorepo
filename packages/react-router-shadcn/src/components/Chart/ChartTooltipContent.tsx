@@ -29,7 +29,7 @@ export interface ChartTooltipContentProps {
 }
 
 /**
- * Content component for chart tooltips. Use with Recharts Tooltip: content={<ChartTooltipContent />}.
+ * @description Content component for chart tooltips. Use with Recharts Tooltip: content={<ChartTooltipContent />}.
  * Reads labels/colors from ChartContainer config via context.
  */
 export const ChartTooltipContent = (

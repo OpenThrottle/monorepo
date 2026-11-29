@@ -13,7 +13,7 @@ import type { UseScheduleResult } from './useSchedule';
 // plugin to drive the rendered view and selected date, mirroring that engine
 // state into React state so a toolbar can render from it.
 
-/** Options for {@link useCalendar}. */
+/** @description Options for {@link useCalendar}. */
 export interface UseCalendarOptions {
   /** Initially selected date (defaults to today). */
   defaultDate?: Date | string;
@@ -22,7 +22,7 @@ export interface UseCalendarOptions {
 }
 
 /**
- * A calendar view onto a schedule: the active view and selected date plus the
+ * @description A calendar view onto a schedule: the active view and selected date plus the
  * controls to change them.
  *
  * @public
@@ -45,7 +45,7 @@ export interface UseCalendarResult {
 }
 
 /**
- * Create a calendar view onto a {@link UseScheduleResult}: the active view and
+ * @description Create a calendar view onto a {@link UseScheduleResult}: the active view and
  * selected date, plus `setView`/`setDate`/`next`/`prev`/`today` driven through
  * the schedule's calendar-controls plugin.
  *

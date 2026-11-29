@@ -10,7 +10,7 @@ import { hashContent } from '../utils/hash.ts';
 import { listFiles } from './workspace.ts';
 
 /**
- * An embeddable slice of a source file. Chunks are the unit the semantic layer
+ * @description An embeddable slice of a source file. Chunks are the unit the semantic layer
  * embeds and stores: each carries its workspace-relative path, 1-based line
  * range, and the raw text. The `id` is derived from the path and chunk content
  * (see {@link chunkFile}), so an unchanged chunk keeps a stable id across scans
@@ -32,7 +32,7 @@ export interface CodeChunk {
   startLine: number;
 }
 
-/** Options tuning how files are split into {@link CodeChunk}s. */
+/** @description Options tuning how files are split into {@link CodeChunk}s. */
 export interface ChunkOptions {
   /**
    * Number of lines per chunk for the line-window fallback (non-TS files, or
@@ -42,17 +42,17 @@ export interface ChunkOptions {
   windowLines?: number;
 }
 
-/** Default line-window size used by the non-AST fallback chunker. */
+/** @description Default line-window size used by the non-AST fallback chunker. */
 export const DEFAULT_CHUNK_WINDOW_LINES = 60;
 
-/** How much of a file {@link isBinaryContent} inspects, as git does for its own binary check. */
+/** @description How much of a file {@link isBinaryContent} inspects, as git does for its own binary check. */
 const BINARY_SNIFF_LENGTH = 8000;
 
-/** Script extensions chunked with AST-aware boundaries (mirrors the symbols layer). */
+/** @description Script extensions chunked with AST-aware boundaries (mirrors the symbols layer). */
 const SCRIPT_FILE_PATTERN = /\.(?:[cm]?[jt]sx?)$/;
 
 /**
- * True when `content` looks binary: a NUL character in its first {@link BINARY_SNIFF_LENGTH}
+ * @description True when `content` looks binary: a NUL character in its first {@link BINARY_SNIFF_LENGTH}
  * characters, the heuristic git uses. Reading an image or font as UTF-8 does not throw, so this is
  * what keeps one out of the index; its NUL bytes would also fail a Postgres `text` insert.
  */
@@ -61,7 +61,7 @@ function isBinaryContent(content: string): boolean {
 }
 
 /**
- * Split a single source file into embeddable {@link CodeChunk}s.
+ * @description Split a single source file into embeddable {@link CodeChunk}s.
  *
  * For TypeScript/JavaScript files the splitter is AST-aware (depends on the
  * symbols plan's ts-morph integration): each top-level declaration
@@ -97,7 +97,7 @@ export function chunkFile(
 }
 
 /**
- * Enumerate the workspace and chunk every tracked file, honoring the same
+ * @description Enumerate the workspace and chunk every tracked file, honoring the same
  * `.gitignore` / exclude-glob scoping as {@link listFiles}. Files that cannot
  * be read as text are skipped rather than failing the whole scan.
  *
@@ -126,7 +126,7 @@ export async function chunkWorkspace(
 }
 
 /**
- * Lazily-built in-memory ts-morph project used purely to parse a single file's
+ * @description Lazily-built in-memory ts-morph project used purely to parse a single file's
  * syntax tree for chunking. Kept module-level so we don't pay project setup per
  * file; each parse overwrites and then removes its source file to bound memory.
  */
@@ -231,7 +231,7 @@ function lineWindowChunks(
 }
 
 /**
- * Materialize the `[startLine, endLine]` (1-based, inclusive) slice of `lines`
+ * @description Materialize the `[startLine, endLine]` (1-based, inclusive) slice of `lines`
  * into a {@link CodeChunk}. The id hashes path + content so it is stable while
  * the chunk text is unchanged, yet unique across files with identical content.
  */

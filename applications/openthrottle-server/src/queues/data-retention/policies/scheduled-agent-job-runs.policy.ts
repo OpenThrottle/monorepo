@@ -21,7 +21,7 @@ import type { DataSource } from 'typeorm';
 
 import type { RetentionPolicy } from '../data-retention.types.ts';
 
-/** Finished runs are kept this long. */
+/** @description Finished runs are kept this long. */
 const RETENTION_DAYS = 180;
 
 const IN_FLIGHT_STATUSES: readonly string[] = [

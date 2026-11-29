@@ -10,7 +10,7 @@ import type { RuleApplication } from './rule-application.entity.ts';
 import { RULE_APPLICATION_STATES } from './rule-applications.constants.ts';
 
 /**
- * Factory for building RuleApplication-shaped objects (plain data for mocks / tests): an
+ * @description Factory for building RuleApplication-shaped objects (plain data for mocks / tests): an
  * 'applied' row with no injected task by default. Override any field via
  * .build({ state: 'orphaned' }) or .buildList(3, { planId: '...' }).
  * @public

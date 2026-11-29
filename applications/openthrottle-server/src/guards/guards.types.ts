@@ -3,7 +3,7 @@ import type {
   UsersRepository,
 } from '@openthrottle/nestjs-repositories-server';
 
-/** Repositories {@link getEditorNameForPrincipal} reads the caller's display name from. */
+/** @description Repositories {@link getEditorNameForPrincipal} reads the caller's display name from. */
 export interface PrincipalIdentityRepositories {
   readonly serviceAccountsRepository: ServiceAccountsRepository;
   readonly usersRepository: UsersRepository;

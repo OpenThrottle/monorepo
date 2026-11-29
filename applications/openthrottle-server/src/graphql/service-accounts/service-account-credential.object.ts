@@ -5,7 +5,7 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql';
 import type { ServiceAccountCredentialData } from '@openthrottle/nestjs-repositories-server';
 
-/** Public credential fields (excludes secretHash). */
+/** @description Public credential fields (excludes secretHash). */
 type PublicServiceAccountCredentialData = Omit<
   ServiceAccountCredentialData,
   'secretHash'

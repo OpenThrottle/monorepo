@@ -23,7 +23,7 @@ export type ToggleGroupProps = React.ComponentPropsWithoutRef<
   };
 
 /**
- * Seam-collapsing rules for `attached`, mirroring the horizontal orientation of
+ * @description Seam-collapsing rules for `attached`, mirroring the horizontal orientation of
  * `ButtonGroup` so the two controls read identically when placed side by side.
  */
 const attachedClassName =

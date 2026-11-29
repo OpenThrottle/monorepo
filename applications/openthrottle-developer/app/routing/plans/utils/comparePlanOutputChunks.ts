@@ -1,7 +1,7 @@
 import type { PlanOutputChunkFragment } from '@openthrottle/openthrottle-developer-codegen';
 
 /**
- * Order by iteration, then createdAt, then id, so renders are stable regardless
+ * @description Order by iteration, then createdAt, then id, so renders are stable regardless
  * of arrival order.
  *
  * Iteration is compared only when both chunks carry one: it is nullable, and

@@ -10,7 +10,7 @@ import { logHookError } from '../utils/logging.ts';
 import { chunkByBudget } from './chunk.ts';
 
 /**
- * Telemetry artifacts live in ONE directory, so a single override redirects all
+ * @description Telemetry artifacts live in ONE directory, so a single override redirects all
  * of them. Basenames are fixed; only the directory is configurable.
  *
  * @public
@@ -39,7 +39,7 @@ export const STARTS_DIR_BASENAME = 'starts';
 export const CHECKPOINTS_DIR_BASENAME = 'checkpoints';
 
 /**
- * The directory holding buffered events, outcomes and start entries:
+ * @description The directory holding buffered events, outcomes and start entries:
  * `~/.openthrottle/skill-usage/`, with `OPENTHROTTLE_TELEMETRY_DIR` overriding
  * it wholesale.
  *
@@ -62,7 +62,7 @@ export const resolveTelemetryDir = (): string => {
 };
 
 /**
- * Append one event as a JSONL line, creating parent dirs as needed.
+ * @description Append one event as a JSONL line, creating parent dirs as needed.
  *
  * @public
  */
@@ -102,7 +102,7 @@ export const defaultCheckpointsDir = (): string => {
 };
 
 /**
- * The dead-letter sibling of a buffer file: `events.jsonl` →
+ * @description The dead-letter sibling of a buffer file: `events.jsonl` →
  * `events.dead-letter.jsonl`. Lines land here when the server rejected the
  * payload itself, so retrying them could never succeed. Each line wraps the
  * original record with when and why, so nothing is discarded.
@@ -113,7 +113,7 @@ export const deadLetterPathFor = (filePath: string): string => {
   return filePath.replace(/\.jsonl$/, '') + '.dead-letter.jsonl';
 };
 
-/** One dead-letter line: the original record wrapped with when and why. */
+/** @description One dead-letter line: the original record wrapped with when and why. */
 const toDeadLetterLine = (
   record: unknown,
   reason: string,
@@ -127,7 +127,7 @@ const toDeadLetterLine = (
 };
 
 /**
- * Append records straight to a buffer's dead-letter file — for a payload the
+ * @description Append records straight to a buffer's dead-letter file — for a payload the
  * server has already rejected, which must not enter the retry loop at all.
  * Throws on I/O failure like `appendJsonl`; callers own the fail-open.
  *
@@ -157,7 +157,7 @@ export const appendDeadLetters = ({
 };
 
 /**
- * Move every dead-lettered record back into its live buffer for another
+ * @description Move every dead-lettered record back into its live buffer for another
  * attempt — the operator's lever after a server-side fix. Returns how many
  * lines were moved. Fail-open.
  *
@@ -210,7 +210,7 @@ export const defaultStartsDir = (): string => {
 };
 
 /**
- * A session id is used as a filename; keep it filesystem-safe.
+ * @description A session id is used as a filename; keep it filesystem-safe.
  *
  * @public
  */
@@ -227,7 +227,7 @@ export const startsFilePathForSession = (
 };
 
 /**
- * Stable key for a start entry — the dedupe / drain unit. Prefers tool_use_id
+ * @description Stable key for a start entry — the dedupe / drain unit. Prefers tool_use_id
  * (unique per Skill-tool invocation) and falls back to started_at so repeated
  * invocations of the same slash skill in one session stay distinct.
  *
@@ -247,7 +247,7 @@ export const startCorrelationKey = (
 };
 
 /**
- * What a batch POST must report: delivered, or a classified failure.
+ * @description What a batch POST must report: delivered, or a classified failure.
  *
  * @public
  */
@@ -259,7 +259,7 @@ interface Parsed<T> {
 }
 
 /**
- * The shared drain mechanics: atomic rename to a private snapshot, post in
+ * @description The shared drain mechanics: atomic rename to a private snapshot, post in
  * batches, retain transient failures, dead-letter permanent ones, fold the
  * snapshot back if it cannot be read. `drainJsonlFile` (one line per post) and
  * `drainJsonlFileBatched` are both thin wrappers over this.
@@ -403,7 +403,7 @@ const drainSnapshot = async <T extends object>({
 };
 
 /**
- * Drain one buffered JSONL file to the server. Concurrent-writer safe via an
+ * @description Drain one buffered JSONL file to the server. Concurrent-writer safe via an
  * atomic rename: the live file is renamed to a private `.draining.<pid>`
  * snapshot (so writers immediately start a fresh file), the snapshot is posted
  * line-by-line, and any unsent/deadline-deferred lines are appended BACK to the
@@ -443,7 +443,7 @@ export const drainJsonlFile = async <
 };
 
 /**
- * `drainJsonlFile` for a stream whose server mutation takes many rows at once:
+ * @description `drainJsonlFile` for a stream whose server mutation takes many rows at once:
  * the same rename / retain / dead-letter mechanics, but lines are posted up to
  * `batchSize` at a time and at most `batchBytes` of buffered lines per post. The outcome is per batch — a batch the server rejects
  * permanently dead-letters every line in it with the reason, and a transient

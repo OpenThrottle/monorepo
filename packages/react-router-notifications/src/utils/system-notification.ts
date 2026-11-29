@@ -79,7 +79,7 @@ export function setSystemNotificationsPreference(
 }
 
 /**
- * True only when the user explicitly switched system notifications off. The
+ * @description True only when the user explicitly switched system notifications off. The
  * browser default is opt-in (`enabled: false` when nothing is stored), but the
  * desktop shell has no permission prompt, so an unset preference means "on".
  */
@@ -97,7 +97,7 @@ function hasOptedOutOfDesktopNotifications(): boolean {
 }
 
 /**
- * Hands the notification to the Electron shell when `window.openthrottleDesktop`
+ * @description Hands the notification to the Electron shell when `window.openthrottleDesktop`
  * exists. Returns true when the bridge owns the notification (whether or not
  * main chose to show it: it suppresses it while the window is focused, because
  * the in-app toast already covers that case), so the Web Notifications path,

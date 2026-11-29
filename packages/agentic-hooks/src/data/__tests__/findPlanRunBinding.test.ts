@@ -6,7 +6,7 @@ import type {
 } from '../findPlanRunBinding.ts';
 import { findPlanRunBinding } from '../findPlanRunBinding.ts';
 
-/** A test transcript line: a list of tool calls, and an optional run-id result. */
+/** @description A test transcript line: a list of tool calls, and an optional run-id result. */
 interface FakeLine {
   readonly runId?: string;
   readonly uses: readonly PlanRunToolUse[];

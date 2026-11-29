@@ -5,7 +5,7 @@ import { GetWorkspaceSettingsDocument } from '~/__generated__/graphql';
 import { MAX_FILE_MENTION_RESULTS } from '~/routing/ide/config/file-mention';
 import { resolveSelectedRepository } from '~/routing/ide/utils/repositories';
 
-/** JSON shape returned to the composer's `@`-mention file provider. */
+/** @description JSON shape returned to the composer's `@`-mention file provider. */
 export interface IdeFilesResponse {
   /** Workspace-relative POSIX paths (filtered + capped when `q` is present). */
   readonly paths: readonly string[];
@@ -18,7 +18,7 @@ export interface IdeFilesResponse {
 }
 
 /**
- * Resource route (loader-only) backing the chat composer's `@`-mention file
+ * @description Resource route (loader-only) backing the chat composer's `@`-mention file
  * picker: `/ide/files?repositoryId=&q=`. Reuses the IDE's cheap ripgrep tier
  * (`listFilesVM`) rather than a new openthrottle-server GraphQL query.
  *

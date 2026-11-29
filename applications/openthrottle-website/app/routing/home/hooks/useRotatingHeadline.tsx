@@ -7,7 +7,7 @@ export interface UseRotatingHeadlineOptions {
 }
 
 /**
- * Cycles through `items` on an interval. `advance` steps forward and resets
+ * @description Cycles through `items` on an interval. `advance` steps forward and resets
  * the timer. Autoplay is skipped when `intervalMs` is not positive, there are
  * fewer than two items, or `prefers-reduced-motion: reduce` is set.
  *

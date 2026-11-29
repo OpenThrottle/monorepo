@@ -12,21 +12,21 @@ import type {
 
 import type { TimelineMarkerKind, TimelineSpanKind } from './config/kinds';
 
-/** Per-kind row count and truncation flag. */
+/** @description Per-kind row count and truncation flag. */
 export type TimelineTruncation = {
   readonly kind: string;
   readonly returned: number;
   readonly truncated: boolean;
 };
 
-/** A span placed into a lane sub-row by the interval packer. */
+/** @description A span placed into a lane sub-row by the interval packer. */
 export type PlacedTimelineSpan = {
   readonly span: TimelineSpanRowFragment;
   /** Zero-based sub-row within the lane; grows only when spans overlap. */
   readonly subRow: number;
 };
 
-/** A marker, or a cluster of markers that collided at this zoom level. */
+/** @description A marker, or a cluster of markers that collided at this zoom level. */
 export type TimelineMarkerCluster = {
   /** Representative timestamp — the earliest in the cluster. */
   readonly at: string;
@@ -34,7 +34,7 @@ export type TimelineMarkerCluster = {
   readonly markers: readonly TimelineMarkerRowFragment[];
 };
 
-/** One lane's fully-laid-out contents. */
+/** @description One lane's fully-laid-out contents. */
 export type TimelineLane = {
   readonly key: string;
   readonly label: string;
@@ -44,7 +44,7 @@ export type TimelineLane = {
   readonly subRowCount: number;
 };
 
-/** The kind filters currently applied, as the loader resolved them. */
+/** @description The kind filters currently applied, as the loader resolved them. */
 export type TimelineKindSelection = {
   readonly markerKinds: readonly TimelineMarkerKind[] | null;
   readonly spanKinds: readonly TimelineSpanKind[] | null;

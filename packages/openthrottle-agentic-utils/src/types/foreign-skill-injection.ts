@@ -5,7 +5,7 @@
  */
 
 /**
- * On-disk realization of an injected skill. `symlink` on host runs (cheap,
+ * @description On-disk realization of an injected skill. `symlink` on host runs (cheap,
  * self-evidently OT-owned); `copy` under the container path-mapping bridge,
  * where a symlink target on the OT mount would not resolve inside the
  * workspace mount namespace.
@@ -24,7 +24,7 @@ export type ForeignSkillInjectionModeValue =
   (typeof FOREIGN_SKILL_INJECTION_MODE)[ForeignSkillInjectionModeKey];
 
 /**
- * The two in-repo directories whose union reaches all five agent CLIs
+ * @description The two in-repo directories whose union reaches all five agent CLIs
  * (`.agents/skills` → claude/codex/opencode/cursor; `.claude/skills` →
  * claude/cursor/grok). Repo-relative, POSIX.
  *
@@ -36,7 +36,7 @@ export const FOREIGN_SKILL_TARGET_DIRS = [
 ] as const;
 
 /**
- * Env var overriding where per-repo ledgers are stored. Defaults to
+ * @description Env var overriding where per-repo ledgers are stored. Defaults to
  * `~/.openthrottle/foreign-skill-ledgers`.
  *
  * @public
@@ -44,7 +44,7 @@ export const FOREIGN_SKILL_TARGET_DIRS = [
 export const FOREIGN_SKILL_LEDGER_DIR_ENV = `OPENTHROTTLE_FOREIGN_SKILL_LEDGER_DIR`;
 
 /**
- * Markers bracketing our managed block inside the repo-local
+ * @description Markers bracketing our managed block inside the repo-local
  * `.git/info/exclude` (never the tracked `.gitignore`).
  *
  * @public
@@ -55,7 +55,7 @@ export const GIT_EXCLUDE_BEGIN_MARKER = `# BEGIN OpenThrottle foreign-skill-inje
 export const GIT_EXCLUDE_END_MARKER = `# END OpenThrottle foreign-skill-injection (managed)`;
 
 /**
- * Features that write a managed block into a foreign repo's `.git/info/exclude`. Each owns exactly
+ * @description Features that write a managed block into a foreign repo's `.git/info/exclude`. Each owns exactly
  * one marker-bracketed block and never touches another's — more than one OT feature writes into the
  * same repo, and every write replaces that owner's block wholesale, so a shared marker would mean
  * the last writer silently deleted the other's block.
@@ -78,7 +78,7 @@ export type GitExcludeOwnerValue =
   (typeof GIT_EXCLUDE_OWNER)[GitExcludeOwnerKey];
 
 /**
- * Independent skill layers OT materializes into one foreign repo. Each keeps its own ledger and its
+ * @description Independent skill layers OT materializes into one foreign repo. Each keeps its own ledger and its
  * own `.git/info/exclude` block, so applying or tearing down one never touches the other:
  *
  * - `curated` — the full curated set, opt-in per checkout (`foreign_skill_injection_enabled`).
@@ -101,7 +101,7 @@ export type ForeignSkillMaterializationLayerValue =
   (typeof FOREIGN_SKILL_MATERIALIZATION_LAYER)[ForeignSkillMaterializationLayerKey];
 
 /**
- * One injected path recorded in a repo's ledger — the authoritative record for
+ * @description One injected path recorded in a repo's ledger — the authoritative record for
  * teardown and the crash-recovery reaper.
  *
  * @public
@@ -123,7 +123,7 @@ export interface ForeignSkillLedgerEntry {
 }
 
 /**
- * Per-repo ledger: the exact set of paths OT injected into a foreign repo, plus
+ * @description Per-repo ledger: the exact set of paths OT injected into a foreign repo, plus
  * any directories OT created to hold them (for empty-dir cleanup on teardown).
  *
  * @public

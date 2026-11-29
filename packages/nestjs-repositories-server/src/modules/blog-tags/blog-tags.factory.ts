@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { BlogTagData } from './blog-tags.types.ts';
 
 /**
- * Factory for building BlogTag-shaped objects (plain data for mocks / tests): a live tag by
+ * @description Factory for building BlogTag-shaped objects (plain data for mocks / tests): a live tag by
  * default. Override any field via .build({ name: '...' }) or .buildList(3, { description: null }).
  * @public
  */

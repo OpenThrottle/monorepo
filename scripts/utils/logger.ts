@@ -11,7 +11,7 @@
  * pollutes stdout.
  */
 /**
- * chalk is resolved dynamically so the worktree-provisioning scripts can run
+ * @description chalk is resolved dynamically so the worktree-provisioning scripts can run
  * in a fresh linked worktree BEFORE `pnpm install` (no node_modules yet, tsx
  * borrowed from the primary checkout). When chalk is unresolvable the logger
  * degrades to plain uncolored text instead of crashing the bootstrap.
@@ -58,7 +58,7 @@ const loadPalette = async (): Promise<Palette> => {
 
 const palette = await loadPalette();
 
-/** Plain-text markers shared by every script; test assertions target these. */
+/** @description Plain-text markers shared by every script; test assertions target these. */
 export const SYMBOLS = {
   fail: '✗',
   step: '→',
@@ -96,7 +96,7 @@ export interface Logger {
 }
 
 /**
- * Build a logger bound to a stream. Every script creates exactly one and
+ * @description Build a logger bound to a stream. Every script creates exactly one and
  * passes it down; the `stream` choice is the script's output contract.
  */
 export const createLogger = (options: LoggerOptions = {}): Logger => {

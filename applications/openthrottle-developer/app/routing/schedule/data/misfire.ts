@@ -8,10 +8,10 @@ export interface ScheduleMisfirePolicyOption {
   value: string;
 }
 
-/** Policy used when a schedule has none yet (create), matching the server's column default. */
+/** @description Policy used when a schedule has none yet (create), matching the server's column default. */
 export const SCHEDULE_MISFIRE_DEFAULT_POLICY = 'skip';
 
-/** Grace period shown when a schedule has none yet, in minutes (the server default is 10). */
+/** @description Grace period shown when a schedule has none yet, in minutes (the server default is 10). */
 export const SCHEDULE_MISFIRE_DEFAULT_THRESHOLD_MINUTES = 10;
 
 export const SCHEDULE_MISFIRE_POLICY_OPTIONS: readonly ScheduleMisfirePolicyOption[] =

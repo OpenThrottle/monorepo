@@ -20,19 +20,19 @@ const mockRegister = vi.mocked(authUtils.callRegisterMutation);
 const UUID_A = '80864bba-630a-451d-bfd2-4b25ec202381';
 const UUID_B = '11111111-2222-3333-4444-555555555555';
 
-/** Narrows an action result to a `Response`, failing the test otherwise. */
+/** @description Narrows an action result to a `Response`, failing the test otherwise. */
 function assertResponse(value: unknown): asserts value is Response {
   expect(value).toBeInstanceOf(Response);
 }
 
-/** Type guard for the `data(...)` action result shape (carries a `ResponseInit`). */
+/** @description Type guard for the `data(...)` action result shape (carries a `ResponseInit`). */
 const isDataResult = (
   value: unknown,
 ): value is { data: { error?: string }; init?: ResponseInit } => {
   return value != null && typeof value === 'object' && 'init' in value;
 };
 
-/** Build root action args from a form-encoded body (mirrors the action's `request.formData()`). */
+/** @description Build root action args from a form-encoded body (mirrors the action's `request.formData()`). */
 const actionArgs = (fields: Record<string, string>): Route.ActionArgs => {
   const formData = new FormData();
   for (const [key, value] of Object.entries(fields)) {

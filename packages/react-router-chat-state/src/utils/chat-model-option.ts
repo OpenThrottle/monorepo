@@ -18,7 +18,7 @@ import { resolveProviderIcon } from './resolveProviderIcon';
 
 const SEPARATOR = '::';
 /**
- * Separator between a CLI backend and an optional model override in a composer
+ * @description Separator between a CLI backend and an optional model override in a composer
  * option id (`cursor|gpt-5.2`). Distinct from {@link SEPARATOR} so a CLI option
  * is never mistaken for a `baseUrl::model` openai id; agent-CLI model ids never
  * contain it.
@@ -26,7 +26,7 @@ const SEPARATOR = '::';
 const CLI_SEPARATOR = '|';
 
 /**
- * Legacy group id that collapsed every discovered agent CLI into one rail
+ * @description Legacy group id that collapsed every discovered agent CLI into one rail
  * entry. Superseded by per-CLI groups keyed on the bare driver backend id (see
  * {@link cliGroupId}); retained for back-compat.
  *
@@ -34,11 +34,11 @@ const CLI_SEPARATOR = '|';
  * @public
  */
 export const CLI_MODEL_GROUP_ID = 'agent-clis';
-/** Prefix for the per-provider/endpoint group id of local OpenAI models. */
+/** @description Prefix for the per-provider/endpoint group id of local OpenAI models. */
 const OPENAI_GROUP_PREFIX = 'openai:';
 
 /**
- * Group id for a local OpenAI endpoint, keyed by its provider (or host). Shared
+ * @description Group id for a local OpenAI endpoint, keyed by its provider (or host). Shared
  * so the app-side discovery mapper and {@link buildModelGroups} agree on the id
  * scheme.
  * @public
@@ -48,7 +48,7 @@ export function openaiGroupId(providerOrHost: string): string {
 }
 
 /**
- * Group id for an agent CLI's rail entry: the bare driver backend id (`claude`,
+ * @description Group id for an agent CLI's rail entry: the bare driver backend id (`claude`,
  * `codex`, `cursor`, `grok`, `opencode`). Each CLI is its own picker group so it
  * gets a dedicated rail icon. Kept as a named helper (mirroring
  * {@link openaiGroupId}) so the app-side discovery mapper, {@link buildModelGroups},
@@ -66,7 +66,7 @@ export interface DecodedModelOption {
 }
 
 /**
- * Encode `{ baseUrl, model }` into a single toolbar option id.
+ * @description Encode `{ baseUrl, model }` into a single toolbar option id.
  * @public
  */
 export function encodeModelOptionId(baseUrl: string, model: string): string {
@@ -74,7 +74,7 @@ export function encodeModelOptionId(baseUrl: string, model: string): string {
 }
 
 /**
- * Decode a toolbar option id back into `{ baseUrl, model }`, or null when malformed.
+ * @description Decode a toolbar option id back into `{ baseUrl, model }`, or null when malformed.
  * @public
  */
 export function decodeModelOptionId(id: string): DecodedModelOption | null {
@@ -93,7 +93,7 @@ export function decodeModelOptionId(id: string): DecodedModelOption | null {
 }
 
 /**
- * Encode a CLI backend option id, optionally pinning a model override
+ * @description Encode a CLI backend option id, optionally pinning a model override
  * (`cursor` or `cursor|gpt-5.2`). A submit routes it as `backend` (+ `modelId`).
  * @public
  */
@@ -102,7 +102,7 @@ export function encodeCliOptionId(backend: string, model?: string): string {
 }
 
 /**
- * Encode a "driver × discovered local endpoint" option id: a CLI backend pinned
+ * @description Encode a "driver × discovered local endpoint" option id: a CLI backend pinned
  * to a discovered endpoint's `baseUrl` + model (`opencode|http://host:port/v1::llama3`).
  * A submit routes it as `backend` + `baseUrl` + `modelId` — the CLI runs against
  * the local endpoint. `baseUrl` never contains the CLI separator (`|`), and a
@@ -118,7 +118,7 @@ export function encodeCliEndpointOptionId(
 }
 
 /**
- * A decoded composer option. `backend` is `openai` or a driver id. `baseUrl` is
+ * @description A decoded composer option. `backend` is `openai` or a driver id. `baseUrl` is
  * present when the option targets a discovered local endpoint — either the plain
  * openai HTTP backend or a CLI driver pointed at that endpoint (distinguished by
  * `backend`). `model` is the model id (absent only for a bare CLI backend at its
@@ -132,7 +132,7 @@ export interface DecodedChatOption {
 }
 
 /**
- * Decode a composer option id. A `backend|…` id is a CLI backend: the remainder
+ * @description Decode a composer option id. A `backend|…` id is a CLI backend: the remainder
  * is either `baseUrl::model` (driver × local endpoint) or a plain model override.
  * A bare token is a CLI backend at its default model. Otherwise a `baseUrl::model`
  * id is the plain openai HTTP backend. Returns null when malformed.
@@ -200,7 +200,7 @@ function resolveGroupLabel(
 }
 
 /**
- * Derive the picker's provider/CLI rail groups from a flat option list,
+ * @description Derive the picker's provider/CLI rail groups from a flat option list,
  * preserving first-appearance order. Each distinct `groupId` becomes its own
  * group (one per agent CLI, one per local OpenAI endpoint) and is given a
  * brand glyph via `resolveProviderIcon`. A local OpenAI group's label is its

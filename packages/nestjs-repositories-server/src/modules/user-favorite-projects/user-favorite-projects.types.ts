@@ -4,7 +4,7 @@ import type { UserFavoriteProject } from './user-favorite-project.entity.ts';
 import type { UserFavoriteProjectsRepository } from './user-favorite-projects.repository.ts';
 
 /**
- * Scalar/column fields of {@link UserFavoriteProject} (no relations).
+ * @description Scalar/column fields of {@link UserFavoriteProject} (no relations).
  * @public
  */
 export type UserFavoriteProjectData = Pick<

@@ -18,7 +18,7 @@ import { AGENT_IDLE_TIMEOUT_MS_ENV } from '../cursor-agent-teardown.ts';
 
 let dir: string;
 
-/** Write an executable node script and return its path. */
+/** @description Write an executable node script and return its path. */
 function writeFakeBin(name: string, body: string): string {
   const path = join(dir, name);
   writeFileSync(path, `#!/usr/bin/env node\n${body}\n`, 'utf8');
@@ -27,7 +27,7 @@ function writeFakeBin(name: string, body: string): string {
 }
 
 /**
- * agy 1.5.9 as it behaved in conversation 54a41391: `init`, then silence while its plugin MCP
+ * @description agy 1.5.9 as it behaved in conversation 54a41391: `init`, then silence while its plugin MCP
  * servers connect, and — once SIGTERMed — the `result` it really writes on the way out.
  */
 const silentUntilTerminatedBin = (): string => {
@@ -44,7 +44,7 @@ const silentUntilTerminatedBin = (): string => {
 };
 
 /**
- * A healthy agy whose MCP servers are slow: `init`, a silent wait longer than the idle timeout,
+ * @description A healthy agy whose MCP servers are slow: `init`, a silent wait longer than the idle timeout,
  * then a reply.
  */
 const slowStartBin = (): string => {
@@ -59,7 +59,7 @@ const slowStartBin = (): string => {
   );
 };
 
-/** agy that starts replying, then goes quiet until it is SIGTERMed. */
+/** @description agy that starts replying, then goes quiet until it is SIGTERMed. */
 const startedThenSilentBin = (): string => {
   return writeFakeBin(
     'agy-started-then-silent.js',
@@ -74,7 +74,7 @@ const startedThenSilentBin = (): string => {
   );
 };
 
-/** A turn agy itself fails: its own error is the terminal error. */
+/** @description A turn agy itself fails: its own error is the terminal error. */
 const failingBin = (): string => {
   return writeFakeBin(
     'agy-failing.js',

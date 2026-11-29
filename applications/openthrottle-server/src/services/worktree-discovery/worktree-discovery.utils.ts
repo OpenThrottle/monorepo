@@ -7,7 +7,7 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** Whether the path is a directory that exists right now. Never throws. */
+/** @description Whether the path is a directory that exists right now. Never throws. */
 export const isExistingDirectory = (path: string): boolean => {
   try {
     return statSync(path).isDirectory();
@@ -16,7 +16,7 @@ export const isExistingDirectory = (path: string): boolean => {
   }
 };
 
-/** A linked worktree's `.git` is a FILE (`gitdir:` pointer); a real clone's is a directory. */
+/** @description A linked worktree's `.git` is a FILE (`gitdir:` pointer); a real clone's is a directory. */
 export const isLinkedWorktreeDirectory = (path: string): boolean => {
   try {
     if (!statSync(path).isDirectory()) return false;

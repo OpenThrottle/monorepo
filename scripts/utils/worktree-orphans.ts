@@ -41,7 +41,7 @@ export interface FindOrphansParams {
 }
 
 /**
- * `lsof -d cwd -Fpn` output as pid → working directory. Each process is a `p<pid>` line followed
+ * @description `lsof -d cwd -Fpn` output as pid → working directory. Each process is a `p<pid>` line followed
  * by its fields; only the `n<path>` field is read.
  */
 export const parseLsofCwds = (output: string): Map<number, string> => {
@@ -60,7 +60,7 @@ export const parseLsofCwds = (output: string): Map<number, string> => {
   return cwds;
 };
 
-/** `<baseDir>/<name>` for a cwd at or below a worktree in `baseDir`; undefined otherwise. */
+/** @description `<baseDir>/<name>` for a cwd at or below a worktree in `baseDir`; undefined otherwise. */
 export const worktreeOfCwd = (
   cwd: string,
   baseDir: string,
@@ -76,7 +76,7 @@ export const worktreeOfCwd = (
   return name === undefined || name === '' ? undefined : `${prefix}${name}`;
 };
 
-/** `git worktree list --porcelain` output as the set of worktree paths it lists. */
+/** @description `git worktree list --porcelain` output as the set of worktree paths it lists. */
 export const parseWorktreeList = (output: string): Set<string> => {
   const paths = new Set<string>();
 
@@ -90,7 +90,7 @@ export const parseWorktreeList = (output: string): Set<string> => {
 };
 
 /**
- * Every unregistered worktree that still has processes running from it, sorted by path. `selfPid`
+ * @description Every unregistered worktree that still has processes running from it, sorted by path. `selfPid`
  * (this report's own process) is never listed.
  */
 export const findOrphanWorktrees = (
@@ -135,7 +135,7 @@ export const findOrphanWorktrees = (
     });
 };
 
-/** A byte count as `245.0 MB`, `12.3 kB` or `512 B`. */
+/** @description A byte count as `245.0 MB`, `12.3 kB` or `512 B`. */
 export const formatBytes = (bytes: number): string => {
   if (bytes >= 1_000_000) {
     return `${(bytes / 1_000_000).toFixed(1)} MB`;

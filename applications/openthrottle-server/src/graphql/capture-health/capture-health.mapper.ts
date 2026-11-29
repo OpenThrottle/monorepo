@@ -2,7 +2,7 @@ import type { CaptureHealthRow } from '@openthrottle/nestjs-repositories-server'
 
 import { CaptureHealthRowObject } from './capture-health.object.ts';
 
-/** Maps a repository capture-health row to its GraphQL object. */
+/** @description Maps a repository capture-health row to its GraphQL object. */
 export const toCaptureHealthRowObject = (
   row: CaptureHealthRow,
 ): CaptureHealthRowObject => {

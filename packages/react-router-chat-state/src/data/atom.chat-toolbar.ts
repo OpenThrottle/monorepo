@@ -7,7 +7,7 @@ import {
 } from './chat-toolbar-state';
 
 /**
- * Global, localStorage-backed atom holding the persisted Chat Toolbar
+ * @description Global, localStorage-backed atom holding the persisted Chat Toolbar
  * selections. `getOnInit` hydrates synchronously from storage so the toolbar
  * renders the saved values on first paint (client-side).
  * @public

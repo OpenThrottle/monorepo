@@ -164,7 +164,7 @@ export async function packageGenerator(
 }
 
 /**
- * Wire a freshly generated package into the root solution tsconfig's project
+ * @description Wire a freshly generated package into the root solution tsconfig's project
  * references, then PROVE it landed.
  *
  * `pnpm nx sync` works here because `@nx/js:typescript-sync` is registered as a

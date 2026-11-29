@@ -7,7 +7,7 @@ import {
 } from '../surface.ts';
 
 /**
- * Video 05 is the season's worst case for the `home-path` rule: its subject matter
+ * @description Video 05 is the season's worst case for the `home-path` rule: its subject matter
  * is literally file paths and machine configuration, and the one thing it asks the
  * viewer to copy is an absolute launcher path.
  *

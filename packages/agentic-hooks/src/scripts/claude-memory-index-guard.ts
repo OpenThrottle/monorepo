@@ -32,7 +32,7 @@ import {
 } from '../utils/memory-index-budget.ts';
 
 /**
- * True for a memory index: `MEMORY.md` directly inside a `memory/` directory.
+ * @description True for a memory index: `MEMORY.md` directly inside a `memory/` directory.
  *
  * Deliberately not anchored to `~/.claude/projects/…`: memory directories are
  * addressed differently across hosts and a path-prefix match would silently stop
@@ -46,7 +46,7 @@ export const isMemoryIndexPath = (filePath: string): boolean => {
   );
 };
 
-/** Pull the written file's path out of a PostToolUse payload. */
+/** @description Pull the written file's path out of a PostToolUse payload. */
 export const readEditedPath = (raw: unknown): string | null => {
   if (!isRecord(raw)) return null;
   const toolInput = isRecord(raw.tool_input) ? raw.tool_input : {};
@@ -56,7 +56,7 @@ export const readEditedPath = (raw: unknown): string | null => {
     : null;
 };
 
-/** Budget override, for when the real harness cap becomes known. */
+/** @description Budget override, for when the real harness cap becomes known. */
 const resolveBudget = (): number => {
   const raw = process.env.OPENTHROTTLE_MEMORY_INDEX_BUDGET;
   if (typeof raw !== 'string' || raw.trim() === '') return DEFAULT_BUDGET;

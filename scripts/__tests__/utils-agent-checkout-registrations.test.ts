@@ -17,7 +17,7 @@ const CONTEXT: AgentCheckoutContext = {
   primary: '/Users/someone/Development/monorepo',
 };
 
-/** A fake entry that records which of its steps ran. */
+/** @description A fake entry that records which of its steps ran. */
 const fakeEntry = (
   agent: string,
   overrides: Partial<AgentCheckoutRegistration> = {},
@@ -140,7 +140,7 @@ describe('AGENT_CHECKOUT_REGISTRATIONS', () => {
   });
 });
 
-/** An in-memory filesystem: `existing` paths exist; makeDir/removeDir are recorded. */
+/** @description An in-memory filesystem: `existing` paths exist; makeDir/removeDir are recorded. */
 const fakeFs = (
   existing: readonly string[] = [],
 ): {

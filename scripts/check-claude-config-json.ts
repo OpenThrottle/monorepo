@@ -25,7 +25,7 @@ import { createLogger } from './utils/logger.ts';
 const logger = createLogger();
 
 /**
- * Tracked paths Claude Code parses as JSON. Kept as explicit patterns rather
+ * @description Tracked paths Claude Code parses as JSON. Kept as explicit patterns rather
  * than "every .json" so the check states what it protects.
  */
 export const CLAUDE_CONFIG_PATTERNS: readonly RegExp[] = [
@@ -35,18 +35,18 @@ export const CLAUDE_CONFIG_PATTERNS: readonly RegExp[] = [
   /^plugins\/[^/]+\/hooks\/hooks\.json$/,
 ];
 
-/** A tracked config file that failed to parse, and the parser's reason. */
+/** @description A tracked config file that failed to parse, and the parser's reason. */
 export interface InvalidConfigFile {
   readonly message: string;
   readonly path: string;
 }
 
-/** True when Claude Code reads this tracked path as JSON. */
+/** @description True when Claude Code reads this tracked path as JSON. */
 export const isClaudeConfigPath = (path: string): boolean => {
   return CLAUDE_CONFIG_PATTERNS.some((pattern) => pattern.test(path));
 };
 
-/** Tracked paths Claude Code reads as JSON, sorted. */
+/** @description Tracked paths Claude Code reads as JSON, sorted. */
 export const findClaudeConfigPaths = (cwd: string): string[] => {
   return run('git', ['ls-files'], { cwd })
     .stdout.split('\n')
@@ -54,7 +54,7 @@ export const findClaudeConfigPaths = (cwd: string): string[] => {
     .sort();
 };
 
-/** Strict-parse one file; null when it is valid JSON. */
+/** @description Strict-parse one file; null when it is valid JSON. */
 export const parseConfigFile = (
   cwd: string,
   path: string,

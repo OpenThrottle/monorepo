@@ -76,13 +76,13 @@ export const repositoryNamespace = (
   return fallback;
 };
 
-/** Strips trailing slashes the way the script's `${_root%/}` does, without emptying an absolute `/`. */
+/** @description Strips trailing slashes the way the script's `${_root%/}` does, without emptying an absolute `/`. */
 const stripTrailingSlashes = (value: string): string => {
   const stripped = value.replace(/\/+$/, '');
   return stripped === '' ? '/' : stripped;
 };
 
-/** The quote character a value opens with, or null when it is unquoted. */
+/** @description The quote character a value opens with, or null when it is unquoted. */
 const leadingQuote = (value: string): '"' | "'" | null => {
   if (value.startsWith('"')) return '"';
   if (value.startsWith("'")) return "'";

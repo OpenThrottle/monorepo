@@ -21,7 +21,7 @@ import type {
 } from './memory-claims.ts';
 import { planStatusClaim, prStateClaim } from './memory-claims.ts';
 
-/** Observed state of a pull request. */
+/** @description Observed state of a pull request. */
 export interface ObservedPr {
   readonly isDraft: boolean;
   readonly merged: boolean;
@@ -30,7 +30,7 @@ export interface ObservedPr {
   readonly state: string;
 }
 
-/** Observed state of an OT plan. */
+/** @description Observed state of an OT plan. */
 export interface ObservedPlan {
   readonly id: string;
   readonly status: string;
@@ -64,7 +64,7 @@ export interface ReconcileReport {
   readonly unresolved: readonly string[];
 }
 
-/** Normalize an observed PR into the vocabulary the index uses. */
+/** @description Normalize an observed PR into the vocabulary the index uses. */
 export const observedPrState = (pr: ObservedPr): PrStateClaim => {
   if (pr.merged || pr.state.toUpperCase() === 'MERGED') {
     return prStateClaim.merged;
@@ -74,7 +74,7 @@ export const observedPrState = (pr: ObservedPr): PrStateClaim => {
 };
 
 /**
- * Does the claimed PR state conflict with what was observed?
+ * @description Does the claimed PR state conflict with what was observed?
  *
  * Not string equality — the index's vocabulary is looser than GitHub's and the
  * looseness is legitimate:
@@ -102,7 +102,7 @@ export const prClaimConflicts = (
   return true;
 };
 
-/** Match an index plan reference (8-hex short form or full UUID) to an observed plan id. */
+/** @description Match an index plan reference (8-hex short form or full UUID) to an observed plan id. */
 const matchesPlanId = (claimId: string, observedId: string): boolean => {
   return observedId.toLowerCase().startsWith(claimId.toLowerCase());
 };
@@ -201,7 +201,7 @@ export const reconcile = ({
 };
 
 /**
- * Render the report.
+ * @description Render the report.
  *
  * Ends by stating what was NOT checked. Without that line a clean run reads as
  * "the index is accurate", which this cannot establish — it can only establish

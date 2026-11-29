@@ -10,7 +10,7 @@ import { AGENT_TRAJECTORY_SOURCE } from './agent-trajectories.constants.ts';
 import type { AgentTrajectory } from './agent-trajectory.entity.ts';
 
 /**
- * Builds a spawned, complete, uncapped trajectory with one agent step. Override any field via
+ * @description Builds a spawned, complete, uncapped trajectory with one agent step. Override any field via
  * `.build({ costUsd: null })`.
  * @public
  */

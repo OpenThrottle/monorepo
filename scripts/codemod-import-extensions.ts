@@ -44,14 +44,14 @@ import { Node, Project, SyntaxKind } from 'ts-morph';
 
 import { flagValue, hasFlag } from './utils/args.ts';
 
-/** A specifier the codemod could not resolve to a file on disk. */
+/** @description A specifier the codemod could not resolve to a file on disk. */
 export interface UnresolvedSpecifier {
   readonly file: string;
   readonly line: number;
   readonly specifier: string;
 }
 
-/** Per-project outcome of a dry run or an applied run. */
+/** @description Per-project outcome of a dry run or an applied run. */
 export interface ProjectReport {
   readonly filesChanged: number;
   readonly project: string;
@@ -60,11 +60,11 @@ export interface ProjectReport {
   readonly unresolved: readonly UnresolvedSpecifier[];
 }
 
-/** Extensions that mean "already suffixed"; seeing one makes the run a no-op. */
+/** @description Extensions that mean "already suffixed"; seeing one makes the run a no-op. */
 const RESOLVED_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts', '.js', '.mjs', '.cjs', '.json']; // prettier-ignore
 
 /**
- * Resolve a relative specifier the way NodeNext would, returning the specifier
+ * @description Resolve a relative specifier the way NodeNext would, returning the specifier
  * to write, or `null` when nothing on disk matches.
  *
  * Two shapes matter: a sibling module (`./foo` -> `./foo.ts`) and a directory
@@ -96,7 +96,7 @@ export const resolveSpecifier = (
 };
 
 /**
- * True when a specifier is a candidate for rewriting: relative, and not
+ * @description True when a specifier is a candidate for rewriting: relative, and not
  * already carrying an extension. Everything else — bare packages, `node:`
  * builtins, `.json`, already-suffixed paths — is left alone.
  */
@@ -111,7 +111,7 @@ export const needsExtension = (specifier: string): boolean => {
 };
 
 /**
- * Every string-literal module specifier in a file: static `import`/`export`
+ * @description Every string-literal module specifier in a file: static `import`/`export`
  * declarations (which covers `import type`, `export * from` and re-exports)
  * plus dynamic `import()` calls.
  *
@@ -135,7 +135,7 @@ const specifierNodes = (sourceFile: import('ts-morph').SourceFile) => {
   );
 };
 
-/** Run the codemod over one project directory. */
+/** @description Run the codemod over one project directory. */
 export const codemodProject = (
   projectRoot: string,
   options: { readonly write: boolean },
@@ -202,7 +202,7 @@ export const codemodProject = (
 };
 
 /**
- * The projects this codemod targets: every workspace package or application
+ * @description The projects this codemod targets: every workspace package or application
  * still declaring `"type": "commonjs"`. Derived from the manifests rather than
  * hardcoded, so the list shrinks on its own as packages are flipped and the
  * final run legitimately finds nothing left to do.

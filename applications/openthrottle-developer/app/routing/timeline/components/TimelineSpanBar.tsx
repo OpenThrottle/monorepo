@@ -20,7 +20,7 @@ export interface TimelineSpanBarProps {
   readonly span: TimelineSpanRowFragment;
 }
 
-/** Hatch pattern id for derived ends; one definition serves every bar. */
+/** @description Hatch pattern id for derived ends; one definition serves every bar. */
 export const TIMELINE_DERIVED_PATTERN_ID = 'timeline-derived-hatch';
 
 const EDGE_MARKER_WIDTH = 2;

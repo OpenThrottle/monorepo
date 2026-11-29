@@ -20,7 +20,7 @@ export interface Cue {
 }
 
 /**
- * Place each narration segment on the assembled timeline: segments run back to back
+ * @description Place each narration segment on the assembled timeline: segments run back to back
  * inside their beat, and each beat starts where the plan says it does.
  */
 export const buildCues = (

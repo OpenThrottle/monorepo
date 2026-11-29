@@ -14,7 +14,7 @@ import type { ResolvedScenarioTurn, ScenarioMessage } from './scenarioRun.ts';
 import { scenarioRun } from './scenarioRun.ts';
 
 /**
- * What one turn hands the next.
+ * @description What one turn hands the next.
  *
  * @public
  */
@@ -33,7 +33,7 @@ export interface DriveScenarioTurnOptions {
 }
 
 /**
- * The state before turn one.
+ * @description The state before turn one.
  *
  * @public
  */
@@ -44,7 +44,7 @@ export function initialConversation(
 }
 
 /**
- * Stream one turn and return its chunks. A turn that interrupted its
+ * @description Stream one turn and return its chunks. A turn that interrupted its
  * recording aborts at the same point: the first non-empty text chunk. The
  * caller has already pointed the backend's `*_BIN` at the shim or replay bin.
  *
@@ -94,7 +94,7 @@ function lastSessionId(
 }
 
 /**
- * The state after a turn: its prompt and reply appended to the history, and —
+ * @description The state after a turn: its prompt and reply appended to the history, and —
  * for a backend whose CLI mints the session — the id it reported.
  *
  * @public

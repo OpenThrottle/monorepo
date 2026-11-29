@@ -14,7 +14,7 @@ export interface Finding {
   readonly source: string;
 }
 
-/** Trim a match for display so a wall of base64 does not bury the report. */
+/** @description Trim a match for display so a wall of base64 does not bury the report. */
 const preview = (value: string): string => {
   return value.length > 48 ? `${value.slice(0, 45)}…` : value;
 };
@@ -23,7 +23,7 @@ const isAllowedUrl = (url: string): boolean => {
   return ALLOWED_HOSTS.some((host) => url.includes(host));
 };
 
-/** URLs are checked by their own rule; strip them so they do not also read as entropy. */
+/** @description URLs are checked by their own rule; strip them so they do not also read as entropy. */
 const withoutUrls = (text: string): string => {
   return text.replaceAll(/https?:\/\/\S+/g, ' ');
 };

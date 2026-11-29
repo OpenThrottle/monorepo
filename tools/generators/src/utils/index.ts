@@ -15,7 +15,7 @@ import { toConstantCase } from './strings.ts';
 const { camelCase, kebabCase, upperFirst } = lodash;
 
 /**
- * A little helper that gets the current git username which we use in some of
+ * @description A little helper that gets the current git username which we use in some of
  * our generators.
  */
 export const getGithubUsername = () => {
@@ -35,7 +35,7 @@ export const getGithubUsername = () => {
 };
 
 /**
- * A little helper to display the overview of a generator in a nice format.
+ * @description A little helper to display the overview of a generator in a nice format.
  * We should use this for all generators to create a consistent look and feel.
  */
 export const getGeneratorOverview = async (name: string, overview: string) => {
@@ -48,7 +48,7 @@ export const getGeneratorOverview = async (name: string, overview: string) => {
 };
 
 /**
- * Returns an array of all the "applications" in the monorepo.
+ * @description Returns an array of all the "applications" in the monorepo.
  */
 const getMonorepoRoot = () => {
   const dir = import.meta.dirname;
@@ -58,7 +58,7 @@ const getMonorepoRoot = () => {
 };
 
 /**
- * Rejects application names that could escape the intended
+ * @description Rejects application names that could escape the intended
  * `applications/<application>/...` directory (path traversal / disclosure).
  */
 const assertSafeApplicationName = (application: string) => {
@@ -76,7 +76,7 @@ const assertSafeApplicationName = (application: string) => {
 };
 
 /**
- * Reads the immediate child directories of an application folder, filtering out
+ * @description Reads the immediate child directories of an application folder, filtering out
  * the `__template__` directory. Throws an actionable error naming the expected
  * path when the directory is missing or unreadable.
  */
@@ -112,7 +112,7 @@ export const getRemixServiceFolders = (application: string) => {
 };
 
 /**
- * Returns an array of all the "applications" in the monorepo.
+ * @description Returns an array of all the "applications" in the monorepo.
  */
 export const getMonorepoApplications = async () => {
   const projects = await getProjectsByTag('type:application');
@@ -123,14 +123,14 @@ export const getMonorepoApplications = async () => {
 };
 
 /**
- * Filters files from a list of "Dirent" objects.
+ * @description Filters files from a list of "Dirent" objects.
  */
 const filterDirectories = (dirs: Dirent[]) => {
   return dirs.filter((dir) => dir.isDirectory()).map((dir) => dir.name);
 };
 
 /**
- * These are the commonly naming conventions we use in our templates.
+ * @description These are the commonly naming conventions we use in our templates.
  * `*Uppercase` is CONSTANT_CASE, for use inside identifiers (`DEFAULT_<%= nameUppercase %>`).
  */
 export const getCommonVariables = (name: string) => {

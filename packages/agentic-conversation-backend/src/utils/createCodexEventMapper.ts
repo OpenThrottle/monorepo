@@ -32,16 +32,16 @@ const asString = (value: unknown): string | undefined => {
   return isString ? value : undefined;
 };
 
-/** The item discriminant, tolerating either serde spelling. */
+/** @description The item discriminant, tolerating either serde spelling. */
 const itemType = (item: Record<string, unknown>): string | undefined => {
   return asString(item.item_type) ?? asString(item.type);
 };
 
-/** Item kinds that carry assistant prose rather than a tool activity. */
+/** @description Item kinds that carry assistant prose rather than a tool activity. */
 const TEXT_ITEM_KINDS = new Set(['agent_message', 'reasoning']);
 
 /**
- * The `tool_call` chunk that opens (or, on a repeat id, fills in) a codex
+ * @description The `tool_call` chunk that opens (or, on a repeat id, fills in) a codex
  * item's card. codex has no tool name of its own — the item kind
  * (`command_execution`, `file_change`, …) IS what the activity was, so it
  * doubles as the name.
@@ -60,7 +60,7 @@ function toolCallChunk(
 }
 
 /**
- * `item.completed` for a text item → text/thinking (the full text is in
+ * @description `item.completed` for a text item → text/thinking (the full text is in
  * `item.text`).
  */
 function mapTextItem(
@@ -79,7 +79,7 @@ function mapTextItem(
 }
 
 /**
- * A stateful codex event → chunk mapper. Call {@link CodexEventMapper.map} per
+ * @description A stateful codex event → chunk mapper. Call {@link CodexEventMapper.map} per
  * parsed JSONL object; it returns zero or more chunks.
  *
  * @public
@@ -89,7 +89,7 @@ export interface CodexEventMapper {
 }
 
 /**
- * Create a fresh mapper (per stream — it remembers which item ids already
+ * @description Create a fresh mapper (per stream — it remembers which item ids already
  * opened a card).
  *
  * Tool items map the way the shared chat fold reads every other backend: a
@@ -187,7 +187,7 @@ export function createCodexEventMapper(): CodexEventMapper {
 }
 
 /**
- * Map a single non-item codex event to a chunk, or null to skip it. Items
+ * @description Map a single non-item codex event to a chunk, or null to skip it. Items
  * (`item.started`/`item.completed`) need per-stream state and go through
  * {@link createCodexEventMapper}.
  *

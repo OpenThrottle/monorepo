@@ -1,5 +1,5 @@
 /**
- * A minimal push-to-pull bridge: callbacks (`session/update` notifications, the
+ * @description A minimal push-to-pull bridge: callbacks (`session/update` notifications, the
  * `session/prompt` settlement) push items, and the backend's async generator
  * pulls them with `for await`. Items pushed after {@link AsyncQueue.end} are
  * dropped, so a late notification can never resurrect a finished turn.

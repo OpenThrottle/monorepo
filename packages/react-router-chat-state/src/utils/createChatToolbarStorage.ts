@@ -4,7 +4,7 @@ import type { ChatToolbarState } from '../data/chat-toolbar-state';
 import { normalizeChatToolbarState } from './normalizeChatToolbarState';
 
 /**
- * SSR-guarded JSON storage that normalizes on read. On the server (no `window`)
+ * @description SSR-guarded JSON storage that normalizes on read. On the server (no `window`)
  * it is a no-op store, so the atom hydrates to the default and the browser
  * re-reads localStorage on mount. No cross-tab `subscribe` — live cross-tab
  * toolbar sync is deferred.

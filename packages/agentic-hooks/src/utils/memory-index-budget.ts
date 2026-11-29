@@ -14,7 +14,7 @@
  */
 
 /**
- * Characters, NOT bytes.
+ * @description Characters, NOT bytes.
  *
  * This is the trap this module exists to avoid. On the observed failure the file
  * was 25,435 **bytes** but 25,022 **characters** — multibyte punctuation (em
@@ -28,7 +28,7 @@ export const measureIndex = (content: string): number => {
 };
 
 /**
- * The injection cap, in characters.
+ * @description The injection cap, in characters.
  *
  * **Inferred, not documented.** The harness reports the cap only as a rounded
  * "24.4KB" in a session-reminder warning, and the CLI ships as a Bun-compiled
@@ -43,7 +43,7 @@ export const measureIndex = (content: string): number => {
 export const INFERRED_INJECTION_CAP = 25_000;
 
 /**
- * What the guard actually enforces: the inferred cap less a 10% margin.
+ * @description What the guard actually enforces: the inferred cap less a 10% margin.
  *
  * Deliberately below {@link INFERRED_INJECTION_CAP}. If the real limit turns out
  * lower than inferred, the margin still catches the file before anything is lost;
@@ -54,7 +54,7 @@ export const INFERRED_INJECTION_CAP = 25_000;
  */
 export const DEFAULT_BUDGET = Math.floor(INFERRED_INJECTION_CAP * 0.9);
 
-/** One `- [Title](file.md) — hook` line in the index. */
+/** @description One `- [Title](file.md) — hook` line in the index. */
 export interface IndexEntry {
   /** Target of the markdown link, e.g. `no-attribution-guard-plan.md`. */
   readonly file: string;
@@ -84,11 +84,11 @@ export interface BudgetReport {
   readonly size: number;
 }
 
-/** Matches an index pointer line: `- [Title](file.md) — hook`. */
+/** @description Matches an index pointer line: `- [Title](file.md) — hook`. */
 const ENTRY_PATTERN = /^\s*[-*]\s*\[([^\]]*)\]\(([^)]*)\)/;
 
 /**
- * Parse the index into its entries, recording where each one ends so the
+ * @description Parse the index into its entries, recording where each one ends so the
  * truncation point can be mapped back to "these entries are gone".
  */
 export const parseIndexEntries = (content: string): readonly IndexEntry[] => {
@@ -117,7 +117,7 @@ export const parseIndexEntries = (content: string): readonly IndexEntry[] => {
 };
 
 /**
- * Reproduce the loader's cut: keep whole lines only, so the surviving prefix is
+ * @description Reproduce the loader's cut: keep whole lines only, so the surviving prefix is
  * the longest one ending on a newline at or before the budget.
  */
 const truncationOffset = (content: string, budget: number): number => {
@@ -128,7 +128,7 @@ const truncationOffset = (content: string, budget: number): number => {
 };
 
 /**
- * Measure an index against its budget and say precisely which entries would
+ * @description Measure an index against its budget and say precisely which entries would
  * become invisible.
  *
  * @param content - The full `MEMORY.md` text, as it would be written to disk.
@@ -167,7 +167,7 @@ export const reportIndexBudget = (
 };
 
 /**
- * How many lost entries to name before summarising the rest.
+ * @description How many lost entries to name before summarising the rest.
  *
  * A badly over-budget index can put hundreds of entries past the cut, and a
  * message that long is skimmed rather than read — which would reintroduce the
@@ -176,7 +176,7 @@ export const reportIndexBudget = (
  */
 const MAX_NAMED_LOST = 15;
 
-/** Name the last {@link MAX_NAMED_LOST} lost entries, counting off any earlier ones. */
+/** @description Name the last {@link MAX_NAMED_LOST} lost entries, counting off any earlier ones. */
 const formatLostEntries = (lost: readonly IndexEntry[]): string => {
   if (lost.length === 0) {
     return '  (no index entries past the cut — the overflow is trailing prose)';
@@ -198,7 +198,7 @@ const formatLostEntries = (lost: readonly IndexEntry[]): string => {
 };
 
 /**
- * Render the report as the message the author reads in the same turn as the
+ * @description Render the report as the message the author reads in the same turn as the
  * write. Names the entries that would go dark, because "the file is too big" is
  * the part they can already see — which entries vanish is the part they cannot.
  */

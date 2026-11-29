@@ -3,7 +3,7 @@ import { SKILL_PRESENCE } from '~/routing/usage/data/skill-presence';
 import { SKILL_USAGE_SCOPES } from '~/routing/usage/data/skill-usage-copy';
 
 /**
- * Classify one leaderboard row. A `third-party` row is `external` regardless of
+ * @description Classify one leaderboard row. A `third-party` row is `external` regardless of
  * whether its name coincidentally matches a disk slug — scope wins, because the
  * scan never covered it in the first place. Everything else must still be on
  * disk to count as present; scope then says whether it is shared or personal. An `injected` row is an

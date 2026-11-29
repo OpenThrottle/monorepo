@@ -20,7 +20,7 @@ import {
 const logger = createLogger();
 
 const ROOT = process.cwd();
-/** Every database's migrations directory, plus where any of them used to live (so a move pairs as a rename). */
+/** @description Every database's migrations directory, plus where any of them used to live (so a move pairs as a rename). */
 const MIGRATIONS_DIRS = DATABASES.flatMap((database) => [
   database.migrationsPath,
   ...database.legacyMigrationsPaths,

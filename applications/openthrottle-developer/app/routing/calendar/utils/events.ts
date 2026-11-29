@@ -1,6 +1,6 @@
 import type { CalendarListEvent } from '~/routing/calendar/types';
 
-/** Client-side filter until the schedule list supports server-side search. */
+/** @description Client-side filter until the schedule list supports server-side search. */
 export const filterCalendarEventsBySearch = (
   events: CalendarListEvent[],
   search: string,
@@ -20,7 +20,7 @@ export const filterCalendarEventsBySearch = (
   });
 };
 
-/** Look up a single stubbed event by id; null when not found. */
+/** @description Look up a single stubbed event by id; null when not found. */
 export const getCalendarEventById = (
   events: CalendarListEvent[],
   id: string,

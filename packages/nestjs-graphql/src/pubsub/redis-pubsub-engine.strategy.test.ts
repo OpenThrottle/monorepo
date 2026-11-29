@@ -10,7 +10,7 @@ import { RedisPubSubEngine } from './redis-pubsub-engine.strategy.ts';
 type Listener = (channel: string, message: string) => void;
 
 /**
- * An in-memory stand-in for one Redis server: every engine built on it is a
+ * @description An in-memory stand-in for one Redis server: every engine built on it is a
  * separate "process", and only the bus connects them — as Redis does.
  */
 class FakeRedisBus {

@@ -27,10 +27,10 @@ import type {
   MissedMessageInput,
   MissedOnPickupMessageInput,
 } from './misfire.types.ts';
-/** Safety bound on the cron walk, so a pathological pattern can never spin the boot. */
+/** @description Safety bound on the cron walk, so a pathological pattern can never spin the boot. */
 const MAX_CRON_STEPS = 100_000;
 
-/** Prefix BullMQ puts on every job a job scheduler creates: `repeat:<schedulerId>:<slotMillis>`. */
+/** @description Prefix BullMQ puts on every job a job scheduler creates: `repeat:<schedulerId>:<slotMillis>`. */
 const SCHEDULER_JOB_ID_PREFIX = 'repeat:';
 
 /**

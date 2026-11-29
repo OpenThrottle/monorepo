@@ -17,7 +17,7 @@ import {
 } from '~/__generated__/schemas';
 
 /**
- * Intent handler backing the `roles.$roleId` route action. Dispatches the
+ * @description Intent handler backing the `roles.$roleId` route action. Dispatches the
  * add/remove-permission, delete-role, and update-role mutations by `intent`,
  * returning `{ ok }` on success or `{ error }` on failure. Delete throws a
  * redirect to `/roles`; other thrown Responses are re-thrown as control flow.

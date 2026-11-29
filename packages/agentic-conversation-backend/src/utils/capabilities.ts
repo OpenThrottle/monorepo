@@ -11,7 +11,7 @@ import { ACP_AGENT_SPECS } from './acp-agent-specs.ts';
 import { isAcpChatEnabled } from './acp-routing.ts';
 
 /**
- * What a chat backend can do on a turn.
+ * @description What a chat backend can do on a turn.
  *
  * @public
  */
@@ -46,7 +46,7 @@ const NO_CAPABILITIES: ChatBackendCapabilities = {
 };
 
 /**
- * CLI-path capabilities. Every CLI path runs headless, so approvals and
+ * @description CLI-path capabilities. Every CLI path runs headless, so approvals and
  * steering are false everywhere. `mcpInjection` is true only where the adapter
  * passes `run.mcpServers` through (claude: `--mcp-config`; opencode: a written
  * config file).
@@ -72,7 +72,7 @@ const CLI_CAPABILITIES: Readonly<Record<string, ChatBackendCapabilities>> = {
 };
 
 /**
- * Static ACP overlay, per the 2026-11-07 spike (not probed): session/load
+ * @description Static ACP overlay, per the 2026-11-07 spike (not probed): session/load
  * resumes, supervised mode surfaces approvals, session/new injects MCP.
  * cursor and agy advertise `promptCapabilities.image`.
  */
@@ -82,7 +82,7 @@ const ACP_IMAGE_INPUT: Readonly<Record<string, boolean>> = {
 };
 
 /**
- * Resolve a backend's capabilities for the current environment. An unknown
+ * @description Resolve a backend's capabilities for the current environment. An unknown
  * backend resolves to all false.
  *
  * @public
@@ -127,11 +127,11 @@ export function resolveChatBackendCapabilities(
  * a repeatable directory flag.
  */
 
-/** A backend with no additional-directory concept runs in its cwd alone. */
+/** @description A backend with no additional-directory concept runs in its cwd alone. */
 const SINGLE_DIRECTORY_CAP = 1;
 
 /**
- * Backends whose argv builder emits a repeatable `--add-dir`, and the ceiling
+ * @description Backends whose argv builder emits a repeatable `--add-dir`, and the ceiling
  * each is allowed. Keep this in step with the per-driver `maxRepositories` the
  * composer advertises — a backend listed here but capped at 1 client-side just
  * never receives extra directories, while the reverse would let the UI promise
@@ -143,7 +143,7 @@ const ADDITIONAL_DIRECTORY_CAPS: Readonly<Record<string, number>> = {
 };
 
 /**
- * How many checkouts `backend` may receive, primary included. Unknown backends
+ * @description How many checkouts `backend` may receive, primary included. Unknown backends
  * get the conservative single-directory cap.
  *
  * @public
@@ -153,7 +153,7 @@ export const maxDirectoriesForBackend = (backend: string): number => {
 };
 
 /**
- * Warn that `backend` was handed extra directories it cannot grant, and ignore
+ * @description Warn that `backend` was handed extra directories it cannot grant, and ignore
  * them.
  *
  * Reaching this is not routine: the server caps the array per driver before the

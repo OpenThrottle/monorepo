@@ -5,13 +5,13 @@
  * docs/monorepo/skill-availability-design.md ("Rules", "Surfacing").
  */
 
-/** The single per-project posture (rung 3). `allow` = passthrough minus denies; `deny` = default-deny. */
+/** @description The single per-project posture (rung 3). `allow` = passthrough minus denies; `deny` = default-deny. */
 export const SKILL_AVAILABILITY_POSTURES = ['allow', 'deny'] as const;
 
 export type SkillAvailabilityPosture =
   (typeof SKILL_AVAILABILITY_POSTURES)[number];
 
-/** Environment qualifiers a rule can be scoped to (design "Attribute model"). */
+/** @description Environment qualifiers a rule can be scoped to (design "Attribute model"). */
 export const SKILL_AVAILABILITY_ENVIRONMENTS = [
   'ci',
   'headless',
@@ -22,7 +22,7 @@ export type SkillAvailabilityEnvironment =
   (typeof SKILL_AVAILABILITY_ENVIRONMENTS)[number];
 
 /**
- * UI sentinel for a rule that applies to every environment (server `environment: null`). Kept
+ * @description UI sentinel for a rule that applies to every environment (server `environment: null`). Kept
  * distinct from the real environments so the qualifier control can round-trip null.
  */
 export const SKILL_AVAILABILITY_ENVIRONMENT_ALL = 'all' as const;
@@ -30,7 +30,7 @@ export const SKILL_AVAILABILITY_ENVIRONMENT_ALL = 'all' as const;
 export type SkillAvailabilityEnvironmentChoice =
   typeof SKILL_AVAILABILITY_ENVIRONMENT_ALL | SkillAvailabilityEnvironment;
 
-/** A single per-project rule as edited/rendered in the UI. `id` absent ⇒ an unsaved add form. */
+/** @description A single per-project rule as edited/rendered in the UI. `id` absent ⇒ an unsaved add form. */
 export interface SkillAvailabilityRuleValue {
   readonly environment: SkillAvailabilityEnvironment | null;
   readonly id?: string;
@@ -40,7 +40,7 @@ export interface SkillAvailabilityRuleValue {
   readonly tagDeny: readonly string[];
 }
 
-/** Blank rule used to seed the add form (no id, no entries, every environment). */
+/** @description Blank rule used to seed the add form (no id, no entries, every environment). */
 export const SKILL_AVAILABILITY_EMPTY_RULE: SkillAvailabilityRuleValue = {
   environment: null,
   slugAllow: [],
@@ -49,34 +49,34 @@ export const SKILL_AVAILABILITY_EMPTY_RULE: SkillAvailabilityRuleValue = {
   tagDeny: [],
 };
 
-/** A single tag in the workspace vocabulary. */
+/** @description A single tag in the workspace vocabulary. */
 export interface SkillTagValue {
   readonly id: string;
   readonly tag: string;
 }
 
-/** Kebab-case: lowercase alphanumerics separated by single hyphens (no leading/trailing/double hyphen). */
+/** @description Kebab-case: lowercase alphanumerics separated by single hyphens (no leading/trailing/double hyphen). */
 const KEBAB_CASE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function isKebabCase(value: string): boolean {
   return KEBAB_CASE_PATTERN.test(value);
 }
 
-/** Narrow an arbitrary string to a known posture without an `as` cast. */
+/** @description Narrow an arbitrary string to a known posture without an `as` cast. */
 export function isSkillAvailabilityPosture(
   value: string,
 ): value is SkillAvailabilityPosture {
   return SKILL_AVAILABILITY_POSTURES.some((known) => known === value);
 }
 
-/** Narrow an arbitrary string to a known environment without an `as` cast. */
+/** @description Narrow an arbitrary string to a known environment without an `as` cast. */
 export function isSkillAvailabilityEnvironment(
   value: string,
 ): value is SkillAvailabilityEnvironment {
   return SKILL_AVAILABILITY_ENVIRONMENTS.some((known) => known === value);
 }
 
-/** Narrow a ToggleGroup value to a known environment choice (the `all` sentinel or a real env). */
+/** @description Narrow a ToggleGroup value to a known environment choice (the `all` sentinel or a real env). */
 export function isSkillAvailabilityEnvironmentChoice(
   value: string,
 ): value is SkillAvailabilityEnvironmentChoice {
@@ -87,7 +87,7 @@ export function isSkillAvailabilityEnvironmentChoice(
 }
 
 /**
- * Parse a free-text slug field (comma- or whitespace-separated) into a deduped, order-preserving
+ * @description Parse a free-text slug field (comma- or whitespace-separated) into a deduped, order-preserving
  * list. Empty fragments are dropped; entries are lowercased-as-typed but not otherwise coerced.
  */
 export function parseSlugInput(raw: string): string[] {
@@ -103,12 +103,12 @@ export function parseSlugInput(raw: string): string[] {
   return result;
 }
 
-/** The kebab-case offenders in a slug list (empty ⇒ every entry is valid). */
+/** @description The kebab-case offenders in a slug list (empty ⇒ every entry is valid). */
 export function findInvalidSlugs(slugs: readonly string[]): string[] {
   return slugs.filter((slug) => !isKebabCase(slug));
 }
 
-/** A rule is empty (and rejected) when all four allow/deny lists are empty. */
+/** @description A rule is empty (and rejected) when all four allow/deny lists are empty. */
 export function ruleHasAnyEntry(rule: {
   readonly slugAllow: readonly string[];
   readonly slugDeny: readonly string[];
@@ -123,13 +123,13 @@ export function ruleHasAnyEntry(rule: {
   );
 }
 
-/** Serialize a string list for a hidden form field (round-trips via {@link parseListField}). */
+/** @description Serialize a string list for a hidden form field (round-trips via {@link parseListField}). */
 export function serializeList(list: readonly string[]): string {
   return JSON.stringify(list);
 }
 
 /**
- * Parse a hidden form field written by {@link serializeList} back into a string array. Anything
+ * @description Parse a hidden form field written by {@link serializeList} back into a string array. Anything
  * that is not a JSON array of strings resolves to `[]` — a defensive default for a malformed body.
  */
 export function parseListField(value: FormDataEntryValue | null): string[] {
@@ -143,14 +143,14 @@ export function parseListField(value: FormDataEntryValue | null): string[] {
   return parsed.filter((entry): entry is string => typeof entry === 'string');
 }
 
-/** Convert the UI environment choice to the server `environment` value (`all` ⇒ null). */
+/** @description Convert the UI environment choice to the server `environment` value (`all` ⇒ null). */
 export function environmentChoiceToValue(
   choice: SkillAvailabilityEnvironmentChoice,
 ): SkillAvailabilityEnvironment | null {
   return choice === SKILL_AVAILABILITY_ENVIRONMENT_ALL ? null : choice;
 }
 
-/** Convert a server `environment` value to the UI environment choice (null ⇒ `all`). */
+/** @description Convert a server `environment` value to the UI environment choice (null ⇒ `all`). */
 export function environmentValueToChoice(
   value: SkillAvailabilityEnvironment | null,
 ): SkillAvailabilityEnvironmentChoice {

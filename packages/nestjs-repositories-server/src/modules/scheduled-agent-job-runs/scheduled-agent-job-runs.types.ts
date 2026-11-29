@@ -11,7 +11,7 @@ import type { ScheduledAgentJobRun } from './scheduled-agent-job-run.entity.ts';
 import type { ScheduledAgentJobRunsRepository } from './scheduled-agent-job-runs.repository.ts';
 
 /**
- * queued (pre-created by run-now, or a delayed usage-limit resume) -> running (claimed) ->
+ * @description queued (pre-created by run-now, or a delayed usage-limit resume) -> running (claimed) ->
  * succeeded | no_op | failed | cancelled | usage_limited.
  *
  * `no_op` means the process ran and exited cleanly but the agent reported it did NOT do the work —
@@ -41,7 +41,7 @@ export type ScheduledAgentJobRunTrigger =
   'manual' | 'resume' | 'schedule' | 'webhook';
 
 /**
- * Effective run settings captured on the run row at execution time, so later edits
+ * @description Effective run settings captured on the run row at execution time, so later edits
  * to the parent schedule don't rewrite this run's history. A denormalized snapshot
  * of the driver/model/reasoning-tier/permission-mode/run-config in force at fire time.
  * @public
@@ -107,7 +107,7 @@ export interface CreateScheduledAgentJobRunInput {
 }
 
 /**
- * Fields to open the run row for one cron slot; the trigger is always `schedule`. No settings
+ * @description Fields to open the run row for one cron slot; the trigger is always `schedule`. No settings
  * snapshot: the claim is a raw `INSERT ... ON CONFLICT`, and the jsonb snapshot is written through
  * {@link ScheduledAgentJobRunsRepository.markRunStarted} once the slot is won.
  * @public
@@ -133,7 +133,7 @@ export interface RecordMissedScheduledAgentJobRunsInput {
 }
 
 /**
- * Fields backfilled onto a run when the processor claims it. Every field is optional: a field left
+ * @description Fields backfilled onto a run when the processor claims it. Every field is optional: a field left
  * undefined is not written, so a pre-created run-now row keeps whatever it was opened with.
  * @public
  */
@@ -144,7 +144,7 @@ export interface StartScheduledAgentJobRunInput {
 }
 
 /**
- * Terminal state of a run: status + optional exit/error, stamped with finishedAt.
+ * @description Terminal state of a run: status + optional exit/error, stamped with finishedAt.
  * The token/cost/rawUsage fields are optional so pre-usage callers (crash safety net,
  * catch path) still compile; when omitted the run's usage columns stay null.
  * @public

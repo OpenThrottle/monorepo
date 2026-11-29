@@ -25,7 +25,7 @@ import {
   resolveGraphqlUrl,
 } from './env.ts';
 
-/** Which location supplied the endpoint. @public */
+/** @description Which location supplied the endpoint. @public */
 export const TELEMETRY_CONFIG_SOURCES = Object.freeze({
   /** No layer yielded an endpoint. */
   NONE: 'none',
@@ -58,7 +58,7 @@ export interface TelemetryConfigDescription {
 }
 
 /**
- * Which layer answered. Mirrors `resolveGraphqlUrl`'s order exactly and asks
+ * @description Which layer answered. Mirrors `resolveGraphqlUrl`'s order exactly and asks
  * the same per-layer function, so it cannot name a layer the resolver would
  * not have used.
  */
@@ -86,7 +86,7 @@ const resolveEndpointSource = (
 };
 
 /**
- * Describe telemetry config for `repoRoot` without exposing any secret.
+ * @description Describe telemetry config for `repoRoot` without exposing any secret.
  *
  * Pass `{ includeProcessEnv: false }` when describing a checkout from a
  * different process than the agent would run in — the caller's own environment

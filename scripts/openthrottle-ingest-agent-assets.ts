@@ -27,7 +27,7 @@ import { createLogger } from './utils/logger.ts';
 const logger = createLogger();
 
 /**
- * nx_project_name of the dogfood project the monorepo's own skills reconcile
+ * @description nx_project_name of the dogfood project the monorepo's own skills reconcile
  * into. `project_skills` rows for this project are the skill universe the
  * availability surface answers for this repo. Connected workspace repos use the
  * same reconcile shape against the project their checkout links to (see the
@@ -147,7 +147,7 @@ const reconcileDogfoodProjectSkills = async (
   return { staleSlugs, upserted: inputs.length };
 };
 
-/** Reads the repo-root skills-lock.json; a missing lockfile is an empty map. */
+/** @description Reads the repo-root skills-lock.json; a missing lockfile is an empty map. */
 const readSkillsLock = (monorepoRoot: string): SkillsLockMap => {
   try {
     return parseSkillsLockFile(

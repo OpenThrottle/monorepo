@@ -6,7 +6,7 @@ import type { QueryRunner } from '../schema.ts';
 import type { EpisodeRequirements } from '../verify-episodes.ts';
 import { formatFailure, verifyEpisodeData } from '../verify-episodes.ts';
 
-/** A runner that answers each SQL string with a canned `value`. */
+/** @description A runner that answers each SQL string with a canned `value`. */
 const runnerReturning = (values: Record<string, number>): QueryRunner => {
   return {
     query: (sql: string) =>

@@ -15,7 +15,7 @@ export type UsageSearchParams = {
   readonly scope?: string | null;
 };
 
-/** Build `?…` for the Usage route, omitting empty/null filter values. */
+/** @description Build `?…` for the Usage route, omitting empty/null filter values. */
 export const buildUsageSearch = (params: UsageSearchParams): string => {
   const search = new URLSearchParams();
 

@@ -1,5 +1,5 @@
 /**
- * Options for {@link verifyConnectionToken} / {@link createGraphqlWsOnConnect}.
+ * @description Options for {@link verifyConnectionToken} / {@link createGraphqlWsOnConnect}.
  *
  * @public
  */

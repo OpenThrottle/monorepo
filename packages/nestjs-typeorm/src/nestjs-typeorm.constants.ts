@@ -2,7 +2,7 @@ import Joi from 'joi';
 
 import type { Schema } from './nestjs-typeorm.types.ts';
 /**
- * Defaults for the optional connection-hardening knobs. Kept here so the Joi
+ * @description Defaults for the optional connection-hardening knobs. Kept here so the Joi
  * schema and the runtime getter cannot drift.
  *
  * - Timeouts are conservative ceilings (10s connect, 30s statement) so a wedged

@@ -22,7 +22,7 @@ export const FIXTURE_WINDOW_FROM = new Date(
   FIXTURE_WINDOW_TO.getTime() - 7 * 24 * HOUR,
 );
 
-/** Hours before the window end, as an ISO string. */
+/** @description Hours before the window end, as an ISO string. */
 const hoursAgo = (hours: number): string => {
   return new Date(FIXTURE_WINDOW_TO.getTime() - hours * HOUR).toISOString();
 };

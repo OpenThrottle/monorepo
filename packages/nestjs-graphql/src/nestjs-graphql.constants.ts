@@ -16,14 +16,14 @@ import { createFormatError } from './config/format-error/format-error.utils.ts';
 import { createQueryDepthLimitRule } from './config/query-depth-limit/query-depth-limit.utils.ts';
 import { createGraphqlWsOnConnect } from './subscriptions/graphql-ws-auth/graphql-ws-auth.utils.ts';
 /**
- * Default maximum query nesting depth. Deeply-nested/recursive queries can fan
+ * @description Default maximum query nesting depth. Deeply-nested/recursive queries can fan
  * out into an expensive resolver storm (DoS), so we cap depth at the validation
  * stage by default. Override per-app via NestjsGraphqlModuleOptions.maxDepth;
  * set maxDepth to 0 (or a negative value) to disable depth limiting entirely.
  */
 export const DEFAULT_MAX_DEPTH = 12;
 /**
- * Choose the Apollo landing page explicitly instead of relying on implicit
+ * @description Choose the Apollo landing page explicitly instead of relying on implicit
  * NODE_ENV behavior. In Apollo Server 4/5 the legacy `playground` flag is a
  * dead no-op; the served landing page is otherwise picked by NODE_ENV. We pin
  * it here so it is intentional and auditable: the embedded Apollo Sandbox
@@ -37,7 +37,7 @@ function createLandingPagePlugin(): ApolloServerPlugin<BaseContext> {
 }
 
 /**
- * No `autoSchemaFile` here: it is resolved when `forRoot` runs (see
+ * @description No `autoSchemaFile` here: it is resolved when `forRoot` runs (see
  * `resolveAutoSchemaFile`), so a boot keeps the schema in memory and the
  * `graphql-schema` command can name a file before the app module is imported.
  */

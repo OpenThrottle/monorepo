@@ -9,7 +9,7 @@
 import type { UsageSkillUsageReportFragment } from '~/__generated__/graphql';
 import type { SkillsIndexUsageData } from '~/routing/skills/types';
 
-/** Map the deferred aggregate usage query → the sections' discriminated prop. */
+/** @description Map the deferred aggregate usage query → the sections' discriminated prop. */
 export const toSkillsIndexUsageData = (
   skillUsage: UsageSkillUsageReportFragment,
 ): SkillsIndexUsageData => {

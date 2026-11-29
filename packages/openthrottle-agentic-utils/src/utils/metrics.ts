@@ -4,7 +4,7 @@
  */
 
 /**
- * Wall-clock and CPU time metrics for a job.
+ * @description Wall-clock and CPU time metrics for a job.
  *
  * - If wallClockMs >> cpuTimeMs (ratio > 2), the job is I/O or wait-bound.
  * - If wallClockMs ≈ cpuTimeMs (ratio ≈ 1), the job is CPU-bound.
@@ -45,7 +45,7 @@ export interface WallClockMetrics {
 }
 
 /**
- * Single sample of child process CPU and memory from a child-process sampler.
+ * @description Single sample of child process CPU and memory from a child-process sampler.
  */
 export interface ChildProcessSample {
   /** CPU percentage (0–100+) at this sample. */
@@ -59,7 +59,7 @@ export interface ChildProcessSample {
 }
 
 /**
- * Aggregated metrics for a child process over its lifetime.
+ * @description Aggregated metrics for a child process over its lifetime.
  */
 export interface ChildProcessMetrics {
   /** Average CPU percentage across all samples. */

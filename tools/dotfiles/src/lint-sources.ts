@@ -10,14 +10,14 @@ import { nestjsFileExports } from './rules/nestjsFileExports.ts';
 import { nestjsFileNaming } from './rules/nestjsFileNaming.ts';
 import { threeLineTernary } from './rules/threeLineTernary.ts';
 
-/** A file to lint in memory: its repo-relative path and its source. */
+/** @description A file to lint in memory: its repo-relative path and its source. */
 export interface ReadabilitySource {
   readonly code: string;
   readonly path: string;
 }
 
 /**
- * The readability rules (docs/monorepo/code-style.md § Readability), scoped
+ * @description The readability rules (docs/monorepo/code-style.md § Readability), scoped
  * the way `eslintConfig` and `dataFolderEslintConfig` scope them. Parsing is
  * syntax-only — none of these rules needs type information.
  */
@@ -79,7 +79,7 @@ export const lintReadability = (
   });
 };
 
-/** What {@link lintNestjsFileContract} lints, and against which config. */
+/** @description What {@link lintNestjsFileContract} lints, and against which config. */
 export interface NestjsContractLintInput {
   /**
    * The project's flat config — the default export of its `eslint.config.ts`.
@@ -95,7 +95,7 @@ export interface NestjsContractLintInput {
 
 const RULE_PREFIX = 'openthrottle/nestjs-file-';
 
-/** A virtual workspace root: the config globs resolve against `cwd`, never disk. */
+/** @description A virtual workspace root: the config globs resolve against `cwd`, never disk. */
 const VIRTUAL_ROOT = '/virtual-workspace';
 
 const BASE_CONFIG: TSESLint.FlatConfig.Config = {

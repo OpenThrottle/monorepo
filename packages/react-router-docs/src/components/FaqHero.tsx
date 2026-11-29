@@ -11,7 +11,7 @@ export interface FaqHeroProps {
 }
 
 /**
- * FAQ intro + "jump to category" hero. Renders a short lead paragraph and a row
+ * @description FAQ intro + "jump to category" hero. Renders a short lead paragraph and a row
  * of anchor chips linking to each category section (the ids match FaqView's
  * `<section>` anchors, via the shared slugger). Pure from its props — the route
  * gates it behind the `landing` flag.

@@ -1,12 +1,12 @@
 import type { QueueJobLogStreamStatus } from '~/routing/queues/types';
 
-/** Log levels the console can filter by, in ascending severity. */
+/** @description Log levels the console can filter by, in ascending severity. */
 export const QUEUE_JOB_LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const;
 
-/** Job states after which no further logs will ever arrive. */
+/** @description Job states after which no further logs will ever arrive. */
 export const QUEUE_JOB_FINISHED_STATES = new Set(['completed', 'failed']);
 
-/** Stream-status → indicator dot color + label for the console header. */
+/** @description Stream-status → indicator dot color + label for the console header. */
 export const QUEUE_JOB_LOG_STATUS_META: Record<
   QueueJobLogStreamStatus,
   { dot: string; label: string }

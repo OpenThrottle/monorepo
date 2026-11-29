@@ -23,5 +23,5 @@ export const SCHEDULE_KIND_OPTIONS: readonly ScheduleKindOption[] = [
   { label: `Once`, value: SCHEDULE_KIND.once },
 ];
 
-/** Interval shown when a schedule has none yet, in minutes. */
+/** @description Interval shown when a schedule has none yet, in minutes. */
 export const SCHEDULE_INTERVAL_DEFAULT_MINUTES = 60;

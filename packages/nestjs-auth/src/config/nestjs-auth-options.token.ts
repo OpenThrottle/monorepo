@@ -17,5 +17,5 @@ import type { NestjsAuthOptions } from './nestjs-auth.options.ts';
  */
 export const NESTJS_AUTH_OPTIONS: unique symbol = Symbol('NESTJS_AUTH_OPTIONS');
 
-/** Type of the value provided under {@link NESTJS_AUTH_OPTIONS}. */
+/** @description Type of the value provided under {@link NESTJS_AUTH_OPTIONS}. */
 export type NestjsAuthOptionsToken = NestjsAuthOptions | null;

@@ -1,5 +1,5 @@
 /**
- * Presence states. `installed` and `not_found` are claims about the user's machine;
+ * @description Presence states. `installed` and `not_found` are claims about the user's machine;
  * `unknown` is the honest answer whenever we are not entitled to make one.
  *
  * @public

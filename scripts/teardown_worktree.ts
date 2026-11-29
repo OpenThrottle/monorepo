@@ -77,11 +77,11 @@ import {
   SERVE_TARGETS,
 } from './utils/worktree-serve.ts';
 
-/** The compose override setup_worktree.ts generates; its presence proves this worktree was provisioned. */
+/** @description The compose override setup_worktree.ts generates; its presence proves this worktree was provisioned. */
 const WORKTREE_COMPOSE_FILE = 'docker-compose.worktree.yml';
 const BASE_COMPOSE_FILE = 'docker-compose.yml';
 
-/** Prefix setup_worktree.ts gives every worktree compose project. */
+/** @description Prefix setup_worktree.ts gives every worktree compose project. */
 export const WORKTREE_COMPOSE_PROJECT_PREFIX = 'openthrottle-';
 
 /**
@@ -115,7 +115,7 @@ export const resolveWorktreeComposeProject = (params: {
 };
 
 /**
- * The `docker compose` arguments that bring a worktree's project down. Volumes are removed only for
+ * @description The `docker compose` arguments that bring a worktree's project down. Volumes are removed only for
  * an isolated worktree (it owns a database); `-p` pins the approved project explicitly.
  */
 export const teardownComposeArgs = (params: {
@@ -136,7 +136,7 @@ export const teardownComposeArgs = (params: {
   ];
 };
 
-/** True when a docker CLI exists AND its daemon answers — the only state in which `down` can work. */
+/** @description True when a docker CLI exists AND its daemon answers — the only state in which `down` can work. */
 const isDockerUsable = (): boolean => {
   return (
     run('docker', ['info'], { allowFailure: true, stdio: 'capture' })
@@ -144,11 +144,11 @@ const isDockerUsable = (): boolean => {
   );
 };
 
-/** Upper bound on the whole Redis exchange, so a wedged Redis cannot stall the removal. */
+/** @description Upper bound on the whole Redis exchange, so a wedged Redis cannot stall the removal. */
 const REDIS_CLEANUP_TIMEOUT_MS = 3000;
 
 /**
- * Deletes a shared worktree's `bull:wt-<slug>:*` keys. Never throws: every failure is one warning,
+ * @description Deletes a shared worktree's `bull:wt-<slug>:*` keys. Never throws: every failure is one warning,
  * because stale queue keys are clutter while a blocked removal is a stuck worktree.
  */
 const clearSharedQueueKeys = async (
@@ -184,7 +184,7 @@ const clearSharedQueueKeys = async (
   }
 };
 
-/** True when `pid` exists (EPERM still means it exists). */
+/** @description True when `pid` exists (EPERM still means it exists). */
 const isAlive = (pid: number): boolean => {
   try {
     process.kill(pid, 0);
@@ -194,14 +194,14 @@ const isAlive = (pid: number): boolean => {
   }
 };
 
-/** True when `pid` runs from inside the worktree — the guard against a recycled pidfile pid. */
+/** @description True when `pid` runs from inside the worktree — the guard against a recycled pidfile pid. */
 const runsFrom = (pid: number, worktreePath: string): boolean => {
   const result = run('lsof', ['-a', '-p', String(pid), '-d', 'cwd', '-Fn'], { allowFailure: true, stdio: 'capture' }); // prettier-ignore
   const cwd = result.exitCode === 0 ? parseLsofCwd(result.stdout) : undefined;
   return cwd !== undefined && (cwd === worktreePath || cwd.startsWith(`${worktreePath}/`)); // prettier-ignore
 };
 
-/** The live pids `worktree:serve` pidfiles in this worktree name. */
+/** @description The live pids `worktree:serve` pidfiles in this worktree name. */
 const servedPids = (worktreePath: string): number[] => {
   return SERVE_TARGETS.flatMap((target) => {
     try {
@@ -214,7 +214,7 @@ const servedPids = (worktreePath: string): number[] => {
 };
 
 /**
- * Stops anything `worktree:serve` started here. Returns false — removal must abort — when a served
+ * @description Stops anything `worktree:serve` started here. Returns false — removal must abort — when a served
  * process that belongs to this worktree is still alive afterwards.
  */
 const stopServedProcesses = (worktreePath: string, logger: Logger): boolean => {
@@ -241,7 +241,7 @@ const stopServedProcesses = (worktreePath: string, logger: Logger): boolean => {
   return true;
 };
 
-/** Brings the worktree's compose project down. Returns false when it failed and removal must abort. */
+/** @description Brings the worktree's compose project down. Returns false when it failed and removal must abort. */
 const stopComposeProject = (worktreePath: string, logger: Logger): boolean => {
   const envPath = join(worktreePath, '.env');
   const isolated =

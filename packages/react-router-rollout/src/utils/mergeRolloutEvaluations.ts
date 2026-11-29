@@ -29,7 +29,7 @@ const defaultWarn = (message: string): void => {
 };
 
 /**
- * Merge server evaluations onto catalog defaults. Missing / mismatched server
+ * @description Merge server evaluations onto catalog defaults. Missing / mismatched server
  * entries keep the catalog default; unknown server keys are ignored (warn when
  * `strict`).
  *

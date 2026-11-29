@@ -9,7 +9,7 @@ import {
   toChunkDateTimeAttribute,
 } from '../output-stream-chunks';
 
-/** Local-midday timestamps keep the assertions timezone-agnostic. */
+/** @description Local-midday timestamps keep the assertions timezone-agnostic. */
 const chunkAt = (id: string, createdAt: unknown): OutputStreamChunk => {
   return {
     content: `content ${id}`,

@@ -18,7 +18,7 @@ export const isPlanRunWorktreeReaperDryRun = (
   return !FALSE_VALUES.includes(value.trim().toLowerCase());
 };
 
-/** The 8-hex plan id prefix a `plan-<8>` worktree name carries. */
+/** @description The 8-hex plan id prefix a `plan-<8>` worktree name carries. */
 export const planIdPrefixFromWorktreeName = (name: string): string => {
   return name.slice('plan-'.length);
 };

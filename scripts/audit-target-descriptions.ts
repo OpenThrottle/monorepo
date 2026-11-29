@@ -48,12 +48,12 @@ const WORKSPACE_GLOBS = [
   'tools/*/package.json',
 ];
 
-/** A target whose name signals it is intentionally disabled, not a real runnable target. */
+/** @description A target whose name signals it is intentionally disabled, not a real runnable target. */
 const isDisabledMarker = (target: string): boolean => {
   return /^_|_{3,}|DISABLED/i.test(target);
 };
 
-/** A targetDefaults key is executor-keyed (vs name-keyed) when it looks like `@scope/pkg:exec`. */
+/** @description A targetDefaults key is executor-keyed (vs name-keyed) when it looks like `@scope/pkg:exec`. */
 const isExecutorKey = (key: string): boolean => {
   return key.includes(':');
 };
@@ -82,7 +82,7 @@ const isNonEmptyString = (value: unknown): boolean => {
   return typeof value === 'string' && value.trim().length > 0;
 };
 
-/** A target is described by either the legacy top-level key or Nx's `metadata.description`. */
+/** @description A target is described by either the legacy top-level key or Nx's `metadata.description`. */
 const hasDescription = (config: NxTargetConfig): boolean => {
   return (
     isNonEmptyString(config?.description) ||
@@ -91,7 +91,7 @@ const hasDescription = (config: NxTargetConfig): boolean => {
 };
 
 /**
- * One `targetDefaults` entry. A key holds either a single object or — Nx's array form — a
+ * @description One `targetDefaults` entry. A key holds either a single object or — Nx's array form — a
  * list of entries, each narrowed to the targets it applies to by `executor`, `projects` or
  * `filter`.
  */
@@ -127,7 +127,7 @@ const toTargetDefaultEntry = (
   };
 };
 
-/** Normalizes a `targetDefaults` value — object or array form — to its entries. */
+/** @description Normalizes a `targetDefaults` value — object or array form — to its entries. */
 export const toTargetDefaultEntries = (
   config: unknown,
 ): readonly TargetDefaultEntry[] => {
@@ -138,7 +138,7 @@ export const toTargetDefaultEntries = (
     .filter((entry): entry is TargetDefaultEntry => entry !== null);
 };
 
-/** A `targetDefaults` key is described only when every one of its entries is. */
+/** @description A `targetDefaults` key is described only when every one of its entries is. */
 export const isTargetDefaultDescribed = (
   entries: readonly TargetDefaultEntry[],
 ): boolean => {
@@ -146,7 +146,7 @@ export const isTargetDefaultDescribed = (
 };
 
 /**
- * Whether a `targetDefaults` key passes a description down to a declared target. Only an
+ * @description Whether a `targetDefaults` key passes a description down to a declared target. Only an
  * entry that applies to the target counts: one with no narrowing, or one narrowed to the
  * target's own executor. Entries scoped by `projects` or `filter` (e.g. a plugin filter)
  * are not counted — they cannot be resolved without Nx, so the target must describe itself.

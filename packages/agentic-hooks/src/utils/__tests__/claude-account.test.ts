@@ -9,7 +9,7 @@ import {
   toTokenUsageAccount,
 } from '../claude-account.ts';
 
-/** A stub `claude` that prints `stdout` for `auth status --json`. */
+/** @description A stub `claude` that prints `stdout` for `auth status --json`. */
 const writeStub = (dir: string, stdout: string): string => {
   const file = path.join(dir, 'claude');
   fs.writeFileSync(file, `#!/bin/sh\ncat <<'JSON'\n${stdout}\nJSON\n`, {

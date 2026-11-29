@@ -1,7 +1,7 @@
 import { parseJson } from './json';
 
 /**
- * Pretty-print a JSON payload string for display: re-indented when it parses,
+ * @description Pretty-print a JSON payload string for display: re-indented when it parses,
  * the raw string when it doesn't, and null when empty/whitespace.
  *
  * @public

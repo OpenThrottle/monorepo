@@ -8,7 +8,7 @@ import type { RolloutEvaluationReason } from '@openthrottle/nestjs-rollout';
 import { ROLLOUT_EVALUATION_REASON } from '@openthrottle/nestjs-rollout';
 
 /**
- * Runtime enum object for code-first registration. Lowercase GraphQL names match
+ * @description Runtime enum object for code-first registration. Lowercase GraphQL names match
  * domain reason strings.
  */
 export const RolloutEvaluationReasonEnum: Readonly<

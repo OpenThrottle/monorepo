@@ -16,7 +16,7 @@ mutation ClaimPlanMessagesFromHook($input: ClaimPlanMessagesInput!) {
 `;
 
 /**
- * One delivered inbox message.
+ * @description One delivered inbox message.
  *
  * @public
  */
@@ -28,7 +28,7 @@ export interface PlanInboxMessage {
 }
 
 /**
- * The identifiers a claim is made for.
+ * @description The identifiers a claim is made for.
  *
  * @public
  */
@@ -39,7 +39,7 @@ export interface PlanInboxClaimTarget {
 }
 
 /**
- * The claim call as the decision layer sees it: null on any failure.
+ * @description The claim call as the decision layer sees it: null on any failure.
  *
  * @public
  */
@@ -62,7 +62,7 @@ const toMessage = (value: unknown): PlanInboxMessage | null => {
 };
 
 /**
- * Claim every pending message on a plan. Anything short of a clean answer (no
+ * @description Claim every pending message on a plan. Anything short of a clean answer (no
  * endpoint, network failure, timeout, server error, malformed result) is null.
  * Never throws.
  *

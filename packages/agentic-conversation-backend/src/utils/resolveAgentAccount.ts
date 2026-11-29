@@ -37,7 +37,7 @@ export const AGENT_ACCOUNT_CACHE_TTL_MS = 60_000;
 export const AGENT_ACCOUNT_PROBE_TIMEOUT_MS = 5_000;
 
 /**
- * Env keys that change which account a driver reports. Only their values (or,
+ * @description Env keys that change which account a driver reports. Only their values (or,
  * for API keys, their presence) enter the cache key — never a key value.
  */
 const IDENTITY_ENV_KEYS = [

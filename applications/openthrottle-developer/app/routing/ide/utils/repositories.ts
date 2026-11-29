@@ -5,7 +5,7 @@ import type {
 } from '@openthrottle/react-router-ide';
 
 /**
- * The subset of a `WorkspaceLocalRepositoryObject` (from the `getWorkspaceSettings`
+ * @description The subset of a `WorkspaceLocalRepositoryObject` (from the `getWorkspaceSettings`
  * GraphQL query) the IDE route needs. Kept local so this stays a pure mapping
  * helper with no GraphQL or Node dependency.
  */
@@ -16,13 +16,13 @@ export interface IdeWorkspaceRepository {
   projectId?: string | null;
 }
 
-/** A repository resolved to the engine config + the UI's repository ref. */
+/** @description A repository resolved to the engine config + the UI's repository ref. */
 export interface ResolvedIdeRepository {
   config: WorkspaceConfig;
   repository: IdeRepositoryRef;
 }
 
-/** Map registered local repositories to the selector's plain `{ id, label }` options. */
+/** @description Map registered local repositories to the selector's plain `{ id, label }` options. */
 export const toRepositoryOptions = (
   repositories: IdeWorkspaceRepository[],
 ): IdeRepositoryOption[] => {
@@ -33,7 +33,7 @@ export const toRepositoryOptions = (
 };
 
 /**
- * Resolve the selected repository into a {@link WorkspaceConfig} (rooted at its
+ * @description Resolve the selected repository into a {@link WorkspaceConfig} (rooted at its
  * server-validated `filesystemPath`) and an {@link IdeRepositoryRef}. Returns null
  * when no repository is selected or the id doesn't match — the route then forces a
  * selection (no monorepo-root fallback).

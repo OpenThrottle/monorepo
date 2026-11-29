@@ -7,7 +7,7 @@ import { describe, expect, test } from 'vitest';
 import { scanSnapshotText } from '../scanSnapshotText.ts';
 
 /**
- * The CI gate over the COMMITTED snapshot: every line of every data file goes
+ * @description The CI gate over the COMMITTED snapshot: every line of every data file goes
  * through the snapshot leak rules, so a leak string added to
  * `src/snapshot/data/` fails the test target — leak review = code review.
  */

@@ -19,7 +19,7 @@ export interface LocationTableProps {
 }
 
 /**
- * A scrollable table of source locations (no ScrollArea primitive yet — see plan c94eec42).
+ * @description A scrollable table of source locations (no ScrollArea primitive yet — see plan c94eec42).
  *
  * @public
  */

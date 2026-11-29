@@ -16,7 +16,7 @@ import {
 import type { ProjectSkillFlagRow } from '~/routing/skills/utils/mergeRepoSkillsWithProjectSkills';
 import type { SkillAvailabilityRow } from '~/routing/skills/utils/mergeRepoSkillsWithSkillAvailability';
 
-/** Fetches the `projectSkills` static flag+tags for the merge. Never throws. */
+/** @description Fetches the `projectSkills` static flag+tags for the merge. Never throws. */
 export const loadProjectSkillFlags = async (
   request: Request,
 ): Promise<readonly ProjectSkillFlagRow[]> => {
@@ -32,7 +32,7 @@ export const loadProjectSkillFlags = async (
 };
 
 /**
- * Fetches the per-context resolved availability (effective flag + provenance)
+ * @description Fetches the per-context resolved availability (effective flag + provenance)
  * from the `skillAvailability` surface (`environment: interactive`, the
  * developer-app context). Resolve-time `warnings` are logged server-side and
  * dropped from the UI. Never throws.

@@ -29,10 +29,10 @@ import type {
   ScheduledAgentJobDirectoryLock,
   ScheduledAgentJobDirectoryLockResult,
 } from './directory-lock.types.ts';
-/** Poll interval while waiting on a held lock. */
+/** @description Poll interval while waiting on a held lock. */
 const SCHEDULED_AGENT_JOB_LOCK_POLL_MS = 500;
 /**
- * Compare-and-delete. Releasing with a bare `DEL` would be a correctness bug rather than a style
+ * @description Compare-and-delete. Releasing with a bare `DEL` would be a correctness bug rather than a style
  * nit: if this worker's lock already expired (a long GC pause, a stalled `git` call) and another
  * worker legitimately took the directory, a bare `DEL` would hand a THIRD run the same directory
  * concurrently. Deleting only our own fencing token makes a lost lock merely lost.
@@ -44,7 +44,7 @@ end
 return 0
 `;
 
-/** Renew only while we still own the key, so a lost lock stops being extended. */
+/** @description Renew only while we still own the key, so a lost lock stops being extended. */
 const RENEW_SCRIPT = `
 if redis.call('get', KEYS[1]) == ARGV[1] then
   return redis.call('pexpire', KEYS[1], ARGV[2])
@@ -52,7 +52,7 @@ end
 return 0
 `;
 
-/** A no-op handle: nothing was locked, so nothing needs releasing. */
+/** @description A no-op handle: nothing was locked, so nothing needs releasing. */
 const UNLOCKED: ScheduledAgentJobDirectoryLock = {
   held: false,
   release: (): Promise<void> => Promise.resolve(),

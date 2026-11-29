@@ -46,7 +46,7 @@ const WORKSPACE = '/Users/dev/repo';
 const EXCLUDES = ['pnpm-lock.yaml'];
 const INDEX_CONFIG = { exclude: EXCLUDES, root: WORKSPACE };
 
-/** The service hands the engine an adapter over the embedder; assert its shape, not identity. */
+/** @description The service hands the engine an adapter over the embedder; assert its shape, not identity. */
 const ADAPTED_PROVIDER = { embed: expect.any(Function) };
 
 function defaultConfig(): EmbeddingConfig {

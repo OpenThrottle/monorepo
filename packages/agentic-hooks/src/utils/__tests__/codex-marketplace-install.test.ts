@@ -11,7 +11,7 @@ import {
   resolveCodexMarketplaceCacheDir,
 } from '../codex-marketplace-install.ts';
 
-/** The table `codex plugin add openthrottle@openthrottle` writes, as measured on 0.167.0. */
+/** @description The table `codex plugin add openthrottle@openthrottle` writes, as measured on 0.167.0. */
 const INSTALLED_TOML = `[marketplaces.openthrottle]
 source_type = "local"
 source = "/work/monorepo"

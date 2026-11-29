@@ -11,7 +11,7 @@ import {
   scanKeysMatching,
 } from '../utils/worktree-queue-keys.ts';
 
-/** Splits the RESP command arrays a client writes into argv lists (bulk strings only). */
+/** @description Splits the RESP command arrays a client writes into argv lists (bulk strings only). */
 const parseCommands = (raw: string): string[][] => {
   const commands: string[][] = [];
   const lines = raw.split('\r\n');
@@ -33,7 +33,7 @@ const bulk = (value: string): string => {
 };
 
 /**
- * A fake Redis: SCAN pages two matching keys at a time over a snapshot taken at cursor 0 (the
+ * @description A fake Redis: SCAN pages two matching keys at a time over a snapshot taken at cursor 0 (the
  * cursor is the offset into it, 0 = done), UNLINK removes from `store`.
  */
 const startFakeRedis = async (

@@ -1,4 +1,4 @@
-/** Form value for the "Merged" select: `true`, `false`, or `''` for any. */
+/** @description Form value for the "Merged" select: `true`, `false`, or `''` for any. */
 export const mergedFilterValue = (
   merged: boolean | null | undefined,
 ): string => {

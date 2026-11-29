@@ -35,7 +35,7 @@ function isReplayReport(value: unknown): value is ReplayReport {
 }
 
 /**
- * Write a replay bin for the transcript at `transcriptPath`. Throws when the
+ * @description Write a replay bin for the transcript at `transcriptPath`. Throws when the
  * transcript is unreadable: that is a broken fixture, not a test outcome.
  *
  * @public

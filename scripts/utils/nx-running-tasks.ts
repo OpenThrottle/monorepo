@@ -31,14 +31,14 @@ export interface RunningTaskRow {
   readonly taskId: string;
 }
 
-/** Worktree-relative directory holding the Nx workspace database. */
+/** @description Worktree-relative directory holding the Nx workspace database. */
 export const NX_DATA_DIR = '.nx/workspace-data';
 
 const field = (value: object, key: string): unknown => {
   return Object.entries(value).find(([name]) => name === key)?.[1];
 };
 
-/** Parse `sqlite3 -json` output of `select task_id, pid, cwd from running_tasks`. */
+/** @description Parse `sqlite3 -json` output of `select task_id, pid, cwd from running_tasks`. */
 export const parseRunningTaskRows = (output: string): RunningTaskRow[] => {
   if (output.trim() === '') {
     return [];
@@ -80,7 +80,7 @@ export const parseRunningTaskRows = (output: string): RunningTaskRow[] => {
   return rows;
 };
 
-/** The workspace database files under `root` (normally exactly one). */
+/** @description The workspace database files under `root` (normally exactly one). */
 export const nxDatabaseFiles = (root: string): string[] => {
   const directory = join(root, NX_DATA_DIR);
 
@@ -93,7 +93,7 @@ export const nxDatabaseFiles = (root: string): string[] => {
     .map((name) => join(directory, name));
 };
 
-/** All `running_tasks` rows under `root`; empty when there is no database or no sqlite3. */
+/** @description All `running_tasks` rows under `root`; empty when there is no database or no sqlite3. */
 export const readRunningTasks = (root: string): RunningTaskRow[] => {
   return nxDatabaseFiles(root).flatMap((database) =>
     parseRunningTaskRows(
@@ -102,7 +102,7 @@ export const readRunningTasks = (root: string): RunningTaskRow[] => {
   );
 };
 
-/** Delete `root`'s rows owned by the given (now dead) pids; best effort. */
+/** @description Delete `root`'s rows owned by the given (now dead) pids; best effort. */
 export const deleteRunningTaskRows = (
   root: string,
   pids: readonly number[],
@@ -121,7 +121,7 @@ export const deleteRunningTaskRows = (
 };
 
 /**
- * The nx processes that hold one of `taskIds` in this checkout but are not
+ * @description The nx processes that hold one of `taskIds` in this checkout but are not
  * accounted for: alive, with their cwd at `root`, and not in `tracked` (the
  * pids the helper itself launched, with their descendants). These are the
  * orphans behind a stale `Waiting for ... in another nx process` lock.
@@ -150,7 +150,7 @@ export const orphanedNxOwners = (
   return [...owners];
 };
 
-/** The task ids a pid holds, for messages. */
+/** @description The task ids a pid holds, for messages. */
 export const tasksHeldBy = (
   rows: readonly RunningTaskRow[],
   pid: number,
@@ -158,7 +158,7 @@ export const tasksHeldBy = (
   return rows.filter((row) => row.pid === pid).map((row) => row.taskId);
 };
 
-/** What to tell the user when a start is blocked by someone else's lock on `taskId`. */
+/** @description What to tell the user when a start is blocked by someone else's lock on `taskId`. */
 export const describeNxLock = (
   rows: readonly RunningTaskRow[],
   root: string,

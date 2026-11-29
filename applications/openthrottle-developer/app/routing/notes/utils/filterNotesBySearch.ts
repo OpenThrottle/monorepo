@@ -1,6 +1,6 @@
 import type { NoteCardFragment } from '~/__generated__/graphql';
 
-/** Client-side filter until the notes list supports server-side search. */
+/** @description Client-side filter until the notes list supports server-side search. */
 export const filterNotesBySearch = (
   notes: NoteCardFragment[],
   search: string,

@@ -13,7 +13,7 @@ import {
   handleRestoreAgentConversationIntent,
 } from '~/global/utils/utils.agents-chat';
 
-/** Union of every JSON shape this route's action can return, keyed by intent. */
+/** @description Union of every JSON shape this route's action can return, keyed by intent. */
 export type AgentConversationsActionResult =
   | ListAgentConversationsResult
   | LoadAgentConversationMessagesResult
@@ -21,7 +21,7 @@ export type AgentConversationsActionResult =
   | null;
 
 /**
- * Resource route action for persisted-conversation data ops —
+ * @description Resource route action for persisted-conversation data ops —
  * `POST /resources/agent-conversations`. Route-independent so the header
  * switcher posts here. Dispatches by `intent`: `list`, `load-messages`,
  * `rename`, `delete` (soft-delete), `restore`. Auth + validation live in the shared

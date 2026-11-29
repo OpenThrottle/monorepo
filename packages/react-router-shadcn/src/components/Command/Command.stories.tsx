@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The inline palette. `CommandEmpty` is what shows when the filter matches
+ * @description The inline palette. `CommandEmpty` is what shows when the filter matches
  * nothing — type into the input to see it.
  */
 export const Default: Story = {
@@ -49,7 +49,7 @@ export const Default: Story = {
   ),
 };
 
-/** `CommandDialog` is the same palette in a modal — the ⌘K surface. */
+/** @description `CommandDialog` is the same palette in a modal — the ⌘K surface. */
 export const InDialog: Story = {
   render: function InDialogStory() {
     const [open, setOpen] = React.useState(false);

@@ -8,7 +8,7 @@
 
 import { sep } from 'node:path';
 
-/** Drops trailing separators so `/repo/` and `/repo` compare equal (never strips the root itself). */
+/** @description Drops trailing separators so `/repo/` and `/repo` compare equal (never strips the root itself). */
 const withoutTrailingSeparator = (value: string): string => {
   return value.length > 1 && value.endsWith(sep) ? value.slice(0, -1) : value;
 };

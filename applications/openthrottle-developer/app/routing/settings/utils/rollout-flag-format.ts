@@ -5,23 +5,23 @@ import type { RolloutFlagFieldsFragment } from '~/__generated__/graphql';
  * detail/edit paths and human-readable timestamp formatting.
  */
 
-/** Path to a flag's detail route. */
+/** @description Path to a flag's detail route. */
 export const rolloutFlagDetailPath = (id: string): string => {
   return `/settings/rollout/${id}`;
 };
 
-/** Path to a flag's edit route. */
+/** @description Path to a flag's edit route. */
 export const rolloutFlagEditPath = (id: string): string => {
   return `/settings/rollout/${id}/edit`;
 };
 
-/** Locale timestamp, falling back to the raw value when unparseable. */
+/** @description Locale timestamp, falling back to the raw value when unparseable. */
 export const formatRolloutTimestamp = (value: string): string => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
 };
 
-/** Display string for list/detail (e.g. "false 0% · true 100%"). */
+/** @description Display string for list/detail (e.g. "false 0% · true 100%"). */
 export const formatRolloutAllocationSummary = (
   flag: Pick<RolloutFlagFieldsFragment, 'fallthrough' | 'variations'>,
 ): string => {
@@ -40,7 +40,7 @@ export const formatRolloutAllocationSummary = (
     .join(' · ');
 };
 
-/** Human label for the off / default variation index. */
+/** @description Human label for the off / default variation index. */
 export const formatRolloutOffVariationLabel = (
   flag: Pick<RolloutFlagFieldsFragment, 'offVariation' | 'variations'>,
 ): string => {

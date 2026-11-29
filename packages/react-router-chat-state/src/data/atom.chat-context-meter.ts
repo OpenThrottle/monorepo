@@ -7,7 +7,7 @@ import {
 } from './chat-context-meter-state';
 
 /**
- * Whether the composer shows its context-window meter beside the token
+ * @description Whether the composer shows its context-window meter beside the token
  * counter. localStorage-backed and off by default: the meter is opt-in.
  * @public
  */

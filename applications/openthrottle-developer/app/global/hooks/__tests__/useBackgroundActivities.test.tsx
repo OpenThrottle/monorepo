@@ -22,7 +22,7 @@ const ACTIVITY: GlobalBackgroundActivity = {
 };
 
 /**
- * Renders a probe that prints the hook's activity ids, beside a stub of the
+ * @description Renders a probe that prints the hook's activity ids, beside a stub of the
  * resource route whose loader answers with each `responses` entry in turn.
  */
 const renderProbe = (

@@ -30,7 +30,7 @@ export interface InputCronExpressionProps extends React.ComponentProps<'input'> 
   readonly groupClassName?: string;
 }
 
-/** Describe a cron expression in English, or null when it does not parse. */
+/** @description Describe a cron expression in English, or null when it does not parse. */
 const describeCron = (expression: string): string | null => {
   try {
     return cronstrue.toString(expression, { use24HourTimeFormat: true });

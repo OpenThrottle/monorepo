@@ -20,13 +20,13 @@ import type {
 } from './scheduled-agent-job-runs.types.ts';
 
 /**
- * Join condition that keeps only runs whose schedule is still live. A schedule delete is a soft
+ * @description Join condition that keeps only runs whose schedule is still live. A schedule delete is a soft
  * delete and fires no foreign key cascade, so the run queries that span schedules skip a deleted
  * schedule's runs themselves.
  */
 const LIVE_JOB_JOIN_CONDITION = `job.id = run.scheduled_agent_job_id AND job.deleted_at IS NULL`;
 
-/** One `missed` row as inserted; no jsonb columns, so it fits a raw bulk insert. */
+/** @description One `missed` row as inserted; no jsonb columns, so it fits a raw bulk insert. */
 type MissedScheduledAgentJobRunRow = Pick<
   ScheduledAgentJobRun,
   | 'driverId'

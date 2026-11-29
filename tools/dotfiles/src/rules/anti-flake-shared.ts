@@ -12,7 +12,7 @@ export const createAntiFlakeRule = ESLintUtils.RuleCreator(
     'https://github.com/OpenThrottle/monorepo/blob/main/docs/monorepo/code-style.md#anti-flake-test-rules',
 );
 
-/** Test and suite definers: their timeout is the third argument. */
+/** @description Test and suite definers: their timeout is the third argument. */
 export const TEST_DEFINERS: ReadonlySet<string> = new Set([
   'bench',
   'describe',
@@ -26,7 +26,7 @@ export const TEST_DEFINERS: ReadonlySet<string> = new Set([
   'xtest',
 ]);
 
-/** Lifecycle hooks: their timeout is the second argument. */
+/** @description Lifecycle hooks: their timeout is the second argument. */
 export const HOOK_DEFINERS: ReadonlySet<string> = new Set([
   'afterAll',
   'afterEach',

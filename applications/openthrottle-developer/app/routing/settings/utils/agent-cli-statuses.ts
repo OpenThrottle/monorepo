@@ -11,7 +11,7 @@ import {
 } from '~/routing/settings/data/agent-clis';
 
 /**
- * Merge the display catalog with the available (installed) CLIs from discoverAgentClis into one
+ * @description Merge the display catalog with the available (installed) CLIs from discoverAgentClis into one
  * status row per catalog entry, ordered by the catalog. An installed CLI carries its probed version
  * + per-model options (enabled + favorite) + per-user `enabled`; an absent one is marked
  * `installed: false` and defaults to enabled with no models.
@@ -40,7 +40,7 @@ export const mergeAgentCliStatuses = (
 };
 
 /**
- * Narrow the merged status list to the active toolbar filter. `all` passes everything; `installed`
+ * @description Narrow the merged status list to the active toolbar filter. `all` passes everything; `installed`
  * keeps detected CLIs; `enabled` keeps the ones the user has not disabled. Pure — the route owns the
  * filter state and applies this before handing rows to the table.
  */
@@ -59,7 +59,7 @@ export const filterAgentCliStatuses = (
 };
 
 /**
- * Collect the loud credential warnings (e.g. an API key overriding the subscription) from the
+ * @description Collect the loud credential warnings (e.g. an API key overriding the subscription) from the
  * discovered agents, in discovery order. Agents without an auth report or warning contribute nothing.
  */
 export const collectAgentCliAuthWarnings = (

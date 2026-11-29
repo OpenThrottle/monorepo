@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createLogger, SYMBOLS } from '../utils/logger.ts';
 
-/** Collect everything written to a stream as plain text (color-free in CI). */
+/** @description Collect everything written to a stream as plain text (color-free in CI). */
 const collector = (): { lines: () => string; stream: PassThrough } => {
   const stream = new PassThrough();
   const chunks: string[] = [];

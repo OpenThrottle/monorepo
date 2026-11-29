@@ -38,7 +38,7 @@ import { APP_PORT_NAMES, CANONICAL_APP_PORTS, resolveWorktreePorts } from './uti
 const logger = createLogger();
 
 /**
- * Remap the canonical app ports (6020..6026) onto this worktree's block. The
+ * @description Remap the canonical app ports (6020..6026) onto this worktree's block. The
  * 70xx targets never overlap the 60xx sources, so one pass is internally
  * consistent and idempotent (a re-run finds no 602x left). Exact word-boundary
  * matches leave Postgres/Redis (6010/6011) and comment numbers (6012,
@@ -58,14 +58,14 @@ export const rewritePortsInContent = (
   return result;
 };
 
-/** Placeholder tokens (ot_sa_xxx…) and empties must never be synced. */
+/** @description Placeholder tokens (ot_sa_xxx…) and empties must never be synced. */
 export const isSyncableSecret = (
   value: string | undefined,
 ): value is string => {
   return value !== undefined && value !== '' && !value.includes('xxxxxx');
 };
 
-/** Every .env this worktree owns: the root one plus each application's. */
+/** @description Every .env this worktree owns: the root one plus each application's. */
 const envFilePaths = (): string[] => {
   return ['.env', ...globSync('applications/*/.env')].filter((path) => {
     return existsSync(path);
@@ -73,7 +73,7 @@ const envFilePaths = (): string[] => {
 };
 
 /**
- * Make `docker compose` worktree-safe: container names and the compose
+ * @description Make `docker compose` worktree-safe: container names and the compose
  * project get a per-worktree prefix, and a generated override skips the
  * shared Postgres/Redis (the worktree's apps talk to the main checkout's DB
  * on the host instead of starting their own).
@@ -95,7 +95,7 @@ const generateWorktreeCompose = (): void => {
 };
 
 /**
- * setup_environment resets every .env back to .env.default, which ships
+ * @description setup_environment resets every .env back to .env.default, which ships
  * PLACEHOLDER service-account tokens. Carry the real tokens over from the
  * source checkout (a known-good session) into the worktree's .env files.
  */
@@ -146,7 +146,7 @@ const syncSecretsFromSource = (): void => {
   }
 };
 
-/** Run a provisioning step streaming to the terminal; throw on failure. */
+/** @description Run a provisioning step streaming to the terminal; throw on failure. */
 const step = (command: string, args: string[] = []): void => {
   const outcome = spawnSync(command, args, { stdio: 'inherit' });
 

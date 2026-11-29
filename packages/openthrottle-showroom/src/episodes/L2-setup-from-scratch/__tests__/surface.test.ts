@@ -18,12 +18,12 @@ const repositoryFile = (name: string): string => {
   return readFileSync(join(root, name), 'utf8');
 };
 
-/** The major of `v26.13.1` or `12.18.0`. */
+/** @description The major of `v26.13.1` or `12.18.0`. */
 const major = (version: string): number => {
   return Number(version.replace(/^v/, '').split('.')[0]);
 };
 
-/** The number after `>=` in an `engines` range such as `>=26`. */
+/** @description The number after `>=` in an `engines` range such as `>=26`. */
 const minimumMajor = (range: unknown): number => {
   return Number(String(range).replace('>=', ''));
 };

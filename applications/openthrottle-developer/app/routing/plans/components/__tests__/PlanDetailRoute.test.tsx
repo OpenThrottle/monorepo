@@ -65,7 +65,7 @@ const buildLoaderData = (
 
 const CHECKOUT_ID = '11111111-1111-4111-8111-111111111111';
 
-/** Overloaded identity helper to launder a loose seed as the generated type. */
+/** @description Overloaded identity helper to launder a loose seed as the generated type. */
 function asRepositories(value: unknown): [];
 function asRepositories(value: unknown): unknown {
   return value;
@@ -226,7 +226,7 @@ describe('PlanDetailRoute Component', () => {
 });
 
 /**
- * The route resolves the editor deep-link folder from the run config's selected
+ * @description The route resolves the editor deep-link folder from the run config's selected
  * checkout, which is a different value from the raw run-config
  * `workingDirectory` field. Passing the raw field left every editor button
  * disabled for plans that had a checkout but no explicit working directory —

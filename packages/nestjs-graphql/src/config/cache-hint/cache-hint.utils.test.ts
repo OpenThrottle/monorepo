@@ -12,7 +12,7 @@ function buildInfo(extra: Record<string, unknown>): GraphQLResolveInfo {
   return info;
 }
 
-/** An info for field `field` whose definition carries `extensions`. */
+/** @description An info for field `field` whose definition carries `extensions`. */
 function buildFieldInfo(
   extensions: Record<string, unknown>,
   cacheControl: unknown,
@@ -28,7 +28,7 @@ function buildFieldInfo(
   });
 }
 
-/** Drive the plugin's willResolveField hook for one field. */
+/** @description Drive the plugin's willResolveField hook for one field. */
 async function resolveFieldThroughPlugin(
   info: GraphQLResolveInfo,
 ): Promise<void> {

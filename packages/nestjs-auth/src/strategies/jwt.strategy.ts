@@ -5,11 +5,11 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import type { NestjsAuthOptions } from '../config/nestjs-auth.options.ts';
 
-/** Strategy name for use with AuthGuard('jwt'). */
+/** @description Strategy name for use with AuthGuard('jwt'). */
 export const JWT_STRATEGY_NAME = 'jwt';
 
 /**
- * Minimum required byte-length for the JWT secret. HS256 keys shorter than the
+ * @description Minimum required byte-length for the JWT secret. HS256 keys shorter than the
  * hash output (32 bytes) are brute-forceable offline, so reject them at startup.
  */
 export const JWT_SECRET_MIN_BYTES = 32;

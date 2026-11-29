@@ -11,7 +11,7 @@ export interface DocsNavProps {
 }
 
 /**
- * Sidebar navigation for the docs section: grouped links derived from the
+ * @description Sidebar navigation for the docs section: grouped links derived from the
  * manifest via {@link buildDocsNav}. Uses react-router `NavLink` so the active
  * page is marked with `aria-current` and `data-active`.
  *

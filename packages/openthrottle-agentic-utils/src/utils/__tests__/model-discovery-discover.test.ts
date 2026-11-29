@@ -6,7 +6,7 @@ import {
   discoverModels,
 } from '../model-discovery-discover.ts';
 
-/** Build a JSON 200 Response. */
+/** @description Build a JSON 200 Response. */
 function json(body: unknown): Response {
   return new Response(JSON.stringify(body), {
     headers: { 'content-type': 'application/json' },
@@ -14,7 +14,7 @@ function json(body: unknown): Response {
   });
 }
 
-/** Route mocked fetch by URL suffix; unmatched URLs 404. */
+/** @description Route mocked fetch by URL suffix; unmatched URLs 404. */
 function routeFetch(
   routes: Record<string, () => Response | Promise<Response>>,
 ): void {

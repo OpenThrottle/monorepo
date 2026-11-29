@@ -10,7 +10,7 @@
 
 import { isRecord } from '@openthrottle/nodejs-utils';
 
-/** What one finished (or started) codex item means for its tool card. */
+/** @description What one finished (or started) codex item means for its tool card. */
 export interface CodexToolItem {
   /** The card's Arguments, or null when the kind has none. */
   readonly args: unknown;
@@ -26,12 +26,12 @@ const asString = (value: unknown): string | undefined => {
   return isString ? value : undefined;
 };
 
-/** A login-shell wrapper: `<shell> -lc 'cmd'`, `<shell> -lc "cmd"` or `<shell> -lc word`. */
+/** @description A login-shell wrapper: `<shell> -lc 'cmd'`, `<shell> -lc "cmd"` or `<shell> -lc word`. */
 const SHELL_WRAPPER =
   /^\S*\b(?:ba|z)?sh\s+-l?c\s+(?:'([\s\S]*)'|"((?:[^"\\]|\\[\s\S])*)"|(\S+))$/;
 
 /**
- * `/bin/zsh -lc 'cat x'` → `cat x`. codex wraps every command in the user's
+ * @description `/bin/zsh -lc 'cat x'` → `cat x`. codex wraps every command in the user's
  * login shell — single-quoted, or double-quoted when the command itself holds a
  * single quote — and the wrapper is noise on a card. Anything that is not
  * exactly that shape is returned unchanged.
@@ -44,7 +44,7 @@ export const unwrapShellCommand = (command: string): string => {
   return singleQuoted ?? doubleQuoted ?? match?.[3] ?? command;
 };
 
-/** codex sends `command` as a string; older builds sent an argv array. */
+/** @description codex sends `command` as a string; older builds sent an argv array. */
 const commandOf = (item: Record<string, unknown>): string | undefined => {
   const command = item.command;
 
@@ -126,7 +126,7 @@ const unknownItem = (item: Record<string, unknown>): CodexToolItem => {
   return { args: null, isError: item.status === 'failed', result: item };
 };
 
-/** Read a codex item of `kind` into its card's arguments, result and status. */
+/** @description Read a codex item of `kind` into its card's arguments, result and status. */
 export const readCodexToolItem = (
   kind: string,
   item: Record<string, unknown>,

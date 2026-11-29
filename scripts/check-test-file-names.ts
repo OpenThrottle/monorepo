@@ -28,34 +28,34 @@ import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
 
-/** The roots whose test files are gated. */
+/** @description The roots whose test files are gated. */
 export const GATED_ROOTS: readonly string[] = [
   'applications',
   'packages',
   'tools',
 ];
 
-/** `foo.spec.ts`, `foo.integration.spec.tsx`, … — the suffix this gate rejects. */
+/** @description `foo.spec.ts`, `foo.integration.spec.tsx`, … — the suffix this gate rejects. */
 const SPEC_FILE_PATTERN = /\.spec\.(ts|tsx|js|jsx|mts|cts)$/;
 
-/** `foo.test.ts`, `foo.integration.test.tsx`, … — the suffix placement is checked for. */
+/** @description `foo.test.ts`, `foo.integration.test.tsx`, … — the suffix placement is checked for. */
 const TEST_FILE_PATTERN = /\.test\.(ts|tsx|js|jsx|mts|cts)$/;
 
 /**
- * The NestJS tier's project directories — the same set `audit-file-name-casing.ts`
+ * @description The NestJS tier's project directories — the same set `audit-file-name-casing.ts`
  * excludes as having its own enforced `<folder>.<kind>.ts` form.
  */
 const NESTJS_TIER_PROJECT =
   /^(?:applications\/openthrottle-server|packages\/nestjs-[a-z0-9-]+)\//;
 
-/** Generator template trees that emit NestJS-tier files, colocated tests included. */
+/** @description Generator template trees that emit NestJS-tier files, colocated tests included. */
 const NESTJS_TEMPLATE_TREE =
   /^tools\/generators\/src\/generators\/(?:nestjs\/files|package\/files\/nestjs)\//;
 
-/** A project-root `tests/` folder: `packages/<name>/tests/…`. */
+/** @description A project-root `tests/` folder: `packages/<name>/tests/…`. */
 const PROJECT_TESTS_ROOT = /^(?:applications|packages|tools)\/[^/]+\/tests\//;
 
-/** Path segments that never hold source, even if something there is tracked. */
+/** @description Path segments that never hold source, even if something there is tracked. */
 const IGNORED_SEGMENTS: ReadonlySet<string> = new Set([
   'build',
   'dist',
@@ -63,7 +63,7 @@ const IGNORED_SEGMENTS: ReadonlySet<string> = new Set([
   'out',
 ]);
 
-/** One `*.spec.*` file and the path it should move to. */
+/** @description One `*.spec.*` file and the path it should move to. */
 export interface SpecFileViolation {
   readonly path: string;
   readonly suggestion: string;
@@ -90,7 +90,7 @@ const isIgnored = (path: string): boolean => {
   });
 };
 
-/** A `*.test.*` file colocated with source, and the `__tests__/` path it should move to. */
+/** @description A `*.test.*` file colocated with source, and the `__tests__/` path it should move to. */
 export interface PlacementViolation {
   readonly path: string;
   readonly suggestion: string;
@@ -119,7 +119,7 @@ export const isMisplacedTest = (path: string): boolean => {
   );
 };
 
-/** Every tracked `*.test.*` file colocated with source outside the exemptions. */
+/** @description Every tracked `*.test.*` file colocated with source outside the exemptions. */
 export const findMisplacedTests = (cwd: string): PlacementViolation[] => {
   return trackedFiles(cwd)
     .filter(isMisplacedTest)
@@ -131,7 +131,7 @@ export const findMisplacedTests = (cwd: string): PlacementViolation[] => {
     });
 };
 
-/** Every tracked `*.spec.*` file under the gated roots. */
+/** @description Every tracked `*.spec.*` file under the gated roots. */
 export const findSpecFiles = (cwd: string): SpecFileViolation[] => {
   return trackedFiles(cwd)
     .filter((path) => {

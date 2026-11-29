@@ -12,21 +12,21 @@
  */
 
 /**
- * Env var holding the workspace root path as the host knows it.
+ * @description Env var holding the workspace root path as the host knows it.
  *
  * @public
  */
 export const HOST_WORKSPACES_DIR_ENV = `OPENTHROTTLE_HOST_WORKSPACES_DIR`;
 
 /**
- * Env var holding the path the same directory is mounted at inside the container.
+ * @description Env var holding the path the same directory is mounted at inside the container.
  *
  * @public
  */
 export const CONTAINER_WORKSPACES_DIR_ENV = `OPENTHROTTLE_CONTAINER_WORKSPACES_DIR`;
 
 /**
- * Active host↔container workspace mapping (both prefixes, no trailing slashes).
+ * @description Active host↔container workspace mapping (both prefixes, no trailing slashes).
  *
  * @public
  */
@@ -35,12 +35,12 @@ export interface WorkspacePathMapping {
   readonly hostDir: string;
 }
 
-/** Drops a trailing `/` so prefix comparisons are boundary-exact (`/` itself stays). */
+/** @description Drops a trailing `/` so prefix comparisons are boundary-exact (`/` itself stays). */
 const stripTrailingSlash = (dir: string): string => {
   return dir.length > 1 && dir.endsWith(`/`) ? dir.slice(0, -1) : dir;
 };
 
-/** Swaps `from` for `to` only on a whole path-segment boundary, else identity. */
+/** @description Swaps `from` for `to` only on a whole path-segment boundary, else identity. */
 const swapPrefix = (path: string, from: string, to: string): string => {
   if (path === from) return to;
   if (path.startsWith(`${from}/`)) return `${to}${path.slice(from.length)}`;
@@ -48,7 +48,7 @@ const swapPrefix = (path: string, from: string, to: string): string => {
 };
 
 /**
- * Reads the workspace path mapping from the environment. Returns undefined unless
+ * @description Reads the workspace path mapping from the environment. Returns undefined unless
  * BOTH {@link HOST_WORKSPACES_DIR_ENV} and {@link CONTAINER_WORKSPACES_DIR_ENV}
  * are set and non-blank (i.e. outside the container bridge this is inert).
  *
@@ -76,7 +76,7 @@ export const getWorkspacePathMapping = (
 };
 
 /**
- * Translates a host-recorded absolute path to its in-container equivalent.
+ * @description Translates a host-recorded absolute path to its in-container equivalent.
  * Identity when no mapping is configured or the path is outside the mapped root.
  *
  * @public
@@ -91,7 +91,7 @@ export const toContainerPath = (
 };
 
 /**
- * Translates an in-container path back to the host view (for display and for
+ * @description Translates an in-container path back to the host view (for display and for
  * anything handed to host-side tooling). Inverse of {@link toContainerPath}.
  *
  * @public

@@ -64,7 +64,7 @@ const assertYyyyMmDd = (label: string, value: string): void => {
   }
 };
 
-/** Trimmed value, or null when absent/blank — the arg convention here. */
+/** @description Trimmed value, or null when absent/blank — the arg convention here. */
 const toOptionalTrimmed = (value?: string | null): string | null => {
   const trimmed = value?.trim() ?? '';
 

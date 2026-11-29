@@ -16,7 +16,7 @@ const { runSetProjectFavoriteIntent } = await import('../projectFavorite');
 
 const mockExecute = vi.mocked(executeGraphqlWithAuth);
 
-/** Runs the intent the way a route action does: on a POSTed form. */
+/** @description Runs the intent the way a route action does: on a POSTed form. */
 const runIntent = async (
   body: Record<string, string>,
 ): ReturnType<typeof runSetProjectFavoriteIntent> => {

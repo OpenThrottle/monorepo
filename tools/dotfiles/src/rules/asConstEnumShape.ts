@@ -49,20 +49,20 @@ type MessageIds =
   | 'notAdjacent'
   | 'pascalCaseName';
 
-/** A top-level `type` alias together with the statement that holds it. */
+/** @description A top-level `type` alias together with the statement that holds it. */
 interface TopLevelAlias {
   readonly alias: TSESTree.TSTypeAliasDeclaration;
   readonly isExported: boolean;
   readonly statement: TSESTree.ProgramStatement;
 }
 
-/** The enum-like object a statement exports, if it exports one. */
+/** @description The enum-like object a statement exports, if it exports one. */
 interface EnumLikeObject {
   readonly name: string;
   readonly statement: TSESTree.ExportNamedDeclaration;
 }
 
-/** The role an alias body plays for a given object, if any. */
+/** @description The role an alias body plays for a given object, if any. */
 const ALIAS_FORM = {
   KEY: 'key',
   VALUE: 'value',

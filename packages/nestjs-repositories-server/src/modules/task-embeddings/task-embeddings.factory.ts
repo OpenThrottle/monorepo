@@ -9,7 +9,7 @@ import { tasksFactory } from '../tasks/tasks.factory.ts';
 import type { TaskEmbedding } from './task-embedding.entity.ts';
 
 /**
- * Factory for building TaskEmbedding-shaped objects (plain data for mocks / tests).
+ * @description Factory for building TaskEmbedding-shaped objects (plain data for mocks / tests).
  * Override any field via .build({ taskId: '...' }) or .buildList(3, { content: '...' }).
  * @public
  */

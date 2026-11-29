@@ -30,7 +30,7 @@ import type {
 } from './plan-runs.types.ts';
 
 /**
- * Excludes a scheduled run that never started: a `scheduled_for` row that is not QUEUED/IN_PROGRESS
+ * @description Excludes a scheduled run that never started: a `scheduled_for` row that is not QUEUED/IN_PROGRESS
  * and was never stamped by `markRunStarted` (`last_heartbeat_at` is NULL). That covers a row still
  * SCHEDULED, one settled MISSED/SUPERSEDED at fire time, one the fire-time policy found nothing to run
  * for, and one cancelled before it fired. A scheduled run that fired is claimed QUEUED and then

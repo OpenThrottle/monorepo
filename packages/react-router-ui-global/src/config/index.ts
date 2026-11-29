@@ -42,7 +42,7 @@ export const GLOBAL_METRICS_VALID_INTERVALS = new Set(
   GLOBAL_METRICS_POLL_INTERVAL_PRESETS.map((p) => p.valueMs),
 );
 
-/** Muted, low-saturation colors for chart lines (background-style). */
+/** @description Muted, low-saturation colors for chart lines (background-style). */
 export const GLOBAL_METRICS_CHART_CONFIG: ChartConfig = {
   cpuUserMs: {
     color: 'hsl(30 18% 55%)',
@@ -58,7 +58,7 @@ export const GLOBAL_METRICS_CHART_CONFIG: ChartConfig = {
   },
 };
 
-/** Series drawn in the chart and listed in the legend (order matters). */
+/** @description Series drawn in the chart and listed in the legend (order matters). */
 export const GLOBAL_METRICS_CHART_LINE_KEYS = [
   'rssMb',
   'heapUsedMb',

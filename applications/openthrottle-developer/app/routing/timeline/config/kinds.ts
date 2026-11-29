@@ -30,7 +30,7 @@ export const TIMELINE_MARKER_KINDS: readonly TimelineMarkerKind[] = [
   TimelineMarkerKind.StatusChange,
 ];
 
-/** Marker glyphs. Distinct shapes, not just distinct fills. */
+/** @description Marker glyphs. Distinct shapes, not just distinct fills. */
 export const TIMELINE_MARKER_GLYPH = {
   [TimelineMarkerKind.GitCommit]: 'circle',
   [TimelineMarkerKind.Grilling]: 'star',
@@ -44,7 +44,7 @@ export type TimelineMarkerGlyph =
   (typeof TIMELINE_MARKER_GLYPH)[TimelineMarkerKind];
 
 /**
- * Tailwind fill classes per kind. Kept as full class strings rather than
+ * @description Tailwind fill classes per kind. Kept as full class strings rather than
  * interpolated fragments so Tailwind's scanner can see them.
  */
 export const TIMELINE_MARKER_FILL_CLASS: Record<TimelineMarkerKind, string> = {
@@ -62,7 +62,7 @@ export const TIMELINE_SPAN_FILL_CLASS: Record<TimelineSpanKind, string> = {
   [TimelineSpanKind.WorkSession]: 'fill-violet-500/70',
 };
 
-/** Labels shown in the legend, the kind toggles and the tooltips. */
+/** @description Labels shown in the legend, the kind toggles and the tooltips. */
 export const TIMELINE_SPAN_KIND_LABEL: Record<TimelineSpanKind, string> = {
   [TimelineSpanKind.PlanRun]: 'Plan run',
   [TimelineSpanKind.ScheduledRun]: 'Scheduled run',

@@ -24,7 +24,7 @@ import type {
 } from '../index.ts';
 import { findPlanRunBinding, logHookError, readNewBytes } from '../index.ts';
 
-/** Reads a Claude Code session transcript for the plan-run binding and narration. */
+/** @description Reads a Claude Code session transcript for the plan-run binding and narration. */
 export const claudePlanRunTranscript: PlanNarrationTranscriptAdapter = {
   planRunIdOf: (events) => {
     return findClaudeSessionPlanRunId(events) ?? null;
@@ -37,7 +37,7 @@ export const claudePlanRunTranscript: PlanNarrationTranscriptAdapter = {
   toolUsesOf: claudeSessionToolUsesOf,
 };
 
-/** The plan-run binding of parsed Claude Code transcript lines. */
+/** @description The plan-run binding of parsed Claude Code transcript lines. */
 export const findClaudePlanRunBinding = (
   events: readonly unknown[],
 ): PlanRunBinding => {
@@ -54,10 +54,10 @@ export const findClaudePlanRunBinding = (
 // `hookSpecificOutput.additionalContext` on PreToolUse, which Claude Code
 // (2.1.x) shows the model without blocking the call.
 
-/** Most bytes of the transcript tail read per edit; a run registered before it is not seen. */
+/** @description Most bytes of the transcript tail read per edit; a run registered before it is not seen. */
 export const PLAN_RUN_GUARD_MAX_TAIL_BYTES = 6 * 1024 * 1024;
 
-/** Tools whose use is an edit this guard looks at. */
+/** @description Tools whose use is an edit this guard looks at. */
 const EDIT_TOOL_NAMES: ReadonlySet<string> = new Set([
   'Edit',
   'MultiEdit',
@@ -67,7 +67,7 @@ const EDIT_TOOL_NAMES: ReadonlySet<string> = new Set([
 
 const IN_PROGRESS = 'IN_PROGRESS';
 
-/** The outcome of the decision: pass, or flag with the run the edit belongs to. */
+/** @description The outcome of the decision: pass, or flag with the run the edit belongs to. */
 export type PlanRunTaskVerdict =
   { readonly kind: 'flag'; readonly runId: string } | { readonly kind: 'pass' };
 
@@ -98,12 +98,12 @@ export const decidePlanRunTask = (
   };
 };
 
-/** The message shown to the agent for a flagged edit. */
+/** @description The message shown to the agent for a flagged edit. */
 export const formatPlanRunTaskFlag = (runId: string): string => {
   return `No task is IN_PROGRESS in plan run ${runId}: flip the task you're working on first.`;
 };
 
-/** Parse JSONL text into events, dropping lines that are not JSON. */
+/** @description Parse JSONL text into events, dropping lines that are not JSON. */
 export const parseTranscriptLines = (
   lines: readonly string[],
 ): readonly unknown[] => {
@@ -117,7 +117,7 @@ export const parseTranscriptLines = (
 };
 
 /**
- * The parsed lines of the last `maxBytes` of a transcript. The first line of
+ * @description The parsed lines of the last `maxBytes` of a transcript. The first line of
  * the window may be cut mid-line; it fails to parse and is dropped. Any I/O
  * problem yields no events.
  */
@@ -160,7 +160,7 @@ export const isScratchPath = (
   });
 };
 
-/** The file an edit-tool input targets, or null when it names none. */
+/** @description The file an edit-tool input targets, or null when it names none. */
 const editTargetOf = (toolInput: unknown): string | null => {
   if (!isRecord(toolInput)) return null;
   const { file_path: filePath, notebook_path: notebookPath } = toolInput;
@@ -169,7 +169,7 @@ const editTargetOf = (toolInput: unknown): string | null => {
 };
 
 /**
- * The transcript path of an edit-tool PreToolUse payload, or null for any
+ * @description The transcript path of an edit-tool PreToolUse payload, or null for any
  * other — including an edit to a scratch file under a temp directory.
  */
 export const readEditTranscriptPath = (raw: unknown): string | null => {
@@ -182,7 +182,7 @@ export const readEditTranscriptPath = (raw: unknown): string | null => {
   return hasPath ? transcriptPath : null;
 };
 
-/** The PreToolUse stdout for a payload, or null to print nothing. */
+/** @description The PreToolUse stdout for a payload, or null to print nothing. */
 export const decideClaudePlanRunTaskGuard = (
   raw: unknown,
   readEvents: (

@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 
-/** Hash algorithm used for content fingerprints. */
+/** @description Hash algorithm used for content fingerprints. */
 const HASH_ALGORITHM = 'sha256';
 
 /**
- * Compute a stable content fingerprint for a string. Used to detect whether a
+ * @description Compute a stable content fingerprint for a string. Used to detect whether a
  * file's contents have changed between scans (the foundation for incremental,
  * Merkle-style re-indexing).
  *
@@ -16,7 +16,7 @@ export function hashContent(content: string): string {
 }
 
 /**
- * Compute a content fingerprint for a file by streaming it, so large files do
+ * @description Compute a content fingerprint for a file by streaming it, so large files do
  * not have to be held in memory.
  *
  * @public

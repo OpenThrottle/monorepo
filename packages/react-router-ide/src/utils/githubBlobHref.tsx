@@ -10,7 +10,7 @@ export interface GithubBlobHrefOptions {
 }
 
 /**
- * Build a GitHub blob URL for a workspace-relative path, mirroring
+ * @description Build a GitHub blob URL for a workspace-relative path, mirroring
  * `app/routing/search/utils/github-blob-href.ts`. Appends an `#L{line}` anchor
  * when a line is given.
  *

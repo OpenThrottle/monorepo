@@ -5,7 +5,7 @@ import {
   serializeJsonCookie,
 } from '~/global/utils/json-cookie';
 
-/** What the home route's session drawer remembers across a refresh. */
+/** @description What the home route's session drawer remembers across a refresh. */
 export interface SessionDrawerState {
   /** Ids of the sections shown collapsed. */
   readonly collapsedSections: readonly string[];

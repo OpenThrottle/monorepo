@@ -34,7 +34,7 @@ const logger = createLogger();
 export const SMOKE_MODES = ['consumer', 'dev', 'prod'] as const;
 export type SmokeMode = (typeof SMOKE_MODES)[number];
 
-/** Narrow an argv token to a mode; undefined = unknown (caller fails). */
+/** @description Narrow an argv token to a mode; undefined = unknown (caller fails). */
 export const parseMode = (raw: string | undefined): SmokeMode | undefined => {
   if (raw === undefined || raw === '') {
     return 'prod';
@@ -46,7 +46,7 @@ export const parseMode = (raw: string | undefined): SmokeMode | undefined => {
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * Poll an HTTP endpoint until it returns the expected status (or time out).
+ * @description Poll an HTTP endpoint until it returns the expected status (or time out).
  * `follow` follows redirects — the developer app 302s unauthenticated
  * visitors from / to /auth, which serves the 200.
  */

@@ -37,7 +37,7 @@ import {
 const SEARCH_INPUT = '[data-testid="SearchToolbar-form"] input[name="q"]';
 
 /**
- * The runner resolves every selector to its first match, so each of these is
+ * @description The runner resolves every selector to its first match, so each of these is
  * the top result's cell: rows render in relevance order.
  */
 const TOP_TITLE = '[data-testid="SearchResultsTable-title"]';

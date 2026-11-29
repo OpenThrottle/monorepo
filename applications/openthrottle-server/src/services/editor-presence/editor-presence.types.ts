@@ -7,7 +7,7 @@ import type { EDITOR_PRESENCE_STATES } from './editor-presence.constants.ts';
 export type EditorPresenceState = (typeof EDITOR_PRESENCE_STATES)[number];
 
 /**
- * Probed presence of a single editor.
+ * @description Probed presence of a single editor.
  *
  * @public
  */
@@ -17,7 +17,7 @@ export interface EditorPresence {
 }
 
 /**
- * Result of one editor-presence sweep.
+ * @description Result of one editor-presence sweep.
  *
  * @public
  */
@@ -35,7 +35,7 @@ export interface EditorPresenceResult {
 }
 
 /**
- * Options for {@link detectEditorPresence}.
+ * @description Options for {@link detectEditorPresence}.
  *
  * @public
  */

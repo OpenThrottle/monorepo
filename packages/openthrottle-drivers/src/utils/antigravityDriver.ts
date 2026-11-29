@@ -91,7 +91,7 @@ const capabilities: DriverCapabilities = {
 };
 
 /**
- * `agy models` lists models. Verified against an authenticated 1.1.21: it
+ * @description `agy models` lists models. Verified against an authenticated 1.1.21: it
  * prints a `Fetching available models...` progress line, then one TAB-SEPARATED row per model —
  * `<id>\t<Display Name>` (e.g. `gemini-3.1-pro-high\tGemini 3.1 Pro (High)`). So `parse` takes the
  * first tab-delimited field of each row and keeps it only if it looks like a bare model id; the

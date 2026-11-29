@@ -48,7 +48,7 @@ export const shouldExplainPostgresStatement = (
   return true;
 };
 
-/** Test-only: forgets every explained key. */
+/** @description Test-only: forgets every explained key. */
 export const resetPostgresProfilingDedupe = (): void => {
   lastExplainedAtMsByKey.clear();
 };

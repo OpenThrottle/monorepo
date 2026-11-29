@@ -16,7 +16,7 @@ const { action } = await import('../settings.repositories.$repositoryId.edit');
 
 const mockExecute = vi.mocked(executeGraphqlWithAuth);
 
-/** Narrows an action result to a `Response`, failing the test otherwise. */
+/** @description Narrows an action result to a `Response`, failing the test otherwise. */
 function assertResponse(value: unknown): asserts value is Response {
   expect(value).toBeInstanceOf(Response);
 }

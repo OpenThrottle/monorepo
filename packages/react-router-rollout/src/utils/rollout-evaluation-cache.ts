@@ -18,7 +18,7 @@ export type RolloutEvaluationCacheEntry = {
 const memoryStore = new Map<string, RolloutEvaluationCacheEntry>();
 
 /**
- * Build a stable cache key for an application + optional actor identity.
+ * @description Build a stable cache key for an application + optional actor identity.
  */
 const rolloutEvaluationCacheKey = (
   applicationKey: string,
@@ -88,7 +88,7 @@ const writeSessionEntry = (
 };
 
 /**
- * Read a fresh evaluation cache entry when still within TTL.
+ * @description Read a fresh evaluation cache entry when still within TTL.
  *
  * @public
  */
@@ -119,7 +119,7 @@ export const readRolloutEvaluationCache = (
 };
 
 /**
- * Persist evaluations for the given application (+ identity) and storage backend.
+ * @description Persist evaluations for the given application (+ identity) and storage backend.
  *
  * @public
  */
@@ -148,7 +148,7 @@ export const writeRolloutEvaluationCache = (
 };
 
 /**
- * Clear in-memory cache entries (tests).
+ * @description Clear in-memory cache entries (tests).
  *
  * @public
  */

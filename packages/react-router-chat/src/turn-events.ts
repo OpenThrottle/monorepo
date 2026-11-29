@@ -41,7 +41,7 @@ const safeParse = (
 };
 
 /**
- * True when a terminal (`done: true`) chunk's metadata carries the server's
+ * @description True when a terminal (`done: true`) chunk's metadata carries the server's
  * retryable timeout marker (`TerminalTimeoutMetadata { retryable: true }`) — the
  * turn stalled and was safely interrupted, so the client may auto-retry rather
  * than treat it as a fatal error. Any other terminal (success or fatal failure)
@@ -60,7 +60,7 @@ export const isRetryableTerminalMetadata = (
   );
 };
 
-/** Read `{ rateLimitType, resetsAt }` out of an untrusted usage-limit payload. */
+/** @description Read `{ rateLimitType, resetsAt }` out of an untrusted usage-limit payload. */
 const toUsageLimitFields = (
   value: Record<string, unknown> | null,
 ): Pick<ChatTurnUsageLimitEvent, 'rateLimitType' | 'resetsAt'> => {
@@ -71,7 +71,7 @@ const toUsageLimitFields = (
 };
 
 /**
- * Fold a usage-limit payload (`{ rateLimitType, resetsAt }`) into the turn's
+ * @description Fold a usage-limit payload (`{ rateLimitType, resetsAt }`) into the turn's
  * SINGLE `usageLimit` event: a repeat replaces the earlier one in place, since
  * the CLI may report the rejection more than once.
  *
@@ -97,7 +97,7 @@ export const applyTurnUsageLimit = (
 };
 
 /**
- * Add a `usageLimit` event for a terminal chunk (or persisted usage payload)
+ * @description Add a `usageLimit` event for a terminal chunk (or persisted usage payload)
  * whose metadata carries `usageLimit`, unless the turn already has one from a
  * `usage_limit` chunk. Covers a 429 result that arrived with no preceding
  * `rate_limit_event`. A payload without `usageLimit` is a no-op.
@@ -121,7 +121,7 @@ export const applyTerminalUsageLimit = (
   return applyTurnUsageLimit(events, usageLimit, sortOrder);
 };
 
-/** The readable labels in a `deniedActions` payload, or none. */
+/** @description The readable labels in a `deniedActions` payload, or none. */
 const toDeniedActions = (value: unknown): string[] => {
   if (!Array.isArray(value)) {
     return [];
@@ -133,7 +133,7 @@ const toDeniedActions = (value: unknown): string[] => {
 };
 
 /**
- * Fold a usage payload's `deniedActions` (the server forwards a backend's
+ * @description Fold a usage payload's `deniedActions` (the server forwards a backend's
  * terminal metadata as the turn's `usage` chunk) into the turn's SINGLE
  * `deniedActions` event, merging labels a repeat adds. A payload without
  * denials is a no-op.
@@ -206,7 +206,7 @@ const toPermissionResolution = (
 };
 
 /**
- * Fold a `permission_request` chunk's metadata into the turn. A payload with a
+ * @description Fold a `permission_request` chunk's metadata into the turn. A payload with a
  * `resolution` settles the matching pending event in place (a resolution for an
  * unknown request is ignored); any other payload appends a pending request.
  *
@@ -247,7 +247,7 @@ export const applyTurnPermission = (
 };
 
 /**
- * Settle every still-pending permission request as cancelled. Called when the
+ * @description Settle every still-pending permission request as cancelled. Called when the
  * turn ends: nobody can answer a request whose turn is over.
  *
  * @public
@@ -271,7 +271,7 @@ export const settlePendingTurnPermissions = (
 };
 
 /**
- * Parse a chunk's `metadataJson` into a record, or null. Exposed so the stream
+ * @description Parse a chunk's `metadataJson` into a record, or null. Exposed so the stream
  * reducer can hand usage-limit payloads to {@link applyTurnUsageLimit}.
  *
  * @public
@@ -283,7 +283,7 @@ export const parseChunkMetadataRecord = (
 };
 
 /**
- * Key the server sets to `true` on a persisted event's metadata when it clipped
+ * @description Key the server sets to `true` on a persisted event's metadata when it clipped
  * that event's payload to fit the tool_metadata cap. Mirrors
  * `AGENT_CONVERSATION_PAYLOAD_TRUNCATED_KEY` in `@openthrottle/nestjs-repositories-server`,
  * which this client package cannot import.
@@ -291,24 +291,24 @@ export const parseChunkMetadataRecord = (
 const PAYLOAD_TRUNCATED_KEY = 'payloadTruncated';
 
 /**
- * Key a backend sets to `true` on a `tool_result` chunk's metadata when the
+ * @description Key a backend sets to `true` on a `tool_result` chunk's metadata when the
  * call never ran (agy cancels its batched calls after a refused permission).
  * Mirrors `CONVERSATION_TOOL_NOT_RUN_KEY` in `@openthrottle/agentic-utils`,
  * which this client package cannot import.
  */
 const TOOL_NOT_RUN_KEY = 'notRun';
 
-/** Spread into a tool event: the truncation flag when set, nothing otherwise. */
+/** @description Spread into a tool event: the truncation flag when set, nothing otherwise. */
 const payloadTruncatedField = (
   payloadTruncated: boolean,
 ): Pick<ChatTurnToolEvent, 'payloadTruncated'> => {
   return payloadTruncated ? { payloadTruncated: true } : {};
 };
 
-/** Placeholder header used when no backend reported a tool name at all. */
+/** @description Placeholder header used when no backend reported a tool name at all. */
 const FALLBACK_TOOL_NAME = 'tool';
 
-/** Keys of a cursor-agent `tool_call` payload that are never the tool itself. */
+/** @description Keys of a cursor-agent `tool_call` payload that are never the tool itself. */
 const LEGACY_TOOL_CALL_RESERVED_KEYS = new Set([
   'hookAdditionalContexts',
   'toolCallId',
@@ -319,7 +319,7 @@ const asNonEmptyString = (value: unknown): string | null => {
 };
 
 /**
- * Legacy key-sniff for cursor-agent's `{ toolCallId, readToolCall: {…} }`, the
+ * @description Legacy key-sniff for cursor-agent's `{ toolCallId, readToolCall: {…} }`, the
  * one shape that names its tool with a KEY rather than a value. Only keys whose
  * value is a record qualify, so a `{ name, parameters }` payload can never
  * resolve to the literal `name`.
@@ -339,7 +339,7 @@ const sniffLegacyToolName = (toolCall: unknown): string | null => {
 };
 
 /**
- * Resolve a chunk's tool name from its whole parsed metadata record, explicit
+ * @description Resolve a chunk's tool name from its whole parsed metadata record, explicit
  * fields first: the canonical `toolName` every backend now emits, then the
  * driver-specific `name`/`tool` fields, then a `toolCall.name` payload, and only
  * as a last resort the legacy cursor-agent key-sniff — which is what keeps
@@ -364,7 +364,7 @@ const extractToolName = (
 };
 
 /**
- * One `tool_result` block of a legacy claude chunk, which carried every result
+ * @description One `tool_result` block of a legacy claude chunk, which carried every result
  * of a `user` event as `toolResults: [...]` instead of one chunk per result.
  */
 export interface ParsedToolResultBlock {
@@ -373,7 +373,7 @@ export interface ParsedToolResultBlock {
   readonly resultJson: string | null;
 }
 
-/** Normalized fields the event folders read out of a chunk's metadata. */
+/** @description Normalized fields the event folders read out of a chunk's metadata. */
 export interface ParsedChunkMetadata {
   readonly callId: string | null;
   /**
@@ -429,7 +429,7 @@ const EMPTY_METADATA: ParsedChunkMetadata = {
   usageResult: null,
 };
 
-/** A tool payload as display text — strings verbatim, anything else as JSON. */
+/** @description A tool payload as display text — strings verbatim, anything else as JSON. */
 const toPayloadText = (value: unknown): string | null => {
   if (value === undefined || value === null) {
     return null;
@@ -438,7 +438,7 @@ const toPayloadText = (value: unknown): string | null => {
   return typeof value === 'string' ? value : JSON.stringify(value);
 };
 
-/** A value as JSON, or null when it is absent (undefined or null). */
+/** @description A value as JSON, or null when it is absent (undefined or null). */
 const stringifyOrNull = (value: unknown): string | null => {
   if (value === undefined || value === null) {
     return null;
@@ -447,7 +447,7 @@ const stringifyOrNull = (value: unknown): string | null => {
   return JSON.stringify(value);
 };
 
-/** A legacy `tool_result` block's `content`: text blocks joined, else JSON. */
+/** @description A legacy `tool_result` block's `content`: text blocks joined, else JSON. */
 const toolResultContentText = (content: unknown): string | null => {
   if (!Array.isArray(content)) {
     return toPayloadText(content);
@@ -511,7 +511,7 @@ const normalizeMetadata = (
 };
 
 /**
- * Normalize a chunk's metadata JSON string into the fields the folders need.
+ * @description Normalize a chunk's metadata JSON string into the fields the folders need.
  *
  * @public
  */
@@ -522,7 +522,7 @@ export const parseChunkMetadata = (
 };
 
 /**
- * Best-effort tool name for a one-line activity marker; falls back to 'tool'.
+ * @description Best-effort tool name for a one-line activity marker; falls back to 'tool'.
  *
  * @public
  */
@@ -533,7 +533,7 @@ export const toolLabelFromMetadataJson = (
 };
 
 /**
- * Append a text/thinking delta, coalescing into a trailing same-kind segment.
+ * @description Append a text/thinking delta, coalescing into a trailing same-kind segment.
  *
  * @public
  */
@@ -557,7 +557,7 @@ export const appendTurnTextEvent = (
   return [...events, { kind, sortOrder, text: delta }];
 };
 
-/** Index of the newest still-running tool event, or -1 when none is open. */
+/** @description Index of the newest still-running tool event, or -1 when none is open. */
 const lastRunningToolIndex = (events: readonly ChatTurnEvent[]): number => {
   for (let index = events.length - 1; index >= 0; index -= 1) {
     const event = events[index];
@@ -569,7 +569,7 @@ const lastRunningToolIndex = (events: readonly ChatTurnEvent[]): number => {
   return -1;
 };
 
-/** Replace the tool event at `index` with `patch` applied; others untouched. */
+/** @description Replace the tool event at `index` with `patch` applied; others untouched. */
 const patchToolEvent = (
   events: readonly ChatTurnEvent[],
   index: number,
@@ -580,7 +580,7 @@ const patchToolEvent = (
   );
 };
 
-/** Index of the tool event with `callId`, or -1 when there is none. */
+/** @description Index of the tool event with `callId`, or -1 when there is none. */
 const findToolIndexByCallId = (
   events: readonly ChatTurnEvent[],
   callId: string | null,
@@ -593,7 +593,7 @@ const findToolIndexByCallId = (
 };
 
 /**
- * Start a tool event (status running). A repeated callId is the same call, not
+ * @description Start a tool event (status running). A repeated callId is the same call, not
  * a new one: when it carries arguments the first chunk lacked (claude opens the
  * card at `content_block_start` and sends the full input on the consolidated
  * `assistant` event) they are filled in; otherwise it is a no-op.
@@ -654,7 +654,7 @@ export const applyTurnToolCall = (
   ];
 };
 
-/** One result to resolve, from a canonical chunk or a legacy block. */
+/** @description One result to resolve, from a canonical chunk or a legacy block. */
 interface ToolResultInput {
   /** Arguments for a card this result has to open itself (legacy codex). */
   readonly argsJson: string | null;
@@ -675,7 +675,7 @@ interface ToolResultInput {
   readonly toolName: string;
 }
 
-/** A resolved call's status: a call that never ran outranks its error flag. */
+/** @description A resolved call's status: a call that never ran outranks its error flag. */
 const toolResultStatusOf = (input: ToolResultInput): ChatToolStatusValue => {
   if (input.notRun) {
     return CHAT_TOOL_STATUS.notRun;
@@ -723,7 +723,7 @@ const resolveToolResult = (
 };
 
 /**
- * Resolve a tool event to succeeded (or failed, when the chunk says `isError`),
+ * @description Resolve a tool event to succeeded (or failed, when the chunk says `isError`),
  * correlating by callId. An identity-less result (legacy claude's `user` chunk,
  * with its ids on each `toolResults` block) resolves each block by its own id,
  * falling back to the call still open — which both suppresses a placeholder
@@ -774,7 +774,7 @@ export const applyTurnToolResult = (
 };
 
 /**
- * Fold a usage chunk (an opencode mid-stream `kind:'usage'` chunk, a claude/
+ * @description Fold a usage chunk (an opencode mid-stream `kind:'usage'` chunk, a claude/
  * cursor terminal usage chunk the server now forwards, or a terminal `done`
  * chunk that still carries usage metadata) into the turn's SINGLE usage event.
  *
@@ -820,7 +820,7 @@ export const applyTurnUsage = (
 };
 
 /**
- * Mark any still-running tool events failed when the turn errors out.
+ * @description Mark any still-running tool events failed when the turn errors out.
  *
  * @public
  */
@@ -838,14 +838,14 @@ export const failRunningTurnTools = (
 };
 
 /**
- * Metadata key of a persisted `text` marker: where that text segment starts in
+ * @description Metadata key of a persisted `text` marker: where that text segment starts in
  * the message body. Mirrors `TEXT_SEGMENT_OFFSET_KEY` in openthrottle-server's
  * conversation-stream service, which this client package cannot import.
  */
 const TEXT_SEGMENT_OFFSET_KEY = 'bodyOffset';
 
 /**
- * The body offsets of a turn's persisted `text` markers, in event order — or
+ * @description The body offsets of a turn's persisted `text` markers, in event order — or
  * null when the turn has none (persisted before markers existed) or they do
  * not describe this body: the first must be 0, each must not go backwards,
  * and none may run past the end. Null means "append the body at the end".
@@ -879,7 +879,7 @@ const readTextSegmentOffsets = (
 };
 
 /**
- * Fold a persisted `toolMetadata.events` array (saved non-text events, plus a
+ * @description Fold a persisted `toolMetadata.events` array (saved non-text events, plus a
  * `text` marker where each text segment starts in the body) and the message
  * body into the same structured timeline a live turn produces.
  *

@@ -23,7 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Unlike `Tooltip`, a popover is click-triggered and can hold focusable
+ * @description Unlike `Tooltip`, a popover is click-triggered and can hold focusable
  * content — so form controls inside it are reachable.
  */
 export const Default: Story = {

@@ -11,7 +11,7 @@ import * as React from 'react';
 const THEME_STYLESHEET_ID = 'openthrottle-theme-registry';
 
 /**
- * The whole registry as `html[data-theme=…]` blocks, injected once. This is the
+ * @description The whole registry as `html[data-theme=…]` blocks, injected once. This is the
  * same call `applications/openthrottle-developer/app/root.tsx` makes — the
  * builder already knows how to turn a `Theme` into scoped token overrides, so
  * there is no CSS-variable injection to reimplement here.
@@ -34,7 +34,7 @@ interface ThemeRootProps {
 }
 
 /**
- * Applies the selection to `<html>` exactly the way a consuming app does:
+ * @description Applies the selection to `<html>` exactly the way a consuming app does:
  * `data-theme` selects the palette, the `dark` class selects the variant within
  * it. Both live on the document element because that is the selector
  * `buildThemeStylesheet` emits against.

@@ -1,4 +1,4 @@
-/** Lifecycle of one voice-input interaction. */
+/** @description Lifecycle of one voice-input interaction. */
 export const VOICE_PHASE = {
   finalizing: 'finalizing',
   idle: 'idle',

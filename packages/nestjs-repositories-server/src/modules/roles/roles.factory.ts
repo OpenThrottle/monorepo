@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { Role } from './role.entity.ts';
 
 /**
- * Factory for building Role-shaped objects (plain data for mocks / tests): a live role with no
+ * @description Factory for building Role-shaped objects (plain data for mocks / tests): a live role with no
  * relations by default. Override any field via .build({ name: 'admin' }) or .buildList(3).
  * @public
  */

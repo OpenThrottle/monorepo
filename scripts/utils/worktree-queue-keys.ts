@@ -12,10 +12,10 @@
  */
 import { connect } from 'node:net';
 
-/** Every worktree queue prefix starts with this; the primary's `bull` never does. */
+/** @description Every worktree queue prefix starts with this; the primary's `bull` never does. */
 export const WORKTREE_QUEUE_PREFIX_ROOT = 'bull:wt-';
 
-/** Characters that would turn a prefix into a wider SCAN glob. */
+/** @description Characters that would turn a prefix into a wider SCAN glob. */
 const GLOB_CHARACTERS = /[*?[\]\\]/;
 
 const DEFAULT_REDIS_HOST = 'localhost';
@@ -67,7 +67,7 @@ const parseNonNegativeInt = (value: string | undefined): number | undefined => {
   return value !== undefined && value.trim() !== '' && Number.isInteger(parsed) && parsed >= 0 ? parsed : undefined; // prettier-ignore
 };
 
-/** Connection settings from `REDIS_*` env, defaulting to the primary's `localhost:6011`. */
+/** @description Connection settings from `REDIS_*` env, defaulting to the primary's `localhost:6011`. */
 export const redisConnectionFromEnv = (
   env: Readonly<Record<string, string | undefined>>,
 ): RedisConnection => {
@@ -85,7 +85,7 @@ type RespValue = string | number | null | RespValue[];
 type ParsedReply = { readonly next: number; readonly value: RespValue };
 
 /**
- * Parses one RESP2 reply starting at `start`. Returns undefined while the reply is still
+ * @description Parses one RESP2 reply starting at `start`. Returns undefined while the reply is still
  * incomplete (a Redis nil is `value: null`) and throws on an error reply.
  */
 export const parseRespReply = (
@@ -133,7 +133,7 @@ export const parseRespReply = (
   }
 };
 
-/** Encodes a command as a RESP2 array of bulk strings. */
+/** @description Encodes a command as a RESP2 array of bulk strings. */
 export const encodeRespCommand = (args: readonly string[]): string => {
   return `*${args.length}\r\n${args
     .map((arg) => `$${Buffer.byteLength(arg)}\r\n${arg}\r\n`)
@@ -143,7 +143,7 @@ export const encodeRespCommand = (args: readonly string[]): string => {
 type Send = (args: readonly string[]) => Promise<RespValue>;
 
 /**
- * Runs `work` against one short-lived connection. `timeoutMs` bounds the WHOLE exchange (connect
+ * @description Runs `work` against one short-lived connection. `timeoutMs` bounds the WHOLE exchange (connect
  * included) and there are no retries, so a dead or wedged Redis rejects promptly.
  */
 const withRedis = async <T>(
@@ -216,7 +216,7 @@ const isScanReply = (reply: RespValue): reply is [string, string[]] => {
   );
 };
 
-/** AUTH and SELECT for a fresh connection, when the settings ask for them. */
+/** @description AUTH and SELECT for a fresh connection, when the settings ask for them. */
 const selectDatabase = async (
   send: Send,
   connection: RedisConnection,
@@ -228,7 +228,7 @@ const selectDatabase = async (
 };
 
 /**
- * Lists every key matching `pattern` (a literal prefix ending in `*`). Read-only: cursor-driven
+ * @description Lists every key matching `pattern` (a literal prefix ending in `*`). Read-only: cursor-driven
  * SCAN, never KEYS, and each key is re-checked against the literal prefix like `deleteKeysMatching`.
  */
 export const scanKeysMatching = (params: {
@@ -262,7 +262,7 @@ export const scanKeysMatching = (params: {
 };
 
 /**
- * Deletes every key matching `pattern` (from `worktreeQueueKeyPattern`) and returns how many went.
+ * @description Deletes every key matching `pattern` (from `worktreeQueueKeyPattern`) and returns how many went.
  * Cursor-driven SCAN — never KEYS, which would block the primary's Redis — with UNLINK in batches.
  * Each returned key is re-checked against the pattern's literal prefix before it is deleted, so
  * nothing outside it can be removed even if SCAN's glob semantics surprise us.

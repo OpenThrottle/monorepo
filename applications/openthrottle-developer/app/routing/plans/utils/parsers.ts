@@ -4,7 +4,7 @@ import { PLAN_STATUS_FILTER_OPTIONS } from '~/routing/plans/config/status-option
 import type { PlansSortBy, PlansSortOrder } from '~/routing/plans/config/types';
 import { PLANS_SORT_ORDER } from '~/routing/plans/config/types';
 
-/** Parse multiple assignee values from URL (repeated params or comma-separated). */
+/** @description Parse multiple assignee values from URL (repeated params or comma-separated). */
 export const parseAssigneesFromSearchParams = (
   searchParams: URLSearchParams,
 ): string[] => {
@@ -49,7 +49,7 @@ export const buildStatusFilterUrls = (
   );
 };
 
-/** Valid tab keys for the plan detail page (`/plans/:planId`). */
+/** @description Valid tab keys for the plan detail page (`/plans/:planId`). */
 export type PlanDetailTab =
   | 'configuration'
   | 'metadata'
@@ -89,7 +89,7 @@ export const parsePlanDetailTab = (
   return isPlanDetailTab(raw) ? raw : null;
 };
 
-/** Valid tab keys for the task detail page (`/plans/:planId/tasks/:taskId`). */
+/** @description Valid tab keys for the task detail page (`/plans/:planId/tasks/:taskId`). */
 export type TaskDetailTab =
   'artifacts' | 'details' | 'hooks' | 'output' | 'trajectories';
 

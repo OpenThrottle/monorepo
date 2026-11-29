@@ -49,7 +49,7 @@ import { CLAUDE_SOURCE } from './claude-payload.ts';
 //   - Subagent transcripts use the same line shape with `isSidechain: true` and
 //     an `agentId`; their `sessionId` is the PARENT session's.
 
-/** Provider stamped onto every row: the model vendor, not the harness. @public */
+/** @description Provider stamped onto every row: the model vendor, not the harness. @public */
 export const CLAUDE_PROVIDER = 'claude';
 
 const SYNTHETIC_MODEL = '<synthetic>';
@@ -63,7 +63,7 @@ const finiteNumber = (value: unknown): number | null => {
 };
 
 /**
- * Claude reports thinking tokens as `output_tokens_details.thinking_tokens`,
+ * @description Claude reports thinking tokens as `output_tokens_details.thinking_tokens`,
  * which `normalizeUsage` does not read (it only knows `reasoning_tokens`).
  */
 const thinkingTokens = (usage: Record<string, unknown>): number | null => {
@@ -82,7 +82,7 @@ const parseJsonRecord = (line: string): Record<string, unknown> | null => {
 };
 
 /**
- * Map one transcript line to a usage record, or null when it is not a billable
+ * @description Map one transcript line to a usage record, or null when it is not a billable
  * API request (wrong type, no `requestId`, no `message.usage`, synthetic, or no
  * counts at all).
  */
@@ -133,7 +133,7 @@ const toRecord = (
 };
 
 /**
- * Fold complete transcript lines into one record per `requestId`.
+ * @description Fold complete transcript lines into one record per `requestId`.
  *
  * Malformed lines and lines that are not API requests are skipped silently.
  * `seen` carries the request ids already emitted: the first line of a request
@@ -189,16 +189,16 @@ export const parseTranscriptLines = ({
 // server dedupes on (source, session_id, request_id), which makes that re-read
 // harmless.
 
-/** Most bytes read from any one transcript per Stop. @public */
+/** @description Most bytes read from any one transcript per Stop. @public */
 export const MAX_TRANSCRIPT_BYTES_PER_FILE = 4 * 1024 * 1024;
 
-/** Most bytes read across all of a session's transcripts per Stop. @public */
+/** @description Most bytes read across all of a session's transcripts per Stop. @public */
 export const MAX_TRANSCRIPT_BYTES_PER_STOP = 16 * 1024 * 1024;
 
 const SUBAGENT_FILE = /^agent-.+\.jsonl$/;
 
 /**
- * The subagent transcripts of the session whose main transcript is
+ * @description The subagent transcripts of the session whose main transcript is
  * `transcriptPath`: `<dir>/<session id>/subagents/agent-*.jsonl`, sorted so
  * reads are deterministic. Empty when the directory does not exist.
  *
@@ -221,7 +221,7 @@ export const listSubagentTranscripts = (
 };
 
 /**
- * What one capture pass did.
+ * @description What one capture pass did.
  *
  * @public
  */
@@ -250,7 +250,7 @@ const accountedFor = (
 };
 
 /**
- * Read the new transcript bytes for a session, send the usage rows, and move
+ * @description Read the new transcript bytes for a session, send the usage rows, and move
  * the checkpoints. Never throws.
  *
  * @public

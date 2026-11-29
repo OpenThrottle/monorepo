@@ -1,7 +1,7 @@
 import type { TurnTimelineActivityGroup } from '../turn-tool-groups';
 
 /**
- * The sortOrder of an activity group's first step, used as its stable React key.
+ * @description The sortOrder of an activity group's first step, used as its stable React key.
  * An empty group anchors at 0.
  */
 export const activityGroupAnchor = (

@@ -1,6 +1,6 @@
 import type { AgentConversationMessageAttachmentMimeTypesValue } from '@openthrottle/nestjs-repositories-server';
 
-/** What `POST /attachments` answers with. */
+/** @description What `POST /attachments` answers with. */
 export interface AttachmentUploadResponse {
   readonly byteSize: number;
   readonly height: number | null;
@@ -10,7 +10,7 @@ export interface AttachmentUploadResponse {
   readonly width: number | null;
 }
 
-/** The two fields of multer's in-memory file the controller reads. */
+/** @description The two fields of multer's in-memory file the controller reads. */
 export interface UploadedImageFile {
   readonly buffer: Uint8Array;
   readonly originalName: string | null;

@@ -16,7 +16,7 @@ import type { Task } from '../tasks/task.entity.ts';
 import type { AgentTrajectorySource } from './agent-trajectories.types.ts';
 
 /**
- * Postgres returns numeric as a string (to avoid precision loss). A run's cost fits comfortably in
+ * @description Postgres returns numeric as a string (to avoid precision loss). A run's cost fits comfortably in
  * a JS number, so it is read back as `number | null`; NULL stays NULL (unpriceable, not zero).
  */
 const nullableNumberColumn = {

@@ -1,6 +1,6 @@
 import { slugify } from './slugify';
 
-/** A single on-page heading (h2/h3) derived from a doc's Markdown source. */
+/** @description A single on-page heading (h2/h3) derived from a doc's Markdown source. */
 export interface DocHeading {
   /** Heading level: 2 (section) or 3 (subsection). */
   readonly depth: 2 | 3;
@@ -13,7 +13,7 @@ export interface DocHeading {
 const HEADING_RE = /^(#{2,3})\s+(.*\S)\s*$/u;
 const FENCE_RE = /^(?:```|~~~)/u;
 
-/** Strip the inline Markdown that MDX would render away, leaving plain text. */
+/** @description Strip the inline Markdown that MDX would render away, leaving plain text. */
 const stripInlineMarkdown = (value: string): string => {
   return value
     .replace(/`([^`]*)`/gu, '$1')
@@ -23,7 +23,7 @@ const stripInlineMarkdown = (value: string): string => {
 };
 
 /**
- * Extract the h2/h3 heading outline from a Markdown source string, in document
+ * @description Extract the h2/h3 heading outline from a Markdown source string, in document
  * order, skipping fenced code blocks (so a `## comment` inside a code sample is
  * never mistaken for a heading). Ids are derived with the shared
  * {@link slugify}, so they match the ids the render layer assigns to the same

@@ -31,7 +31,7 @@ export interface UseRolloutProviderOptions<
 }
 
 /**
- * Hydration state machine for {@link RolloutProvider}: cache → fetch → merge.
+ * @description Hydration state machine for {@link RolloutProvider}: cache → fetch → merge.
  *
  * @public
  */

@@ -212,7 +212,7 @@ describe('ChatCheckoutSelector Component — multiple mode', () => {
 });
 
 /**
- * The reported scenario: two `monorepo` checkouts in different GitHub orgs, one
+ * @description The reported scenario: two `monorepo` checkouts in different GitHub orgs, one
  * checkout with no remote at all. Flat display names give the user nothing to
  * pick on, which is what the grouped, qualified, searchable list fixes.
  */
@@ -473,7 +473,7 @@ describe('ChatCheckoutSelector Component — disambiguation', () => {
 });
 
 /**
- * The reported bug's list: personal and org checkouts side by side, every one
+ * @description The reported bug's list: personal and org checkouts side by side, every one
  * of them under `/Users/matt/…` — the shared path prefix cmdk's fuzzy
  * subsequence scoring used to match `visormatt` against on every row.
  */
@@ -515,7 +515,7 @@ const renderSharedPathPrefix = (): RenderResult => {
   );
 };
 
-/** Open the picker and type `search` into it. */
+/** @description Open the picker and type `search` into it. */
 const search = async (
   component: RenderResult,
   query: string,

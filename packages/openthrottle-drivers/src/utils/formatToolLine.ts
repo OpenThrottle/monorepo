@@ -54,7 +54,7 @@ const clipStart = (text: string, max: number): string => {
 };
 
 /**
- * Relative to `cwd` when the path is inside it; otherwise an absolute path keeps its last two
+ * @description Relative to `cwd` when the path is inside it; otherwise an absolute path keeps its last two
  * segments (`cursor-agent/argv.ts`), enough to tell files apart without the long prefix.
  */
 const shortenPath = (path: string, cwd: string): string => {

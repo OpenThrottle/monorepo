@@ -18,7 +18,7 @@ const render = (
     .prompt;
 };
 
-/** The text between the data tags of the only block in a render. */
+/** @description The text between the data tags of the only block in a render. */
 const dataOf = (rendered: string): string => {
   const open = rendered.indexOf(`<webhook-data-${NONCE} `);
   const bodyStart = rendered.indexOf('>', open) + 1;

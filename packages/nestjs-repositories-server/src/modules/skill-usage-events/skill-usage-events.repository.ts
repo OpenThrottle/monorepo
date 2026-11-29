@@ -41,7 +41,7 @@ import type {
 } from './skill-usage-events.types.ts';
 import { isSkillUsageScope } from './skill-usage-scope/skill-usage-scope.utils.ts';
 
-/** Per-skill outcome aggregates used to enrich the start leaderboard. */
+/** @description Per-skill outcome aggregates used to enrich the start leaderboard. */
 interface SkillUsageOutcomeStats {
   readonly abandonedCount: number;
   readonly avgDurationMs: number | null;
@@ -52,7 +52,7 @@ interface SkillUsageOutcomeStats {
 }
 
 /**
- * Composite key for the outcome-stats lookup. Outcomes and starts are both
+ * @description Composite key for the outcome-stats lookup. Outcomes and starts are both
  * grouped by (skill_name, scope), so they must be joined on the same tuple.
  */
 const outcomeStatsKey = (skillName: string, scope: SkillUsageScope): string => {
@@ -68,7 +68,7 @@ const EMPTY_OUTCOME_STATS: SkillUsageOutcomeStats = {
   successCount: 0,
 };
 
-/** Day after `end` (YYYY-MM-DD) as an ISO instant, for a half-open [start, endExclusive) range. */
+/** @description Day after `end` (YYYY-MM-DD) as an ISO instant, for a half-open [start, endExclusive) range. */
 const exclusiveEndInstant = (end: string): string => {
   const date = new Date(`${end}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() + 1);
@@ -77,7 +77,7 @@ const exclusiveEndInstant = (end: string): string => {
 };
 
 /** COUNT/SUM raw → number, coalescing NULL (no rows) to 0. */
-/** The `id` of the first RETURNING row, or null when the insert was skipped. */
+/** @description The `id` of the first RETURNING row, or null when the insert was skipped. */
 const readFirstId = (raw: unknown): string | null => {
   if (!Array.isArray(raw)) {
     return null;
@@ -98,7 +98,7 @@ const toNumber = (value: unknown): number => {
   return value == null ? 0 : Number(value);
 };
 
-/** AVG raw → number | null (NULL when no duration samples). */
+/** @description AVG raw → number | null (NULL when no duration samples). */
 const toAvgOrNull = (value: unknown): number | null => {
   if (value == null) {
     return null;
@@ -109,7 +109,7 @@ const toAvgOrNull = (value: unknown): number | null => {
   return Number.isFinite(n) ? Math.round(n) : null;
 };
 
-/** MAX(timestamptz) raw → Date | null (pg may hand back a Date or an ISO string). */
+/** @description MAX(timestamptz) raw → Date | null (pg may hand back a Date or an ISO string). */
 const toDateOrNull = (value: unknown): Date | null => {
   if (value == null) {
     return null;
@@ -125,7 +125,7 @@ const toDateOrNull = (value: unknown): Date | null => {
 };
 
 /**
- * Narrow a raw SQL scope value to SkillUsageScope.
+ * @description Narrow a raw SQL scope value to SkillUsageScope.
  *
  * The fallback is `third-party`, not `ours`. A CHECK constraint makes an
  * unrecognized value nearly impossible, but "nearly" is doing work during a
@@ -143,18 +143,18 @@ const toSkillUsageScope = (value: unknown): SkillUsageScope => {
   return SKILL_USAGE_SCOPES.THIRD_PARTY;
 };
 
-/** Cap the leaderboard so a noisy window stays UI-friendly. */
+/** @description Cap the leaderboard so a noisy window stays UI-friendly. */
 const BY_SKILL_LIMIT = 50;
 
-/** Cap the deprecated filterOptions lists so they can never grow unbounded. */
+/** @description Cap the deprecated filterOptions lists so they can never grow unbounded. */
 const FILTER_OPTIONS_LIMIT = 50;
-/** Default branch-search page size. */
+/** @description Default branch-search page size. */
 const BRANCH_SEARCH_DEFAULT_LIMIT = 20;
 
-/** Hard upper bound on a branch-search page, regardless of the request. */
+/** @description Hard upper bound on a branch-search page, regardless of the request. */
 const BRANCH_SEARCH_MAX_LIMIT = 50;
 
-/** Clamp a requested branch-search limit into `[1, BRANCH_SEARCH_MAX_LIMIT]`. */
+/** @description Clamp a requested branch-search limit into `[1, BRANCH_SEARCH_MAX_LIMIT]`. */
 const resolveBranchSearchLimit = (limit?: number | null): number => {
   // A non-finite limit falls back to the default rather than clamping to a bound.
   const finiteLimit =
@@ -167,7 +167,7 @@ const resolveBranchSearchLimit = (limit?: number | null): number => {
 };
 
 /**
- * Source label for capture health: NULL and blank collapse to `unknown`.
+ * @description Source label for capture health: NULL and blank collapse to `unknown`.
  * Shared by SELECT, GROUP BY and ORDER BY so Postgres sees one expression.
  */
 const captureSourceExpression = (alias: string): string => {

@@ -14,7 +14,7 @@ const skillMd = (name: string, description = `The ${name} skill`): string => {
   return `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${name}\n`;
 };
 
-/** Writes a valid skill directory (`<root>/<name>/SKILL.md`) under `root`. */
+/** @description Writes a valid skill directory (`<root>/<name>/SKILL.md`) under `root`. */
 const writeSkill = (root: string, name: string, description?: string): void => {
   const dir = join(root, name);
   mkdirSync(dir, { recursive: true });

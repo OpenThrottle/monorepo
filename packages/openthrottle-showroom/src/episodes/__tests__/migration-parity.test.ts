@@ -16,7 +16,7 @@ import { budgetWords, spokenWords } from '../derived.ts';
 import { EPISODES, episodesInReleaseOrder, getEpisode } from '../registry.ts';
 import { resolveVariant } from '../registry.ts';
 
-/** Episode id -> spoken words, as `validate-video-scripts.ts` counted them. */
+/** @description Episode id -> spoken words, as `validate-video-scripts.ts` counted them. */
 const MARKDOWN_WORD_COUNTS: Readonly<Record<string, number>> = {
   '01-what-is-openthrottle': 101,
   '02-one-command-boot': 80,

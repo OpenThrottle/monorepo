@@ -223,7 +223,7 @@ describe('WorkspaceEditorConfigService', () => {
 });
 
 /**
- * Regression: applying editor config left `.openthrottle/workspace-editors.json` untracked and
+ * @description Regression: applying editor config left `.openthrottle/workspace-editors.json` untracked and
  * un-excluded in the user's repo, so their `git status` showed `?? .openthrottle/` — OT residue in
  * someone else's checkout. See OT plan 5a1ac8d1.
  *
@@ -476,7 +476,7 @@ describe('WorkspaceEditorConfigService — foreign repo cleanliness', () => {
 });
 
 /**
- * The clobber hazard, exercised across BOTH features against ONE repo.
+ * @description The clobber hazard, exercised across BOTH features against ONE repo.
  *
  * Foreign-skill injection and workspace-editors each maintain a block in the same
  * `.git/info/exclude`, and each write replaces its own block wholesale. Before blocks became

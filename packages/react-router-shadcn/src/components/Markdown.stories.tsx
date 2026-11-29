@@ -22,7 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Despite the name this does NOT parse Markdown — it renders the content
+ * @description Despite the name this does NOT parse Markdown — it renders the content
  * verbatim inside a `pre`/`code` block. Worth knowing before reaching for it as
  * a renderer.
  */
@@ -34,7 +34,7 @@ export const Default: Story = {
   ),
 };
 
-/** A non-string `content` is JSON-stringified, which is the debug-view use. */
+/** @description A non-string `content` is JSON-stringified, which is the debug-view use. */
 export const ObjectContent: Story = {
   args: {
     content: { size: 'lg', slot: 'button', variant: 'destructive' },

@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { cn } from '../../utils/cn';
 
-/** CommandDialog: Command palette inside a modal. Uses cmdk's Dialog (Radix Dialog). */
+/** @description CommandDialog: Command palette inside a modal. Uses cmdk's Dialog (Radix Dialog). */
 export interface CommandDialogProps extends React.ComponentPropsWithoutRef<
   typeof CmdkCommandDialog
 > {}

@@ -10,7 +10,7 @@
  * would be the same overreach as the green run this plan started from.
  */
 
-/** Reachability of the workspace's MCP servers for one driver, as far as the server can tell. */
+/** @description Reachability of the workspace's MCP servers for one driver, as far as the server can tell. */
 export const DRIVER_MCP_REACHABILITY = {
   /** The CLI resolves the workspace's committed MCP config. */
   attaches: 'attaches',
@@ -21,11 +21,11 @@ export const DRIVER_MCP_REACHABILITY = {
 } as const;
 
 export type DriverMcpReachabilityKey = keyof typeof DRIVER_MCP_REACHABILITY;
-/** One of the {@link DRIVER_MCP_REACHABILITY} values. */
+/** @description One of the {@link DRIVER_MCP_REACHABILITY} values. */
 export type DriverMcpReachabilityValue =
   (typeof DRIVER_MCP_REACHABILITY)[DriverMcpReachabilityKey];
 
-/** Minimal shape this module needs from the `ScheduleFormAgentClis` query. */
+/** @description Minimal shape this module needs from the `ScheduleFormAgentClis` query. */
 export interface DriverMcpOption {
   readonly attachesWorkspaceMcp: boolean;
   readonly driver: string;

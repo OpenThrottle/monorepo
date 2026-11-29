@@ -27,12 +27,12 @@ import {
   FOREIGN_SKILL_MATERIALIZATION_LAYER,
 } from '../types/foreign-skill-injection.ts';
 
-/** Every non-curated layer, matched against a ledger filename's `.<layer>.json` suffix. */
+/** @description Every non-curated layer, matched against a ledger filename's `.<layer>.json` suffix. */
 const SUFFIXED_LAYERS: readonly ForeignSkillMaterializationLayerValue[] = [
   FOREIGN_SKILL_MATERIALIZATION_LAYER.WORKTREE_OVERLAY,
 ];
 
-/** Structural guard so JSON.parse output can be narrowed without a cast. */
+/** @description Structural guard so JSON.parse output can be narrowed without a cast. */
 const isForeignSkillLedger = (value: unknown): value is ForeignSkillLedger => {
   if (typeof value !== 'object' || value === null) {
     return false;

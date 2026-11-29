@@ -8,7 +8,7 @@ import { Factory } from 'fishery';
 import type { RepositoryCheckout } from './repository-checkout.entity.ts';
 
 /**
- * Factory for building RepositoryCheckout-shaped objects (plain data for mocks / tests): a live,
+ * @description Factory for building RepositoryCheckout-shaped objects (plain data for mocks / tests): a live,
  * unmanaged primary checkout by default.
  * Override any field via .build({ kind: 'worktree' }) or .buildList(3, { userId: '...' }).
  * @public

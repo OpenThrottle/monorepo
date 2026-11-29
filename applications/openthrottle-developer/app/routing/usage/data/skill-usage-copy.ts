@@ -4,7 +4,7 @@
  */
 
 /**
- * Who a captured invocation belongs to.
+ * @description Who a captured invocation belongs to.
  *
  * DUPLICATED ON PURPOSE. The canonical declaration is `SKILL_USAGE_SCOPES` in
  * `packages/nestjs-repositories-server/src/modules/skill-usage-events/skill-usage-events.constants.ts`,
@@ -22,15 +22,15 @@ export const SKILL_USAGE_SCOPES = {
 } as const;
 
 export type SkillUsageScopesKey = keyof typeof SKILL_USAGE_SCOPES;
-/** One scope member. */
+/** @description One scope member. */
 export type SkillUsageScopesValue =
   (typeof SKILL_USAGE_SCOPES)[SkillUsageScopesKey];
 
-/** A selected scope, or `null` for "all scopes". */
+/** @description A selected scope, or `null` for "all scopes". */
 export type SkillUsageScopeFilter = SkillUsageScopesValue | null;
 
 /**
- * Badge colour per scope, from the `color` options `Badge` actually supports
+ * @description Badge colour per scope, from the `color` options `Badge` actually supports
  * (see `packages/react-router-shadcn/src/components/Badge.tsx`, whose palette
  * is a documented versioned contract). Deliberately a `Record` over the scope
  * union and not a ternary: the Scope tile used to read
@@ -50,7 +50,7 @@ export const SKILL_USAGE_SCOPE_BADGE_COLORS: Record<
 };
 
 /**
- * The scope doc that explains why outcome and duration are usually unmeasured
+ * @description The scope doc that explains why outcome and duration are usually unmeasured
  * ("The outcome model" and "duration_ms is null on every automatic path").
  */
 export const SKILL_USAGE_TELEMETRY_SCOPE_DOC_HREF = `https://github.com/OpenThrottle/monorepo/blob/main/docs/monorepo/skill-usage-telemetry-scope.md`;

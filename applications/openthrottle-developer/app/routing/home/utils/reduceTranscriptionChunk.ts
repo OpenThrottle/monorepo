@@ -2,7 +2,7 @@ import type { TranscriptionStreamChunkFragment } from '~/__generated__/graphql';
 import type { TranscriptionSnapshot } from '~/routing/home/types';
 
 /**
- * Pure reducer: keep the highest-sortOrder snapshot (replace, never append).
+ * @description Pure reducer: keep the highest-sortOrder snapshot (replace, never append).
  * Out-of-order or duplicate chunks are dropped; `done` latches once seen.
  */
 export function reduceTranscriptionChunk(

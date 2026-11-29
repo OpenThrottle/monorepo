@@ -10,7 +10,7 @@ import { ChartTooltip } from './ChartTooltip';
 import { ChartTooltipContent } from './ChartTooltipContent';
 
 /**
- * `Chart` is the low-level toolkit the `Simple*Chart` components are built on:
+ * @description `Chart` is the low-level toolkit the `Simple*Chart` components are built on:
  * `ChartContainer` supplies config through context and publishes each series
  * colour as a `--color-{key}` CSS variable, which the Recharts children then
  * reference. Reach for it when a `Simple*Chart` cannot express the chart;
@@ -53,7 +53,7 @@ export const Default: Story = {
   ),
 };
 
-/** `ChartTooltip` + `ChartTooltipContent` read labels from the same config. */
+/** @description `ChartTooltip` + `ChartTooltipContent` read labels from the same config. */
 export const WithTooltip: Story = {
   render: () => (
     <div className="h-64 w-[32rem]">

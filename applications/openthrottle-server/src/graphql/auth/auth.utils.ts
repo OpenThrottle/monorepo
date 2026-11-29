@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import type { JwtSecretPolicyInput } from './auth.types.ts';
 
 /**
- * SHA-256 digests of JWT secrets committed to the repo's `.env.default` files.
+ * @description SHA-256 digests of JWT secrets committed to the repo's `.env.default` files.
  * Stored as hashes so the literal is not repeated here. Add a digest whenever
  * a new committed default appears (`node -e` + `crypto.createHash('sha256')`).
  */

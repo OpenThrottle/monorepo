@@ -1,14 +1,14 @@
 export const AUTH_COOKIE_MAX_AGE_DAYS = 7;
 
 /**
- * Default cookie `Path` attribute. Shared across all four consuming apps.
+ * @description Default cookie `Path` attribute. Shared across all four consuming apps.
  * Extension point: if per-app divergence is ever needed, pass an override
  * through `AuthCookieOptions` rather than editing this default.
  */
 export const AUTH_COOKIE_PATH = '/';
 
 /**
- * Default cookie `SameSite` attribute. Shared across all four consuming apps.
+ * @description Default cookie `SameSite` attribute. Shared across all four consuming apps.
  * Extension point: if an app needs `Strict`, pass an override through
  * `AuthCookieOptions` rather than editing this default.
  */
@@ -19,7 +19,7 @@ interface WindowEnv {
 }
 
 /**
- * Narrowing type guard for the `env` object the host app injects onto
+ * @description Narrowing type guard for the `env` object the host app injects onto
  * `window` at runtime. Avoids an unchecked `as unknown as` cast: we only
  * conclude `env` is present once we've verified it is a non-null object.
  */

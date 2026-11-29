@@ -37,7 +37,7 @@ import { episode as epL2SetupFromScratch } from './L2-setup-from-scratch/episode
 import type { Variant, VideoEpisode } from './types.ts';
 
 /**
- * Every episode, keyed by id — the whole of Season 1.
+ * @description Every episode, keyed by id — the whole of Season 1.
  */
 export const EPISODES: Readonly<Record<string, VideoEpisode>> = {
   [ep01WhatIsOpenthrottle.id]: ep01WhatIsOpenthrottle,

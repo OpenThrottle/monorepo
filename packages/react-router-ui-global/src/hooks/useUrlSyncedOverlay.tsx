@@ -3,7 +3,7 @@ import type { NavigateOptions } from 'react-router';
 import { useSearchParams } from 'react-router';
 
 /**
- * Options for {@link useUrlSyncedOverlay}. Prefer **feature-prefixed** `param` keys in app code.
+ * @description Options for {@link useUrlSyncedOverlay}. Prefer **feature-prefixed** `param` keys in app code.
  */
 export interface UseUrlSyncedOverlayOptions {
   /** Extra keys removed when closing (nested child params). */
@@ -17,7 +17,7 @@ export interface UseUrlSyncedOverlayOptions {
 }
 
 /**
- * Return value of {@link useUrlSyncedOverlay}.
+ * @description Return value of {@link useUrlSyncedOverlay}.
  */
 export interface UseUrlSyncedOverlayResult {
   /** Radix overlay root `onOpenChange`. */

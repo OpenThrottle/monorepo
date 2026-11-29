@@ -29,7 +29,7 @@ const createDraft = async (
   return createBlogPost;
 };
 
-/** Tries one slug per attempt, sequentially, until one is free. */
+/** @description Tries one slug per attempt, sequentially, until one is free. */
 const createWithFreshSlug = async (
   request: Request,
   attemptsLeft: number,

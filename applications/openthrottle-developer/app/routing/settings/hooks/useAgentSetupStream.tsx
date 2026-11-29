@@ -21,7 +21,7 @@ export interface UseAgentSetupStreamResult {
   readonly error: string | null;
 }
 
-/** Subscribe to a run's output. `runId` null/empty ⇒ inert (no subscription, empty state). */
+/** @description Subscribe to a run's output. `runId` null/empty ⇒ inert (no subscription, empty state). */
 export function useAgentSetupStream(
   runId: string | null,
 ): UseAgentSetupStreamResult {

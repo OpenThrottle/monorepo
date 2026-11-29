@@ -17,7 +17,7 @@ const VARIANTS: readonly NonNullable<ToggleGroupProps['variant']>[] = [
 ];
 
 /**
- * Like `Accordion`, the root's props are a discriminated union on `type`, so
+ * @description Like `Accordion`, the root's props are a discriminated union on `type`, so
  * each story supplies its own `args` — `single` takes a string `value`,
  * `multiple` takes an array. That is also why `ToggleGroupProps` is an exported
  * `type` rather than an `interface`: a union cannot be `extend`ed.
@@ -46,7 +46,7 @@ export const Default: Story = {
   ),
 };
 
-/** `type="multiple"` keeps several items pressed at once. */
+/** @description `type="multiple"` keeps several items pressed at once. */
 export const Multiple: Story = {
   args: { defaultValue: ['bold', 'underline'], type: 'multiple' },
   render: (args) => (

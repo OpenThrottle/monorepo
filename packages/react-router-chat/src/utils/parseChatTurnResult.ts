@@ -3,7 +3,7 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import type { ChatTurnResult } from '../types';
 import { nullableString } from './nullableString';
 
-/** Parses a `send-agent-message` action payload, or null when it is not a turn result. */
+/** @description Parses a `send-agent-message` action payload, or null when it is not a turn result. */
 export const parseChatTurnResult = (data: unknown): ChatTurnResult | null => {
   if (!isRecord(data)) {
     return null;

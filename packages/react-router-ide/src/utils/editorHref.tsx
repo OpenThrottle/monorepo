@@ -10,7 +10,7 @@ export interface EditorHrefOptions {
 }
 
 /**
- * Build an "open in editor" deep link for an absolute filesystem path, e.g.
+ * @description Build an "open in editor" deep link for an absolute filesystem path, e.g.
  * `vscode://file/abs/path:line:column`.
  *
  * @public

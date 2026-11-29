@@ -1,7 +1,7 @@
 import type { ChatMessage } from '../types';
 
 /**
- * Id of the last `user` message in the thread, or null when there is none. A
+ * @description Id of the last `user` message in the thread, or null when there is none. A
  * change in this id between renders means the user just sent a new message —
  * which is what re-pins the thread to the bottom. Kept out of
  * {@link ChatThread} per the repo's component/utils split.

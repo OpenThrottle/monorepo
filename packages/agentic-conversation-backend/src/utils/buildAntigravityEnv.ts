@@ -10,7 +10,7 @@ import { antigravityDriver } from '@openthrottle/openthrottle-drivers';
 import { pickChatHostEnv } from './host-env.ts';
 
 /**
- * Build a minimal allowlisted environment for the spawned child. `extra` (the run's `mcpEnv`) is
+ * @description Build a minimal allowlisted environment for the spawned child. `extra` (the run's `mcpEnv`) is
  * merged on top: the host env stays allowlisted, and only the explicit server-provided keys are
  * admitted. Shared with the ACP spec, which launches the same binary as `agy acp`.
  */

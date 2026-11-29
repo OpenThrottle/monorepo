@@ -14,7 +14,7 @@ vi.mock('../streamChatCompletion.ts', () => ({
   streamChatCompletion: streamChatCompletionMock,
 }));
 
-/** Fake underlying OpenAI stream: deltas then a terminal done. */
+/** @description Fake underlying OpenAI stream: deltas then a terminal done. */
 async function* fakeStream(
   deltas: ReadonlyArray<string>,
 ): AsyncGenerator<{ delta: string; done: boolean }> {

@@ -22,7 +22,7 @@ vi.mock('formik', () => ({
 import { useForm } from '../useForm';
 
 /**
- * Present a structural test double as its real type. The public overload hands
+ * @description Present a structural test double as its real type. The public overload hands
  * the caller `T`; the implementation stays `unknown`-typed, so the mock
  * boundary needs no `as` cast. `onSubmit` only reads `event.preventDefault`, so
  * a partial React synthetic event is sufficient here.

@@ -4,7 +4,7 @@ import { GqlExecutionContext } from '@nestjs/graphql';
 import { ThrottlerGuard } from '@nestjs/throttler';
 
 /**
- * GraphQL execution context shape produced by the server's `context` factory.
+ * @description GraphQL execution context shape produced by the server's `context` factory.
  */
 interface GraphqlThrottlerContext {
   readonly req?: GraphqlThrottlerRequest;
@@ -12,14 +12,14 @@ interface GraphqlThrottlerContext {
 }
 
 /**
- * HTTP request as seen on the GraphQL context (Express request under Apollo).
+ * @description HTTP request as seen on the GraphQL context (Express request under Apollo).
  */
 interface GraphqlThrottlerRequest extends Record<string, unknown> {
   readonly res?: Record<string, unknown>;
 }
 
 /**
- * Minimal `GraphQLResolveInfo` shape needed to detect the operation kind.
+ * @description Minimal `GraphQLResolveInfo` shape needed to detect the operation kind.
  */
 interface GraphqlThrottlerInfo {
   readonly operation?: { readonly operation?: string };

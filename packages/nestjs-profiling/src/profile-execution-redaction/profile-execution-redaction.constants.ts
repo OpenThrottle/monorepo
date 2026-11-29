@@ -18,11 +18,11 @@ export const DEFAULT_REDACTION_DENYLIST: readonly string[] = [
   'token',
 ];
 
-/** Placeholder substituted for any redacted value. */
+/** @description Placeholder substituted for any redacted value. */
 export const REDACTED_PLACEHOLDER = '[REDACTED]';
 
-/** Placeholder substituted when the configured max depth is exceeded. */
+/** @description Placeholder substituted when the configured max depth is exceeded. */
 export const TRUNCATED_DEPTH_PLACEHOLDER = '[TRUNCATED:depth]';
 
-/** Placeholder substituted when a string exceeds the configured max length. */
+/** @description Placeholder substituted when a string exceeds the configured max length. */
 export const TRUNCATED_SIZE_PLACEHOLDER = '[TRUNCATED:size]';

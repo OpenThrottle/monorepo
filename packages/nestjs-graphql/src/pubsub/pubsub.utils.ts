@@ -4,7 +4,7 @@ import { PubSub } from 'graphql-subscriptions';
 import type { CreatePubSubOptions } from './pubsub.types.ts';
 import { RedisPubSubEngine } from './redis-pubsub-engine.strategy.ts';
 
-/** Namespace for GraphQL topics on the shared Redis, apart from `plan:*:cancel` and BullMQ keys. */
+/** @description Namespace for GraphQL topics on the shared Redis, apart from `plan:*:cancel` and BullMQ keys. */
 const CHANNEL_NAMESPACE = 'gql';
 
 /**

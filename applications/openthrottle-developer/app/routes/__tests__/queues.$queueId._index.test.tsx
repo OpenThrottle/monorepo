@@ -64,7 +64,7 @@ const mockLoaderData = {
 type QueueMatches = Route.ComponentProps['matches'];
 type QueueLoaderData = Route.ComponentProps['loaderData'];
 
-/** Build a fully-typed `matches` tuple for the QueueDetailIndex component (which ignores it). */
+/** @description Build a fully-typed `matches` tuple for the QueueDetailIndex component (which ignores it). */
 const buildQueueMatches = (loaderData: QueueLoaderData): QueueMatches => {
   const rootData = {
     backgroundActivities: [],

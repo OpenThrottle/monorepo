@@ -13,7 +13,7 @@ import { createPlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-u
 import type { PlanRunFinalizePort } from '../../types/plan-run-finalize-port.ts';
 const execFileAsync = promisify(execFile);
 
-/** Runs git in `cwd`, returning trimmed stdout; throws on a non-zero exit. */
+/** @description Runs git in `cwd`, returning trimmed stdout; throws on a non-zero exit. */
 export const git = async (
   cwd: string,
   args: readonly string[],
@@ -39,7 +39,7 @@ const configureIdentity = async (cwd: string): Promise<void> => {
   await git(cwd, ['config', 'core.hooksPath', '.git/hooks']);
 };
 
-/** A plain repository on `main` with one commit; no remote. */
+/** @description A plain repository on `main` with one commit; no remote. */
 export const createLocalRepo = async (): Promise<string> => {
   const root = await mkdtemp(join(tmpdir(), 'ot-loop-repo-'));
 
@@ -100,7 +100,7 @@ export const createRemoteFixture = async (): Promise<RemoteFixture> => {
   return { advanceMain, origin, root, work };
 };
 
-/** Commits one file with the given message on the current branch. */
+/** @description Commits one file with the given message on the current branch. */
 export const commitFile = async (
   cwd: string,
   file: string,
@@ -172,7 +172,7 @@ export interface RecordingPort {
   readonly port: PlanRunFinalizePort;
 }
 
-/** plan_output appends are recorded; every other OT read fails (finalize treats those as best effort). */
+/** @description plan_output appends are recorded; every other OT read fails (finalize treats those as best effort). */
 export const createRecordingPort = (): RecordingPort => {
   const outputs: string[] = [];
   const port: PlanRunFinalizePort = {

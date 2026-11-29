@@ -42,7 +42,7 @@ interface ExportedBinding {
   readonly shape: ExportShape;
 }
 
-/** The decorator each provider kind's one exported class must carry. */
+/** @description The decorator each provider kind's one exported class must carry. */
 const PROVIDER_DECORATORS: Readonly<Record<string, string>> = {
   controller: 'Controller',
   module: 'Module',
@@ -59,7 +59,7 @@ interface AllowedExports {
   readonly shapes: readonly ExportShape[];
 }
 
-/** What each kind without a decorated class may export, and how the message names it. */
+/** @description What each kind without a decorated class may export, and how the message names it. */
 const ALLOWED_SHAPES: Readonly<Record<string, AllowedExports>> = {
   constants: {
     homes: {},
@@ -80,7 +80,7 @@ const ALLOWED_SHAPES: Readonly<Record<string, AllowedExports>> = {
   utils: { homes: {}, label: 'functions', shapes: ['function'] },
 };
 
-/** Where a misplaced export belongs, by its shape. */
+/** @description Where a misplaced export belongs, by its shape. */
 const HOME_BY_SHAPE: Readonly<Record<ExportShape, string>> = {
   class: 'its own `<name>/<name>.<kind>.ts` folder',
   constant: '`<folder>.constants.ts`',
@@ -118,7 +118,7 @@ const isFunctionInit = (init: TSESTree.Expression | null): boolean => {
   );
 };
 
-/** Classifies one top-level declaration into the bindings it declares. */
+/** @description Classifies one top-level declaration into the bindings it declares. */
 const bindingsOf = (
   declaration: TSESTree.Node,
   node: TSESTree.Node,
@@ -174,7 +174,7 @@ const bindingsOf = (
   }
 };
 
-/** Top-level statements that declare a binding `export { … }` can name. */
+/** @description Top-level statements that declare a binding `export { … }` can name. */
 const DECLARATION_TYPES: ReadonlySet<string> = new Set([
   'ClassDeclaration',
   'FunctionDeclaration',
@@ -185,7 +185,7 @@ const DECLARATION_TYPES: ReadonlySet<string> = new Set([
   'VariableDeclaration',
 ]);
 
-/** Every binding the module exports, with its shape. */
+/** @description Every binding the module exports, with its shape. */
 const collectExports = (program: TSESTree.Program): ExportedBinding[] => {
   const topLevel = new Map<string, TSESTree.Node>();
   for (const statement of program.body) {

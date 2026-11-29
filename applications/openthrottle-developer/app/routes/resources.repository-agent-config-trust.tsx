@@ -3,7 +3,7 @@ import { executeGraphqlWithAuth } from '@openthrottle/react-router-graphql';
 import type { Route } from '@/app/routes/+types/resources.repository-agent-config-trust';
 import { UpdateRepositoryDocument } from '~/__generated__/graphql';
 
-/** JSON shape returned to the repository detail's trust action. */
+/** @description JSON shape returned to the repository detail's trust action. */
 export interface RepositoryAgentConfigTrustActionResult {
   readonly errorMessage: string | null;
   readonly repositoryId: string;
@@ -11,7 +11,7 @@ export interface RepositoryAgentConfigTrustActionResult {
 }
 
 /**
- * Resource route action backing the repository detail's one-click trust action —
+ * @description Resource route action backing the repository detail's one-click trust action —
  * `POST /resources/repository-agent-config-trust` with `repositoryId` + `trusted` fields.
  *
  * The mutation sends ONLY `agentConfigTrusted` and `id`, so a trust flip cannot clobber the

@@ -15,7 +15,7 @@ import { isRenderableMessage } from '../utils/isRenderableMessage';
 type ToasterTheme = NonNullable<SonnerToasterProps['theme']>;
 
 /**
- * Toast entry points whose first argument is a display message. A message that
+ * @description Toast entry points whose first argument is a display message. A message that
  * would render empty must never surface a toast — Sonner would otherwise show
  * an empty, bodyless toast (the bug this guards against). The non-message
  * methods (`promise`/`custom`/`dismiss`/`getToasts`/…) are left untouched;
@@ -31,7 +31,7 @@ const MESSAGE_METHODS = new Set([
 ]);
 
 /**
- * A toast surfaces only when its first argument carries visible content, so a
+ * @description A toast surfaces only when its first argument carries visible content, so a
  * nullish or non-ReactNode message can never surface a bodyless toast (nor crash
  * React on render). Delegates to the shared {@link isRenderableMessage} predicate
  * — the single source of truth also consumed by the in-app notifications store —
@@ -73,7 +73,7 @@ export const toast: typeof sonnerToast = new Proxy(sonnerToast, {
 });
 
 /**
- * Per-type toast surface colors, mirroring the shared Badge named-hue contract
+ * @description Per-type toast surface colors, mirroring the shared Badge named-hue contract
  * (`border-{hue}-500/50 bg-{hue}-500/20`). Written as full literal class strings
  * so Tailwind's JIT can see and emit them — never build them dynamically. Sonner
  * applies each key only to toasts of that `data-type`, so `loading` and

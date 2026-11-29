@@ -7,13 +7,13 @@
  */
 
 /**
- * Canonical Jest-style lifecycle phases (normalized after parse).
+ * @description Canonical Jest-style lifecycle phases (normalized after parse).
  */
 export type JobRunHookPhase =
   'afterAll' | 'afterEach' | 'beforeAll' | 'beforeEach';
 
 /**
- * Legacy wire values accepted on read; mapped to canonical phases in parse.
+ * @description Legacy wire values accepted on read; mapped to canonical phases in parse.
  */
 export type JobRunHookPhaseWire =
   | 'after_run'
@@ -24,32 +24,32 @@ export type JobRunHookPhaseWire =
   | 'beforeEach';
 
 /**
- * How hook failure affects the job (see {@link resolveJobRunHookOnFailure}).
+ * @description How hook failure affects the job (see {@link resolveJobRunHookOnFailure}).
  */
 export type JobRunHookOnFailure = 'block' | 'ignore' | 'warn';
 
 /**
- * Matches {@link JobRunHookEntry} variants.
+ * @description Matches {@link JobRunHookEntry} variants.
  */
 export type JobRunHookKind = 'prompt_profile' | 'skill';
 
 /**
- * Layer-1-style prompt delivery for `prompt_profile` hooks.
+ * @description Layer-1-style prompt delivery for `prompt_profile` hooks.
  */
 export type JobRunHookPromptDelivery = 'file' | 'named';
 
 /**
- * BullMQ plan job discriminant; mirrors `RunPlanJobData.runKind`.
+ * @description BullMQ plan job discriminant; mirrors `RunPlanJobData.runKind`.
  */
 export type JobRunHookRunKind = 'orchestrator' | 'spawn';
 
 /**
- * Terminal task outcome for afterEach hooks and conditions.
+ * @description Terminal task outcome for afterEach hooks and conditions.
  */
 export type JobRunHookTaskOutcome = 'blocked' | 'completed' | 'failed';
 
 /**
- * Optional filters; all fields omitted means “always run” for that phase.
+ * @description Optional filters; all fields omitted means “always run” for that phase.
  */
 export interface JobRunHookConditions {
   /**
@@ -80,7 +80,7 @@ export interface JobRunHookConditions {
 }
 
 /**
- * Fields shared by every hook entry.
+ * @description Fields shared by every hook entry.
  */
 export interface JobRunHookEntryBase {
   readonly conditions?: JobRunHookConditions;
@@ -97,7 +97,7 @@ export interface JobRunHookEntryBase {
 }
 
 /**
- * `prompt_profile` + `named`: command-style path (e.g. `/agents/seo`).
+ * @description `prompt_profile` + `named`: command-style path (e.g. `/agents/seo`).
  * Resolved like `PlanRunTuningSettings.prompt` / `--prompt`.
  */
 export interface JobRunHookPromptProfileNamed extends JobRunHookEntryBase {
@@ -107,7 +107,7 @@ export interface JobRunHookPromptProfileNamed extends JobRunHookEntryBase {
 }
 
 /**
- * `prompt_profile` + `file`: repo-relative or absolute UTF-8 prompt file.
+ * @description `prompt_profile` + `file`: repo-relative or absolute UTF-8 prompt file.
  * Resolved like `PlanRunTuningSettings.promptFile` / `--prompt-file`.
  */
 export interface JobRunHookPromptProfileFile extends JobRunHookEntryBase {
@@ -117,7 +117,7 @@ export interface JobRunHookPromptProfileFile extends JobRunHookEntryBase {
 }
 
 /**
- * Repo skill under `.agents/skills` (SKILL.md path).
+ * @description Repo skill under `.agents/skills` (SKILL.md path).
  */
 export interface JobRunHookSkill extends JobRunHookEntryBase {
   readonly kind: 'skill';
@@ -126,20 +126,20 @@ export interface JobRunHookSkill extends JobRunHookEntryBase {
 }
 
 /**
- * Discriminated hook entry: phase + kind + delivery-specific target fields.
+ * @description Discriminated hook entry: phase + kind + delivery-specific target fields.
  */
 export type JobRunHookEntry =
   JobRunHookPromptProfileFile | JobRunHookPromptProfileNamed | JobRunHookSkill;
 
 /**
- * Plan-scoped hook list (versioned with plan; copied onto enqueue payload).
+ * @description Plan-scoped hook list (versioned with plan; copied onto enqueue payload).
  */
 export interface JobRunHooksConfig {
   readonly hooks: readonly JobRunHookEntry[];
 }
 
 /**
- * Task context for beforeEach / afterEach hook evaluation and prompts.
+ * @description Task context for beforeEach / afterEach hook evaluation and prompts.
  */
 export interface JobRunHookTaskContext {
   readonly category: string | undefined;
@@ -149,32 +149,32 @@ export interface JobRunHookTaskContext {
 }
 
 /**
- * Default timeout when {@link JobRunHookEntryBase.timeoutSeconds} is omitted.
+ * @description Default timeout when {@link JobRunHookEntryBase.timeoutSeconds} is omitted.
  */
 export const DEFAULT_JOB_RUN_HOOK_TIMEOUT_SECONDS = 600;
 
 /**
- * Max hooks per phase (abuse guard).
+ * @description Max hooks per phase (abuse guard).
  */
 export const MAX_JOB_RUN_HOOKS_PER_PHASE = 10;
 
 /**
- * Max total hooks on a plan.
+ * @description Max total hooks on a plan.
  */
 export const MAX_JOB_RUN_HOOKS_TOTAL = 20;
 
 /**
- * Max string field length for paths / prompts.
+ * @description Max string field length for paths / prompts.
  */
 export const MAX_JOB_RUN_HOOK_STRING_LEN = 8192;
 
 /**
- * Upper bound for {@link JobRunHookEntryBase.timeoutSeconds}.
+ * @description Upper bound for {@link JobRunHookEntryBase.timeoutSeconds}.
  */
 export const MAX_JOB_RUN_HOOK_TIMEOUT_SECONDS = 7 * 24 * 3600;
 
 /**
- * Allowed repo-relative prefixes for {@link JobRunHookSkill.skillPath}.
+ * @description Allowed repo-relative prefixes for {@link JobRunHookSkill.skillPath}.
  */
 export const JOB_RUN_HOOK_SKILL_PATH_PREFIXES = ['.agents/skills/'] as const;
 
@@ -186,7 +186,7 @@ const PHASE_SORT_ORDER: Readonly<Record<JobRunHookPhase, number>> = {
 };
 
 /**
- * Maps legacy wire phase strings to canonical {@link JobRunHookPhase}.
+ * @description Maps legacy wire phase strings to canonical {@link JobRunHookPhase}.
  */
 export const normalizeJobRunHookPhase = (
   wire: JobRunHookPhaseWire,
@@ -198,7 +198,7 @@ export const normalizeJobRunHookPhase = (
 };
 
 /**
- * Default {@link JobRunHookOnFailure} when omitted on an entry.
+ * @description Default {@link JobRunHookOnFailure} when omitted on an entry.
  */
 export const defaultJobRunHookOnFailure = (
   phase: JobRunHookPhase,
@@ -211,7 +211,7 @@ export const defaultJobRunHookOnFailure = (
 };
 
 /**
- * Resolves effective failure policy for a hook entry.
+ * @description Resolves effective failure policy for a hook entry.
  */
 export const resolveJobRunHookOnFailure = (
   entry: Pick<JobRunHookEntry, 'onFailure' | 'phase'>,
@@ -220,7 +220,7 @@ export const resolveJobRunHookOnFailure = (
 };
 
 /**
- * Sort key: beforeAll → beforeEach → afterEach → afterAll, then `order`, then stable index.
+ * @description Sort key: beforeAll → beforeEach → afterEach → afterAll, then `order`, then stable index.
  */
 export const compareJobRunHookEntries = (
   a: Pick<JobRunHookEntry, 'order' | 'phase'>,
@@ -233,7 +233,7 @@ export const compareJobRunHookEntries = (
 };
 
 /**
- * Returns a copy sorted for execution order.
+ * @description Returns a copy sorted for execution order.
  */
 export const sortJobRunHookEntries = (
   hooks: readonly JobRunHookEntry[],
@@ -242,7 +242,7 @@ export const sortJobRunHookEntries = (
 };
 
 /**
- * Short label for plan output stream / logs.
+ * @description Short label for plan output stream / logs.
  */
 export const formatJobRunHookEntryLabel = (entry: JobRunHookEntry): string => {
   const phase = entry.phase;
@@ -260,7 +260,7 @@ export const formatJobRunHookEntryLabel = (entry: JobRunHookEntry): string => {
 };
 
 /**
- * True when the phase runs at plan scope (once per plan run).
+ * @description True when the phase runs at plan scope (once per plan run).
  */
 export const isPlanScopedJobRunHookPhase = (
   phase: JobRunHookPhase,
@@ -269,7 +269,7 @@ export const isPlanScopedJobRunHookPhase = (
 };
 
 /**
- * True when the phase runs at task scope (per task transition).
+ * @description True when the phase runs at task scope (per task transition).
  */
 export const isTaskScopedJobRunHookPhase = (
   phase: JobRunHookPhase,

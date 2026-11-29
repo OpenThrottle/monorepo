@@ -16,7 +16,7 @@
  * failure never poisons the cache.
  */
 
-/** Per-call freshness bounds for {@link StaleWhileRevalidateCache.get}. */
+/** @description Per-call freshness bounds for {@link StaleWhileRevalidateCache.get}. */
 export interface SwrTtls {
   /**
    * Hard TTL in ms. Past this the snapshot is too stale to serve and the next
@@ -39,7 +39,7 @@ interface CacheEntry<T> {
 }
 
 /**
- * A single-slot stale-while-revalidate cache. Construct one per cached value and
+ * @description A single-slot stale-while-revalidate cache. Construct one per cached value and
  * call {@link get} with a loader that performs the (expensive) scan.
  *
  * @public

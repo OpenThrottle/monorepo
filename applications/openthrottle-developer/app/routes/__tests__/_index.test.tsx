@@ -17,7 +17,7 @@ import { renderRouteHarness } from '~/testing/route-fixtures';
 import Index, { shouldRevalidate } from '../_index';
 
 /**
- * Render the home route with a stub `/resources/agent-conversations` action so
+ * @description Render the home route with a stub `/resources/agent-conversations` action so
  * the sidebar's mount-time conversation list fetch resolves (empty) instead of
  * 404-ing into the router error boundary.
  */

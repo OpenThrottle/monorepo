@@ -12,7 +12,7 @@ export interface BlogPostCursor {
 }
 
 /**
- * Keyset cursor for the admin list, ordered `updated_at DESC, id DESC`. Same wire format as
+ * @description Keyset cursor for the admin list, ordered `updated_at DESC, id DESC`. Same wire format as
  * {@link BlogPostCursor} (ISO timestamp at database precision, `|`, id), but typed separately so
  * a public cursor is never mistaken for an admin one at the call site.
  */

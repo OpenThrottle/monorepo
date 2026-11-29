@@ -1,10 +1,10 @@
 import type { ServiceAccountCredentialFieldsFragment } from '~/__generated__/graphql';
 import { optionalTrimmedString } from '~/routing/settings/utils/workspace-settings-action';
 
-/** URL search param for the selected service account on Settings → Keys. */
+/** @description URL search param for the selected service account on Settings → Keys. */
 export const SETTINGS_KEYS_ACCOUNT_SEARCH_PARAM = 'account';
 
-/** Probe id when no account is selected; credentials for unknown accounts return []. */
+/** @description Probe id when no account is selected; credentials for unknown accounts return []. */
 export const SETTINGS_KEYS_PROBE_SERVICE_ACCOUNT_ID = `00000000-0000-0000-0000-000000000000`;
 
 export type SettingsKeysActionData =

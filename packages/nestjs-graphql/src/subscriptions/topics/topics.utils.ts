@@ -9,7 +9,7 @@
  */
 
 /**
- * Build an instance-scoped topic name: `<entity>:<id>:<facet>`.
+ * @description Build an instance-scoped topic name: `<entity>:<id>:<facet>`.
  *
  * @public
  */
@@ -22,7 +22,7 @@ export function instanceTopic(
 }
 
 /**
- * Build a global-scoped topic name: `<entity>:<facet>`.
+ * @description Build a global-scoped topic name: `<entity>:<facet>`.
  *
  * @public
  */
@@ -31,7 +31,7 @@ export function globalTopic(entity: string, facet: string): string {
 }
 
 /**
- * Topic carrying appended output chunks for a single plan: `plan:<planId>:output`.
+ * @description Topic carrying appended output chunks for a single plan: `plan:<planId>:output`.
  *
  * @public
  */
@@ -40,7 +40,7 @@ export function planOutputTopic(planId: string): string {
 }
 
 /**
- * Inbox messages posted to or changed on a single plan: `plan:<planId>:messages`.
+ * @description Inbox messages posted to or changed on a single plan: `plan:<planId>:messages`.
  *
  * @public
  */
@@ -49,7 +49,7 @@ export function planMessagesTopic(planId: string): string {
 }
 
 /**
- * Lifecycle notifications for a single plan (status/task changes): `plan:<planId>:lifecycle`.
+ * @description Lifecycle notifications for a single plan (status/task changes): `plan:<planId>:lifecycle`.
  *
  * @public
  */
@@ -58,7 +58,7 @@ export function planLifecycleTopic(planId: string): string {
 }
 
 /**
- * Token deltas streamed for a single agent conversation: `conversation:<conversationId>:stream`.
+ * @description Token deltas streamed for a single agent conversation: `conversation:<conversationId>:stream`.
  *
  * @public
  */
@@ -67,7 +67,7 @@ export function conversationStreamTopic(conversationId: string): string {
 }
 
 /**
- * stdout/stderr streamed for a single agent-CLI install/update run:
+ * @description stdout/stderr streamed for a single agent-CLI install/update run:
  * `agent-setup:<runId>:stream`.
  *
  * @public
@@ -77,7 +77,7 @@ export function agentSetupStreamTopic(runId: string): string {
 }
 
 /**
- * Live transcript snapshots for a single transcription session:
+ * @description Live transcript snapshots for a single transcription session:
  * `transcription:<sessionId>:stream`.
  *
  * @public
@@ -87,7 +87,7 @@ export function transcriptionStreamTopic(sessionId: string): string {
 }
 
 /**
- * A user's personal notification feed: `user:<userId>:notifications`.
+ * @description A user's personal notification feed: `user:<userId>:notifications`.
  *
  * @public
  */
@@ -96,7 +96,7 @@ export function userNotificationsTopic(userId: string): string {
 }
 
 /**
- * Global notification firehose (every notification event): `notifications:all`.
+ * @description Global notification firehose (every notification event): `notifications:all`.
  *
  * @public
  */
@@ -105,7 +105,7 @@ export function notificationsFirehoseTopic(): string {
 }
 
 /**
- * Global system alerts: `system:alert`.
+ * @description Global system alerts: `system:alert`.
  *
  * @public
  */
@@ -114,7 +114,7 @@ export function systemAlertTopic(): string {
 }
 
 /**
- * Cross-process cancel signal for a single plan's active run: `plan:<planId>:cancel`.
+ * @description Cross-process cancel signal for a single plan's active run: `plan:<planId>:cancel`.
  * Published by `cancelRun` and delivered to every worker's dedicated control-plane
  * subscriber, which fires the owning process's in-memory AbortController. Best-effort
  * fast path; the durable `plan_runs.cancel_requested_at` marker is the guaranteed
@@ -127,7 +127,7 @@ export function planCancelTopic(planId: string): string {
 }
 
 /**
- * Extract the plan id from a {@link planCancelTopic} channel name, or null when
+ * @description Extract the plan id from a {@link planCancelTopic} channel name, or null when
  * the channel is not a well-formed `plan:<id>:cancel`.
  *
  * @public
@@ -142,7 +142,7 @@ export function parsePlanIdFromCancelTopic(channel: string): string | null {
 }
 
 /**
- * Live tail of a single BullMQ job's keyed run-output lines:
+ * @description Live tail of a single BullMQ job's keyed run-output lines:
  * `bullmq:<queueName>:<jobId>:logs`. Keyed by both the queue and the job id (a
  * job id is only unique within its queue), so this is not a plain
  * {@link instanceTopic}. Publisher and subscriber must build the name here so

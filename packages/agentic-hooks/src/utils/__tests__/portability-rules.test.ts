@@ -16,7 +16,7 @@ import {
 
 const CWD = '/repo';
 
-/** Evidence commands from plan c8eb0bdd's description, verbatim. */
+/** @description Evidence commands from plan c8eb0bdd's description, verbatim. */
 const EVIDENCE = {
   dockerfileFlag: `grep -rn "FROM" . --include=Dockerfile*`,
   dockerfilePath: 'ls applications/openthrottle-server/Dockerfile*',

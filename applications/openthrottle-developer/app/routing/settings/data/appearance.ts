@@ -15,7 +15,7 @@ import { SettingsOnboardingRestore } from '~/routing/settings/components/Setting
 import { APPEARANCE_COPY } from '~/routing/settings/data/copy';
 
 /**
- * The tokens each palette tile shows, in chip order: page ground, the two
+ * @description The tokens each palette tile shows, in chip order: page ground, the two
  * accent-bearing tokens, a chart hue, and the sidebar accent. Enough to tell two
  * palettes apart at a glance without turning the tile into a token dump.
  */
@@ -28,7 +28,7 @@ export const APPEARANCE_SWATCH_TOKEN_NAMES: readonly ThemeTokenName[] = [
 ];
 
 /**
- * Stable ids for the Settings → Appearance groups (`data-section-id`). Module
+ * @description Stable ids for the Settings → Appearance groups (`data-section-id`). Module
  * -local: consumers read ids off `APPEARANCE_SECTIONS` rather than this map, so
  * exporting it would just be dead API surface.
  */
@@ -91,7 +91,7 @@ export const APPEARANCE_SECTIONS: readonly AppearanceSectionEntry[] = [
 ];
 
 /**
- * Chart-token utility classes shown as chips in the appearance preview. Real
+ * @description Chart-token utility classes shown as chips in the appearance preview. Real
  * Tailwind classes (not interpolated) so the JIT compiler keeps them.
  */
 export const APPEARANCE_PREVIEW_CHART_CLASSES: readonly string[] = [
@@ -108,7 +108,7 @@ export interface AppearanceMotionOption {
   readonly value: ReducedMotionModesValue;
 }
 
-/** Options for the motion toggle group, mirroring the theme toggle's shape. */
+/** @description Options for the motion toggle group, mirroring the theme toggle's shape. */
 export const APPEARANCE_MOTION_OPTIONS: readonly AppearanceMotionOption[] = [
   {
     icon: MonitorIcon,

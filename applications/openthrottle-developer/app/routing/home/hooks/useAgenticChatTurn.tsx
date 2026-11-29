@@ -4,7 +4,7 @@ import { useAgenticChatTurn as useSharedAgenticChatTurn } from '@openthrottle/re
 import { ConversationStreamChunkAddedDocument } from '~/__generated__/graphql';
 import { getGraphqlWsClient } from '~/services/getGraphqlWsClient';
 
-/** The shared hook's result, re-typed here so existing importers keep this path. */
+/** @description The shared hook's result, re-typed here so existing importers keep this path. */
 export type UseAgenticChatTurnResult = SharedAgenticChatTurnResult;
 
 /**

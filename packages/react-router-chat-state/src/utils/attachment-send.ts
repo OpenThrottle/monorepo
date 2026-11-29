@@ -1,6 +1,6 @@
 import { CHAT_ATTACHMENT_COPY } from '../data/copy';
 
-/** Input to {@link getAttachmentSendBlocker}. @public */
+/** @description Input to {@link getAttachmentSendBlocker}. @public */
 export interface AttachmentSendState {
   /** Whether the selected model or backend takes image attachments. */
   readonly acceptsImages: boolean;

@@ -9,7 +9,7 @@ export interface DocHeadingAnchorProps {
 }
 
 /**
- * Hover-revealed copy-anchor button rendered beside a doc heading. Copies the
+ * @description Hover-revealed copy-anchor button rendered beside a doc heading. Copies the
  * heading's `#slug` fragment to the clipboard; degrades to a no-op when the
  * Clipboard API is unavailable (older browsers, insecure contexts, tests).
  *

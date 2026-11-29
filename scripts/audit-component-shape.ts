@@ -159,7 +159,7 @@ const countHookSignals = (
 };
 
 /**
- * Analyze one authored component source. Pure and content-based so it is
+ * @description Analyze one authored component source. Pure and content-based so it is
  * unit-testable without the filesystem; `relativePath` is repo-relative.
  */
 export const analyzeComponentSource = (
@@ -254,7 +254,7 @@ const analyze = (absPath: string): FileReport | null => {
   return analyzeComponentSource(content, path.relative(ROOT, absPath));
 };
 
-/** True when an initializer is a `forwardRef(...)` / `React.forwardRef(...)` call. */
+/** @description True when an initializer is a `forwardRef(...)` / `React.forwardRef(...)` call. */
 const isForwardRefInit = (init: ts.Expression | undefined): boolean => {
   if (init === undefined || !ts.isCallExpression(init)) return false;
 
@@ -268,7 +268,7 @@ const isForwardRefInit = (init: ts.Expression | undefined): boolean => {
 };
 
 /**
- * Report for one shadcn primitive file (the variant profile). Pure and
+ * @description Report for one shadcn primitive file (the variant profile). Pure and
  * content-based so it is unit-testable without the filesystem. Mirrors the
  * `component-primitive-shape` ESLint rule's `primitive` profile so the audit
  * and the rule can't disagree.
@@ -286,7 +286,7 @@ export interface PrimitiveReport {
 }
 
 /**
- * Analyze one shadcn primitive source: its exported PascalCase parts, which are
+ * @description Analyze one shadcn primitive source: its exported PascalCase parts, which are
  * `forwardRef`, which lack a paired `<Part>Props` (VR1) or a `displayName`
  * (VR2), and whether it uses the banned trailing `export { … }` block (VR5).
  */

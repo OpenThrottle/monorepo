@@ -34,7 +34,7 @@ const IN_SCOPE_GLOBS = ['applications/*/app/routes/*.{ts,tsx}'];
 const EXCLUDE = /(?:\/__tests__\/|\.test\.tsx?$|\/root\.tsx$)/;
 const OPT_OUT = /route-shape:\s*opt-out/;
 
-/** The React Router route module export surface (keep in sync with the rule). */
+/** @description The React Router route module export surface (keep in sync with the rule). */
 const ALLOWED_ROUTE_EXPORTS: ReadonlySet<string> = new Set([
   'ErrorBoundary',
   'HydrateFallback',

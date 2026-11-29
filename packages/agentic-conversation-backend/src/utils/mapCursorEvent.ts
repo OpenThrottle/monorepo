@@ -17,7 +17,7 @@ const asString = (value: unknown): string | undefined => {
   return isString ? value : undefined;
 };
 
-/** First text block of a cursor `message.content` array, when present. */
+/** @description First text block of a cursor `message.content` array, when present. */
 function messageText(message: unknown): string {
   if (!isRecord(message)) {
     return '';
@@ -31,7 +31,7 @@ function messageText(message: unknown): string {
   return asString(content[0].text) ?? '';
 }
 
-/** `system` → a session-id confirmation chunk on init; otherwise ignored. */
+/** @description `system` → a session-id confirmation chunk on init; otherwise ignored. */
 function mapSystem(
   event: Record<string, unknown>,
 ): ConversationStreamChunk | null {
@@ -48,7 +48,7 @@ function mapSystem(
 }
 
 /**
- * `assistant` → a text delta, but ONLY for a streamed partial: it carries
+ * @description `assistant` → a text delta, but ONLY for a streamed partial: it carries
  * `timestamp_ms` and no `model_call_id`. cursor consolidates text twice, and
  * both repeat deltas already sent, so both are skipped:
  *
@@ -70,7 +70,7 @@ function mapAssistant(
   };
 }
 
-/** `thinking` → a thinking delta; the `completed` marker carries no text. */
+/** @description `thinking` → a thinking delta; the `completed` marker carries no text. */
 function mapThinking(
   event: Record<string, unknown>,
 ): ConversationStreamChunk | null {
@@ -85,14 +85,14 @@ function mapThinking(
   };
 }
 
-/** Keys of a `tool_call` payload that are bookkeeping rather than the tool. */
+/** @description Keys of a `tool_call` payload that are bookkeeping rather than the tool. */
 const TOOL_CALL_RESERVED_KEYS = new Set([
   'hookAdditionalContexts',
   'toolCallId',
 ]);
 
 /**
- * cursor names its tool with a KEY, not a value: `{ toolCallId, readToolCall:
+ * @description cursor names its tool with a KEY, not a value: `{ toolCallId, readToolCall:
  * {…} }` means `read`. Pick the first record-valued non-reserved key and strip
  * the `ToolCall` suffix so the client never has to guess.
  */
@@ -115,7 +115,7 @@ function toolNameOf(toolCall: unknown): string | null {
   return key === null ? null : key.replace(/ToolCall$/, '');
 }
 
-/** The `<kind>ToolCall` record itself (`{ args, result? }`), when present. */
+/** @description The `<kind>ToolCall` record itself (`{ args, result? }`), when present. */
 function toolPayloadOf(toolCall: unknown): Record<string, unknown> | null {
   const key = toolKeyOf(toolCall);
   if (key === null || !isRecord(toolCall)) {
@@ -127,7 +127,7 @@ function toolPayloadOf(toolCall: unknown): Record<string, unknown> | null {
   return isRecord(payload) ? payload : null;
 }
 
-/** Shown when cursor rejects a call without saying why (the common case). */
+/** @description Shown when cursor rejects a call without saying why (the common case). */
 const REJECTED_WITHOUT_REASON = 'Rejected by cursor permissions';
 
 const asNonEmptyString = (value: unknown): string | undefined => {
@@ -137,7 +137,7 @@ const asNonEmptyString = (value: unknown): string | undefined => {
 };
 
 /**
- * The readable failure of a completed tool call, or null when it succeeded.
+ * @description The readable failure of a completed tool call, or null when it succeeded.
  * cursor reports a per-call outcome as exactly one of `result.success`,
  * `result.error` (`{ errorMessage }`) or `result.rejected` (`{ reason }`, the
  * reason usually empty when its permission policy said no).
@@ -164,7 +164,7 @@ function toolFailureOf(payload: Record<string, unknown> | null): string | null {
 }
 
 /**
- * Keys cursor adds to a tool's `args` for its own bookkeeping — ids, the
+ * @description Keys cursor adds to a tool's `args` for its own bookkeeping — ids, the
  * shell parser's working, approval flags. None of it is what the model asked
  * for, so the card's ARGUMENTS leaves it out.
  */
@@ -188,7 +188,7 @@ const TOOL_ARGS_INTERNAL_KEYS = new Set([
   'toolCallId',
 ]);
 
-/** The model-facing arguments of a tool call: `args` minus cursor's own keys. */
+/** @description The model-facing arguments of a tool call: `args` minus cursor's own keys. */
 function toolArgsOf(payload: Record<string, unknown>): unknown {
   const args = payload.args;
   if (!isRecord(args)) {
@@ -201,7 +201,7 @@ function toolArgsOf(payload: Record<string, unknown>): unknown {
 }
 
 /**
- * The output of a successful call: a lone string `content` (mcp,
+ * @description The output of a successful call: a lone string `content` (mcp,
  * getMcpTools) as text, any other `success` record as-is.
  */
 function toolSuccessOf(payload: Record<string, unknown>): unknown {
@@ -215,7 +215,7 @@ function toolSuccessOf(payload: Record<string, unknown>): unknown {
 }
 
 /**
- * `tool_call` → a tool-call chunk on `started`, a tool-result chunk on
+ * @description `tool_call` → a tool-call chunk on `started`, a tool-result chunk on
  * `completed` (the result is embedded inline in the same event). Correlate the
  * two by `call_id`. `toolCall` carries what the card shows: the tool's args on
  * `started`; its outcome on `completed` — the success output, or the failure
@@ -260,7 +260,7 @@ function mapToolCall(
 }
 
 /**
- * `result` → the terminal chunk. Gate the error on `is_error`.
+ * @description `result` → the terminal chunk. Gate the error on `is_error`.
  */
 function mapResult(event: Record<string, unknown>): ConversationStreamChunk {
   const isError = event.is_error === true;
@@ -279,7 +279,7 @@ function mapResult(event: Record<string, unknown>): ConversationStreamChunk {
 }
 
 /**
- * Map a single cursor-agent event to a chunk, or null to skip it.
+ * @description Map a single cursor-agent event to a chunk, or null to skip it.
  *
  * @public
  */

@@ -35,7 +35,7 @@ import { QueueJobLogPageObject } from './queue-job-log-page.object.ts';
 import { QueueJobLogsInput } from './queue-job-logs.input.ts';
 import { QueueJobLogsService } from './queue-job-logs.service.ts';
 
-/** Strict per-subject limit for the catch-up query (global default is 1000/60s). */
+/** @description Strict per-subject limit for the catch-up query (global default is 1000/60s). */
 const QUEUE_JOB_LOGS_THROTTLE = {
   default: { limit: 30, ttl: 60_000 },
 } as const;

@@ -61,7 +61,7 @@ function decode(line: string): unknown {
 }
 
 /**
- * The shape key of one stdout line, e.g. `type=stream_event event.type=message_stop`.
+ * @description The shape key of one stdout line, e.g. `type=stream_event event.type=message_stop`.
  * A line that is not a JSON object is `<non-json>`.
  *
  * @public
@@ -104,7 +104,7 @@ function shapes(transcript: Transcript): Set<string> {
 }
 
 /**
- * Compare a fresh recording against the committed transcript of the same
+ * @description Compare a fresh recording against the committed transcript of the same
  * scenario.
  *
  * @public

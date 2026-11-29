@@ -19,12 +19,12 @@ export interface RequirementResult {
   satisfied: boolean;
 }
 
-/** Format one failure the way it should read in a terminal. */
+/** @description Format one failure the way it should read in a terminal. */
 export const formatFailure = (result: RequirementResult): string => {
   return `${result.episodeId}: expected ${result.requirement.describe} (at least ${result.requirement.atLeast}), got ${result.actual}`;
 };
 
-/** Only the fields this check reads, so a caller need not build a full episode. */
+/** @description Only the fields this check reads, so a caller need not build a full episode. */
 export type EpisodeRequirements = Pick<VideoEpisode, 'dataRequirements' | 'id'>;
 
 export const verifyEpisodeData = async (

@@ -59,14 +59,14 @@ import {
 const logger = createLogger();
 
 const ROOT = process.cwd();
-/** Every database's migrations directory, plus where any of them used to live (so a move pairs as a rename). */
+/** @description Every database's migrations directory, plus where any of them used to live (so a move pairs as a rename). */
 const MIGRATIONS_DIRS = DATABASES.flatMap((database) => [
   database.migrationsPath,
   ...database.legacyMigrationsPaths,
 ]);
 
 /**
- * Numeric prefixes duplicated on disk and accepted as applied history, in the
+ * @description Numeric prefixes duplicated on disk and accepted as applied history, in the
  * openthrottle database (prefixes are per database: `cms` has its own 001). Anything
  * NEW sharing a prefix is a violation.
  *
@@ -117,7 +117,7 @@ const revParse = (ref: string): string | null => {
 };
 
 /**
- * Merge-base of HEAD and an ALREADY-RESOLVED base commit, or `null` when there
+ * @description Merge-base of HEAD and an ALREADY-RESOLVED base commit, or `null` when there
  * is none to compute (unrelated histories, a truncated graph).
  *
  * It takes a commit rather than a ref name on purpose. This used to take the
@@ -139,7 +139,7 @@ const resolveMergeBase = (baseCommit: string): string | null => {
 };
 
 /**
- * The base ref's TIP commit, preferring the remote-tracking copy.
+ * @description The base ref's TIP commit, preferring the remote-tracking copy.
  *
  * The duplicate-prefix rule compares against this rather than the merge-base on
  * purpose — see `findDuplicatePrefixCollisions`. A local `main` can be weeks
@@ -150,7 +150,7 @@ const resolveBaseTip = (baseRef: string): string | null => {
   return revParse(`origin/${baseRef}`) ?? revParse(baseRef);
 };
 
-/** Migration basenames in `dir` as of `commit`. */
+/** @description Migration basenames in `dir` as of `commit`. */
 const listMigrationFilesAt = (
   commit: string,
   dir: string,
@@ -165,7 +165,7 @@ const listMigrationFilesAt = (
     .filter((file) => file.endsWith('.sql'));
 };
 
-/** Migration basenames in `dir` on disk right now (none when the directory does not exist). */
+/** @description Migration basenames in `dir` on disk right now (none when the directory does not exist). */
 const listMigrationFilesOnDisk = (dir: string): readonly string[] => {
   const absolute = path.join(ROOT, dir);
   if (!existsSync(absolute)) return [];
@@ -174,7 +174,7 @@ const listMigrationFilesOnDisk = (dir: string): readonly string[] => {
 };
 
 /**
- * Whether this run judges a branch against its base, or the trunk against itself.
+ * @description Whether this run judges a branch against its base, or the trunk against itself.
  *
  * `--all` forces trunk mode. Otherwise it is inferred: on a push to `main` the
  * base tip IS HEAD, so there is no incoming file to find and a branch-scoped run

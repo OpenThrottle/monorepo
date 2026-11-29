@@ -6,7 +6,7 @@ import type {
 } from '~/__generated__/graphql';
 import { BlogPostState } from '~/__generated__/graphql';
 
-/** A draft last written by a person. */
+/** @description A draft last written by a person. */
 export const MOCK_HUMAN_DRAFT: BlogPostListRowFragment = {
   __typename: 'BlogPostAdminObject',
   author: {
@@ -23,7 +23,7 @@ export const MOCK_HUMAN_DRAFT: BlogPostListRowFragment = {
   updatedAt: '2026-10-20T15:30:00.000Z',
 };
 
-/** A draft last written by the MCP service account. */
+/** @description A draft last written by the MCP service account. */
 export const MOCK_AGENT_DRAFT: BlogPostListRowFragment = {
   __typename: 'BlogPostAdminObject',
   author: null,
@@ -36,7 +36,7 @@ export const MOCK_AGENT_DRAFT: BlogPostListRowFragment = {
   updatedAt: '2026-10-21T09:00:00.000Z',
 };
 
-/** A post scheduled for a future go-live time. */
+/** @description A post scheduled for a future go-live time. */
 export const MOCK_SCHEDULED_POST: BlogPostListRowFragment = {
   __typename: 'BlogPostAdminObject',
   author: {
@@ -53,7 +53,7 @@ export const MOCK_SCHEDULED_POST: BlogPostListRowFragment = {
   updatedAt: '2026-10-22T12:00:00.000Z',
 };
 
-/** Every author the editor's author select offers. */
+/** @description Every author the editor's author select offers. */
 export const MOCK_BLOG_AUTHORS: BlogEditorAuthorFragment[] = [
   { __typename: 'BlogAuthorObject', displayName: 'Ada Lovelace', slug: 'ada' },
   {
@@ -63,13 +63,13 @@ export const MOCK_BLOG_AUTHORS: BlogEditorAuthorFragment[] = [
   },
 ];
 
-/** Every tag the editor's tag multi-select offers. */
+/** @description Every tag the editor's tag multi-select offers. */
 export const MOCK_BLOG_TAGS: BlogEditorTagFragment[] = [
   { __typename: 'BlogTagObject', name: 'Engineering', slug: 'engineering' },
   { __typename: 'BlogTagObject', name: 'Releases', slug: 'releases' },
 ];
 
-/** A draft as the `/blog/:postId` loader returns it. */
+/** @description A draft as the `/blog/:postId` loader returns it. */
 export const MOCK_EDITOR_DRAFT: BlogPostEditorPostFragment = {
   __typename: 'BlogPostAdminObject',
   author: {
@@ -95,7 +95,7 @@ export const MOCK_EDITOR_DRAFT: BlogPostEditorPostFragment = {
   updatedAt: '2026-10-20T15:30:00.000Z',
 };
 
-/** The same post after it went live. */
+/** @description The same post after it went live. */
 export const MOCK_EDITOR_LIVE: BlogPostEditorPostFragment = {
   ...MOCK_EDITOR_DRAFT,
   id: 'post-live',
@@ -104,7 +104,7 @@ export const MOCK_EDITOR_LIVE: BlogPostEditorPostFragment = {
   title: 'Already live',
 };
 
-/** The same post scheduled to go live at a future time. */
+/** @description The same post scheduled to go live at a future time. */
 export const MOCK_EDITOR_SCHEDULED: BlogPostEditorPostFragment = {
   ...MOCK_EDITOR_DRAFT,
   id: 'post-scheduled',
@@ -113,7 +113,7 @@ export const MOCK_EDITOR_SCHEDULED: BlogPostEditorPostFragment = {
   title: 'Launch day',
 };
 
-/** The same post after it was archived (its `publishedAt` is kept). */
+/** @description The same post after it was archived (its `publishedAt` is kept). */
 export const MOCK_EDITOR_ARCHIVED: BlogPostEditorPostFragment = {
   ...MOCK_EDITOR_LIVE,
   id: 'post-archived',

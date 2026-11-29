@@ -16,7 +16,7 @@ import { resolveSelectedRepository } from '~/routing/ide/utils/repositories';
 import { toSemanticStatus } from '~/routing/ide/utils/toSemanticStatus';
 
 /**
- * Resource route for the semantic tier (GraphQL-backed, architecture B). The loader
+ * @description Resource route for the semantic tier (GraphQL-backed, architecture B). The loader
  * returns the {@link IdeSemanticResult} envelope: it reads the repository's index
  * status and, when a query is present and the index is ready, the code-search
  * matches. The action enqueues a (re)index via the `indexCodeRepository` mutation.
@@ -83,7 +83,7 @@ export const loader = async (
   };
 };
 
-/** Enqueue a (re)index for the posted repositoryId. */
+/** @description Enqueue a (re)index for the posted repositoryId. */
 export const action = async (args: Route.ActionArgs) => {
   const formData = await args.request.formData();
   const repositoryId = String(formData.get('repositoryId') ?? '');

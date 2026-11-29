@@ -62,31 +62,31 @@ import {
   isLinkedWorktreeDirectory,
 } from './worktree-discovery.utils.ts';
 
-/** Matches the ceiling `workspaceRepositories` already uses for a user's checkouts. */
+/** @description Matches the ceiling `workspaceRepositories` already uses for a user's checkouts. */
 const CHECKOUT_LIST_LIMIT = 200;
 
 const WORKTREE_KIND = 'worktree';
 
 /**
- * Errnos that mean "this directory was never created", which for a worktree root is the healthy
+ * @description Errnos that mean "this directory was never created", which for a worktree root is the healthy
  * state of a repository that has no worktrees yet — not a degraded scan. Anything else (EACCES,
  * EPERM, …) genuinely may be hiding worktrees and is reported.
  */
 const ABSENT_DIRECTORY_ERRNOS = new Set(['ENOENT', 'ENOTDIR']);
 
-/** Where a scanned directory came from: the configured root it sits under, and the rung that set it. */
+/** @description Where a scanned directory came from: the configured root it sits under, and the rung that set it. */
 interface ResolvedRootOrigin {
   readonly baseRoot: string;
   readonly source: WorktreeRootSource;
 }
 
-/** What source 1 learns per primary, beyond the worktree candidates it adds. */
+/** @description What source 1 learns per primary, beyond the worktree candidates it adds. */
 interface GitWorktreeListResult {
   readonly notGitRepos: ReadonlySet<string>;
   readonly originRemotes: ReadonlyMap<string, string | null>;
 }
 
-/** Accumulator for one worktree while the two sources are being merged. */
+/** @description Accumulator for one worktree while the two sources are being merged. */
 interface WorktreeCandidate {
   path: string;
   readonly sources: Set<WorktreeDiscoverySource>;
@@ -503,7 +503,7 @@ export class WorktreeDiscoveryService {
   }
 }
 
-/** Adds or merges a candidate under its symlink-resolved real path. */
+/** @description Adds or merges a candidate under its symlink-resolved real path. */
 const add = (
   candidates: Map<string, WorktreeCandidate>,
   rawPath: string,
@@ -519,7 +519,7 @@ const add = (
 };
 
 /**
- * A directory with no `.git` at all — the husk a removed worktree leaves behind. Dot-entries are
+ * @description A directory with no `.git` at all — the husk a removed worktree leaves behind. Dot-entries are
  * skipped: the root is ours, but `.DS_Store`-style clutter is not worth a problem. Only an absent
  * `.git` counts; an unreadable one is not evidence of a husk.
  */
@@ -536,7 +536,7 @@ const isOrphanDirectory = (path: string): boolean => {
 };
 
 /**
- * Registered worktree checkouts with nothing live behind them. A checkout counts as live when
+ * @description Registered worktree checkouts with nothing live behind them. A checkout counts as live when
  * discovery found it OR its path is a linked worktree right now — the existence probe is what keeps
  * a worktree outside every scanned root, whose primary is unregistered or unreadable, from being
  * reported missing.
@@ -564,7 +564,7 @@ const findMissingCheckouts = (
     .sort((a, b) => a.path.localeCompare(b.path));
 };
 
-/** Builds one classified problem; `path` and `repositoryId` default to "not applicable". */
+/** @description Builds one classified problem; `path` and `repositoryId` default to "not applicable". */
 const problem = (
   kind: WorktreeDiscoveryProblemKind,
   detail: string,
@@ -575,7 +575,7 @@ const problem = (
 };
 
 /**
- * The deprecated `warnings` projection: one flat sentence per problem, so existing consumers keep
+ * @description The deprecated `warnings` projection: one flat sentence per problem, so existing consumers keep
  * reading the same shape while new ones classify.
  */
 const formatWarning = ({
@@ -601,12 +601,12 @@ const formatWarning = ({
   }
 };
 
-/** git's own wording for "this folder was registered, but it is not a checkout at all". */
+/** @description git's own wording for "this folder was registered, but it is not a checkout at all". */
 const isNotAGitRepositoryError = (detail: string): boolean => {
   return /not a git repository/i.test(detail);
 };
 
-/** True when an fs error means the directory does not exist, rather than cannot be read. */
+/** @description True when an fs error means the directory does not exist, rather than cannot be read. */
 const isAbsentDirectoryError = (error: unknown): boolean => {
   return (
     error instanceof Error &&

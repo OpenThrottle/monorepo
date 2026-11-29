@@ -75,7 +75,7 @@ import ts from 'typescript';
 
 import { flagValue, hasFlag } from './utils/args.ts';
 
-/** Why a file is, or is not, renamed. */
+/** @description Why a file is, or is not, renamed. */
 export const RENAME_STATUS = {
   conflict: 'conflict',
   constant: 'constant',
@@ -85,7 +85,7 @@ export const RENAME_STATUS = {
 export type RenameStatusKey = keyof typeof RENAME_STATUS;
 export type RenameStatusValue = (typeof RENAME_STATUS)[RenameStatusKey];
 
-/** One file the codemod looked at and would act on (or refused to). */
+/** @description One file the codemod looked at and would act on (or refused to). */
 export interface RenameCandidate {
   readonly companions: readonly CompanionMove[];
   readonly exportName: string;
@@ -96,27 +96,27 @@ export interface RenameCandidate {
   readonly to: string;
 }
 
-/** A sibling file that moves because it shares the renamed file's stem. */
+/** @description A sibling file that moves because it shares the renamed file's stem. */
 export interface CompanionMove {
   readonly from: string;
   readonly to: string;
 }
 
-/** A reference the codemod rewrote, or would rewrite on `--write`. */
+/** @description A reference the codemod rewrote, or would rewrite on `--write`. */
 export interface ReferenceEdit {
   readonly file: string;
   readonly from: string;
   readonly to: string;
 }
 
-/** A bare-basename mention in a non-code file the codemod did not touch. */
+/** @description A bare-basename mention in a non-code file the codemod did not touch. */
 export interface StaleMention {
   readonly file: string;
   readonly line: number;
   readonly text: string;
 }
 
-/** Outcome of one run. */
+/** @description Outcome of one run. */
 export interface CodemodReport {
   readonly candidates: readonly RenameCandidate[];
   readonly edits: readonly ReferenceEdit[];
@@ -124,31 +124,31 @@ export interface CodemodReport {
   readonly staleMentions: readonly StaleMention[];
 }
 
-/** The parsed result of counting a module's value exports. */
+/** @description The parsed result of counting a module's value exports. */
 export type ExportScan =
   | { readonly kind: 'opaque'; readonly reason: string }
   | { readonly kind: 'values'; readonly names: readonly string[] };
 
-/** Path segments that put a file out of scope wherever they appear. */
+/** @description Path segments that put a file out of scope wherever they appear. */
 const EXCLUDED_SEGMENTS = new Set(['.react-router', '__generated__', 'build', 'coverage', 'dist', 'node_modules', 'storybook-static']); // prettier-ignore
 
-/** Stem suffixes that survive the rename (`get-user.server.ts` → `getUser.server.ts`). */
+/** @description Stem suffixes that survive the rename (`get-user.server.ts` → `getUser.server.ts`). */
 const KEPT_SUFFIXES = ['.server', '.client'];
 
-/** Extensions a module specifier may carry that still mean "this TS file". */
+/** @description Extensions a module specifier may carry that still mean "this TS file". */
 const SPECIFIER_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'];
 
-/** Code files scanned for references. */
+/** @description Code files scanned for references. */
 const CODE_EXTENSIONS = new Set(['.cjs', '.cts', '.js', '.jsx', '.mjs', '.mts', '.ts', '.tsx']); // prettier-ignore
 
-/** Non-code files scanned for repo-relative path mentions. */
+/** @description Non-code files scanned for repo-relative path mentions. */
 const TEXT_EXTENSIONS = new Set(['.json', '.md', '.mdx', '.yaml', '.yml']);
 
-/** Directories never walked when collecting reference files. */
+/** @description Directories never walked when collecting reference files. */
 const WALK_SKIP = new Set(['.git', '.nx', '.react-router', '__generated__', 'build', 'coverage', 'dist', 'node_modules', 'storybook-static', 'test-results']); // prettier-ignore
 
 /**
- * Split a file name into its stem, kept suffix and extension.
+ * @description Split a file name into its stem, kept suffix and extension.
  *
  * @example splitFileName('get-user.server.ts') // { ext: '.ts', stem: 'get-user', suffix: '.server' }
  */
@@ -164,7 +164,7 @@ export const splitFileName = (
 };
 
 /**
- * True when a workspace-relative path is a rename candidate by name and
+ * @description True when a workspace-relative path is a rename candidate by name and
  * location alone — before its exports are read.
  */
 export const isInScopePath = (relativePath: string): boolean => {
@@ -194,7 +194,7 @@ export const isInScopePath = (relativePath: string): boolean => {
   return stem.includes('-');
 };
 
-/** True when a node carries the given modifier keyword. */
+/** @description True when a node carries the given modifier keyword. */
 const hasModifier = (node: ts.Node, kind: ts.SyntaxKind): boolean => {
   if (!ts.canHaveModifiers(node)) return false;
 
@@ -202,7 +202,7 @@ const hasModifier = (node: ts.Node, kind: ts.SyntaxKind): boolean => {
 };
 
 /**
- * Count a module's value exports, ignoring type-only ones. Anything that makes
+ * @description Count a module's value exports, ignoring type-only ones. Anything that makes
  * the export set unknowable from the file alone is `opaque`.
  */
 export const scanExports = (
@@ -271,12 +271,12 @@ export const scanExports = (
   return { kind: 'values', names: [...new Set(names)] };
 };
 
-/** True when an export name is an ALL_CAPS constant (`CMS_STATUS`). */
+/** @description True when an export name is an ALL_CAPS constant (`CMS_STATUS`). */
 export const isConstantName = (exportName: string): boolean => {
   return /^[A-Z][A-Z0-9_]*$/.test(exportName);
 };
 
-/** True when an export name is the stem with its casing changed. */
+/** @description True when an export name is the stem with its casing changed. */
 export const matchesStem = (stem: string, exportName: string): boolean => {
   return stem.replaceAll('-', '').toLowerCase() === exportName.toLowerCase();
 };
@@ -297,7 +297,7 @@ export const primaryExport = (
   });
 };
 
-/** The file name a candidate should take. */
+/** @description The file name a candidate should take. */
 export const targetFileName = (
   fileName: string,
   exportName: string,
@@ -307,7 +307,7 @@ export const targetFileName = (
   return `${exportName}${suffix}${ext}`;
 };
 
-/** Every file under a directory, workspace-relative, skipping `WALK_SKIP`. */
+/** @description Every file under a directory, workspace-relative, skipping `WALK_SKIP`. */
 const walk = (workspaceRoot: string, directory: string): string[] => {
   const absolute = path.join(workspaceRoot, directory);
   if (!existsSync(absolute)) return [];
@@ -325,7 +325,7 @@ const walk = (workspaceRoot: string, directory: string): string[] => {
   return found;
 };
 
-/** Siblings (and `__tests__/` neighbours) that share a file's stem. */
+/** @description Siblings (and `__tests__/` neighbours) that share a file's stem. */
 const findCompanions = (
   workspaceRoot: string,
   relativePath: string,
@@ -359,7 +359,7 @@ const findCompanions = (
 };
 
 /**
- * The identity a file name collides on: lower-cased (macOS is case-insensitive)
+ * @description The identity a file name collides on: lower-cased (macOS is case-insensitive)
  * and without a module extension, since `./doBar` would be ambiguous between
  * `doBar.ts` and `DoBar.tsx`.
  */
@@ -367,7 +367,7 @@ const collisionKey = (name: string): string => {
   return stripSpecifierExtension(name).toLowerCase();
 };
 
-/** True when a file colliding with `name` already exists in `directory`. */
+/** @description True when a file colliding with `name` already exists in `directory`. */
 const existsColliding = (absoluteDirectory: string, name: string): boolean => {
   if (!existsSync(absoluteDirectory)) return false;
   const key = collisionKey(name);
@@ -375,7 +375,7 @@ const existsColliding = (absoluteDirectory: string, name: string): boolean => {
   return readdirSync(absoluteDirectory).some((entry) => collisionKey(entry) === key); // prettier-ignore
 };
 
-/** Find every rename the codemod would make in one project. */
+/** @description Find every rename the codemod would make in one project. */
 export const planRenames = (
   workspaceRoot: string,
   projectDirectory: string,
@@ -427,14 +427,14 @@ export const planRenames = (
   return candidates;
 };
 
-/** A tsconfig `paths` alias, flattened to a prefix → absolute directory. */
+/** @description A tsconfig `paths` alias, flattened to a prefix → absolute directory. */
 interface PathAlias {
   readonly prefix: string;
   readonly target: string;
 }
 
 /**
- * The `~/*` / `@/*` style aliases a project's tsconfig files declare, keyed
+ * @description The `~/*` / `@/*` style aliases a project's tsconfig files declare, keyed
  * by project root. Only the `X/*` → `./Y/*` shape is understood, which is the
  * only shape this workspace uses.
  */
@@ -485,7 +485,7 @@ export const readAliases = (
   return byProject;
 };
 
-/** Strip a trailing module extension, if any. */
+/** @description Strip a trailing module extension, if any. */
 const stripSpecifierExtension = (value: string): string => {
   const ext = SPECIFIER_EXTENSIONS.find((candidate) =>
     value.endsWith(candidate),
@@ -495,7 +495,7 @@ const stripSpecifierExtension = (value: string): string => {
 };
 
 /**
- * Resolve a specifier written in `importerAbsolute` to an absolute path with
+ * @description Resolve a specifier written in `importerAbsolute` to an absolute path with
  * no extension, or `null` when it is not a relative or alias path.
  */
 export const resolveSpecifierBase = (
@@ -520,7 +520,7 @@ export const resolveSpecifierBase = (
   return null;
 };
 
-/** Every string literal in a code file, with its position. */
+/** @description Every string literal in a code file, with its position. */
 const stringLiterals = (
   fileName: string,
   text: string,
@@ -539,7 +539,7 @@ const stringLiterals = (
 };
 
 /**
- * A global pattern matching `literal` only where it starts a path: not glued
+ * @description A global pattern matching `literal` only where it starts a path: not glued
  * to a preceding name character, dot, hyphen or slash, so `src/x.ts` does not
  * match inside `other/src/x.ts` and `status.ts` not inside `mcp-status.ts`.
  */
@@ -549,7 +549,7 @@ const boundedPattern = (literal: string): RegExp => {
   return new RegExp(`(?<![\\w./-])${escaped}`, 'g');
 };
 
-/** Rewrite references in code and text files. Returns the edits made. */
+/** @description Rewrite references in code and text files. Returns the edits made. */
 export const rewriteReferences = (
   workspaceRoot: string,
   renames: readonly RenameCandidate[],
@@ -647,7 +647,7 @@ export const rewriteReferences = (
   return { edits, staleMentions };
 };
 
-/** Apply the file moves with `git mv`, so history follows them. */
+/** @description Apply the file moves with `git mv`, so history follows them. */
 const applyMoves = (
   workspaceRoot: string,
   renames: readonly RenameCandidate[],
@@ -662,7 +662,7 @@ const applyMoves = (
   }
 };
 
-/** Run the codemod over one project directory. */
+/** @description Run the codemod over one project directory. */
 export const runCodemod = (
   workspaceRoot: string,
   projectDirectory: string,

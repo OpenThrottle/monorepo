@@ -20,19 +20,19 @@ import { createSanitizer } from './sanitizer.ts';
 import { parseTranscript } from './transcript.ts';
 
 /**
- * Exit code of a replay whose outbound traffic did not match.
+ * @description Exit code of a replay whose outbound traffic did not match.
  *
  * @public
  */
 export const REPLAY_MISMATCH_EXIT_CODE = 97;
 
 /**
- * How long a replay of a terminated CLI waits for the backend's signal before
+ * @description How long a replay of a terminated CLI waits for the backend's signal before
  * exiting on its own.
  */
 const TERMINATION_WAIT_MS = 10_000;
 
-/** Exit codes a CLI reports when it was terminated by SIGINT or SIGTERM. */
+/** @description Exit codes a CLI reports when it was terminated by SIGINT or SIGTERM. */
 const TERMINATION_EXIT_CODES: ReadonlySet<number> = new Set([130, 143]);
 
 /** @public */
@@ -42,7 +42,7 @@ export interface ReplayBinOptions {
 }
 
 /**
- * What one replay run observed.
+ * @description What one replay run observed.
  *
  * @public
  */
@@ -63,7 +63,7 @@ export type ReplayReport =
   | { readonly ok: true };
 
 /**
- * Whether the recorded CLI was killed rather than finishing on its own — the
+ * @description Whether the recorded CLI was killed rather than finishing on its own — the
  * backend tore it down, so the replay must wait to be torn down too.
  *
  * @public
@@ -77,7 +77,7 @@ export function wasTerminated(transcript: Transcript): boolean {
 }
 
 /**
- * Compare received outbound traffic against the transcript, returning the
+ * @description Compare received outbound traffic against the transcript, returning the
  * first mismatch or `{ ok: true }`.
  *
  * @public
@@ -110,7 +110,7 @@ export function compareOutbound(
   return { ok: true };
 }
 
-/** Read stdin only when the transcript expects some; otherwise never block. */
+/** @description Read stdin only when the transcript expects some; otherwise never block. */
 async function readExpectedStdin(expected: string): Promise<string> {
   if (expected === '') {
     return '';
@@ -141,7 +141,7 @@ function describeMismatch(report: ReplayReport): string {
 }
 
 /**
- * Install SIGINT/SIGTERM handlers and resolve on the first signal. The
+ * @description Install SIGINT/SIGTERM handlers and resolve on the first signal. The
  * handlers stay installed (`on`, not `once`): a backend can signal more than
  * once while tearing down, and a second signal with no handler would kill the
  * replay before it reports the recorded exit code.
@@ -161,7 +161,7 @@ function trapTermination(): Promise<void> {
   });
 }
 
-/** Resolve on the first trapped signal, or after {@link TERMINATION_WAIT_MS}. */
+/** @description Resolve on the first trapped signal, or after {@link TERMINATION_WAIT_MS}. */
 async function waitForTermination(trapped: Promise<void>): Promise<void> {
   let timer: NodeJS.Timeout | undefined;
   const timeout = new Promise<void>((resolve) => {
@@ -172,7 +172,7 @@ async function waitForTermination(trapped: Promise<void>): Promise<void> {
 }
 
 /**
- * Entry point called by the generated bin.
+ * @description Entry point called by the generated bin.
  *
  * @public
  */

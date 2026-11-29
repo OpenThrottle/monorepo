@@ -9,7 +9,7 @@ import type { IdeFilesResponse } from '~/routes/ide.files';
 import { MAX_MENTION_SUGGESTIONS } from '~/routing/home/config/composer-suggestions';
 
 /**
- * Build the composer's `@`-mention {@link ChatMentionProvider} for the selected
+ * @description Build the composer's `@`-mention {@link ChatMentionProvider} for the selected
  * repository/checkout. Returns `undefined` when no repository is selected, so
  * the composer keeps the `@`-trigger disabled.
  *

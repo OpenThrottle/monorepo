@@ -24,7 +24,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MANIFEST = join(HERE, '..', 'package.json');
 
 /**
- * The `.nvmrc` pin, for the error message only. Docker build stages copy this
+ * @description The `.nvmrc` pin, for the error message only. Docker build stages copy this
  * script without `.nvmrc`, so a missing file must not turn the explanation
  * into an ENOENT stack trace.
  */
@@ -36,7 +36,7 @@ const readPinned = () => {
   }
 };
 
-/** Parse `major.minor.patch` off the front of a version-ish string. */
+/** @description Parse `major.minor.patch` off the front of a version-ish string. */
 export const parseVersion = (value) => {
   const match = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(value.trim());
   if (match === null) return null;
@@ -51,7 +51,7 @@ const compare = (a, b) => {
 };
 
 /**
- * Evaluate one comparator (`>=22.22.3`, `<23`, `22.x`) against a version.
+ * @description Evaluate one comparator (`>=22.22.3`, `<23`, `22.x`) against a version.
  * Deliberately supports only the operators the declared range uses — a range
  * this script cannot parse is reported rather than silently passed.
  */
@@ -69,7 +69,7 @@ const satisfiesComparator = (version, comparator) => {
   return order === 0;
 };
 
-/** A range is `||`-separated alternatives of space-separated comparators. */
+/** @description A range is `||`-separated alternatives of space-separated comparators. */
 export const satisfies = (version, range) => {
   const alternatives = range.split('||');
   for (const alternative of alternatives) {
@@ -83,7 +83,7 @@ export const satisfies = (version, range) => {
 };
 
 /**
- * The bin dir of an installed nvm Node that satisfies `range`, for the error
+ * @description The bin dir of an installed nvm Node that satisfies `range`, for the error
  * message: the `.nvmrc` pin when it is installed and fits, else the newest
  * install that fits; null when none does. Same order as
  * skills/ot-worktree/scripts/resolve-node.sh, which provisions worktrees.
@@ -120,7 +120,7 @@ export const findSatisfyingNvmBin = (range, { nvmDir, pinned }) => {
   return candidates.length > 0 ? binFor(candidates[0]) : null;
 };
 
-/** Only enforce when run as the preinstall script, so tests can import the range logic. */
+/** @description Only enforce when run as the preinstall script, so tests can import the range logic. */
 if (
   process.argv[1] !== undefined &&
   fileURLToPath(import.meta.url) === process.argv[1]

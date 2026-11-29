@@ -1,7 +1,7 @@
 import type { ChatMessage } from '../types';
 
 /**
- * Human role labels for a chat thread row. Kept out of {@link ChatThreadMessage}
+ * @description Human role labels for a chat thread row. Kept out of {@link ChatThreadMessage}
  * per the repo's component/data split.
  * @public
  */

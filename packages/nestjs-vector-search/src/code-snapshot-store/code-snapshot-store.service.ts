@@ -3,7 +3,7 @@ import { InjectDataSource } from '@nestjs/typeorm';
 import type { WorkspaceFileHash } from '@openthrottle/openthrottle-ide';
 import { DataSource } from 'typeorm';
 
-/** Raw row shape returned when loading a snapshot from code_index_snapshots. */
+/** @description Raw row shape returned when loading a snapshot from code_index_snapshots. */
 interface CodeSnapshotRow {
   /** node-pg parses JSONB, so this is already the engine WorkspaceFileHash array. */
   readonly snapshot: WorkspaceFileHash[];

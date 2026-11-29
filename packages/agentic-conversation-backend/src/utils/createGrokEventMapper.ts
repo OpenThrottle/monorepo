@@ -30,11 +30,11 @@ import { isRecord } from '@openthrottle/nodejs-utils';
 import type { ConversationStreamChunk } from '../types/conversation-backend.ts';
 import { CONVERSATION_STREAM_CHUNK_KINDS } from '../types/conversation-backend.ts';
 
-/** grok's failed-call text when a headless run could not ask for approval. */
+/** @description grok's failed-call text when a headless run could not ask for approval. */
 const CANCELLED_TOOL_PATTERN =
   /^User cancelled the execution for tool `([^`]+)`/;
 
-/** The terminal error for a cancelled turn, naming what was blocked if known. */
+/** @description The terminal error for a cancelled turn, naming what was blocked if known. */
 function cancelledTurnError(blockedTools: readonly string[]): string {
   if (blockedTools.length === 0) {
     return 'grok cancelled the turn before it finished.';
@@ -49,7 +49,7 @@ function cancelledTurnError(blockedTools: readonly string[]): string {
   return `grok stopped before replying: ${names} needed approval, which a headless run cannot ask for. Choose a more permissive Permissions setting (Full access runs every tool) and send the message again.`;
 }
 
-/** What the mapper remembers about one tool call across its updates. */
+/** @description What the mapper remembers about one tool call across its updates. */
 interface GrokToolCallState {
   finished: boolean;
   readonly toolName: string | null;
@@ -61,7 +61,7 @@ const asString = (value: unknown): string | undefined => {
   return isString ? value : undefined;
 };
 
-/** The joined text of a `tool_call_update`'s `content` blocks, '' for none. */
+/** @description The joined text of a `tool_call_update`'s `content` blocks, '' for none. */
 function contentText(content: unknown): string {
   if (!Array.isArray(content)) {
     return '';
@@ -77,7 +77,7 @@ function contentText(content: unknown): string {
 }
 
 /**
- * The readable result of a finished call: its `content` text, else an MCP
+ * @description The readable result of a finished call: its `content` text, else an MCP
  * call's `rawOutput.output.OkayOutput` (MCP results carry no `content`), else
  * the raw output as-is.
  */
@@ -93,7 +93,7 @@ function toolResultOf(event: Record<string, unknown>): unknown {
   return asString(output?.OkayOutput) ?? event.rawOutput ?? null;
 }
 
-/** The `tool_call` chunk that opens a card. */
+/** @description The `tool_call` chunk that opens a card. */
 function toolCallChunk(
   callId: string,
   toolName: string | null,
@@ -108,7 +108,7 @@ function toolCallChunk(
 }
 
 /**
- * The `end` event → a `session` chunk (when an id was minted) + terminal usage,
+ * @description The `end` event → a `session` chunk (when an id was minted) + terminal usage,
  * which carries an error when grok cancelled the turn.
  */
 function endChunks(
@@ -145,7 +145,7 @@ function endChunks(
 }
 
 /**
- * A stateful grok event → chunk mapper. Call {@link GrokEventMapper.map} per
+ * @description A stateful grok event → chunk mapper. Call {@link GrokEventMapper.map} per
  * parsed JSONL object; it returns zero or more chunks.
  *
  * @public
@@ -155,7 +155,7 @@ export interface GrokEventMapper {
 }
 
 /**
- * Create a fresh mapper (per stream — it correlates tool calls by
+ * @description Create a fresh mapper (per stream — it correlates tool calls by
  * `toolCallId`, so it must never be shared between runs).
  *
  * @public

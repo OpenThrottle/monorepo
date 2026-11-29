@@ -10,7 +10,7 @@ import {
 import { EMPTY_PAGE } from '~/routing/queues/data/queue-job-logs-page';
 
 /**
- * Resource loader backing the live job-log console's history backfill —
+ * @description Resource loader backing the live job-log console's history backfill —
  * `GET /resources/queue-job-logs?jobId=&queueName=&after=&limit=`. Cursor-paged
  * (BullMQ per-job log history) so the client can "load older" without a full
  * navigation. Runs the auth'd query server-side; the console merges the events

@@ -31,7 +31,7 @@ import {
 } from '../../index.ts';
 import type { HookFetch, OutcomeEvent, UsageEvent } from '../../types.ts';
 
-/** Build a HookFetch that returns a fixed JSON body. */
+/** @description Build a HookFetch that returns a fixed JSON body. */
 const jsonFetch = (
   body: unknown,
   { ok = true, status = 200 }: { ok?: boolean; status?: number } = {},

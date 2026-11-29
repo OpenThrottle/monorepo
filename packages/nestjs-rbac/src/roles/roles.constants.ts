@@ -7,7 +7,7 @@ import type { Permission, Role } from './roles.types.ts';
  * @see README.md for mapping and storage documentation.
  */
 
-/** Built-in role identifiers. */
+/** @description Built-in role identifiers. */
 export const ROLES = {
   ADMIN: 'admin',
   MCP: 'mcp',
@@ -19,7 +19,7 @@ export const ROLES = {
 export type RolesKey = keyof typeof ROLES;
 export type RolesValue = (typeof ROLES)[RolesKey];
 
-/** Built-in permission identifiers (resource:action style). */
+/** @description Built-in permission identifiers (resource:action style). */
 export const PERMISSIONS = {
   BLOG_DRAFT: 'blog:draft',
   BLOG_WRITE: 'blog:write',
@@ -41,7 +41,7 @@ export type PermissionsKey = keyof typeof PERMISSIONS;
 export type PermissionsValue = (typeof PERMISSIONS)[PermissionsKey];
 
 /**
- * Default / seed mapping ONLY: which permissions each built-in role has.
+ * @description Default / seed mapping ONLY: which permissions each built-in role has.
  *
  * This static table is NOT the production source of truth. Apps with a
  * database-backed authorization model (e.g. openthrottle-server, which resolves

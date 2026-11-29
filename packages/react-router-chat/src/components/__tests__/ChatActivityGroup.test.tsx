@@ -34,7 +34,7 @@ const thinking = (sortOrder: number, text = 'hmm'): ChatTurnEvent => {
   };
 };
 
-/** Build the group the way the timeline does, so the fold stays the contract. */
+/** @description Build the group the way the timeline does, so the fold stays the contract. */
 const groupOf = (
   events: readonly ChatTurnEvent[],
 ): TurnTimelineActivityGroup => {

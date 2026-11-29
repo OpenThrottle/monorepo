@@ -107,7 +107,7 @@ const describeMissingReference = (entity: string, key: string): string => {
 };
 
 /**
- * The editor link for a write outcome: the saved post's own id, else the id the caller passed
+ * @description The editor link for a write outcome: the saved post's own id, else the id the caller passed
  * (a stale or refused write still points at a real post), and nothing for an unknown post.
  */
 const resolveEditorUrl = (
@@ -127,7 +127,7 @@ const resolveEditorUrl = (
     : getBlogPostEditorUrl(requestedPostId);
 };
 
-/** The one human-readable line for any write outcome; tells the agent what to do next. */
+/** @description The one human-readable line for any write outcome; tells the agent what to do next. */
 const describeWriteOutcome = (
   verb: string,
   outcome: BlogPostWriteOutcome,
@@ -355,7 +355,7 @@ export async function createBlogPostToolHandler(
 // ── update_blog_post ─────────────────────────────────────────────────────────
 
 /**
- * `expectedUpdatedAt` is optional in GraphQL (omitting it skips the check) but required here: an
+ * @description `expectedUpdatedAt` is optional in GraphQL (omitting it skips the check) but required here: an
  * agent that never read the post must not be able to overwrite a human's concurrent edit.
  */
 export const updateBlogPostToolParameters = UpdateBlogPostInputSchema()

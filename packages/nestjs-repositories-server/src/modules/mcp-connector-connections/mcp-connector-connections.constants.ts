@@ -1,5 +1,5 @@
 /**
- * Auth mechanism a connector uses, denormalized onto the connection row at connect time.
+ * @description Auth mechanism a connector uses, denormalized onto the connection row at connect time.
  * `as const` (no TS enum); mirrors the catalog seed's authType.
  * @public
  */

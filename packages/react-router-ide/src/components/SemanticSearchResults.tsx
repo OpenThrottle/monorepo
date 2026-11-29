@@ -26,7 +26,7 @@ export interface SemanticSearchResultsProps {
 }
 
 /**
- * Renders the semantic tier by `result.status`: a gated "index unavailable" `Empty`
+ * @description Renders the semantic tier by `result.status`: a gated "index unavailable" `Empty`
  * (`unavailable`), a gated "hosted provider not opted in" `Empty` (`hostedOptInRequired`), a "not indexed yet" prompt (`notIndexed`), an indexing-in-progress
  * affordance (`indexing`), the failure reason of the last index job (`failed`), or — when `ready` — a loading `Skeleton`, an empty state,
  * or the ranked matches (similarity score, `path:startLine` location, snippet).

@@ -22,7 +22,7 @@ interface QueryField {
 }
 
 /**
- * The Query fields of a built schema. Read structurally: `isObjectType` from
+ * @description The Query fields of a built schema. Read structurally: `isObjectType` from
  * this test's `graphql` copy rejects types built by Nest's copy ("from another
  * module or realm").
  */
@@ -36,7 +36,7 @@ const getQueryFields = (schema: GraphQLSchema): readonly QueryField[] => {
   return Object.values(queryType.getFields());
 };
 
-/** Whether a field extension value is a cache hint with a positive maxAge. */
+/** @description Whether a field extension value is a cache hint with a positive maxAge. */
 const isPositiveCacheHint = (value: unknown): boolean => {
   return (
     typeof value === 'object' &&

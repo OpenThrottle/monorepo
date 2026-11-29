@@ -86,7 +86,7 @@ const discoveryPayload = {
   discoveredWorktrees,
 };
 
-/** Answers each loader query by its document; anything else is a test bug. */
+/** @description Answers each loader query by its document; anything else is a test bug. */
 const mockQueries = (discovery: Promise<unknown>): void => {
   mockExecuteGraphqlWithAuth.mockImplementation((_request, document) => {
     if (document === GetSettingsRepositoriesDocument) {

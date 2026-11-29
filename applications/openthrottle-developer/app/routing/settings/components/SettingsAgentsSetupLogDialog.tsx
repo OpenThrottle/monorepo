@@ -37,7 +37,7 @@ export interface SettingsAgentsSetupLogDialogProps {
 }
 
 /**
- * Local-state dialog (not URL-synced GlobalModal) showing one install/update
+ * @description Local-state dialog (not URL-synced GlobalModal) showing one install/update
  * run's output. Closing it never cancels the run — the owner keeps the stream.
  */
 export const SettingsAgentsSetupLogDialog = (

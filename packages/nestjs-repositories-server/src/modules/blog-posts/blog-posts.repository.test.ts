@@ -25,7 +25,7 @@ import {
   BLOG_WRITE_RESULT_KIND,
 } from './write-result/write-result.constants.ts';
 
-/** The "database clock" the fake evaluates `NOW()` against. */
+/** @description The "database clock" the fake evaluates `NOW()` against. */
 const NOW = '2026-10-11T00:00:00.000000Z';
 const PAST = '2026-09-01T00:00:00.000000Z';
 const FUTURE = '2026-12-01T00:00:00.000000Z';
@@ -55,7 +55,7 @@ const row = (
 };
 
 /**
- * Evaluates one recorded WHERE clause against a row. Only the clauses the service is
+ * @description Evaluates one recorded WHERE clause against a row. Only the clauses the service is
  * allowed to emit are understood; anything else fails the test, so a restated or new
  * visibility rule cannot slip in unnoticed.
  */
@@ -85,7 +85,7 @@ const matches = (
   throw new Error(`Unexpected clause: ${sql}`);
 };
 
-/** Chainable fake query builder that applies recorded clauses to `rows`. */
+/** @description Chainable fake query builder that applies recorded clauses to `rows`. */
 const fakeQueryBuilder = (getRows: () => readonly FakeRow[]) => {
   const conditions: Condition[] = [];
   let limit = Number.POSITIVE_INFINITY;

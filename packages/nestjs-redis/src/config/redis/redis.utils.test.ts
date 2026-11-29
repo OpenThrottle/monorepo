@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { disconnectRedisCaches, getRedisCache } from './redis.utils';
 
 /**
- * Fake Keyv/KeyvRedis stand-ins. Both real classes are EventEmitters that emit
+ * @description Fake Keyv/KeyvRedis stand-ins. Both real classes are EventEmitters that emit
  * `error` on connection failures and expose `disconnect()`, so the fakes mirror
  * that surface without opening a real Redis connection. KeyvRedis also exposes
  * its node-redis `client`, a separate emitter whose errors it does not forward.

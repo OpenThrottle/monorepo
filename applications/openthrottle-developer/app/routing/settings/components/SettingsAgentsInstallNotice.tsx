@@ -9,7 +9,7 @@ export interface SettingsAgentsInstallNoticeProps {
 }
 
 /**
- * The single, route-level explanation of the OT_AGENT_CLI_INSTALL_ENABLED env flag. Rendered exactly
+ * @description The single, route-level explanation of the OT_AGENT_CLI_INSTALL_ENABLED env flag. Rendered exactly
  * once (in the toolbar) instead of repeated inside every row's controls: a warning when install is
  * off (the Install/Update buttons are disabled), an informational note when it is on.
  */

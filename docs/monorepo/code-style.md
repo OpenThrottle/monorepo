@@ -58,6 +58,7 @@ lint but never had a rule file of their own:
 | [Hook primitive shape](#hook-shape)                                               | **Enforced**                            | `openthrottle/hook-primitive-shape` + `audit:hook-shape`              |
 | [Import order](#import-order)                                                     | **Warned**                              | `simple-import-sort/imports`, `simple-import-sort/exports`            |
 | [File header comes first](#file-header-comes-first)                               | **Enforced** (autofix)                  | `openthrottle/file-header-first`                                      |
+| [JSDoc `@description`](#jsdoc-comments)                                           | **Enforced** (autofix)                  | `openthrottle/jsdoc-description-tag`                                  |
 | [Anti-flake test rules](#anti-flake-test-rules)                                   | **Enforced**                            | `openthrottle/no-test-sleep` and four siblings; Vitest `retry: 0`     |
 | [Agent-safety rules](#agent-safety-rules)                                         | **Enforced**                            | `openthrottle/mcp-tool-registration` and two siblings                 |
 | [Discriminated unions](#discriminated-unions)                                     | Honor system                            | —                                                                     |
@@ -65,7 +66,6 @@ lint but never had a rule file of their own:
 | [`readonly` by default](#readonly-properties)                                     | Honor system                            | —                                                                     |
 | [Optional properties sparingly](#optional-properties)                             | Honor system                            | —                                                                     |
 | [Prefer results over throwing](#prefer-results-over-throwing)                     | Honor system                            | —                                                                     |
-| [JSDoc](#jsdoc-comments)                                                          | Honor system                            | —                                                                     |
 | [Installing libraries](#installing-libraries)                                     | Honor system                            | —                                                                     |
 | [Frontend design](#frontend-design)                                               | Honor system                            | —                                                                     |
 | [Data files hold data](#data-files-hold-data)                                     | **Enforced** (React Router projects)    | `openthrottle/data-file-shape`                                        |
@@ -777,9 +777,19 @@ Note the `catch` block: the old version of this rule wrote `error as Error`, whi
 
 ### JSDoc comments
 
-**Honor system.** Annotate functions and types with JSDoc — but be concise, and **only when
-the behavior is not self-evident**. Put the prose behind an inline `@description` tag, and
-use `@link` to reference other functions and types in the same file.
+**Honor system** for whether to write JSDoc at all; **Enforced** for where its prose goes.
+Annotate functions and types with JSDoc — but be concise, and **only when the behavior is not
+self-evident**. Put the prose behind an inline `@description` tag, and use `@link` to
+reference other functions and types in the same file.
+
+`openthrottle/jsdoc-description-tag` (`error`, autofixable with `eslint --fix`) checks the
+`@description` half on the JSDoc block attached to a top-level statement, `export` wrappers
+included: a block whose text before its first block tag is non-empty and that has no
+`@description` is reported, and the fix inserts `@description ` before its first prose line.
+A tags-only block (`/** @public */`) is valid. A block set off from the next line by a blank
+line (a file header, a section banner) is not attached, so it is not checked. Members
+(interface properties, class members) and file headers are out of scope for now, as is the
+`@link` half.
 
 ```ts
 /**

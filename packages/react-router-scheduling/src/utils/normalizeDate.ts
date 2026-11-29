@@ -1,5 +1,5 @@
 /**
- * Coerce an optional `Date | string` to a `Date` (today when omitted).
+ * @description Coerce an optional `Date | string` to a `Date` (today when omitted).
  */
 export function normalizeDate(value: Date | string | undefined): Date {
   if (value === undefined) {

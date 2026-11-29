@@ -33,7 +33,7 @@ const isGrouping = (value: string): value is TimelineLaneGrouping => {
   );
 };
 
-/** The window preset named in the URL, or the default. */
+/** @description The window preset named in the URL, or the default. */
 export function parseTimelineWindowPreset(
   params: URLSearchParams,
 ): TimelineWindowPresetValue {
@@ -44,7 +44,7 @@ export function parseTimelineWindowPreset(
 }
 
 /**
- * Resolve the concrete window. `now` is injected rather than read so the loader
+ * @description Resolve the concrete window. `now` is injected rather than read so the loader
  * and its tests agree on what "now" is.
  */
 export function resolveTimelineWindow(
@@ -62,7 +62,7 @@ export function resolveTimelineWindow(
   };
 }
 
-/** The lane grouping named in the URL, or the default. */
+/** @description The lane grouping named in the URL, or the default. */
 export function parseTimelineGrouping(
   params: URLSearchParams,
 ): TimelineLaneGrouping {
@@ -73,7 +73,7 @@ export function parseTimelineGrouping(
 }
 
 /**
- * A comma-separated kind allowlist. An absent param means "every kind" and
+ * @description A comma-separated kind allowlist. An absent param means "every kind" and
  * resolves to null, which the server reads as no filter; an explicitly empty
  * param means "none" and stays an empty list, so unchecking every box really
  * does query nothing.
@@ -96,7 +96,7 @@ export function parseTimelineKinds<TKind extends string>(
     .filter(isAllowed);
 }
 
-/** The branch filter, normalised so an empty param reads as absent. */
+/** @description The branch filter, normalised so an empty param reads as absent. */
 export function parseTimelineBranch(params: URLSearchParams): string | null {
   const raw = params.get(TIMELINE_SEARCH_PARAM.branch);
 

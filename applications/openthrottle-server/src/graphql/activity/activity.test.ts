@@ -13,10 +13,10 @@ import { ActivityResolver } from './activity.resolver.ts';
 
 type QueryFn = (sql: string, params?: unknown[]) => Promise<unknown[]>;
 
-/** Mirrors the resolver's own default; asserted rather than imported so a change is visible here. */
+/** @description Mirrors the resolver's own default; asserted rather than imported so a change is visible here. */
 const DEFAULT_LIMIT = 500;
 
-/** The resolver only ever calls `query` on the DataSource. */
+/** @description The resolver only ever calls `query` on the DataSource. */
 const asDataSource = (query: QueryFn): DataSource => {
   return asMock<DataSource>({ query });
 };

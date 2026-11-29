@@ -110,7 +110,7 @@ export const meta: Route.MetaFunction = mergeRouteModuleMeta((_args) => {
 });
 
 /**
- * The chart writes hover and selection state into component state, not the URL,
+ * @description The chart writes hover and selection state into component state, not the URL,
  * but sibling routes and the global layout still navigate. Revalidate only when
  * a param the loader actually reads has changed, so panning or opening a
  * popover never refetches the window.

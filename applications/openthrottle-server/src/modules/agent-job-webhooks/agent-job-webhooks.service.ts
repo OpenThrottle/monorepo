@@ -42,13 +42,13 @@ import {
 } from './signature/signature.utils.ts';
 import { hashWebhookToken, tokenHashesEqual } from './token/token.utils.ts';
 
-/** The one answer for an unknown token, a disabled trigger and a disabled job: a probe learns nothing. */
+/** @description The one answer for an unknown token, a disabled trigger and a disabled job: a probe learns nothing. */
 const NOT_FOUND: WebhookIngressResponse = {
   body: { status: 'not_found' },
   httpStatus: 404,
 };
 
-/** What one delivery row records beyond the request facts every row shares. */
+/** @description What one delivery row records beyond the request facts every row shares. */
 interface DeliveryOutcome {
   readonly dedupeKey: string | null;
   readonly filterIndex: number | null;
@@ -59,7 +59,7 @@ interface DeliveryOutcome {
   readonly status: ScheduledAgentJobWebhookDeliveryStatus;
 }
 
-/** A trigger that matched the URL token, with its live job. */
+/** @description A trigger that matched the URL token, with its live job. */
 interface TriggerMatch {
   readonly job: ScheduledAgentJob;
   readonly trigger: ScheduledAgentJobWebhookTrigger;
@@ -468,7 +468,7 @@ export class AgentJobWebhooksService {
   }
 }
 
-/** The request facts every delivery row carries. */
+/** @description The request facts every delivery row carries. */
 interface DeliveryFacts {
   readonly bodySha256: string;
   readonly headers: Readonly<Record<string, string>>;

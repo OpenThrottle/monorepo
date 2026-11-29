@@ -25,7 +25,7 @@ const casesOf = (
   });
 };
 
-/** A judge that agrees with the human label on every case. */
+/** @description A judge that agrees with the human label on every case. */
 const oracle = (cases: readonly F1JudgeCase[]): Grader => {
   return {
     grade: (_trial, evalCase) => {

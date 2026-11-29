@@ -98,7 +98,7 @@ const parseActiveTurn = (value: unknown): ChatActiveTurn | null => {
   };
 };
 
-/** Parses a `load-agent-conversation-messages` action payload, or null when malformed. */
+/** @description Parses a `load-agent-conversation-messages` action payload, or null when malformed. */
 export const parseLoadAgentConversationMessagesResult = (
   data: unknown,
 ): LoadAgentConversationMessagesResult | null => {

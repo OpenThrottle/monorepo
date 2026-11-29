@@ -9,7 +9,7 @@
 import { Field, ID, Int, InterfaceType, ObjectType } from '@nestjs/graphql';
 import { NOTIFICATION_EVENT_NAMES } from '@openthrottle/openthrottle-notifications';
 
-/** Maps an event name to the concrete GraphQL type name for interface resolution. */
+/** @description Maps an event name to the concrete GraphQL type name for interface resolution. */
 const EVENT_TYPE_NAMES: Record<string, string> = {
   [NOTIFICATION_EVENT_NAMES.DEBUG]: `DebugNotification`,
   [NOTIFICATION_EVENT_NAMES.PLAN_ENQUEUED]: `PlanEnqueuedNotification`,
@@ -177,7 +177,7 @@ export class TaskStatusChangedNotification extends NotificationEvent {
   status!: string;
 }
 
-/** All concrete notification object types — registered so the schema includes them. */
+/** @description All concrete notification object types — registered so the schema includes them. */
 export const NOTIFICATION_EVENT_TYPES = [
   DebugNotification,
   PlanEnqueuedNotification,

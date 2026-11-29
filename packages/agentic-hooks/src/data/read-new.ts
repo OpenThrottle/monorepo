@@ -12,7 +12,7 @@ import { logHookError } from '../utils/logging.ts';
 const NEWLINE = 0x0a;
 
 /**
- * Result of one incremental read: the complete new lines (blank lines dropped)
+ * @description Result of one incremental read: the complete new lines (blank lines dropped)
  * and the offset to resume from next time.
  *
  * @public
@@ -24,7 +24,7 @@ export interface ReadNewBytesResult {
 }
 
 /**
- * Read the complete lines appended to `filePath` at or after `offset`.
+ * @description Read the complete lines appended to `filePath` at or after `offset`.
  *
  * A line still being written (no terminating newline yet) is NOT consumed:
  * `nextOffset` stops before it, so the next call re-reads it once it is whole.
@@ -106,7 +106,7 @@ export const readNewBytes = ({
 };
 
 /**
- * One complete, non-blank line and where it starts.
+ * @description One complete, non-blank line and where it starts.
  *
  * @public
  */
@@ -117,7 +117,7 @@ export interface OffsetLine {
 }
 
 /**
- * Result of one offset-keeping read.
+ * @description Result of one offset-keeping read.
  *
  * @public
  */
@@ -130,7 +130,7 @@ export interface ReadNewLinesResult {
 }
 
 /**
- * Read the complete lines appended to `filePath` at or after `offset`, each
+ * @description Read the complete lines appended to `filePath` at or after `offset`, each
  * with its starting byte offset. Same contract as `readNewBytes`: a line still
  * being written is not consumed, a file smaller than `offset` restarts at 0,
  * a single line longer than the cap is read whole, and a missing or unreadable

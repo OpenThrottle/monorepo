@@ -24,10 +24,10 @@ import type {
   AgentSetupStreamChunkPayload,
 } from './agent-setup.types.ts';
 
-/** How long a finished run's chunk buffer is retained after its terminal chunk, for late subscribers. */
+/** @description How long a finished run's chunk buffer is retained after its terminal chunk, for late subscribers. */
 const BUFFER_GRACE_MS = 30_000;
 
-/** Hard cap on buffered chunks per run; bounds memory (the live stream is unaffected). */
+/** @description Hard cap on buffered chunks per run; bounds memory (the live stream is unaffected). */
 const BUFFER_MAX_CHUNKS = 5_000;
 
 @Injectable()

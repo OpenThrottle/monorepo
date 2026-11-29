@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The last crumb is `BreadcrumbPage`, not `BreadcrumbLink` — it carries
+ * @description The last crumb is `BreadcrumbPage`, not `BreadcrumbLink` — it carries
  * `aria-current="page"` and is deliberately not a link, since it points at
  * where you already are.
  */
@@ -45,7 +45,7 @@ export const Default: Story = {
 };
 
 /**
- * `BreadcrumbLink` takes `asChild` so a router `Link` can supply the anchor —
+ * @description `BreadcrumbLink` takes `asChild` so a router `Link` can supply the anchor —
  * the shape every consuming app actually uses. Shown here with a plain `a`,
  * since this package is deliberately router-free.
  */

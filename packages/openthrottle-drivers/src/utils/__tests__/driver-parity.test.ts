@@ -19,9 +19,9 @@ const SAFE = 'p \\$(x)';
 // Claude emits stream-json right after the prompt (before `--model`); `parseOutput` undoes it.
 const CLAUDE_BASE = `claude -p --permission-mode acceptEdits "${SAFE}" --output-format stream-json --verbose`;
 const CURSOR_BASE = `cursor-agent --force -p "${SAFE}"`;
-/** MCP-attachment flags the cursor driver appends after `--model` and before worktree flags. */
+/** @description MCP-attachment flags the cursor driver appends after `--model` and before worktree flags. */
 const CURSOR_MCP = ' --approve-mcps --trust';
-/** Cursor's command with no model and no worktree. */
+/** @description Cursor's command with no model and no worktree. */
 const CURSOR_CMD = `${CURSOR_BASE}${CURSOR_MCP}`;
 
 const config = (

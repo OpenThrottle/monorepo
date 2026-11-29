@@ -26,7 +26,7 @@ const names = PROFILE_SERVICES.map((service) => service.name);
 const terminal = SELF_HOST_SURFACES.terminal ?? '';
 
 /**
- * The compose text on camera is the repo's real file, not a retyped copy. The
+ * @description The compose text on camera is the repo's real file, not a retyped copy. The
  * surface reads `docker-compose.yml` at build time, so these tests pin that the
  * read found what the episode talks about and that nothing on screen is invented.
  */

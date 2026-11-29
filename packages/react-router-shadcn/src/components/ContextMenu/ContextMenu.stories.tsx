@@ -24,7 +24,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Opened by right-click on the trigger region rather than by a button — so the
+ * @description Opened by right-click on the trigger region rather than by a button — so the
  * trigger needs to be a visible, sizeable target for the story to be usable.
  */
 export const Default: Story = {

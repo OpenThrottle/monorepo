@@ -1,5 +1,5 @@
 import type { AGENTS_MCP_ROUTED_TOOL_NAMES } from './mcp-router.constants.ts';
-/** MCP tool names exposed by {@link McpDeveloperMcpSurface} that the router may select. */
+/** @description MCP tool names exposed by {@link McpDeveloperMcpSurface} that the router may select. */
 export type AgentsMcpRoutedToolName =
   (typeof AGENTS_MCP_ROUTED_TOOL_NAMES)[number];
 

@@ -21,7 +21,7 @@ interface HarnessProps {
   readonly readOnly?: boolean;
 }
 
-/** Minimal textarea harness exercising the hook exactly as {@link ChatComposer} wires it. */
+/** @description Minimal textarea harness exercising the hook exactly as {@link ChatComposer} wires it. */
 const MentionsHarness = (props: HarnessProps): React.ReactElement => {
   const [draft, setDraft] = React.useState('');
   const hook = useChatComposerMentions({

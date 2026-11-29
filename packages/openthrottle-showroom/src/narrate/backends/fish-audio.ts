@@ -28,7 +28,7 @@ import {
 } from './fish-audio-sse.ts';
 
 /**
- * The pinned voice for the default backend, from the public library
+ * @description The pinned voice for the default backend, from the public library
  * (fish.audio/app/m/<id>). Pinned so takes are reproducible; recorded per take
  * alongside the backend and model, because a voice id alone does not reproduce a
  * hosted render.
@@ -41,7 +41,7 @@ import {
 export const DEFAULT_FISH_AUDIO_VOICE = '6ca04d7a79d645e0986069e663d131d0';
 
 /**
- * OpenAudio S1 — the model family with open-weight releases, which is the
+ * @description OpenAudio S1 — the model family with open-weight releases, which is the
  * self-hosting escape hatch if the hosted voice ever changes or disappears.
  * Selected via the `model` HTTP header, pinned and recorded per take.
  */

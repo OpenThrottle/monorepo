@@ -25,12 +25,12 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** Minimal stale-run fixture (only the fields the processor reads). */
+/** @description Minimal stale-run fixture (only the fields the processor reads). */
 const staleRun = (id: string, planId: string): PlanRun => {
   return createMock<PlanRun>({ id, planId, status: 'IN_PROGRESS' });
 };
 
-/** An unsupervised run: no timer, so it is judged on age rather than silence. */
+/** @description An unsupervised run: no timer, so it is judged on age rather than silence. */
 const unsupervisedRun = (id: string, planId: string): PlanRun => {
   return createMock<PlanRun>({
     heartbeatExpected: false,

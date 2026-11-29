@@ -7,10 +7,10 @@
  * so the reconciled-placement invariant is visible.
  */
 
-/** Rule-application ledger state that marks a task as actively managed. */
+/** @description Rule-application ledger state that marks a task as actively managed. */
 export const RULE_MANAGED_APPLICATION_STATE = 'applied';
 
-/** Minimal shape of a rule application needed to derive managed tasks. */
+/** @description Minimal shape of a rule application needed to derive managed tasks. */
 export interface ManagedTaskRuleApplication {
   readonly state: string;
   readonly taskId?: string | null;

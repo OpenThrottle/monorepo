@@ -13,7 +13,7 @@ export const isPlanStatusKey = (value: string): value is PlanStatusKey => {
 };
 
 /**
- * Terminal task statuses that count as "resolved" for the plan-detail Tasks
+ * @description Terminal task statuses that count as "resolved" for the plan-detail Tasks
  * progress count: COMPLETED (done), SKIPPED (won't be worked on) and PROMOTED
  * (not finished here — the work continued as its own plan). Everything else is
  * still open work.
@@ -25,7 +25,7 @@ const RESOLVED_TASK_STATUSES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Count of a plan's tasks that are resolved — COMPLETED, PROMOTED or SKIPPED —
+ * @description Count of a plan's tasks that are resolved — COMPLETED, PROMOTED or SKIPPED —
  * for the `Tasks (resolved/total)` progress label. PROMOTED and SKIPPED tasks
  * have no more work to do here, so they count toward progress the same as
  * COMPLETED (PROMOTED is resolved but not complete).
@@ -37,7 +37,7 @@ export const getResolvedTaskCount = (
 };
 
 /**
- * Canonical "a run is active" check: true while the plan is QUEUED or
+ * @description Canonical "a run is active" check: true while the plan is QUEUED or
  * IN_PROGRESS. This is the single predicate the plan and task toolbars gate
  * their mutating actions on (Run/Queue, Evaluate rules, Mark Complete, Promote,
  * status transitions) so those cannot fire out from under a live worker. Kill
@@ -50,7 +50,7 @@ export const getPlanIsRunning = (
 };
 
 /**
- * Whether the UI should offer stopping a plan-run job
+ * @description Whether the UI should offer stopping a plan-run job
  * for this plan status (queue or active worker). Shares the exact
  * QUEUED/IN_PROGRESS condition with {@link getPlanIsRunning}.
  */
@@ -61,7 +61,7 @@ export const getPlanIsCancelable = (
 };
 
 /**
- * Terminal plan statuses — the plan is finished or abandoned, so there is no
+ * @description Terminal plan statuses — the plan is finished or abandoned, so there is no
  * more work to do here: COMPLETED (done), CANCELED (abandoned), PROMOTED
  * (continued as its own plan), SKIPPED (won't be worked on). To do more work,
  * fall forward and ship a new plan.
@@ -74,7 +74,7 @@ const PLAN_TERMINAL_STATUSES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Canonical "the plan is in a terminal state (no more work here)" check: true
+ * @description Canonical "the plan is in a terminal state (no more work here)" check: true
  * for COMPLETED / CANCELED / PROMOTED / SKIPPED. This is the single predicate
  * the plan and task toolbars gate their mutating actions on when a plan is
  * finished/abandoned (Run/Queue, Evaluate rules, and the task-level Mark
@@ -90,7 +90,7 @@ export const getPlanIsTerminal = (
 };
 
 /**
- * Returns the color for a plan status badge
+ * @description Returns the color for a plan status badge
  */
 export const getPlanStatusBadgeColor = (
   status: PlanStatusKey,

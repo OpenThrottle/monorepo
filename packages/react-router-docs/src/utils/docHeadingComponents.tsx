@@ -3,7 +3,7 @@ import * as React from 'react';
 import { DocHeadingAnchor } from '../components/DocHeadingAnchor';
 import { slugify } from './slugify';
 
-/** Flatten React children to their concatenated text (for slug derivation). */
+/** @description Flatten React children to their concatenated text (for slug derivation). */
 const childrenToText = (node: unknown): string => {
   if (typeof node === 'string' || typeof node === 'number') {
     return String(node);
@@ -41,7 +41,7 @@ const createHeading = (depth: 2 | 3): React.FC<HeadingProps> => {
 };
 
 /**
- * MDX component overrides that give doc-page h2/h3 headings a stable `id` (via
+ * @description MDX component overrides that give doc-page h2/h3 headings a stable `id` (via
  * the shared {@link slugify}) and a hover copy-anchor. Passed to
  * `MarkdownRenderer`'s `components` prop only when the on-page TOC is enabled,
  * so headings render plain when the `toc` feature is off.

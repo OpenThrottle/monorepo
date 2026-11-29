@@ -17,7 +17,7 @@ import { agent, methods } from '@agentclientprotocol/sdk';
 import type { AcpAgentSpec } from '../acp-agent-specs.ts';
 import type { AcpLauncher } from '../spawnAcpAgent.ts';
 
-/** Everything the fake saw, for assertions. */
+/** @description Everything the fake saw, for assertions. */
 export interface FakeAgentLog {
   readonly authenticated: string[];
   readonly cancels: string[];
@@ -30,7 +30,7 @@ export interface FakeAgentLog {
   readonly prompts: string[];
 }
 
-/** The scripted behavior of one fake agent. */
+/** @description The scripted behavior of one fake agent. */
 export interface FakeAgentScript {
   readonly authMethods: readonly string[];
   readonly configOptions: SessionConfigOption[];
@@ -43,7 +43,7 @@ export interface FakeAgentScript {
   readonly onPrompt: (turn: FakeTurn) => Promise<PromptResponse>;
 }
 
-/** What a scripted prompt handler can do. */
+/** @description What a scripted prompt handler can do. */
 export interface FakeTurn {
   /** Resolves when the client sends session/cancel for this session. */
   readonly cancelled: Promise<void>;
@@ -52,14 +52,14 @@ export interface FakeTurn {
   readonly text: string;
 }
 
-/** A launcher backed by a fresh fake agent per launch, plus its shared log. */
+/** @description A launcher backed by a fresh fake agent per launch, plus its shared log. */
 export interface FakeLauncher {
   readonly launch: AcpLauncher;
   readonly launches: () => number;
   readonly log: FakeAgentLog;
 }
 
-/** A spec for tests; the launcher never reads its binary fields. */
+/** @description A spec for tests; the launcher never reads its binary fields. */
 export const FAKE_SPEC: AcpAgentSpec = {
   args: ['acp'],
   asksBeforeEdits: true,
@@ -78,7 +78,7 @@ export const FAKE_SPEC: AcpAgentSpec = {
   },
 };
 
-/** A select config option named `model` with the given values. */
+/** @description A select config option named `model` with the given values. */
 export function modelOption(
   currentValue: string,
   values: readonly string[],
@@ -94,7 +94,7 @@ export function modelOption(
 }
 
 /**
- * Build a launcher whose every launch is a new fake agent process sharing one
+ * @description Build a launcher whose every launch is a new fake agent process sharing one
  * log, so a test can observe process reuse and resume across launches.
  */
 export function createFakeLauncher(script: FakeAgentScript): FakeLauncher {

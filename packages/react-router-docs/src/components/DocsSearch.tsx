@@ -29,7 +29,7 @@ export interface DocsSearchProps {
 }
 
 /**
- * Client-side command-palette search across the docs + FAQ manifest. Opens on
+ * @description Client-side command-palette search across the docs + FAQ manifest. Opens on
  * ⌘K / Ctrl-K or via the visible trigger button, filters entirely in-memory
  * (see {@link searchDocEntries}), and navigates to the selected page (or FAQ
  * anchor) on select. Fully deterministic from its `entries` prop — the route

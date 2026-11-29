@@ -20,15 +20,15 @@ import {
   UNKNOWN_MARKETPLACE_INSTALL,
 } from '../data/heartbeat.ts';
 
-/** The marketplace and plugin names this repository publishes under. */
+/** @description The marketplace and plugin names this repository publishes under. */
 const MARKETPLACE_NAME = 'openthrottle';
 const PLUGIN_NAME = 'openthrottle';
 
-/** The file Cursor writes once a plugin has finished unpacking. */
+/** @description The file Cursor writes once a plugin has finished unpacking. */
 const CACHE_COMPLETE_MARKER = '.cache-complete';
 
 /**
- * Cursor's marketplace cache directory.
+ * @description Cursor's marketplace cache directory.
  *
  * @public
  */
@@ -37,7 +37,7 @@ export const resolveCursorMarketplaceCacheDir = (homeDir: string): string => {
 };
 
 /**
- * Whether the OpenThrottle plugin sits, fully unpacked, in Cursor's marketplace cache, and at which
+ * @description Whether the OpenThrottle plugin sits, fully unpacked, in Cursor's marketplace cache, and at which
  * version. Unknown when neither the cache nor its parent can be listed.
  *
  * @public

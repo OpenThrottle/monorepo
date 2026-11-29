@@ -70,7 +70,7 @@ const promptFileRow = (overrides: PromptFileRowOverrides = {}) => {
   };
 };
 
-/** Renders a controlled input wired to one of the hook's field handlers, so
+/** @description Renders a controlled input wired to one of the hook's field handlers, so
  * a real DOM change event (via userEvent) drives it without a cast. */
 function InputHarness(props: {
   onChange: (

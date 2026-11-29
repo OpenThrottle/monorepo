@@ -63,7 +63,7 @@ if (unregisteredRow === undefined) {
 const worktreeMenuLabel = `${REPOSITORIES_ROW_ACTIONS_COPY.worktreeMenuAriaLabelPrefix} wt-a`;
 
 /**
- * Single render helper for the whole file — one component declaration, reused by
+ * @description Single render helper for the whole file — one component declaration, reused by
  * every suite here. `gate` keeps a submission in flight when a test needs to observe
  * the pending state.
  */

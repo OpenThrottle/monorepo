@@ -36,7 +36,7 @@ const MIGRATIONS_DIR = join(
   'migrations',
 );
 
-/** Global matcher for permission-name string literals inside a SQL fragment. */
+/** @description Global matcher for permission-name string literals inside a SQL fragment. */
 const PERMISSION_LITERAL = /'([a-z][a-z_]*:[a-z][a-z_]*)'/g;
 
 export interface MigrationFile {
@@ -44,13 +44,13 @@ export interface MigrationFile {
   readonly sql: string;
 }
 
-/** A permission defined by a migration, with the file that defined it. */
+/** @description A permission defined by a migration, with the file that defined it. */
 export interface DefinedPermission {
   readonly filename: string;
   readonly name: string;
 }
 
-/** Split SQL into individual statements. The migration corpus has no `;` inside literals. */
+/** @description Split SQL into individual statements. The migration corpus has no `;` inside literals. */
 const statements = (sql: string): string[] => {
   return sql
     .split(';')

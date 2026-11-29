@@ -12,7 +12,7 @@ import * as React from 'react';
 import type { IdeWorkspaceListing } from '../data/view-models';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 
-/** Default cap on rendered matches to keep the DOM bounded on large repos. */
+/** @description Default cap on rendered matches to keep the DOM bounded on large repos. */
 export const DEFAULT_FILE_PALETTE_LIMIT = 200;
 
 export interface WorkspaceFilePaletteProps {
@@ -26,7 +26,7 @@ export interface WorkspaceFilePaletteProps {
 }
 
 /**
- * A cmdk command palette for browsing a workspace's files. Renders nothing until
+ * @description A cmdk command palette for browsing a workspace's files. Renders nothing until
  * the user types, then client-filters the listing and renders only the matches
  * (capped), so the DOM stays bounded regardless of repository size. Built-in cmdk
  * filtering is disabled (`shouldFilter={false}`) so the cap is authoritative.

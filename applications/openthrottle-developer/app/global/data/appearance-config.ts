@@ -1,11 +1,11 @@
 import type { ThemeMode } from '@openthrottle/react-router-utils';
 import { APP_NAME } from '@openthrottle/react-router-utils';
 
-/** localStorage key for persisted appearance preferences. */
+/** @description localStorage key for persisted appearance preferences. */
 export const CONFIG_STORAGE_KEY = `${APP_NAME}:settings:appearance`;
 
 /**
- * Motion preference. `'system'` defers to `prefers-reduced-motion`; `'always'`
+ * @description Motion preference. `'system'` defers to `prefers-reduced-motion`; `'always'`
  * suppresses decorative animation regardless of the OS setting.
  */
 export const REDUCED_MOTION_MODES = {
@@ -26,7 +26,7 @@ export interface ConfigObject {
 }
 
 /**
- * Default = `system` (product-confirmed): the app follows the OS color scheme
+ * @description Default = `system` (product-confirmed): the app follows the OS color scheme
  * out of the box. Existing users keep their persisted value via
  * `normalizeAppearanceConfig` in `~/global/utils/appearance-config`.
  */

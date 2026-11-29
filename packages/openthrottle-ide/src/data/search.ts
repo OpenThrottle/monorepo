@@ -2,7 +2,7 @@ import type { WorkspaceConfig } from '../config/workspace-config.ts';
 import { resolveWorkspaceConfig } from '../config/workspace-config.ts';
 import { runRipgrep, workspaceRipgrepArgs } from '../utils/ripgrep.ts';
 
-/** A single matching line within a file. */
+/** @description A single matching line within a file. */
 export interface SearchMatch {
   /** 1-based column of the first match on the line (byte offset + 1). */
   column: number;
@@ -16,7 +16,7 @@ export interface SearchMatch {
   path: string;
 }
 
-/** Options that tune a {@link searchText} query. */
+/** @description Options that tune a {@link searchText} query. */
 export interface SearchOptions {
   /** Match case-sensitively. Defaults to `false` (case-insensitive). */
   caseSensitive?: boolean;
@@ -29,7 +29,7 @@ export interface SearchOptions {
 }
 
 /**
- * Search the workspace for `query` using the bundled ripgrep binary, returning
+ * @description Search the workspace for `query` using the bundled ripgrep binary, returning
  * structured matches. Honors `.gitignore`, the config's exclude globs, and the
  * provided {@link SearchOptions}.
  *
@@ -139,7 +139,7 @@ function asArray(value: unknown): unknown[] | undefined {
 }
 
 /**
- * ripgrep encodes string fields as `{ text: string }` (or `{ bytes: string }`
+ * @description ripgrep encodes string fields as `{ text: string }` (or `{ bytes: string }`
  * for non-UTF-8 paths). Extract the `text` form when present.
  */
 function asText(value: unknown): string | undefined {

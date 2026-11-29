@@ -24,7 +24,7 @@ export interface DefinitionReferencesPanelProps {
 }
 
 /**
- * Shows the resolved definition site(s) and all references for a selected symbol,
+ * @description Shows the resolved definition site(s) and all references for a selected symbol,
  * split across `Definition` / `References` tabs. A `Skeleton` while the fetcher
  * runs, an `Empty` prompt when no symbol is selected. Presentational.
  *

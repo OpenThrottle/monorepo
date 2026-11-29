@@ -36,7 +36,7 @@ const PUBLIC_ROUTE_PREFIXES = [
 ];
 
 /**
- * Server-side Authentication Middleware
+ * @description Server-side Authentication Middleware
  */
 export const authMiddleware: MiddlewareFunction = (args) => {
   const { request, url } = args;

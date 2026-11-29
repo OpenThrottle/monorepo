@@ -24,7 +24,7 @@ import type {
 } from './bash-guard-types.ts';
 
 /**
- * Runs a binary and resolves its stdout; rejects on a non-zero exit, a spawn
+ * @description Runs a binary and resolves its stdout; rejects on a non-zero exit, a spawn
  * failure or a timeout.
  *
  * @public
@@ -62,7 +62,7 @@ export const runFile: RunFile = (file, args, { cwd, timeoutMs }) => {
 };
 
 /**
- * The `gh pr view` arguments for `query`.
+ * @description The `gh pr view` arguments for `query`.
  *
  * @public
  */
@@ -82,7 +82,7 @@ const readTimestamp = (value: unknown): string | null => {
 };
 
 /**
- * Map `gh pr view --json closedAt,mergedAt,number,state` output to a
+ * @description Map `gh pr view --json closedAt,mergedAt,number,state` output to a
  * {@link PullRequestState}. `changedAt` is when it merged, for a merged PR, or
  * when it closed otherwise; an open PR has none.
  *
@@ -108,7 +108,7 @@ export const parseGhPrView = (stdout: string): PullRequestState => {
 };
 
 /**
- * Build a {@link PullRequestLookup} backed by the GitHub CLI.
+ * @description Build a {@link PullRequestLookup} backed by the GitHub CLI.
  *
  * @public
  */

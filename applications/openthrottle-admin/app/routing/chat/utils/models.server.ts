@@ -29,7 +29,7 @@ import {
  */
 
 /**
- * The registered-checkout option type is single-sourced in
+ * @description The registered-checkout option type is single-sourced in
  * `@openthrottle/react-router-chat-state`; re-exported here so existing
  * `~/routing/chat/utils/models.server` importers keep their import path.
  */

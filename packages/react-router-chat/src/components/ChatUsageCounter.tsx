@@ -18,7 +18,7 @@ export interface ChatUsageCounterProps {
 }
 
 /**
- * Compact, muted running token counter for the composer footer — the
+ * @description Compact, muted running token counter for the composer footer — the
  * Claude-style "N tokens" readout. Presentational: the consumer owns the
  * cumulative {@link ChatTokenUsage} (summed across turns via `sumUsage`) and
  * passes it in. Renders nothing when nothing was reported.

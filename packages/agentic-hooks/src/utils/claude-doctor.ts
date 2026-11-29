@@ -55,10 +55,10 @@ import { readTruncatedRepoOptIns } from './privacy.ts';
 // Everything printed passes through `scrubCheck`, so a path under the home directory renders as
 // `~/…` and no token, email or hostname can leak into output a user may paste into an issue.
 
-/** Shortest token worth scrubbing; anything shorter would mangle ordinary words. */
+/** @description Shortest token worth scrubbing; anything shorter would mangle ordinary words. */
 const MIN_SCRUBBED_TOKEN_LENGTH = 6;
 
-/** Shortest hostname worth scrubbing, for the same reason. */
+/** @description Shortest hostname worth scrubbing, for the same reason. */
 const MIN_SCRUBBED_HOSTNAME_LENGTH = 4;
 
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
@@ -67,7 +67,7 @@ const ID_COLUMN_WIDTH = 14;
 const STATUS_COLUMN_WIDTH = 4;
 
 /**
- * What must never appear in output.
+ * @description What must never appear in output.
  *
  * @public
  */
@@ -78,7 +78,7 @@ export interface Scrubber {
 }
 
 /**
- * Remove secrets and identity from one string.
+ * @description Remove secrets and identity from one string.
  *
  * @public
  */
@@ -118,7 +118,7 @@ const scrubCheck = (check: DoctorCheck, scrubber: Scrubber): DoctorCheck => {
 };
 
 /**
- * The `--json` document: `{ checks, summary }`, scrubbed.
+ * @description The `--json` document: `{ checks, summary }`, scrubbed.
  *
  * @public
  */
@@ -131,7 +131,7 @@ export const renderDoctorJson = (
 };
 
 /**
- * The default aligned-lines output followed by a "Fixes" block, scrubbed.
+ * @description The default aligned-lines output followed by a "Fixes" block, scrubbed.
  *
  * @public
  */
@@ -163,7 +163,7 @@ export const renderDoctorHuman = (
 //
 // Never writes anything and never sends the token anywhere: `/health` is a public route.
 
-/** How long `/health` gets before the server counts as unreachable. */
+/** @description How long `/health` gets before the server counts as unreachable. */
 const HEALTH_TIMEOUT_MS = 2000;
 
 const TOKEN_KEYS = [
@@ -172,7 +172,7 @@ const TOKEN_KEYS = [
 ] as const;
 
 /**
- * The slice of `fetch` the probe needs; `globalThis.fetch` satisfies it.
+ * @description The slice of `fetch` the probe needs; `globalThis.fetch` satisfies it.
  *
  * @public
  */
@@ -189,7 +189,7 @@ const readTextOrNull = (filePath: string): string | null => {
   }
 };
 
-/** The first layer, highest first, whose env map yields a GraphQL URL. */
+/** @description The first layer, highest first, whose env map yields a GraphQL URL. */
 const resolveUrlLayer = (repoRoot: string): EnvLayer | null => {
   if (graphqlUrlFromEnvMap(readRepoEnvFile(repoRoot)) !== null) {
     return 'repo-env';
@@ -204,7 +204,7 @@ const hasTokenKey = (env: Record<string, string | undefined>): boolean => {
   return TOKEN_KEYS.some((key) => (env[key] ?? '').trim() !== '');
 };
 
-/** The first layer, highest first, that carries a token key. */
+/** @description The first layer, highest first, that carries a token key. */
 const resolveTokenLayer = (repoRoot: string): EnvLayer | null => {
   if (hasTokenKey(readRepoEnvFile(repoRoot))) {
     return 'repo-env';
@@ -223,7 +223,7 @@ const isTimeoutError = (err: unknown): boolean => {
 };
 
 /**
- * `GET <origin>/health` with a short timeout. The server's health controller is a public GET
+ * @description `GET <origin>/health` with a short timeout. The server's health controller is a public GET
  * route at the origin root, so no fallback GraphQL probe is needed and no credential is sent.
  *
  * @public
@@ -261,7 +261,7 @@ export const probeHealth = async ({
 };
 
 /**
- * The origin of a GraphQL URL with any userinfo, path and query dropped; null when unparsable.
+ * @description The origin of a GraphQL URL with any userinfo, path and query dropped; null when unparsable.
  *
  * @public
  */
@@ -273,7 +273,7 @@ export const originOf = (graphqlUrl: string): string | null => {
   }
 };
 
-/** A GraphQL URL as shown to the user: no userinfo, no query, no fragment. */
+/** @description A GraphQL URL as shown to the user: no userinfo, no query, no fragment. */
 const displayUrl = (graphqlUrl: string): string => {
   try {
     const url = new URL(graphqlUrl);
@@ -284,7 +284,7 @@ const displayUrl = (graphqlUrl: string): string => {
 };
 
 /**
- * The version of the payload this bundle ships in: `<bundle dir>/../.claude-plugin/plugin.json`,
+ * @description The version of the payload this bundle ships in: `<bundle dir>/../.claude-plugin/plugin.json`,
  * which holds for the plugin's `dist/` (where the `bin/` stub points `argv[1]`). The second
  * candidate is the repo's own `plugins/openthrottle` payload, for a bundle run from a tool hook
  * folder such as `.claude/hooks/`. Null when neither is readable, which skips the comparison.
@@ -315,7 +315,7 @@ export const resolvePayloadVersion = (scriptPath: string): string | null => {
   return null;
 };
 
-/** `<doctor dir>/skill-usage-drain.cjs`, quoted when the path has whitespace. */
+/** @description `<doctor dir>/skill-usage-drain.cjs`, quoted when the path has whitespace. */
 const drainCommandFor = (scriptPath: string): string => {
   const drain = path.join(path.dirname(scriptPath), 'skill-usage-drain.cjs');
   return /\s/.test(drain) ? `"${drain}"` : drain;
@@ -337,7 +337,7 @@ const resolveProbe = async ({
 };
 
 /**
- * Gather every fact and run every check, in report order. Never throws on missing files.
+ * @description Gather every fact and run every check, in report order. Never throws on missing files.
  *
  * @public
  */
@@ -401,7 +401,7 @@ export const collectChecks = async ({
 // ── Arguments ──
 
 /**
- * Flags for the telemetry doctor CLI.
+ * @description Flags for the telemetry doctor CLI.
  *
  * @public
  */
@@ -412,7 +412,7 @@ export interface DoctorArgs {
 }
 
 /**
- * Parse `--fix`, `--json` and `--strict`; unknown arguments are ignored.
+ * @description Parse `--fix`, `--json` and `--strict`; unknown arguments are ignored.
  *
  * @public
  */

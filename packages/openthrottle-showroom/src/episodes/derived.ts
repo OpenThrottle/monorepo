@@ -16,11 +16,11 @@ import type { NarrationSentence } from '../narrate/types.ts';
 import { loadFormat } from '../runner/format.ts';
 import type { EpisodeFormatsValue, Variant } from './types.ts';
 
-/** Natural narration pace used to convert a word count into seconds. */
+/** @description Natural narration pace used to convert a word count into seconds. */
 export const WORDS_PER_MINUTE = 145;
 
 /**
- * Words that carry sound. A cell of "—" or "…" is punctuation, not narration,
+ * @description Words that carry sound. A cell of "—" or "…" is punctuation, not narration,
  * so a token has to contain a letter or a digit to count.
  */
 const countWords = (text: string): number => {
@@ -28,7 +28,7 @@ const countWords = (text: string): number => {
 };
 
 /**
- * Split on sentence-ending punctuation followed by a space and a capital.
+ * @description Split on sentence-ending punctuation followed by a space and a capital.
  *
  * Naive by design, and it stays naive: narration is written as short declarative
  * sentences with no abbreviations precisely so this remains predictable. Changing

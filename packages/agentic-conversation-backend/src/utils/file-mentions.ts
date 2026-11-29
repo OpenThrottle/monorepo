@@ -11,13 +11,13 @@
 import type { ChatCompletionMessage } from './streamChatCompletion.ts';
 
 /**
- * Upper bound on referenced paths listed in the preamble, so a pathological
+ * @description Upper bound on referenced paths listed in the preamble, so a pathological
  * mention list can never balloon the prompt. Extra paths collapse to a count.
  */
 const MAX_LISTED_MENTIONS = 100;
 
 /**
- * Normalize the raw mention list: trim, drop blanks, and dedupe while keeping
+ * @description Normalize the raw mention list: trim, drop blanks, and dedupe while keeping
  * first-seen order. Returns an empty array when nothing usable remains.
  */
 function normalizeMentions(
@@ -39,7 +39,7 @@ function normalizeMentions(
 }
 
 /**
- * Build the "Referenced files" preamble for a mention list, or `''` when there
+ * @description Build the "Referenced files" preamble for a mention list, or `''` when there
  * is nothing to inject. Paths beyond {@link MAX_LISTED_MENTIONS} collapse into a
  * trailing "(+N more)" line so the block stays bounded.
  */
@@ -65,7 +65,7 @@ export function fileMentionsPreamble(
 }
 
 /**
- * Prepend the {@link fileMentionsPreamble} to a composed CLI prompt, separated
+ * @description Prepend the {@link fileMentionsPreamble} to a composed CLI prompt, separated
  * by a blank line. Returns the prompt unchanged when there are no mentions.
  */
 export function withFileMentions(
@@ -77,7 +77,7 @@ export function withFileMentions(
 }
 
 /**
- * Prepend a system message carrying the {@link fileMentionsPreamble} to a chat
+ * @description Prepend a system message carrying the {@link fileMentionsPreamble} to a chat
  * message list, for backends that consume `messages` rather than a single
  * prompt (openai). Returns the list unchanged when there are no mentions.
  */

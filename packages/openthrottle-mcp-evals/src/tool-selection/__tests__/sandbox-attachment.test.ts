@@ -22,7 +22,7 @@ const LAUNCH: SandboxLaunch = {
   env: { OPENTHROTTLE_MCP_SANDBOX_CALL_LOG: '/tmp/calls.jsonl' },
 };
 
-/** A fake CLI that prints its argv as JSON, so the wrapper's real exec can be asserted. */
+/** @description A fake CLI that prints its argv as JSON, so the wrapper's real exec can be asserted. */
 const ECHO_ARGV = `#!${process.execPath}\nprocess.stdout.write(JSON.stringify(process.argv.slice(2)));\n`;
 
 describe('sandbox-attachment', () => {

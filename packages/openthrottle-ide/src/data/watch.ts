@@ -13,10 +13,10 @@ import { hashFile } from '../utils/hash.ts';
 import type { SnapshotDiff, WorkspaceFileHash } from './workspace.ts';
 import { diffSnapshots, hashWorkspace } from './workspace.ts';
 
-/** The kind of filesystem change observed for a watched file. */
+/** @description The kind of filesystem change observed for a watched file. */
 export type WatchEventType = 'add' | 'change' | 'unlink';
 
-/** A single coalesced filesystem change for a tracked workspace file. */
+/** @description A single coalesced filesystem change for a tracked workspace file. */
 export interface WatchEvent {
   /** Workspace-relative POSIX path of the file. */
   path: string;
@@ -24,7 +24,7 @@ export interface WatchEvent {
   type: WatchEventType;
 }
 
-/** Callbacks supplied to {@link watchWorkspace}. */
+/** @description Callbacks supplied to {@link watchWorkspace}. */
 export interface WatchHandlers {
   /**
    * Debounce window in milliseconds used to coalesce rapid successive writes
@@ -41,7 +41,7 @@ export interface WatchHandlers {
   onEvents: (events: WatchEvent[]) => void;
 }
 
-/** A running watcher you can tear down. Returned by {@link watchWorkspace}. */
+/** @description A running watcher you can tear down. Returned by {@link watchWorkspace}. */
 export interface WatchHandle {
   /** Stop watching and fully release the underlying watcher's resources. */
   close: () => Promise<void>;
@@ -57,11 +57,11 @@ export interface WatchHandle {
   ready: Promise<void>;
 }
 
-/** Default debounce window applied when {@link WatchHandlers.debounceMs} is omitted. */
+/** @description Default debounce window applied when {@link WatchHandlers.debounceMs} is omitted. */
 export const DEFAULT_WATCH_DEBOUNCE_MS = 50;
 
 /**
- * Watch a workspace for file changes, emitting debounced `add`/`change`/`unlink`
+ * @description Watch a workspace for file changes, emitting debounced `add`/`change`/`unlink`
  * events with workspace-relative POSIX paths. Scoping mirrors {@link listFiles}:
  * `.gitignore` rules (when `respectGitignore` is on) and the config's exclude
  * globs are honored, and the `.git` directory is never watched — so downstream
@@ -140,7 +140,7 @@ export function watchWorkspace(
 }
 
 /**
- * Build a predicate that decides whether chokidar should ignore a path,
+ * @description Build a predicate that decides whether chokidar should ignore a path,
  * reproducing the scoping {@link listFiles} applies: the `.git` directory and
  * the config's exclude globs always, plus the root `.gitignore` patterns when
  * `respectGitignore` is enabled. The watched root itself is never ignored.
@@ -187,10 +187,10 @@ function toRelativePath(
   return relative(resolved.root, absolutePath).split(sep).join('/');
 }
 
-/** Receives the {@link SnapshotDiff} for each batch of changes. */
+/** @description Receives the {@link SnapshotDiff} for each batch of changes. */
 export type IndexSubscriber = (delta: SnapshotDiff) => void;
 
-/** A live, self-updating workspace index. Returned by {@link createWorkspaceIndex}. */
+/** @description A live, self-updating workspace index. Returned by {@link createWorkspaceIndex}. */
 export interface WorkspaceIndex {
   /** Stop watching and release the underlying watcher's resources. */
   close: () => Promise<void>;
@@ -207,7 +207,7 @@ export interface WorkspaceIndex {
 }
 
 /**
- * Build a live in-memory index of a workspace: seed the snapshot from
+ * @description Build a live in-memory index of a workspace: seed the snapshot from
  * {@link hashWorkspace}, then keep it fresh by watching for changes. Each
  * settled batch re-hashes only the added/changed files (never the whole tree),
  * updates the snapshot, and emits the computed {@link SnapshotDiff} to

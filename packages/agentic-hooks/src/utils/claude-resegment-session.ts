@@ -28,10 +28,10 @@ import {
   replaceTrajectory,
 } from '../index.ts';
 
-/** Most bytes read from the main transcript for one resegment. @public */
+/** @description Most bytes read from the main transcript for one resegment. @public */
 export const MAX_RESEGMENT_TRANSCRIPT_BYTES = 64 * 1024 * 1024;
 
-/** Most bytes read from any one subagent transcript. @public */
+/** @description Most bytes read from any one subagent transcript. @public */
 export const MAX_RESEGMENT_SUBAGENT_BYTES = 4 * 1024 * 1024;
 
 const SAFE_AGENT_ID = /^[A-Za-z0-9_-]+$/;
@@ -40,7 +40,7 @@ const SESSION_TRAJECTORY_SOURCE = 'session_upload';
 const SESSION_TRAJECTORY_DRIVER = 'claude';
 
 /**
- * One planned write for a resegment: update keeps the row id; insert creates a
+ * @description One planned write for a resegment: update keeps the row id; insert creates a
  * plan-level (or unmatched) row; skip is a byte-identical second pass.
  *
  * @public
@@ -69,7 +69,7 @@ export type ResegmentAction =
     };
 
 /**
- * What one session's resegment is about to do.
+ * @description What one session's resegment is about to do.
  *
  * @public
  */
@@ -81,7 +81,7 @@ export interface ResegmentSessionPlan {
 }
 
 /**
- * What a real (non-dry) send did for one session.
+ * @description What a real (non-dry) send did for one session.
  *
  * @public
  */
@@ -141,7 +141,7 @@ const loadSubagents = (
 };
 
 /**
- * Locate `<sessionId>.jsonl` under a Claude projects directory. Returns null
+ * @description Locate `<sessionId>.jsonl` under a Claude projects directory. Returns null
  * when none exists; when several match, the lexicographically first path wins.
  *
  * @public
@@ -184,7 +184,7 @@ const stepCountOfJson = (trajectoryJson: string): number => {
   }
 };
 
-/** Stable JSON so a server round-trip with different key order still matches. */
+/** @description Stable JSON so a server round-trip with different key order still matches. */
 const stableStringify = (value: unknown): string => {
   if (Array.isArray(value)) {
     return `[${value.map(stableStringify).join(',')}]`;
@@ -238,7 +238,7 @@ const matchExisting = ({
 };
 
 /**
- * Build the resegment plan for one session: read the transcript, cut segments,
+ * @description Build the resegment plan for one session: read the transcript, cut segments,
  * fetch existing session_upload rows for every plan run the transcript
  * registered, and decide update / insert / skip per segment.
  *
@@ -445,7 +445,7 @@ export const planSessionResegment = async ({
 };
 
 /**
- * Apply a session plan: replace matched rows in place, insert the rest.
+ * @description Apply a session plan: replace matched rows in place, insert the rest.
  *
  * @public
  */

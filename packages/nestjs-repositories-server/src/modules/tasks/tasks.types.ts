@@ -5,17 +5,17 @@ import type { Mock } from 'vitest';
 import type { Task } from './task.entity.ts';
 import type { TasksRepository } from './tasks.repository.ts';
 
-/** Lifecycle-hook role marker: NULL = regular task; 'before'/'after' = hook task. */
+/** @description Lifecycle-hook role marker: NULL = regular task; 'before'/'after' = hook task. */
 export type TaskHookRole = 'after' | 'before';
 
-/** Plan-level hook expansion mode: 'once' = beforeAll/afterAll, 'each' = beforeEach/afterEach. */
+/** @description Plan-level hook expansion mode: 'once' = beforeAll/afterAll, 'each' = beforeEach/afterEach. */
 export type TaskHookScope = 'each' | 'once';
 
-/** How a hook task's body is produced: inline template or a referenced skill. */
+/** @description How a hook task's body is produced: inline template or a referenced skill. */
 export type TaskHookSource = 'skill' | 'template';
 
 /**
- * Scalar/column fields of Task (no relations, no `deletedAt`). Use this to type GraphQL
+ * @description Scalar/column fields of Task (no relations, no `deletedAt`). Use this to type GraphQL
  * objects or DTOs that mirror the entity.
  * @public
  */
@@ -44,7 +44,7 @@ export type TaskData = Pick<
   | 'wave'
 >;
 
-/** Side of an anchor a hook/task is allocated on. */
+/** @description Side of an anchor a hook/task is allocated on. */
 export type HookAdjacencySide = 'after' | 'before';
 
 /**
@@ -101,7 +101,7 @@ export interface HookTaskInput {
   readonly title?: string | null;
 }
 
-/** A parent (plan or task) with its before/after hook tasks (one level). */
+/** @description A parent (plan or task) with its before/after hook tasks (one level). */
 export interface GroupedHooks {
   readonly after: Task[];
   readonly before: Task[];

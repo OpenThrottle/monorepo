@@ -16,7 +16,7 @@
 
 import { isRecord } from '@openthrottle/nodejs-utils';
 
-/** Icon keys the row component maps to a lucide icon; `unknown` is the fallback. */
+/** @description Icon keys the row component maps to a lucide icon; `unknown` is the fallback. */
 export const ARTIFACT_ICON_KEY = {
   DEPLOYMENT: 'deployment',
   DOCUMENT: 'document',
@@ -31,7 +31,7 @@ export type ArtifactIconKeyKey = keyof typeof ARTIFACT_ICON_KEY;
 export type ArtifactIconKeyValue =
   (typeof ARTIFACT_ICON_KEY)[ArtifactIconKeyKey];
 
-/** A status_change transition; `from` is null for an initial state. */
+/** @description A status_change transition; `from` is null for an initial state. */
 export interface ArtifactTransition {
   from: string | null;
   to: string;
@@ -91,7 +91,7 @@ export type LinkedArtifactView =
     }
   | { iconKey: 'unknown'; kind: 'unknown'; label: string };
 
-/** Length of the abbreviated sha shown in a commit label. */
+/** @description Length of the abbreviated sha shown in a commit label. */
 const SHORT_SHA_LENGTH = 7;
 
 const readString = (
@@ -112,7 +112,7 @@ const readNumber = (
     : undefined;
 };
 
-/** JSON.parse that yields undefined rather than throwing on malformed input. */
+/** @description JSON.parse that yields undefined rather than throwing on malformed input. */
 const parseRecord = (json: string): Record<string, unknown> | undefined => {
   try {
     const parsed: unknown = JSON.parse(json);
@@ -122,7 +122,7 @@ const parseRecord = (json: string): Record<string, unknown> | undefined => {
   }
 };
 
-/** The pre-payload rendering: type plus the raw external key. */
+/** @description The pre-payload rendering: type plus the raw external key. */
 const unknownView = (type: string, externalKey: string): LinkedArtifactView => {
   return {
     iconKey: ARTIFACT_ICON_KEY.UNKNOWN,

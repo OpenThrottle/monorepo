@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test } from 'vitest';
 import { useIsMobile } from '../useIsMobile';
 
 /**
- * useIsMobile derives its state from `window.innerWidth` against the 768px
+ * @description useIsMobile derives its state from `window.innerWidth` against the 768px
  * breakpoint (the shared test setup stubs `matchMedia`), so we drive the
  * assertions by controlling `innerWidth` before each render.
  */

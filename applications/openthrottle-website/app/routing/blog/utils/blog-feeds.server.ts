@@ -44,7 +44,7 @@ export const loadBlogFeedPosts = async (): Promise<
 };
 
 /**
- * A cursor walk is inherently sequential (each page needs the previous page's
+ * @description A cursor walk is inherently sequential (each page needs the previous page's
  * `endCursor`), so it recurses instead of awaiting inside a loop.
  */
 const collectPostEntries = async (config: {

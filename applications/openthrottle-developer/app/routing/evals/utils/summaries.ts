@@ -8,7 +8,7 @@ import {
   formatTrajectoryTokens,
 } from '~/routing/evals/utils/formatters';
 
-/** One labelled fact about a run, as the list row and viewer header show it. */
+/** @description One labelled fact about a run, as the list row and viewer header show it. */
 export interface TrajectorySummaryFact {
   readonly label: string;
   readonly value: string;

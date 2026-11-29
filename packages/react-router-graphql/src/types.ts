@@ -3,7 +3,7 @@
  */
 
 /**
- * Callbacks for {@link useSubscription}.
+ * @description Callbacks for {@link useSubscription}.
  *
  * @public
  */

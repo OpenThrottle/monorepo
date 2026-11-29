@@ -2,14 +2,14 @@ import type { ChatTurnEvent, ChatTurnToolEvent } from './types';
 import type { ChatRunPhaseValue } from './types';
 import { CHAT_RUN_PHASE, CHAT_TOOL_STATUS } from './types';
 
-/** A resolved phase plus an optional subject (tool/model name) for the label. */
+/** @description A resolved phase plus an optional subject (tool/model name) for the label. */
 export interface ResolvedRunPhase {
   readonly detail: string | null;
   readonly phase: ChatRunPhaseValue;
 }
 
 /**
- * Derive the running phase from an in-flight assistant turn's events. A tool
+ * @description Derive the running phase from an in-flight assistant turn's events. A tool
  * still `running` is the most informative signal, so it wins (naming the tool);
  * otherwise the latest non-session event decides — `thinking` while reasoning
  * streams, else a generic `waiting`. Pure; safe to call every render.
@@ -44,19 +44,19 @@ export const deriveRunPhaseFromEvents = (
 };
 
 /**
- * Below this many ms since the turn started, the request is still in flight with
+ * @description Below this many ms since the turn started, the request is still in flight with
  * nothing back — show `connecting`.
  */
 export const RUN_PHASE_CONNECTING_UNTIL_MS = 1_500;
 
 /**
- * Once the pre-content wait passes this many ms with nothing streamed, escalate
+ * @description Once the pre-content wait passes this many ms with nothing streamed, escalate
  * to `stillWorking` so a slow backend never looks stalled.
  */
 export const RUN_PHASE_STILL_WORKING_AFTER_MS = 15_000;
 
 /**
- * Coarse phase for the pre-content gap (no events yet), from elapsed ms since
+ * @description Coarse phase for the pre-content gap (no events yet), from elapsed ms since
  * the turn was submitted: `connecting` → `waiting` → `stillWorking`. Pure.
  *
  * @public

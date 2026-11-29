@@ -24,27 +24,27 @@ import { createStructuredChunkReader } from './structured-output-chunk-reader.ts
 import { TRAJECTORY_TRANSPORT_BYTES } from './trajectory-record.ts';
 import { capTrajectory, redactSecrets } from './trajectory-sanitize.ts';
 
-/** OpenThrottle MCP tool names end with these, whatever the server alias (`mcp__<alias>__<tool>`). */
+/** @description OpenThrottle MCP tool names end with these, whatever the server alias (`mcp__<alias>__<tool>`). */
 const BEGIN_TASK_TOOL = '__begin_task_session';
 const CLAIM_MESSAGES_TOOL = '__claim_plan_messages';
 const REGISTER_RUN_TOOL = '__register_plan_run';
 const SETTLE_RUN_TOOL = '__settle_plan_run';
 const UPDATE_TASK_TOOL = '__update_task';
 
-/** Task statuses that open a task segment. */
+/** @description Task statuses that open a task segment. */
 const START_TASK_STATUS = 'IN_PROGRESS';
 
-/** Task statuses that end a task's work. */
+/** @description Task statuses that end a task's work. */
 const TERMINAL_TASK_STATUSES: ReadonlySet<string> = new Set([
   'BLOCKED',
   'COMPLETED',
   'SKIPPED',
 ]);
 
-/** A Bash whose command runs `git commit` is the task's trailing commit. */
+/** @description A Bash whose command runs `git commit` is the task's trailing commit. */
 const GIT_COMMIT_COMMAND = /\bgit\s+commit\b/;
 
-/** Budget for each embedded subagent, so delegated work cannot crowd out the task itself. */
+/** @description Budget for each embedded subagent, so delegated work cannot crowd out the task itself. */
 const SUBAGENT_TRANSPORT_BYTES = 160 * 1024;
 
 interface ToolUse {
@@ -57,7 +57,7 @@ const stringOf = (value: unknown): string | undefined => {
   return typeof value === 'string' && value !== '' ? value : undefined;
 };
 
-/** Main-thread lines only: older transcripts inline subagent lines flagged `isSidechain`. */
+/** @description Main-thread lines only: older transcripts inline subagent lines flagged `isSidechain`. */
 const isMainLine = (event: unknown): event is Record<string, unknown> => {
   return isRecord(event) && event.isSidechain !== true;
 };
@@ -83,7 +83,7 @@ const toolUsesOf = (event: unknown): readonly ToolUse[] => {
   });
 };
 
-/** A tool result's content as text: a string as-is, or the text parts of a content array. */
+/** @description A tool result's content as text: a string as-is, or the text parts of a content array. */
 const toolResultText = (content: unknown): unknown => {
   if (!Array.isArray(content)) {
     return content;
@@ -98,7 +98,7 @@ const toolResultText = (content: unknown): unknown => {
     .join('');
 };
 
-/** `[{ tool_use_id, content }]` for every tool result on a `user` line. */
+/** @description `[{ tool_use_id, content }]` for every tool result on a `user` line. */
 const toolResultsOf = (
   event: unknown,
 ): readonly { readonly content: string; readonly toolUseId: string }[] => {
@@ -168,7 +168,7 @@ const isCommitBash = (use: ToolUse): boolean => {
   return command !== undefined && GIT_COMMIT_COMMAND.test(command);
 };
 
-/** Exclusive end index after `useIds` have all received a tool result, capped at `stopAt`. */
+/** @description Exclusive end index after `useIds` have all received a tool result, capped at `stopAt`. */
 const exclusiveEndAfterResults = (
   events: readonly unknown[],
   fromIndex: number,
@@ -203,7 +203,7 @@ const exclusiveEndAfterResults = (
 };
 
 /**
- * End of a task after its terminal `update_task`, including an immediate trailing `git commit`
+ * @description End of a task after its terminal `update_task`, including an immediate trailing `git commit`
  * Bash (and its result) when present before `stopAt`.
  */
 const exclusiveEndAfterTerminal = (
@@ -746,7 +746,7 @@ const timestampsOf = (events: readonly unknown[]): readonly number[] => {
   });
 };
 
-/** `tool_use_id → agentId` for every Agent result in these events. */
+/** @description `tool_use_id → agentId` for every Agent result in these events. */
 const spawnedAgentByCallId = (
   events: readonly unknown[],
 ): ReadonlyMap<string, string> => {
@@ -766,7 +766,7 @@ const spawnedAgentByCallId = (
 };
 
 /**
- * Stamps ATIF's `subagent_trajectory_ref` on each result that spawned an embedded subagent, so a
+ * @description Stamps ATIF's `subagent_trajectory_ref` on each result that spawned an embedded subagent, so a
  * reader can place the subagent under the call that started it rather than guessing from text.
  */
 const withSubagentRefs = (
@@ -831,7 +831,7 @@ export interface ClaudeSessionTrajectoryRecord {
   readonly truncated: boolean;
 }
 
-/** Most characters kept from a hand-back report body in the system step. */
+/** @description Most characters kept from a hand-back report body in the system step. */
 const HAND_BACK_EXCERPT_CHARS = 480;
 
 const AGENT_MESSAGE_FROM = /<agent-message\s+from="([A-Za-z0-9_-]+)"/i;
@@ -839,7 +839,7 @@ const TASK_NOTIFICATION_SUMMARY = /<summary>([\s\S]*?)<\/summary>/i;
 const TASK_NOTIFICATION_STATUS = /<status>([\s\S]*?)<\/status>/i;
 const SYSTEM_REMINDER_INNER = /<system-reminder>([\s\S]*?)<\/system-reminder>/i;
 
-/** Plain text on a `user` line: a string content, or joined `text` blocks. */
+/** @description Plain text on a `user` line: a string content, or joined `text` blocks. */
 const userTurnText = (event: Record<string, unknown>): string | undefined => {
   const message = isRecord(event.message) ? event.message : undefined;
   const content = message?.content;
@@ -873,7 +873,7 @@ const userTurnText = (event: Record<string, unknown>): string | undefined => {
   return texts.join('\n');
 };
 
-/** True when every content block is a tool_result (agent observation, not a turn). */
+/** @description True when every content block is a tool_result (agent observation, not a turn). */
 const isToolResultOnlyUser = (event: Record<string, unknown>): boolean => {
   const message = isRecord(event.message) ? event.message : undefined;
   const content = message?.content;
@@ -1096,7 +1096,7 @@ const redactAgentSteps = (steps: readonly AtifStep[]): readonly AtifStep[] => {
 };
 
 /**
- * Walks session events in order and emits ATIF steps: agent work via the chunk
+ * @description Walks session events in order and emits ATIF steps: agent work via the chunk
  * mapper, plus user / system turns (hand-backs, task notifications, reminders).
  * Metrics come from one full pass over the agent-mapped chunks so flushes do not
  * drop usage.

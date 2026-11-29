@@ -14,7 +14,7 @@ import {
 // pull out its render function + comments, and assert what the walk finds.
 // ---------------------------------------------------------------------------
 
-/** Pull the first module-scope render function out of a parsed fixture. */
+/** @description Pull the first module-scope render function out of a parsed fixture. */
 const getRenderFn = (program: TSESTree.Program): RenderFunction => {
   for (const statement of program.body) {
     if (

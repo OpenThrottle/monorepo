@@ -1,5 +1,5 @@
 /**
- * Our React "packages" make use of barrel files to export all of the
+ * @description Our React "packages" make use of barrel files to export all of the
  * public API through a single entry point.
  */
 export * from './config/config.constants.ts';

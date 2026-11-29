@@ -186,7 +186,7 @@ export const resolveScheduledAgentJobConcurrencyKey = (input: {
   return name === '' ? null : `${directory}#worktree:${name}`;
 };
 /**
- * Machine token a job's prompt can instruct its agent to emit as the last thing it prints, so a run
+ * @description Machine token a job's prompt can instruct its agent to emit as the last thing it prints, so a run
  * that did no work stops reporting as a clean success.
  *
  * An agent CLI exits 0 whenever the model produced a turn — including a turn that explicitly

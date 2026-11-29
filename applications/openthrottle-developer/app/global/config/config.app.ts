@@ -1,4 +1,4 @@
-/** Path prefixes that require authentication when FEATURE_BETA_PREVIEW is on. */
+/** @description Path prefixes that require authentication when FEATURE_BETA_PREVIEW is on. */
 export const PROTECTED_PATH_PREFIXES = [
   '/dashboard',
   '/generators',

@@ -46,7 +46,7 @@ const SERVER_NAME = 'openthrottle-mcp';
 const DESCRIPTION = `OpenThrottle (OT) plans knowledge base (Postgres + GraphQL). Plans, tasks, notes, commit links, activity, output stream, semantic search, health.`;
 
 /**
- * Resolve the repo root absolutely. Prefer git; fall back to this file's own
+ * @description Resolve the repo root absolutely. Prefer git; fall back to this file's own
  * location so it still works outside a git checkout.
  */
 const resolveRoot = (): string => {
@@ -61,7 +61,7 @@ const resolveRoot = (): string => {
 };
 
 /**
- * Where each client stores its (user-scope) MCP registrations. We only ever
+ * @description Where each client stores its (user-scope) MCP registrations. We only ever
  * read these to look for OUR node — never write them.
  */
 const clientConfigPaths = {
@@ -69,14 +69,14 @@ const clientConfigPaths = {
   cursor: join(homedir(), '.cursor', 'mcp.json'),
 } as const;
 
-/** The install state we resolve per client before rendering. */
+/** @description The install state we resolve per client before rendering. */
 interface InstallStatus {
   claude: boolean;
   cursor: boolean;
 }
 
 /**
- * Return true when `openthrottle-mcp` is already registered in the given client
+ * @description Return true when `openthrottle-mcp` is already registered in the given client
  * config file. Any read/parse failure (missing file, malformed JSON) is treated
  * as "not installed" — the caller then prints the install block. Other MCP
  * servers in the file are ignored; we only test for our own node.
@@ -94,7 +94,7 @@ const isServerInstalled = (configPath: string): boolean => {
   }
 };
 
-/** Resolve install state for every client from its on-disk config. */
+/** @description Resolve install state for every client from its on-disk config. */
 const detectInstallStatus = (): InstallStatus => {
   return {
     claude: isServerInstalled(clientConfigPaths.claude),
@@ -120,7 +120,7 @@ interface Payloads {
 }
 
 /**
- * Build the exact payloads both clients expect from the shared definition.
+ * @description Build the exact payloads both clients expect from the shared definition.
  * Kept separate from rendering so the payloads can be asserted on directly in
  * tests without parsing colorized output.
  */
@@ -150,7 +150,7 @@ const buildPayloads = (root: string): Payloads => {
 };
 
 /**
- * Render the human-facing, colorized instructions for a resolved repo root.
+ * @description Render the human-facing, colorized instructions for a resolved repo root.
  * Each client whose config already contains the `openthrottle-mcp` node is
  * reported as complete; only clients that still need setup print their install
  * block. Pass `status` explicitly in tests; it defaults to on-disk detection.

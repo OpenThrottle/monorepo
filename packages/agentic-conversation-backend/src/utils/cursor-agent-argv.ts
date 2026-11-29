@@ -19,17 +19,17 @@ import type { ConversationPermissionModesValue } from '../types/conversation-bac
 import { CONVERSATION_PERMISSION_MODES } from '../types/conversation-backend.ts';
 
 /**
- * Env var holding an absolute path to the cursor-agent binary; overrides PATH lookup.
+ * @description Env var holding an absolute path to the cursor-agent binary; overrides PATH lookup.
  */
 export const CURSOR_AGENT_BIN_ENV = `OPENTHROTTLE_CURSOR_AGENT_BIN`;
 
 /**
- * Default binary name, resolved off PATH when the env override is unset.
+ * @description Default binary name, resolved off PATH when the env override is unset.
  */
 export const CURSOR_AGENT_DEFAULT_BIN = `cursor-agent`;
 
 /**
- * Inputs for one streamed cursor-agent turn.
+ * @description Inputs for one streamed cursor-agent turn.
  */
 export interface CursorAgentArgvOptions {
   /** Workspace directory; passed as `--workspace` (and used as the spawn cwd). */
@@ -61,7 +61,7 @@ export interface CursorAgentArgvOptions {
 }
 
 /**
- * Assemble the argv for a streamed, headless, session-resumed turn. The prompt
+ * @description Assemble the argv for a streamed, headless, session-resumed turn. The prompt
  * is always the final element.
  */
 export function buildCursorAgentArgv(

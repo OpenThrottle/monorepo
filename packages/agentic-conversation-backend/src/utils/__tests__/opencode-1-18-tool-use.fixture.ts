@@ -1,5 +1,5 @@
 /**
- * A real `opencode run --format json` stream from opencode CLI 1.18.16
+ * @description A real `opencode run --format json` stream from opencode CLI 1.18.16
  * (model opencode/big-pickle), captured 2026-11-06 for OT plan 1e94607e. The
  * prompt asked for two parallel tool calls: `pwd` (completes) and a read of a
  * missing file (errors). The worktree path is replaced with `/repo`.

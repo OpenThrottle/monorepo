@@ -23,7 +23,7 @@ export interface ChatMentionPopoverProps {
 }
 
 /**
- * Inline `@`-mention listbox anchored under the composer textarea. Presentational
+ * @description Inline `@`-mention listbox anchored under the composer textarea. Presentational
  * only: it renders the provider's results and reports hover/selection; the
  * textarea (not this listbox) keeps focus and drives keyboard navigation, so
  * options commit on `mousedown` to avoid a blur before the click lands.

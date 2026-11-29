@@ -14,7 +14,7 @@ import { logHookError } from '../utils/logging.ts';
 import { defaultTrajectoryUploadsDir, sanitizeSessionId } from './jsonl.ts';
 
 /**
- * What a session's trajectory scans have settled so far.
+ * @description What a session's trajectory scans have settled so far.
  *
  * @public
  */
@@ -32,7 +32,7 @@ const stateFilePath = (dir: string, sessionId: string): string => {
 };
 
 /**
- * The state recorded for a session; a fresh one (offset 0, nothing uploaded)
+ * @description The state recorded for a session; a fresh one (offset 0, nothing uploaded)
  * when there is none or the file is unreadable.
  *
  * @public
@@ -79,7 +79,7 @@ export const readTrajectoryUploadState = ({
 };
 
 /**
- * Persist a session's state. Returns false (never throws) when it could not be
+ * @description Persist a session's state. Returns false (never throws) when it could not be
  * written.
  *
  * @public
@@ -117,16 +117,16 @@ export const writeTrajectoryUploadState = ({
   }
 };
 
-/** Default age, in days, after which a session's upload state file is swept. @public */
+/** @description Default age, in days, after which a session's upload state file is swept. @public */
 export const DEFAULT_TRAJECTORY_STATE_TTL_DAYS = 30;
 
-/** Marker file whose mtime records the last sweep, so a sweep runs at most once a day. */
+/** @description Marker file whose mtime records the last sweep, so a sweep runs at most once a day. */
 const SWEEP_MARKER_BASENAME = '.last-sweep';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /**
- * The state-file TTL in days: `OPENTHROTTLE_SESSION_TRAJECTORY_STATE_TTL_DAYS` when it is a
+ * @description The state-file TTL in days: `OPENTHROTTLE_SESSION_TRAJECTORY_STATE_TTL_DAYS` when it is a
  * positive number, else {@link DEFAULT_TRAJECTORY_STATE_TTL_DAYS}.
  *
  * @public
@@ -142,7 +142,7 @@ export const resolveTrajectoryStateTtlDays = (): number => {
 };
 
 /**
- * What one sweep did.
+ * @description What one sweep did.
  *
  * @public
  */
@@ -170,7 +170,7 @@ const deleteIfOlder = async (
 };
 
 /**
- * Delete per-session state files (`<sessionId>.json`) not written for `ttlDays`.
+ * @description Delete per-session state files (`<sessionId>.json`) not written for `ttlDays`.
  * Safe because every upload carries an idempotency key: a session that resumes
  * after its state was swept rescans from offset 0 and the server turns each
  * already-recorded segment into a no-op. Runs at most once a day (an mtime marker), and never

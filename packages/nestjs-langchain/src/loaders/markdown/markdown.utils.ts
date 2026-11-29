@@ -17,7 +17,7 @@ function getExtensionFromPath(filePath: string): string {
 }
 
 /**
- * Load a single text-based file using LangChain's TextLoader. Metadata is
+ * @description Load a single text-based file using LangChain's TextLoader. Metadata is
  * derived from the actual file extension rather than assuming markdown.
  */
 export async function loadMarkdownFile(filePath: string): Promise<Document[]> {
@@ -42,7 +42,7 @@ export async function loadMarkdownFile(filePath: string): Promise<Document[]> {
 }
 
 /**
- * Load all markdown files under `rootDir` (defaults to the current working
+ * @description Load all markdown files under `rootDir` (defaults to the current working
  * directory).
  */
 export async function loadAllMarkdownFiles(
@@ -60,7 +60,7 @@ export async function loadAllMarkdownFiles(
 }
 
 /**
- * Load files of the given extension from specific directories under `rootDir`.
+ * @description Load files of the given extension from specific directories under `rootDir`.
  * Directories are matched on path boundaries (segments), not substrings, so
  * `directory: 'docs'` does not also match `my-docs-archive/`.
  */
@@ -97,7 +97,7 @@ export async function loadFilesFromDirectories(
 }
 
 /**
- * Get statistics about loaded markdown documents
+ * @description Get statistics about loaded markdown documents
  */
 export function getMarkdownDocumentStats(documents: Document[]): {
   averageDocumentLength: number;

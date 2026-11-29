@@ -15,7 +15,7 @@ import * as React from 'react';
 import { isEditableTarget } from '../utils/isEditableTarget';
 
 /**
- * Configuration for {@link useKeyboardShortcut}.
+ * @description Configuration for {@link useKeyboardShortcut}.
  *
  * @public
  */

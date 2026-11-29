@@ -46,7 +46,7 @@ export interface DatabaseSchema {
   uniqueKeys: UniqueKey[];
 }
 
-/** Minimal query surface, satisfied by `pg.Client` and by test fakes. */
+/** @description Minimal query surface, satisfied by `pg.Client` and by test fakes. */
 export interface QueryRunner {
   query(
     sql: string,
@@ -57,7 +57,7 @@ export interface QueryRunner {
 const IDENTIFIER_PATTERN = /^[a-z_][a-z0-9_]*$/;
 
 /**
- * `array_agg(attname)` arrives as a `name[]`. Depending on the client's type
+ * @description `array_agg(attname)` arrives as a `name[]`. Depending on the client's type
  * parsers it is either already a JS array or the raw `{a,b}` text form; accept
  * both. Identifier names cannot contain commas or braces, so the split is safe.
  */
@@ -78,7 +78,7 @@ const toNameArray = (value: unknown): string[] => {
 };
 
 /**
- * Quote a Postgres identifier after validating its shape. Table and column
+ * @description Quote a Postgres identifier after validating its shape. Table and column
  * names flow into SQL as identifiers (parameters are not allowed there), so an
  * unexpected name fails loudly instead of being interpolated.
  */

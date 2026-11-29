@@ -10,7 +10,7 @@ import type { AgentConversationMessageAttachment } from './agent-conversation-me
 import { AGENT_CONVERSATION_MESSAGE_ATTACHMENT_MIME_TYPES } from './agent-conversation-message-attachments.constants.ts';
 
 /**
- * Builds an unlinked PNG upload by default. Override any field via `.build({ messageId })`.
+ * @description Builds an unlinked PNG upload by default. Override any field via `.build({ messageId })`.
  * @public
  */
 export const agentConversationMessageAttachmentsFactory =

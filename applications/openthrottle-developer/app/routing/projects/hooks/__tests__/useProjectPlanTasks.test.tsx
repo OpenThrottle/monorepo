@@ -20,7 +20,7 @@ interface RenderedTasks {
 }
 
 /**
- * Render the hook behind a routes stub whose `/resources/project-plan-tasks`
+ * @description Render the hook behind a routes stub whose `/resources/project-plan-tasks`
  * loader answers with `respond`, recording each requested search string.
  */
 const renderTasks = (

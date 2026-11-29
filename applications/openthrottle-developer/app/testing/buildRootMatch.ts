@@ -13,7 +13,7 @@ import type { Route as RootRoute } from '@/app/+types/root';
 
 type RootMatch = RootRoute.ComponentProps['matches'][0];
 
-/** Builds a minimal-but-valid `root` route match entry for `matches` tuples. */
+/** @description Builds a minimal-but-valid `root` route match entry for `matches` tuples. */
 export const buildRootMatch = (): RootMatch => {
   return {
     handle: undefined,

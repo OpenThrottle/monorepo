@@ -6,7 +6,7 @@
 
 import { SetMetadata } from '@nestjs/common';
 
-/** Metadata key for emit-notification options on a method. */
+/** @description Metadata key for emit-notification options on a method. */
 export const EMIT_NOTIFICATION_KEY = 'emitNotification';
 
 /**
@@ -18,7 +18,7 @@ export interface EmitNotificationMetadata {
   readonly payload?: (ret: unknown) => unknown | null;
 }
 
-/** Metadata may be a single entry or array for multiple emissions from one method. */
+/** @description Metadata may be a single entry or array for multiple emissions from one method. */
 export type EmitNotificationMetadataValue =
   EmitNotificationMetadata | readonly EmitNotificationMetadata[];
 

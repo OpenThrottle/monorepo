@@ -26,10 +26,10 @@ import {
   waitFor,
 } from '../../runner/types.ts';
 
-/** The rate-limiting plan from src/fixtures/demo-content.ts — same anchor as 01. */
+/** @description The rate-limiting plan from src/fixtures/demo-content.ts — same anchor as 01. */
 const PLAN_ID = 'd0d0d0d0-0000-4000-8000-000000000001';
 
-/** Its IN_PROGRESS task — the row the 0:12 beat points at. */
+/** @description Its IN_PROGRESS task — the row the 0:12 beat points at. */
 const TASK_ID = 'd0d0d0d0-0000-4000-8000-000000000102';
 
 export const flow: DemoFlow = {

@@ -92,7 +92,7 @@ const userMessage = agentConversationMessagesFactory.build({
   role: 'user',
 });
 
-/** An unlinked PNG upload owned by user-1. */
+/** @description An unlinked PNG upload owned by user-1. */
 function buildAttachment(
   id: string,
   overrides: Partial<AgentConversationMessageAttachment> = {},

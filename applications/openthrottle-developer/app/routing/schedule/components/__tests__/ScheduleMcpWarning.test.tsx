@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { ScheduleMcpWarning } from '../ScheduleMcpWarning';
 
-/** Discovery rows as the ScheduleFormAgentClis query returns them. */
+/** @description Discovery rows as the ScheduleFormAgentClis query returns them. */
 const AGENTS = [
   { attachesWorkspaceMcp: true, driver: 'claude' },
   { attachesWorkspaceMcp: true, driver: 'cursor' },

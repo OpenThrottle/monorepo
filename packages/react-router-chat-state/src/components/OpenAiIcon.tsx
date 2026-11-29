@@ -3,7 +3,7 @@ import * as React from 'react';
 import type { ProviderIconProps } from './svg-base';
 import { BASE_SVG_PROPS } from './svg-base';
 
-/** Props for the OpenAI brand glyph. @public */
+/** @description Props for the OpenAI brand glyph. @public */
 export interface OpenAiIconProps extends ProviderIconProps {}
 
 /**

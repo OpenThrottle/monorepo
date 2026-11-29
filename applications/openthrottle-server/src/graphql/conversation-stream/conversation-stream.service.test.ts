@@ -68,7 +68,7 @@ vi.mock(
   },
 );
 
-/** Build a fake backend stream yielding the given text deltas + a terminal done. */
+/** @description Build a fake backend stream yielding the given text deltas + a terminal done. */
 async function* fakeStream(
   deltas: ReadonlyArray<string>,
 ): AsyncGenerator<{ delta: string; done: boolean; kind: string }> {

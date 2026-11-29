@@ -4,13 +4,13 @@
  */
 
 /**
- * How often the owning run process (in-server worker) bumps
+ * @description How often the owning run process (in-server worker) bumps
  * its `last_heartbeat_at`.
  */
 export const HEARTBEAT_INTERVAL_MS = 15_000;
 
 /**
- * An IN_PROGRESS run whose heartbeat (or, absent one, created_at) is older than this
+ * @description An IN_PROGRESS run whose heartbeat (or, absent one, created_at) is older than this
  * cutoff is treated as dead by the reader and settled by the sweeper. MUST stay
  * comfortably greater than {@link HEARTBEAT_INTERVAL_MS} (here K ≈ 8) so a GC pause or
  * brief network blip on a live run does not trip a false-positive stale verdict.
@@ -18,7 +18,7 @@ export const HEARTBEAT_INTERVAL_MS = 15_000;
 export const STALE_CUTOFF_MS = 120_000;
 
 /**
- * Names the string literals written to `plan_runs.status` (a plain TEXT column, no DB
+ * @description Names the string literals written to `plan_runs.status` (a plain TEXT column, no DB
  * enum). `STALE` is the terminal status a hard-crashed run is swept to — distinct from
  * `FAILED` (an actual run error) so operators can tell "lost contact" from "the run
  * errored". Light-touch: existing scattered literals are left as-is; this exists to name
@@ -69,7 +69,7 @@ export const PLAN_RUN_STATUS = {
 export type PlanRunStatusKey = keyof typeof PLAN_RUN_STATUS;
 export type PlanRunStatusValue = (typeof PLAN_RUN_STATUS)[PlanRunStatusKey];
 /**
- * The `plan_runs.settled_reason` each BACKSTOP writes when it settles a run the agent never
+ * @description The `plan_runs.settled_reason` each BACKSTOP writes when it settles a run the agent never
  * settled itself. Every backstop settles to STALE, so the status alone cannot say which one
  * fired; the reason does, which is what an operator needs when a live run is settled under them.
  * The agent's own `settlePlanRun` writes none: its status is the report.
@@ -85,7 +85,7 @@ export const PLAN_RUN_SETTLED_REASON = {
 } as const;
 
 /**
- * The statuses a worker may claim a run from (`markRunStarted`): QUEUED on first pickup, IN_PROGRESS
+ * @description The statuses a worker may claim a run from (`markRunStarted`): QUEUED on first pickup, IN_PROGRESS
  * when BullMQ retries or recovers a stalled job. Every other status is either not yet startable
  * (SCHEDULED — the fire-time policy claims it to QUEUED first) or settled, and a settled row is never
  * reopened.
@@ -97,7 +97,7 @@ export const PLAN_RUN_STARTABLE_STATUSES = [
 ] as const;
 
 /**
- * The cutoff for an UNSUPERVISED run — one with `heartbeat_expected = false`, whose owner
+ * @description The cutoff for an UNSUPERVISED run — one with `heartbeat_expected = false`, whose owner
  * carries no timer (migration 110). Such a run cannot be judged by {@link STALE_CUTOFF_MS}:
  * silence is its normal state, so a 120s verdict would be a false positive on live work.
  *

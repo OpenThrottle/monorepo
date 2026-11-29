@@ -1,5 +1,5 @@
 /**
- * Marker character that opens a slash command in a composer draft. A slash
+ * @description Marker character that opens a slash command in a composer draft. A slash
  * command token is the plain text `/<slug>` at the start of a line, optionally
  * followed by whitespace-separated arguments (`/skills foo bar`).
  *
@@ -8,7 +8,7 @@
 export const SLASH_COMMAND_TRIGGER = '/';
 
 /**
- * Matches a submitted slash-command message: a leading `/`, a run of
+ * @description Matches a submitted slash-command message: a leading `/`, a run of
  * non-whitespace as the slug, then optional whitespace-separated arguments.
  * Deliberately permissive on slug characters (kebab-case slugs, plugin-prefixed
  * `plugin:skill`, and namespaced `group:skill` slugs all pass through) — the
@@ -17,7 +17,7 @@ export const SLASH_COMMAND_TRIGGER = '/';
 const SLASH_COMMAND_PATTERN = /^\/(\S+)(?:\s+([\s\S]*))?$/;
 
 /**
- * The in-progress slash command the caret currently sits inside, if any. Drives
+ * @description The in-progress slash command the caret currently sits inside, if any. Drives
  * the composer's slash-command popover.
  *
  * @public
@@ -30,7 +30,7 @@ export interface ActiveSlashCommand {
 }
 
 /**
- * A parsed slash command extracted from a submitted message: the `slug` (the
+ * @description A parsed slash command extracted from a submitted message: the `slug` (the
  * text between the leading `/` and the first whitespace) and the trailing
  * `args` (trimmed; empty string when none). Pure — a returned `slug` is a
  * *candidate* the caller must still validate against the real skill listing.
@@ -45,7 +45,7 @@ export interface ParsedSlashCommand {
 }
 
 /**
- * Detect the slash command the caret is inside, if any. Unlike the `@`-mention
+ * @description Detect the slash command the caret is inside, if any. Unlike the `@`-mention
  * detector — which scans back to the nearest token boundary anywhere in the
  * draft — a slash command is **anchored to the start of its line**: the `/`
  * must be the first character of the draft, or the first character after a
@@ -80,7 +80,7 @@ export const detectActiveSlashCommand = (
 };
 
 /**
- * Replace the in-progress `/query` (from `anchor` through `caret`) with the
+ * @description Replace the in-progress `/query` (from `anchor` through `caret`) with the
  * chosen `/<slug> ` token plus a trailing space, returning the new draft and
  * the caret position after the inserted space. Pure — the composer applies the
  * caret to the textarea after re-render.
@@ -101,7 +101,7 @@ export const insertSlashCommand = (
 };
 
 /**
- * Extract a leading slash command from a submitted message: the `slug` and any
+ * @description Extract a leading slash command from a submitted message: the `slug` and any
  * trailing `args`. Returns `null` when the message does not start with `/<slug>`
  * (a bare `/` with no slug included). Pure and transport-free — the returned
  * `slug` is a candidate the caller must still validate against the real skill

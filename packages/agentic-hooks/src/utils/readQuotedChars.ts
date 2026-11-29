@@ -10,7 +10,7 @@
  */
 
 /**
- * How one source character was quoted: `none` (bare), `escaped` (preceded by
+ * @description How one source character was quoted: `none` (bare), `escaped` (preceded by
  * a backslash outside quotes), `single` (inside `'…'` or `$'…'`) or `double`
  * (inside `"…"`). Quote characters themselves and escaping backslashes are not
  * emitted.
@@ -26,7 +26,7 @@ export interface QuotedChar {
 }
 
 /**
- * The characters of `raw` with their quote state, quotes removed.
+ * @description The characters of `raw` with their quote state, quotes removed.
  *
  * @public
  */

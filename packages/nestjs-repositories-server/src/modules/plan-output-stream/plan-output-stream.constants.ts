@@ -5,7 +5,7 @@
  */
 
 /**
- * Which producer wrote an output chunk: the OT Loop job (`loop`), the agent CLI worker (`worker`),
+ * @description Which producer wrote an output chunk: the OT Loop job (`loop`), the agent CLI worker (`worker`),
  * a tool call (`tool`) or a validation run (`validation`).
  * @public
  */
@@ -21,7 +21,7 @@ export type PlanOutputStreamKindValue =
   (typeof PLAN_OUTPUT_STREAM_KIND)[PlanOutputStreamKindKey];
 
 /**
- * The allowed `kind` values, in the order the CHECK lists them.
+ * @description The allowed `kind` values, in the order the CHECK lists them.
  * @public
  */
 export const PLAN_OUTPUT_STREAM_KINDS = [

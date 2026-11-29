@@ -1,5 +1,5 @@
 /**
- * Default sound-wave tunables. Colours are the brand → signal → paper gradient
+ * @description Default sound-wave tunables. Colours are the brand → signal → paper gradient
  * carried over from the original static arc SVG.
  */
 export const DEFAULT_GLOBAL_ANIMATION_WAVES = {

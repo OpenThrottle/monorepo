@@ -6,7 +6,7 @@ import type {
 import { useRequiredRolloutContext } from './useRequiredRolloutContext';
 
 /**
- * Returns the resolved value for a catalog flag key under {@link RolloutProvider}.
+ * @description Returns the resolved value for a catalog flag key under {@link RolloutProvider}.
  *
  * Pass the same catalog object the provider was given; the key and return type
  * are inferred from it:

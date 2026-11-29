@@ -1,6 +1,6 @@
 import type DataLoader from 'dataloader';
 /**
- * Batch load function that returns one value per key; use null for missing keys.
+ * @description Batch load function that returns one value per key; use null for missing keys.
  * Result array must match the order and length of the keys array.
  */
 export type BatchLoadFn<TKey, TValue> = (
@@ -8,7 +8,7 @@ export type BatchLoadFn<TKey, TValue> = (
 ) => Promise<Array<TValue | null>>;
 
 /**
- * Options for {@link createDataLoader}. Pass-through to DataLoader constructor; cache is enabled by default for per-request deduplication.
+ * @description Options for {@link createDataLoader}. Pass-through to DataLoader constructor; cache is enabled by default for per-request deduplication.
  */
 export type CreateDataLoaderOptions<TKey, TValue, TCacheKey = TKey> = Omit<
   DataLoader.Options<TKey, TValue | null, TCacheKey>,
@@ -16,7 +16,7 @@ export type CreateDataLoaderOptions<TKey, TValue, TCacheKey = TKey> = Omit<
 >;
 
 /**
- * Options for {@link createLoaderFromFindByIds}.
+ * @description Options for {@link createLoaderFromFindByIds}.
  */
 export interface CreateLoaderFromFindByIdsOptions<TId, TEntity> {
   /**

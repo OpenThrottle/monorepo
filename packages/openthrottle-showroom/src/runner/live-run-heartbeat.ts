@@ -13,7 +13,7 @@ import type { DemoFlow } from './types.ts';
 
 const HEARTBEAT_SETTLE_TIMEOUT_MS = 10_000;
 
-/** One round trip for the heartbeat to flip the run before frame 1. */
+/** @description One round trip for the heartbeat to flip the run before frame 1. */
 const HEARTBEAT_START_DELAY_MS = 2_000;
 
 /**

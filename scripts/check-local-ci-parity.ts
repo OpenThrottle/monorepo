@@ -39,10 +39,10 @@ export const GATES_JOB = 'gates';
 
 export const LOCAL_ENTRY_SCRIPT = 'check:local';
 
-/** The Nx project whose targets are expanded into their commands. */
+/** @description The Nx project whose targets are expanded into their commands. */
 const ROOT_PROJECT = 'monorepo';
 
-/** A CI gate that deliberately has no local twin, and why. */
+/** @description A CI gate that deliberately has no local twin, and why. */
 export interface ParityExemption {
   readonly reason: string;
   readonly signature: string;
@@ -55,13 +55,13 @@ export const EXEMPTIONS: readonly ParityExemption[] = [
   },
 ];
 
-/** A root-project Nx target's command and its per-configuration commands. */
+/** @description A root-project Nx target's command and its per-configuration commands. */
 export interface TargetCommands {
   readonly command: string | undefined;
   readonly configurations: Readonly<Record<string, string>>;
 }
 
-/** What a command expands through. */
+/** @description What a command expands through. */
 export interface CommandSources {
   readonly scripts: Readonly<Record<string, string>>;
   readonly targets: Readonly<Record<string, TargetCommands>>;
@@ -108,7 +108,7 @@ export const extractJobText = (
   return body.join('\n');
 };
 
-/** Script names a `pnpm run <ref>` reference selects. */
+/** @description Script names a `pnpm run <ref>` reference selects. */
 const resolveScriptRef = (
   ref: string,
   scripts: Readonly<Record<string, string>>,
@@ -124,7 +124,7 @@ const resolveScriptRef = (
   return Object.keys(scripts).filter((name) => pattern.test(name));
 };
 
-/** A root-project target's command, for `<target>` or `<target>:<config>`. */
+/** @description A root-project target's command, for `<target>` or `<target>:<config>`. */
 const resolveTargetCommand = (
   spec: string,
   targets: Readonly<Record<string, TargetCommands>>,
@@ -231,7 +231,7 @@ const expandInto = (
   }
 };
 
-/** Every leaf signature `text` runs, expanded through `sources`. */
+/** @description Every leaf signature `text` runs, expanded through `sources`. */
 export const collectSignatures = (
   text: string,
   sources: CommandSources,
@@ -258,7 +258,7 @@ export const compareParity = (
   return { missing, staleExemptions };
 };
 
-/** `options.command`, or an `nx:run-commands` `options.commands` list joined one per line. */
+/** @description `options.command`, or an `nx:run-commands` `options.commands` list joined one per line. */
 const readOptionsCommand = (
   options: Record<string, unknown>,
 ): string | undefined => {
@@ -311,7 +311,7 @@ const readTargets = (
   }
 };
 
-/** Root package.json scripts, plus root targets (package.json `nx.targets` over nx.json `targetDefaults`). */
+/** @description Root package.json scripts, plus root targets (package.json `nx.targets` over nx.json `targetDefaults`). */
 export const loadSources = (root: string): CommandSources => {
   const packageJson: unknown = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')); // prettier-ignore
   const nxJson: unknown = JSON.parse(readFileSync(join(root, 'nx.json'), 'utf8')); // prettier-ignore

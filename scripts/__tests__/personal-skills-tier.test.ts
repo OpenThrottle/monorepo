@@ -63,7 +63,7 @@ interface RunResult {
 }
 
 /**
- * Shape execFileSync throws on a non-zero exit. A predicate rather than a cast:
+ * @description Shape execFileSync throws on a non-zero exit. A predicate rather than a cast:
  * the repo bans `as` assertions, and the failure genuinely is unknown until
  * narrowed.
  */
@@ -144,7 +144,7 @@ const personal = (sandbox: Sandbox, args: readonly string[]): RunResult => {
   );
 };
 
-/** Every place a skill is materialized: the universal dir plus each fan-out. */
+/** @description Every place a skill is materialized: the universal dir plus each fan-out. */
 const LINK_DIRS = ['.agents/skills', '.claude/skills'] as const;
 
 describe('personal skills tier', () => {

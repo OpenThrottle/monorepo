@@ -1,6 +1,6 @@
 import { ANY, ENVIRONMENTS } from '~/routing/rules/data/rule-form-options';
 
-/** The match fields a preview reads; the action payload never matters. */
+/** @description The match fields a preview reads; the action payload never matters. */
 export interface RulePreviewMatch {
   readonly actionType: string;
   readonly environment: string | null;
@@ -10,13 +10,13 @@ export interface RulePreviewMatch {
   readonly tagAll: readonly string[];
 }
 
-/** A preview request: the rule's match fields plus the environment to evaluate in. */
+/** @description A preview request: the rule's match fields plus the environment to evaluate in. */
 export interface RulePreviewRequest {
   readonly evaluateEnvironment: string | null;
   readonly match: RulePreviewMatch;
 }
 
-/** Maps the form's "any" sentinel and blanks to null. */
+/** @description Maps the form's "any" sentinel and blanks to null. */
 export const normalizeRuleFormChoice = (
   value: string | null,
 ): string | null => {
@@ -24,7 +24,7 @@ export const normalizeRuleFormChoice = (
   return value;
 };
 
-/** Narrows a raw value to a known environment, else null. */
+/** @description Narrows a raw value to a known environment, else null. */
 export const parseRulePreviewEnvironment = (
   value: string | null,
 ): string | null => {
@@ -33,7 +33,7 @@ export const parseRulePreviewEnvironment = (
   return ENVIRONMENTS.includes(choice) ? choice : null;
 };
 
-/** Serializes a preview request to the resource route's query string. */
+/** @description Serializes a preview request to the resource route's query string. */
 export const buildRulePreviewQuery = (request: RulePreviewRequest): string => {
   const { evaluateEnvironment, match } = request;
   const params = new URLSearchParams();
@@ -53,7 +53,7 @@ export const buildRulePreviewQuery = (request: RulePreviewRequest): string => {
   return params.toString();
 };
 
-/** Parses the resource route's query string back into a preview request. */
+/** @description Parses the resource route's query string back into a preview request. */
 export const parseRulePreviewQuery = (
   params: URLSearchParams,
 ): RulePreviewRequest => {
