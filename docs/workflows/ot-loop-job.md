@@ -74,8 +74,8 @@ table, mapped:
 
 Steps the skill does outside the table, also job-owned: plan `IN_PROGRESS` (already done by the
 processor's `promoteParentPlanToInProgress`), follow-up tasks (step 6, from the result file), the
-three-way close, squash onto the fetched merge-base, the single push and the draft PR, and per-task
-model routing.
+three-way close, the convention review and its fix tasks (§ 13), squash onto the fetched
+merge-base, the single push and the draft PR, and per-task model routing.
 
 **Guards against a worker that ignores its prompt.** The prompt says "do not change OT status, do
 not commit", but a CLI that loads the repo's MCP config could still reach OT — and a worker that
@@ -269,8 +269,8 @@ Finishing step 2). There is no Nx default for either: this repository commits it
 restored). A red final validation creates a `BLOCKED` task _Final validation failed_ carrying the
 tail, so the three-way close ends the plan `BLOCKED` and the PR stays draft.
 
-Finishing step 2 in the skill also runs the `ot-code-review` convention review after the gate. The
-job does not run it yet: OT plan `f66ad577-0f51-46f1-8173-bdd1cfe009b9` adds it.
+Finishing step 2 in the skill also runs the `ot-code-review` convention review after the gate; the
+job does the same after a green final validation (§ 13).
 
 `{taskStartSha}` is the only placeholder, substituted shell-escaped.
 
@@ -493,3 +493,130 @@ resolved in this doc:
 
 The reviewer confirmed `nx affected --base=<sha>` unions the committed diff since that sha with
 uncommitted and untracked files.
+
+---
+
+## 13. Convention review (Finishing step 2)
+
+OT plan `f66ad577`. The skill's Finishing step 2 runs `ot-code-review` after the full gate, turns its
+`fix before PR` findings into plan tasks, re-runs the review once, and puts whatever still fires and
+every `suggestion` in the PR body. The job does the same, with these decisions.
+
+**When it runs.** After the loop's outcome is `complete` **and** the final validation (§ 6) is green,
+before the plan status is written and before `finalizeOtLoopRun`. It is skipped, with one plan-output
+line saying why, when:
+
+- the outcome is `tasks_blocked` (a red final validation included): the plan ends `BLOCKED` anyway
+  and a human picks it up;
+- the run is task-centric (`mode: 'task'`): fix tasks would fall outside the selected task;
+- the branch has no commits beyond the merge-base with the fetched `origin/<base>`;
+- the worktree has no review skill: neither `skills/ot-code-review/SKILL.md` nor
+  `.agents/skills/ot-code-review/SKILL.md` exists. A foreign repo gets the review only when the skill
+  was injected (docs/monorepo/foreign-workspace-skill-injection.md).
+
+**Invocation: one driver turn per pass.** The reviewer is the run's driver (`run.driver`), invoked
+through `runDriverAsync` in the worktree exactly like a worker attempt (same env: OT credentials
+blanked, run identity exported, hook payloads loaded). Its prompt is built by the loop package and,
+like the worker's (§ 3), names no slash command and no MCP, so every driver can run it:
+
+```text
+You are reviewing a branch against this repository's house conventions. Do not change any file.
+
+Read <skillPath> and follow its Procedure on the committed diff `git diff <mergeBase>...HEAD`
+(the change under review). Run its machine checks one at a time. Skip its "In OpenThrottle"
+follow-up filing and outcome reporting: the caller does both.
+
+# When you finish, write .ot-loop/review.json
+<the schema below, inlined as a JSON example with field notes>
+Write it last. If you cannot complete the review, write status "failed" with the reason.
+```
+
+Output streams to plan output with `kind` `worker` / `tool` and no `taskId` (a plan-scoped pass).
+
+**Result file** `.ot-loop/review.json` (inside the self-ignoring `.ot-loop/`, cleared before and
+after each pass), schema version 1:
+
+```json
+{
+  "version": 1,
+  "status": "reviewed",
+  "reason": "Six lenses over 14 files; two findings.",
+  "findings": [
+    {
+      "severity": "fix_before_pr",
+      "id": "dup-02",
+      "location": "packages/foo/src/utils/guards.ts:12",
+      "message": "hand-rolled isRecord; import it from @openthrottle/nodejs-utils",
+      "rule": "docs/monorepo/code-style.md#shared-helpers-come-from-nodejs-utils"
+    }
+  ],
+  "outOfScope": [
+    "applications/x/app/legacy.ts:40 · place-01 · pre-existing utils/ component"
+  ]
+}
+```
+
+`status` is `reviewed` or `failed`; `reason` 1–2000 chars; `findings` at most 50, each with
+`severity` (`fix_before_pr` | `suggestion`), `id` (catalog id, 1–40), `location` (1–300),
+`message` (1–1000) and `rule` (string or null); `outOfScope` at most 20 strings. Unknown keys are
+ignored. The parser returns `ok` / `missing` / `malformed`, never throws, like § 5.
+
+**Model.** The pass routes as a synthetic task of category `review` through the same router as the
+tasks (§ 8): `review` → the `escalate` tier → **opus**, and the run's model when opus is not valid for
+the driver. The router has no path to the `review` tier, so the job can never select fable; a human
+who wants fable for a review runs the skill interactively. The work session for a pass is the
+processor's run session; no task session is opened (there is no task).
+
+**Read-only guard.** The reviewer is told not to edit, and the job does not trust it: HEAD and branch
+are recorded before the pass, and afterwards a moved HEAD or switched branch is restored
+(`restoreHead`, § 2) and a dirty tree is reset (`git reset --hard` + `git clean -fd`, which keeps
+`.ot-loop/`) to that sha, with a warning in plan output. A review can never land code.
+The one exception to "never blocks" below: if that reset itself fails, the run fails, because a
+staged change left by the reviewer would otherwise ride into the squash.
+
+**Cost cap.**
+
+- **At most two passes per run**: the first review and the one re-run. Never a third.
+- **Time**: each pass has its own timeout, default **15 min**, the lower of that and the run's
+  `iterationTimeoutSeconds` when set. A timed-out pass is a failed pass.
+- **Fix tasks**: at most **10** per run, from the first pass only. Findings past the cap are not
+  dropped: they go in the PR body as still firing.
+- No token cap: drivers do not expose one uniformly, so time and pass count are the bound.
+
+**Findings to tasks.** After pass 1, each `fix_before_pr` finding (up to the cap) becomes one
+`PENDING` task: title `Fix review finding <id> at <location>` (capped at 200), description the
+finding's message, rule and a line saying to fix only that finding, category `refactor` (default
+tier). Before creating them the job reopens the plan (`PENDING` then `IN_PROGRESS`), because the last
+task's `COMPLETED` flip already closed it. It then runs the loop again over the same deps: the new
+tasks are worked, validated and committed exactly like any other (§§ 3–7), each with its own
+`Task-Id:`. When that loop ends `complete`, the final validation runs again and, green, pass 2 runs.
+Pass 2 creates no tasks.
+
+**Outcomes of the second loop** follow the normal close: `tasks_blocked` (a fix task failed, or the
+re-run final validation went red) ends the plan `BLOCKED` with the draft PR; `cancelled`,
+`usage_limited` and `failed` pass through as in § 9. A usage-limited continuation resumes the fix
+tasks like any other; the resumed run's review starts again from pass 1, which is the one place the
+two-pass cap is per job rather than per plan.
+
+**What reaches the PR body** (`finalizeOtLoopRun` → `buildPlanRunPrBody`, a `review` parameter; the
+OT Loop PR is always a draft, § 7, so "stays in draft" needs nothing extra):
+
+- Under the template's `## Review focus` heading (appended when the template has none), a
+  `### Convention review` block: the last pass's `suggestion` findings, then the `fix_before_pr`
+  findings still firing (pass 2's, plus pass 1's past the cap) under **Still firing**, then
+  `outOfScope` under **Out of scope**, each one bullet in the skill's line format.
+- A pass that failed, timed out or was skipped says so there in one line (`Convention review did not
+run: <reason>`), so a reader can tell a clean review from a missing one. A clean pass says
+  `Convention review: clean`.
+- An agent-written `.ot-pr-draft` body gets the same block appended under its own `## Review focus`
+  (or a new one).
+
+**Failure never blocks the PR.** A missing or malformed result, a non-zero exit, a timeout, or a
+reviewer error is narrated, recorded for the PR body, and the run goes on to finalize as if the
+review had been clean; it never creates a `BLOCKED` task and never fails the run. An **aborted** pass
+(cancel) is a cancel, as in § 5. A usage limit during a pass is narrated and treated as a failed
+pass: the work is done, so the PR still opens.
+
+**Out of scope for the job.** The skill's step 5 (file a `follow-up` plan per recurring finding
+class) and its outcome telemetry need OT access the reviewer does not have and judgment the job does
+not; `outOfScope` lines in the PR body are the record, and a human files plans from them.

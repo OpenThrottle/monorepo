@@ -4,11 +4,13 @@
  * publishes it after these checks pass, and always with the host's own OT trailer block.
  */
 
+import type { ConventionReviewReport } from '../types/review.ts';
 import {
   PLAN_RUN_BODY_CLOSE_MARKER,
   PLAN_RUN_BODY_OPEN_MARKER,
   wrapPlanRunBody,
 } from './plan-run-pr-body.ts';
+import { withConventionReview } from './plan-run-pr-review.ts';
 
 /**
  * @description File names inside the draft directory — the contract in
@@ -61,6 +63,8 @@ export interface ValidatePlanRunPrDraftParams {
   readonly body: string;
   /** @description The host's authoritative `Plan-Id:` / `Task-Id:` block. */
   readonly footer: string;
+  /** @description `undefined` adds no convention-review block. */
+  readonly review: ConventionReviewReport | undefined;
   readonly title: string;
 }
 
@@ -115,5 +119,11 @@ export const validatePlanRunPrDraft = (
     return { ok: false, reason: 'body.md still contains template TODO text' };
   }
 
-  return { body: wrapPlanRunBody(`${prose}\n\n${footer}`), ok: true, title };
+  return {
+    body: wrapPlanRunBody(
+      `${withConventionReview({ body: prose, review: params.review }).trim()}\n\n${footer}`,
+    ),
+    ok: true,
+    title,
+  };
 };

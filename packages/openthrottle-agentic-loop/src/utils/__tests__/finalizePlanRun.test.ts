@@ -19,6 +19,7 @@ import type {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PlanRunFinalizePort } from '../../types/plan-run-finalize-port.ts';
+import type { ConventionReviewReport } from '../../types/review.ts';
 import {
   finalizePlanRun,
   preparePlanRunPrDraftDir,
@@ -433,6 +434,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort(appendCalls),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -468,6 +470,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort([]),
         priorReason,
+        review: undefined,
         runCommand,
       });
 
@@ -498,6 +501,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort([]),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -524,6 +528,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort([]),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -561,6 +566,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort([]),
         priorReason: 'workflow_tasks_exhausted',
+        review: undefined,
         runCommand,
       });
 
@@ -619,6 +625,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort([]),
         priorReason: 'workflow_tasks_blocked',
+        review: undefined,
         runCommand,
       });
 
@@ -664,6 +671,7 @@ describe('finalizePlanRun', () => {
           planId: PLAN_ID,
           port: createPort(appendCalls),
           priorReason,
+          review: undefined,
           runCommand,
         });
 
@@ -757,10 +765,13 @@ describe('finalizePlanRun', () => {
   });
 
   describe('when the agent wrote a draft', () => {
-    const runWithDraft = async (draft: {
-      readonly body: string;
-      readonly title: string;
-    }) => {
+    const runWithDraft = async (
+      draft: {
+        readonly body: string;
+        readonly title: string;
+      },
+      review: ConventionReviewReport | undefined = undefined,
+    ) => {
       const cwd = await createCwdWithTemplate();
       const draftDir = join(cwd, '.ot-pr-draft');
       await mkdir(draftDir, { recursive: true });
@@ -789,6 +800,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort(appendCalls),
         priorReason: 'workflow_complete',
+        review,
         runCommand,
       });
 
@@ -804,6 +816,32 @@ describe('finalizePlanRun', () => {
         title: createArgs[createArgs.indexOf('--title') + 1] ?? '',
       };
     };
+
+    it('adds the convention-review block to the draft body, inside the markers and before the footer', async () => {
+      const published = await runWithDraft(
+        {
+          body: `# Summary\n\nS\n\n## Review focus\n\nlook here\n\n## Follow-ups\n\n- [ ] x\n`,
+          title: `fix(openthrottle-agentic-loop): record the repo id on settle\n`,
+        },
+        { kind: 'skipped', reason: 'task mode' },
+      );
+
+      const block = published.body.indexOf('### Convention review');
+
+      expect(block).toBeGreaterThan(published.body.indexOf('look here'));
+      expect(block).toBeLessThan(published.body.indexOf('## Follow-ups'));
+      expect(block).toBeLessThan(published.body.indexOf('Plan-Id:'));
+      expect(classifyPlanRunPrBody(published.body)).toBe('host');
+    });
+
+    it('adds no review block to the draft body without a review', async () => {
+      const published = await runWithDraft({
+        body: `# Summary\n\nS\n`,
+        title: `fix(openthrottle-agentic-loop): record the repo id on settle\n`,
+      });
+
+      expect(published.body).not.toContain('### Convention review');
+    });
 
     it('publishes a valid draft with the OT footer swapped in and host markers around it', async () => {
       const published = await runWithDraft({
@@ -897,6 +935,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort(appendCalls),
         priorReason: 'workflow_complete',
+        review: undefined,
         runCommand,
       });
       const editArgs = runCommand.mock.calls.find(
@@ -1035,6 +1074,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort(appendCalls),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -1084,6 +1124,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: unreachablePort([]),
         priorReason: 'workflow_complete',
+        review: undefined,
         runCommand,
       });
       const createCall = runCommand.mock.calls.find(
@@ -1116,6 +1157,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: unreachablePort(appendCalls),
         priorReason: 'workflow_complete',
+        review: undefined,
         runCommand,
       });
 
@@ -1151,6 +1193,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort(appendCalls),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -1186,6 +1229,7 @@ describe('finalizePlanRun', () => {
       planId: PLAN_ID,
       port: createPort(appendCalls),
       priorReason: 'workflow_complete',
+      review: undefined,
       runCommand,
     });
 
@@ -1229,6 +1273,7 @@ describe('finalizePlanRun', () => {
         planId: PLAN_ID,
         port: createPort(appendCalls),
         priorReason: 'workflow_tasks_exhausted',
+        review: undefined,
         runCommand,
       });
       const guardPaths = runCommand.mock.calls

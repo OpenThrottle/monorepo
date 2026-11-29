@@ -39,13 +39,16 @@ import { OtLoopOrchestratorService } from './orchestrator.service.ts';
 const mocks = vi.hoisted(() => ({
   discoverAgentClis: vi.fn(),
   finalizeOtLoopRun: vi.fn(),
+  findSkill: vi.fn(),
   getOpenThrottleRoot: vi.fn(),
   merge: vi.fn(),
   prepareDraft: vi.fn(),
   prepareResultDir: vi.fn(),
   readPolicy: vi.fn(),
   resolveCommands: vi.fn(),
+  runCommand: vi.fn(),
   runCommandSequence: vi.fn(),
+  runConventionReview: vi.fn(),
   runDriver: vi.fn(),
   runOtLoop: vi.fn(),
 }));
@@ -59,12 +62,14 @@ vi.mock('@openthrottle/openthrottle-agentic-loop', async (importOriginal) => {
   return {
     ...actual,
     finalizeOtLoopRun: mocks.finalizeOtLoopRun,
+    findReviewSkillPath: mocks.findSkill,
     mergePlanRunTuningWithConfig: mocks.merge,
     preparePlanRunPrDraftDir: mocks.prepareDraft,
     prepareResultDir: mocks.prepareResultDir,
     readModelRoutingPolicyFromRoot: mocks.readPolicy,
     resolveOtLoopCommands: mocks.resolveCommands,
     runCommandSequence: mocks.runCommandSequence,
+    runConventionReview: mocks.runConventionReview,
     runOtLoop: mocks.runOtLoop,
   };
 });
@@ -77,7 +82,7 @@ vi.mock('@openthrottle/openthrottle-agentic-utils', async (importOriginal) => {
 
   return {
     ...actual,
-    createPlanRunCommandRunner: () => vi.fn(),
+    createPlanRunCommandRunner: () => mocks.runCommand,
     getOpenThrottleRoot: mocks.getOpenThrottleRoot,
   };
 });
@@ -238,6 +243,12 @@ describe('OtLoopOrchestratorService', () => {
     });
     mocks.discoverAgentClis.mockResolvedValue({ agents: [] });
     mocks.finalizeOtLoopRun.mockResolvedValue(FINISHED);
+    mocks.findSkill.mockResolvedValue(undefined);
+    mocks.runCommand.mockResolvedValue({
+      exitCode: 0,
+      stderr: '',
+      stdout: 'abc123\n',
+    });
     loopReturns({ completedTaskIds: ['t1'], kind: 'complete' });
 
     service = new OtLoopOrchestratorService(
@@ -527,6 +538,250 @@ describe('OtLoopOrchestratorService', () => {
       controller.abort();
       expect(await cancel.isCancelled()).toBe(true);
       expect(cancel.signal).toBe(controller.signal);
+    });
+  });
+
+  describe('convention review', () => {
+    const SKILL = 'skills/ot-code-review/SKILL.md';
+    const report = {
+      clean: true,
+      kind: 'reviewed',
+      outOfScope: [],
+      stillFiring: [],
+      suggestions: [],
+    };
+    const narrated = (): string => {
+      return JSON.stringify(callsTo(AppendPlanOutputDocument));
+    };
+    const reviewWith = (result: unknown): void => {
+      mocks.findSkill.mockResolvedValue(SKILL);
+      mocks.runConventionReview.mockResolvedValue(result);
+    };
+
+    it('is skipped in task mode, with one narration line', async () => {
+      reviewWith({ kind: 'unchanged', report });
+
+      await runJob({ jobData: { mode: 'task', taskId: 't1' } });
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+      expect(narrated()).toContain('convention review skipped');
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({
+          review: expect.objectContaining({ kind: 'skipped' }),
+        }),
+      );
+    });
+
+    it('hands the review report to finalize for the PR body', async () => {
+      reviewWith({ kind: 'unchanged', report });
+
+      await runJob();
+
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({ review: report }),
+      );
+    });
+
+    it('hands finalize a skipped report when tasks are blocked', async () => {
+      reviewWith({ kind: 'unchanged', report });
+      loopReturns({ blockedTaskIds: ['t2'], kind: 'tasks_blocked' });
+
+      await runJob();
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({
+          outcome: 'tasks_blocked',
+          review: expect.objectContaining({ kind: 'skipped' }),
+        }),
+      );
+    });
+
+    it('is skipped when the loop ended tasks_blocked', async () => {
+      loopReturns({ blockedTaskIds: ['t2'], kind: 'tasks_blocked' });
+      reviewWith({ kind: 'unchanged', report });
+
+      await runJob();
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+    });
+
+    it('is skipped when the checkout has no review skill', async () => {
+      await runJob();
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+      expect(narrated()).toContain('no ot-code-review skill');
+    });
+
+    it('is skipped when the branch has no commits beyond the merge-base', async () => {
+      reviewWith({ kind: 'unchanged', report });
+      mocks.runCommand.mockImplementation(
+        async ({ args }: { args: readonly string[] }) => ({
+          exitCode: 0,
+          stderr: '',
+          stdout: args[0] === 'rev-list' ? '0\n' : 'abc123\n',
+        }),
+      );
+
+      await runJob();
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+      expect(narrated()).toContain('no commits to review');
+    });
+
+    it('runs after a green final validation, over the merge-base and the found skill', async () => {
+      reviewWith({ kind: 'unchanged', report });
+      mocks.resolveCommands.mockResolvedValue({
+        ...RESOLVED,
+        finalValidation: ['pnpm check'],
+      });
+
+      const result = await runJob();
+
+      expect(mocks.runConventionReview).toHaveBeenCalledWith(
+        expect.objectContaining({
+          mergeBase: 'abc123',
+          planId: PLAN_ID,
+          skillPath: SKILL,
+        }),
+      );
+      expect(mocks.runCommandSequence.mock.invocationCallOrder[0]).toBeLessThan(
+        mocks.runConventionReview.mock.invocationCallOrder[0] ?? 0,
+      );
+      expect(narrated()).toContain('convention review: clean');
+      expect(planStatusWrites()).toEqual([
+        { input: { id: PLAN_ID, status: 'COMPLETED' } },
+      ]);
+      expect(result).toEqual(FINISHED);
+    });
+
+    it('does not run after a red final validation', async () => {
+      reviewWith({ kind: 'unchanged', report });
+      mocks.resolveCommands.mockResolvedValue({
+        ...RESOLVED,
+        finalValidation: ['pnpm check'],
+      });
+      mocks.runCommandSequence.mockResolvedValue({
+        command: 'pnpm check',
+        exitCode: 1,
+        kind: 'red',
+        tail: 'nope',
+      });
+
+      await runJob();
+
+      expect(mocks.runConventionReview).not.toHaveBeenCalled();
+    });
+
+    it('re-runs the loop and the final validation when fix findings were turned into tasks', async () => {
+      const fixLoop = { completedTaskIds: ['t1', 'fix'], kind: 'complete' };
+
+      mocks.findSkill.mockResolvedValue(SKILL);
+      mocks.resolveCommands.mockResolvedValue({
+        ...RESOLVED,
+        finalValidation: ['pnpm check'],
+      });
+      mocks.runConventionReview.mockImplementation(
+        async (options: {
+          rerunFinalValidation: () => Promise<string>;
+          rerunLoop: () => Promise<unknown>;
+        }) => {
+          const outcome = await options.rerunLoop();
+          const validation = await options.rerunFinalValidation();
+
+          expect(validation).toBe('green');
+
+          return { kind: 'loop', outcome, report };
+        },
+      );
+      mocks.runOtLoop
+        .mockResolvedValueOnce({ completedTaskIds: ['t1'], kind: 'complete' })
+        .mockResolvedValueOnce(fixLoop);
+
+      await runJob({ jobData: { otLoop: { maxRetries: 1 } } });
+
+      expect(mocks.runOtLoop).toHaveBeenCalledTimes(2);
+      expect(mocks.runOtLoop.mock.calls[1]?.[0]).toMatchObject({
+        maxRetries: 1,
+        planId: PLAN_ID,
+        taskId: undefined,
+      });
+      expect(mocks.runOtLoop.mock.calls[1]?.[0].deps).toBe(
+        mocks.runOtLoop.mock.calls[0]?.[0].deps,
+      );
+      // Initial final validation plus the re-run.
+      expect(mocks.runCommandSequence).toHaveBeenCalledTimes(2);
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({ outcome: 'complete' }),
+      );
+    });
+
+    it('closes blocked when the re-run final validation went red', async () => {
+      mocks.findSkill.mockResolvedValue(SKILL);
+      mocks.runConventionReview.mockResolvedValue({
+        kind: 'final_validation_red',
+        report,
+      });
+
+      await runJob();
+
+      expect(planStatusWrites()).toEqual([
+        { input: { id: PLAN_ID, status: 'BLOCKED' } },
+      ]);
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({ outcome: 'tasks_blocked' }),
+      );
+    });
+
+    it('maps a cancelled or usage-limited re-run through the normal branches', async () => {
+      reviewWith({
+        kind: 'loop',
+        outcome: { kind: 'cancelled', taskId: undefined },
+        report,
+      });
+
+      expect(await runJob()).toMatchObject({ reason: 'workflow_cancelled' });
+      expect(mocks.finalizeOtLoopRun).not.toHaveBeenCalled();
+
+      reviewWith({
+        kind: 'loop',
+        outcome: { kind: 'usage_limited', taskId: 't1' },
+        report,
+      });
+
+      expect(await runJob()).toMatchObject({
+        reason: 'workflow_usage_limited',
+      });
+    });
+
+    it('closes blocked when the re-run loop ended with blocked tasks', async () => {
+      reviewWith({
+        kind: 'loop',
+        outcome: { blockedTaskIds: ['fix'], kind: 'tasks_blocked' },
+        report,
+      });
+
+      await runJob();
+
+      expect(mocks.finalizeOtLoopRun).toHaveBeenCalledWith(
+        expect.objectContaining({ outcome: 'tasks_blocked' }),
+      );
+    });
+
+    it('resets the worktree with a hard reset then a clean', async () => {
+      reviewWith({ kind: 'unchanged', report });
+      await runJob();
+
+      const options = mocks.runConventionReview.mock.calls[0]?.[0];
+
+      await options.resetTree('deadbeef');
+
+      const argv = mocks.runCommand.mock.calls.map(
+        (call: { args: string[] }[]) => call[0]?.args.join(' '),
+      );
+
+      expect(argv).toContain('reset --hard deadbeef');
+      expect(argv).toContain('clean -fd');
     });
   });
 

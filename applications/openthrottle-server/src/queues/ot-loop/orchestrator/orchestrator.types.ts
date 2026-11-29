@@ -22,3 +22,8 @@ export interface RunOtLoopJobParams {
   /** The processor's run work-session id; carried on status writes, never ended by the loop. */
   readonly workSessionId?: string | null;
 }
+
+/** @description The review's merge-base with the fetched base branch, or why there is nothing to review. */
+export type ReviewMergeBaseResult =
+  | { readonly kind: 'ok'; readonly mergeBase: string }
+  | { readonly kind: 'skipped'; readonly reason: string };

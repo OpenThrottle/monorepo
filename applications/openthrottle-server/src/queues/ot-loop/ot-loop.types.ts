@@ -99,6 +99,9 @@ export interface OtLoopWorkerRunnerOptions {
   readonly timeoutMs: number | undefined;
 }
 
+/** @description What the OT Loop convention reviewer needs: the worker's options, per pass (§ 13). */
+export type OtLoopReviewRunnerOptions = OtLoopWorkerRunnerOptions;
+
 /** @description Everything `finalizeOtLoopRun` needs besides the plan facts. */
 export interface OtLoopFinalizeOptions {
   readonly baseBranch: string;

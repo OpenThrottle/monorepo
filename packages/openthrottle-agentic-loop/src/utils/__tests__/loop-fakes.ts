@@ -10,6 +10,12 @@ import type {
   WorkerAttemptInput,
   WorkerAttemptResult,
 } from '../../types/loop.ts';
+import type {
+  ConventionReviewer,
+  ReviewFinding,
+  ReviewPassInput,
+  ReviewPassResult,
+} from '../../types/review.ts';
 export const GOOD_REASON = `Implemented the whole thing and its tests, as asked.`;
 
 export const makeTask = (
@@ -249,4 +255,56 @@ export const statusOf = (
   id: string,
 ): LoopTaskStatusValue | undefined => {
   return world.tasks.get(id)?.status;
+};
+
+export const makeFinding = (
+  id: string,
+  overrides: Partial<ReviewFinding> = {},
+): ReviewFinding => {
+  return {
+    id,
+    location: `src/${id}.ts:1`,
+    message: `message for ${id}`,
+    rule: 'docs/rule.md#x',
+    severity: 'fix_before_pr',
+    ...overrides,
+  };
+};
+
+export const reviewed = (
+  findings: readonly ReviewFinding[] = [],
+  outOfScope: readonly string[] = [],
+): ReviewPassResult => {
+  return {
+    kind: 'ok',
+    result: {
+      findings,
+      outOfScope,
+      reason: 'Reviewed it.',
+      status: 'reviewed',
+    },
+  };
+};
+
+export interface FakeReviewer extends ConventionReviewer {
+  readonly inputs: ReviewPassInput[];
+}
+
+/** A reviewer that plays one scripted result per pass; `onPass` can misbehave. */
+export const makeReviewer = (
+  results: readonly ReviewPassResult[],
+  onPass: (pass: 1 | 2) => void = () => undefined,
+): FakeReviewer => {
+  const queue = [...results];
+  const inputs: ReviewPassInput[] = [];
+
+  return {
+    inputs,
+    review: (input) => {
+      inputs.push(input);
+      onPass(input.pass);
+
+      return Promise.resolve(queue.shift() ?? { kind: 'missing' });
+    },
+  };
 };

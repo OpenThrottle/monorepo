@@ -19,6 +19,7 @@ import type {
 import { getOpenThrottleRoot } from '@openthrottle/openthrottle-agentic-utils';
 
 import type { PlanRunFinalizePort } from '../types/plan-run-finalize-port.ts';
+import type { ConventionReviewReport } from '../types/review.ts';
 import type {
   WorkflowFinishedReason,
   WorkflowRunResult,
@@ -101,6 +102,10 @@ export interface FinalizePlanRunParams {
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
   readonly priorReason: FinalizePriorReason;
+  /**
+   * @description The convention review's report for the PR body; `undefined` adds no block.
+   */
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
 }
 
@@ -414,6 +419,7 @@ const buildFallbackPr = async (params: {
   readonly cwd: string;
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
 }): Promise<{
   readonly body: string;
@@ -454,6 +460,7 @@ const buildFallbackPr = async (params: {
       footerTaskIds,
       plan: ot.plan,
       planId,
+      review: params.review,
       tasks: ot.tasks ?? [],
       template,
     }),
@@ -569,6 +576,7 @@ const resolvePrContent = async (params: {
   readonly onChunk: PlanRunOnChunk | undefined;
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
 }): Promise<{ readonly body: string; readonly title: string }> => {
   const { draftDir, port, onChunk, planId } = params;
@@ -591,6 +599,7 @@ const resolvePrContent = async (params: {
     validation = validatePlanRunPrDraft({
       body: draftBody,
       footer: fallback.footer,
+      review: params.review,
       title: draftTitle,
     });
   }
@@ -756,6 +765,7 @@ const refreshExistingPr = async (params: {
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
   readonly prNumber: number;
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
 }): Promise<{ readonly ok: true } | PrStepFailure> => {
   const { cwd, port, onChunk, planId, prNumber, runCommand } = params;
@@ -856,6 +866,7 @@ const createAndReadyPr = async (params: {
   readonly onChunk: PlanRunOnChunk | undefined;
   readonly planId: string;
   readonly port: PlanRunFinalizePort;
+  readonly review: ConventionReviewReport | undefined;
   readonly runCommand: PlanRunCommandRunner;
 }): Promise<
   { readonly ok: true; readonly prNumber: number } | PrStepFailure
@@ -952,6 +963,7 @@ export const finalizePlanRun = async (
     planId,
     port,
     priorReason,
+    review,
     runCommand,
   } = params;
   const isHandoffRetry = priorReason === 'workflow_complete_handoff_owed';
@@ -1088,6 +1100,7 @@ export const finalizePlanRun = async (
       planId,
       port,
       prNumber: existingPr,
+      review,
       runCommand,
     });
 
@@ -1147,6 +1160,7 @@ export const finalizePlanRun = async (
     onChunk,
     planId,
     port,
+    review,
     runCommand,
   });
 

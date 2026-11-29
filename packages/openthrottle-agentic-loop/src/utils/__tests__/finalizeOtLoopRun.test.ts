@@ -50,6 +50,7 @@ const runFinalize = (
     outcome: 'complete',
     planId: PLAN_ID,
     port: recorded.port,
+    review: undefined,
     squashSubject: undefined,
     taskIds: [TASK_1, TASK_2, TASK_COMMITLESS],
     ...overrides,
