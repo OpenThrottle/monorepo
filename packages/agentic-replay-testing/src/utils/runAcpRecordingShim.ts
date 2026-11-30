@@ -17,6 +17,7 @@
 
 import { spawn } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
+import { userInfo } from 'node:os';
 
 import { isRecord } from '@openthrottle/nodejs-utils';
 
@@ -64,6 +65,7 @@ export async function runAcpRecordingShim(
     appendFileSync(options.capturePath, `${JSON.stringify(line)}\n`, 'utf8');
   };
   const sanitizer = createSanitizer({
+    hostUser: userInfo().username,
     paths: replayPaths(process.cwd()),
     redactKeys: options.redactKeys,
   });

@@ -237,6 +237,7 @@ export async function runReplayBin(options: ReplayBinOptions): Promise<void> {
 
   const { transcript } = parsed;
   const sanitizer = createSanitizer({
+    hostUser: undefined,
     paths: replayPaths(process.cwd()),
     redactKeys: [],
   });

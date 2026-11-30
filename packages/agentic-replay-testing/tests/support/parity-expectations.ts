@@ -37,6 +37,8 @@ interface KnownBlocker {
 
 const SESSION_CHUNK_REASON = `ACP emits a session chunk only when the session id changes; the CLI adapter re-emits it every turn`;
 
+const ERROR_SESSION_REASON = `ACP opens the session (session/new) before it can check the model, so it emits a session chunk ahead of the error; the CLI fails before reporting a session`;
+
 export const ACCEPTED_DIFFERENCES: readonly ParityEntry[] = [
   {
     backend: 'cursor',
@@ -98,28 +100,23 @@ export const ACCEPTED_DIFFERENCES: readonly ParityEntry[] = [
     reason: SESSION_CHUNK_REASON,
     scenario: 'resume.turn-2',
   },
-];
-
-const ERROR_PLAN = '6f45a1ee';
-const PARITY_PLAN = '61d77ff0';
-
-export const KNOWN_BLOCKERS: readonly KnownBlocker[] = [
   {
     backend: 'cursor',
-    facets: ['sequence', 'session', 'terminal', 'thinking'],
-    id: 'unknown-model-ignored',
-    plan: ERROR_PLAN,
-    reason: `an unknown model id is silently ignored over ACP: the turn answers on the default model and ends clean, where the CLI ends with an error naming the model`,
-    scenarios: ['error'],
+    facets: ['sequence', 'session'],
+    reason: ERROR_SESSION_REASON,
+    scenario: 'error',
   },
   {
     backend: 'antigravity',
-    facets: ['sequence', 'session', 'terminal'],
-    id: 'unknown-model-ignored',
-    plan: ERROR_PLAN,
-    reason: `an unknown model id is silently ignored over ACP: the turn answers on the default model and ends clean, where the CLI ends with an error naming the model`,
-    scenarios: ['error'],
+    facets: ['sequence', 'session', 'usage'],
+    reason: `${ERROR_SESSION_REASON}; and since the turn ends before session/prompt, no tokens are spent and none are reported, where the CLI sent a request and reports its usage`,
+    scenario: 'error',
   },
+];
+
+const PARITY_PLAN = '61d77ff0';
+
+export const KNOWN_BLOCKERS: readonly KnownBlocker[] = [
   {
     backend: 'cursor',
     facets: ['usage'],
@@ -149,7 +146,6 @@ export const KNOWN_BLOCKERS: readonly KnownBlocker[] = [
     reason: `agy reports token counts on every session/prompt result (usage.inputTokens / outputTokens / totalTokens), but acp-events reads only usage_update, a context-window gauge, so the ACP backend emits no usage chunk; the CLI adapter emits one every turn and the server persists it`,
     scenarios: [
       'accept-edits',
-      'error',
       'interrupt',
       'multi-tool',
       'permission-denied',
