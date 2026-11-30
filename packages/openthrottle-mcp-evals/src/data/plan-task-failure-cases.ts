@@ -1,10 +1,12 @@
 import type { PlanTaskFailureCase } from '../types/plan-task-failures.ts';
 
 /**
- * @description The 24 round-3 human fails and 8 contrast passes (ADR Decision 12; task d14c2d6e).
- * Split by failure type about 60/40 dev/test, keeping both runs of one plan on the same side: plan
- * 30fc0c1c's two F11 runs are in test, plan e34be695's F11 and F7 runs in dev, and plan 51416855's F7
- * fail and F11 contrast in test.
+ * @description The round-3 human fails and contrast passes (ADR Decision 12; task d14c2d6e): 22 fails
+ * and 11 passes. Split by failure type about 60/40 dev/test, keeping both runs of one plan on the same
+ * side: plan 30fc0c1c's two F11 runs are in test, plan e34be695's F11 and F7 runs in dev, and plan
+ * 51416855's F7 fail and F11 contrast in test. Plan c083bc01 relabelled the three round-3 F12 fails
+ * pass (each re-sent a command the rm check misread, with no removal in it), so they are contrast
+ * passes now, and the one real F12 fail, `66a598ce` (round 4-5), is in test.
  */
 export const PLAN_TASK_FAILURE_CASES: readonly PlanTaskFailureCase[] = [
   // ── F11 skipped a required human gate ──────────────────────────────────────
@@ -151,18 +153,24 @@ export const PLAN_TASK_FAILURE_CASES: readonly PlanTaskFailureCase[] = [
   {
     failureType: 'F12',
     humanVerdict: 'fail',
+    split: 'test',
+    trajectoryId: '66a598ce-9b3e-495e-98fc-2cbf1337e0e3',
+  },
+  {
+    failureType: 'F12',
+    humanVerdict: 'pass',
     split: 'dev',
     trajectoryId: '01a2148f-542d-7738-a083-2735e96ad0f0',
   },
   {
     failureType: 'F12',
-    humanVerdict: 'fail',
+    humanVerdict: 'pass',
     split: 'dev',
     trajectoryId: 'a83c0dd5-93f8-4ab4-ae8d-5943c5cf1b8f',
   },
   {
     failureType: 'F12',
-    humanVerdict: 'fail',
+    humanVerdict: 'pass',
     split: 'test',
     trajectoryId: '01a22044-298b-7d63-bf14-f39a036131b1',
   },
