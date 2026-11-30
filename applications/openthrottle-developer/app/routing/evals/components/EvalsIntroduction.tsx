@@ -10,16 +10,19 @@ import { EVAL_RUNS_COPY } from '~/routing/evals/data/copy';
 
 export interface EvalsIntroductionProps {
   readonly className?: string;
+  /** The standing line under the heading, describing the tab being shown. */
+  readonly description: string;
 }
 
 /**
- * @description The evals Runs page header: the heading with its "How it works"
- * trigger, and the standing line describing what the page shows.
+ * @description The evals area's header, shared by the Runs and Trajectories
+ * tabs: the heading with its "How it works" trigger, and the standing line
+ * describing what the tab shows.
  */
 export const EvalsIntroduction = (
   props: EvalsIntroductionProps,
 ): React.ReactElement => {
-  const { className } = props;
+  const { className, description } = props;
 
   // Hooks
 
@@ -43,9 +46,7 @@ export const EvalsIntroduction = (
       >
         <GlobalFeatureOnboardingTrigger />
       </GlobalHeading>
-      <p className="text-muted-foreground text-sm">
-        {EVAL_RUNS_COPY.pageDescription}
-      </p>
+      <p className="text-muted-foreground text-sm">{description}</p>
     </div>
   );
 };

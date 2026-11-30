@@ -72,6 +72,13 @@ export const TRAJECTORY_SCORE_FILTERS = [
   TRAJECTORY_SCORE_FILTER.all,
 ] as const;
 
+/**
+ * @description The evals toolbar's Select value for its "every repository"
+ * choice. Radix refuses an empty-string item value, so the choice needs a
+ * token no repository id can collide with; it never reaches the URL.
+ */
+export const EVALS_ALL_REPOSITORIES_VALUE = '__all__';
+
 /** @description The tabs of the evals area. */
 export const EVALS_TAB = {
   runs: 'runs',
