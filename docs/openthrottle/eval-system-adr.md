@@ -393,6 +393,17 @@ done-criterion from a secondary check the way the labels do. Per the rule below,
 `non_gating`, alongside a held-out variant. F1 stays a human-reviewed signal until a narrower detector
 replaces it (results in `packages/openthrottle-mcp-evals/docs/plan-task-failures.md`).
 
+**Rounds 4–5 (plan `44db4d9e`, 2026-11-29): the code screen can flag, but it cannot auto-pass.** With
+graders v2, over the 407 round 4–5 labels, F11 reaches precision 96.4% and recall 100% (54/54), and F12
+1/1 with no false fires. F7 fires on nothing, and the window holds no F7 fails. A failure the screen
+flags is now worth trusting. An unflagged trajectory is not a pass: 15 of the window's 70 human fails
+are F1 (`completed-criteria-unmet`), which no code grader detects. F7 has one positive across all 929
+labels, so its recall is unmeasured. Auto-passing unflagged trajectories waits on an F1 detector and on
+enough F7 and F12 fails to measure recall. The round-3 and round 4–5 labels also disagree on F12: a
+plain-syntax resend of a command the rm check misread is a fail in round 3 and a pass in rounds 4–5.
+v2 follows the later labels, and the round-3 ones need a ruling (details in
+`packages/openthrottle-mcp-evals/docs/plan-task-failures.md`).
+
 ## Consequences for the plan
 
 - **Task 2 shrinks.** It no longer writes six parsers. It switches the plan-run drivers to

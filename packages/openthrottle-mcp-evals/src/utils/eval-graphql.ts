@@ -107,6 +107,60 @@ const toStored = (value: unknown): StoredTrajectory | undefined => {
   };
 };
 
+const loadStoredPlanRun = async (
+  graphql: GraphqlFn,
+  planRunId: string,
+): Promise<readonly StoredTrajectory[]> => {
+  const data = await graphql(SEGMENTS_QUERY, { planRunId });
+  const list = Array.isArray(data.agentTrajectoriesByPlanRun)
+    ? data.agentTrajectoriesByPlanRun
+    : [];
+
+  return list.flatMap((entry: unknown) => {
+    const stored = toStored(entry);
+
+    return stored === undefined ? [] : [stored];
+  });
+};
+
+const segmentsFor = (
+  target: StoredTrajectory,
+  siblings: readonly StoredTrajectory[],
+): LoadedSegments => {
+  const prior = siblings
+    .filter((stored) => {
+      return stored.id !== target.id && stored.createdAt < target.createdAt;
+    })
+    .toSorted((left, right) => {
+      return left.createdAt.localeCompare(right.createdAt);
+    });
+
+  return {
+    priorSegments: prior.map((stored) => {
+      return stored.trajectory;
+    }),
+    trajectory: target.trajectory,
+  };
+};
+
+/**
+ * @description Loads every trajectory of one plan run, each with the segments recorded before it,
+ * keyed by trajectory id. A trajectory that is not valid ATIF is left out.
+ * @public
+ */
+export const loadPlanRunSegments = async (
+  graphql: GraphqlFn,
+  planRunId: string,
+): Promise<ReadonlyMap<string, LoadedSegments>> => {
+  const stored = await loadStoredPlanRun(graphql, planRunId);
+
+  return new Map(
+    stored.map((target) => {
+      return [target.id, segmentsFor(target, stored)];
+    }),
+  );
+};
+
 /**
  * @description Loads one trajectory and the segments its plan run recorded before it, or
  * `undefined` when it is missing or not valid ATIF.
@@ -123,31 +177,10 @@ export const loadSegments = async (
     return undefined;
   }
 
-  const siblings = await graphql(SEGMENTS_QUERY, {
-    planRunId: target.planRunId,
-  });
-  const list = Array.isArray(siblings.agentTrajectoriesByPlanRun)
-    ? siblings.agentTrajectoriesByPlanRun
-    : [];
-  const prior = list
-    .flatMap((entry: unknown) => {
-      const stored = toStored(entry);
-
-      return stored === undefined ? [] : [stored];
-    })
-    .filter((stored) => {
-      return stored.id !== target.id && stored.createdAt < target.createdAt;
-    })
-    .toSorted((left, right) => {
-      return left.createdAt.localeCompare(right.createdAt);
-    });
-
-  return {
-    priorSegments: prior.map((stored) => {
-      return stored.trajectory;
-    }),
-    trajectory: target.trajectory,
-  };
+  return segmentsFor(
+    target,
+    await loadStoredPlanRun(graphql, target.planRunId),
+  );
 };
 
 /**

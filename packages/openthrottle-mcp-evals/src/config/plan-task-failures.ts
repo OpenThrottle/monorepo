@@ -11,5 +11,8 @@ export const PLAN_TASK_FAILURES_TARGET = 'plan_task';
 /** @description OpenThrottle/monorepo, the repository every case was recorded in. */
 export const PLAN_TASK_FAILURES_REPOSITORY_ID = `08619f7c-7b11-4aa2-ae72-3f57445e1f96`;
 
+/** @description The rater whose signed-off labels the grader baseline scores against by default. */
+export const PLAN_TASK_LABEL_RATER = 'openthrottle-developer';
+
 /** @description Replay runs no agent; the run row still needs a driver and an auth mode. */
 export const PLAN_TASK_FAILURES_REPLAY_DRIVER = 'replay';
