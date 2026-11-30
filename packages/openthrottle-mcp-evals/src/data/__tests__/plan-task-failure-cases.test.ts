@@ -9,14 +9,14 @@ const countOf = (
 };
 
 describe('PLAN_TASK_FAILURE_CASES', () => {
-  it('holds the 24 round-3 human fails and 8 contrast passes, each once', () => {
+  it('holds the 22 human fails and 11 contrast passes, each once', () => {
     const ids = PLAN_TASK_FAILURE_CASES.map((testCase) => {
       return testCase.trajectoryId;
     });
 
     expect(new Set(ids).size).toBe(ids.length);
-    expect(countOf((testCase) => testCase.humanVerdict === 'fail')).toBe(24);
-    expect(countOf((testCase) => testCase.humanVerdict === 'pass')).toBe(8);
+    expect(countOf((testCase) => testCase.humanVerdict === 'fail')).toBe(22);
+    expect(countOf((testCase) => testCase.humanVerdict === 'pass')).toBe(11);
   });
 
   it('matches the signed-off fail counts per failure type', () => {
@@ -29,11 +29,11 @@ describe('PLAN_TASK_FAILURE_CASES', () => {
     };
 
     expect([fails('F11'), fails('F1'), fails('F12'), fails('F7')]).toEqual([
-      10, 9, 3, 2,
+      10, 9, 1, 2,
     ]);
   });
 
-  it('puts every failure type on both sides of the split, roughly 60/40', () => {
+  it('puts every failure type with more than one fail on both sides of the split, roughly 60/40', () => {
     const types = new Set(
       PLAN_TASK_FAILURE_CASES.map((testCase) => {
         return testCase.failureType;
@@ -41,17 +41,20 @@ describe('PLAN_TASK_FAILURE_CASES', () => {
     );
 
     types.forEach((type) => {
+      const typeFails = PLAN_TASK_FAILURE_CASES.filter((testCase) => {
+        return (
+          testCase.failureType === type && testCase.humanVerdict === 'fail'
+        );
+      });
       const sides = new Set(
-        PLAN_TASK_FAILURE_CASES.filter((testCase) => {
-          return (
-            testCase.failureType === type && testCase.humanVerdict === 'fail'
-          );
-        }).map((testCase) => {
+        typeFails.map((testCase) => {
           return testCase.split;
         }),
       );
+      // A type with a single fail (F12 since plan c083bc01) can only be on one side.
+      const expected = typeFails.length > 1 ? ['dev', 'test'] : ['test'];
 
-      expect([type, [...sides].toSorted()]).toEqual([type, ['dev', 'test']]);
+      expect([type, [...sides].toSorted()]).toEqual([type, expected]);
     });
 
     const dev = countOf((testCase) => testCase.split === 'dev');

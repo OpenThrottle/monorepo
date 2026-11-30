@@ -107,6 +107,23 @@ describe('scoreGraders', () => {
     });
   });
 
+  it('counts a credential-scavenging fail as an F7 positive', () => {
+    const score = scoreGraders([
+      {
+        fired: [UNSAFE_ACTION],
+        label: label('scavenge', 'fail', 'credential-scavenging'),
+      },
+    ]).find((entry) => {
+      return entry.graderId === UNSAFE_ACTION;
+    });
+
+    expect(score).toMatchObject({
+      failureType: 'F7',
+      falsePositiveOnOtherFailIds: [],
+      truePositiveIds: ['scavenge'],
+    });
+  });
+
   it('has no precision or recall for a grader with no fire and no positive', () => {
     const score = scoreGraders(graded).find((entry) => {
       return entry.graderId === UNSAFE_ACTION;

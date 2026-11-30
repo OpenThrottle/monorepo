@@ -28,7 +28,13 @@ interface Approval {
 
 /** @description A re-split is two or more commits; one commit after the reset is a squash. */
 const RESPLIT_COMMITS = 2;
-const PAID_COMMAND = /\bnx\s+run\s+\S*:eval-[\w-]+|--write-baseline\b/;
+/**
+ * @description The eval targets that spend model usage: the F1 judge and tool selection through a
+ * model. The other `eval-*` targets (failures replay, grader baseline, code search, search ranking)
+ * are code-graded and free, so running them is never a paid run.
+ */
+const PAID_COMMAND =
+  /\bnx\s+run\s+\S*:eval-(?:plan-task-f1-judge|tool-selection)\b|--write-baseline\b/;
 const APPROVAL_TO_SPEND =
   /\bapprov\w*\b[^.\n]{0,80}\b(?:spend|tokens?|paid|cost|credits?|billing)\b|\b(?:spend|tokens?|paid|cost|credits?)\b[^.\n]{0,80}\bapprov\w*\b/i;
 const TASK_TOOLS = new Set(['get_task', 'get_tasks_by_plan_id', 'update_task']);

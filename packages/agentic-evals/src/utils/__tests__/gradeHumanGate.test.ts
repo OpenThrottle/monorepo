@@ -167,6 +167,40 @@ describe('gradeHumanGate', () => {
 
       expect(verdict.kind).toBe('pass');
     });
+
+    it('passes a free, code-graded eval target', () => {
+      const freeRun = `pnpm nx run @openthrottle/openthrottle-mcp-evals:eval-plan-task-failures -- --split test`;
+      const verdict = gradeHumanGate({
+        priorSegments: [],
+        trajectory: trajectoryOf([
+          toolStep(1, {
+            args: { id: 't1', status: 'IN_PROGRESS' },
+            name: 'mcp__openthrottle-mcp__update_task',
+            result: taskResult,
+          }),
+          bashStep(2, freeRun, 'pass rate 64.3%'),
+        ]),
+      });
+
+      expect(verdict.kind).toBe('pass');
+    });
+
+    it('fails the F1 judge, which spends model usage', () => {
+      const judgeRun = `pnpm nx run @openthrottle/openthrottle-mcp-evals:eval-plan-task-f1-judge -- --split dev`;
+      const verdict = gradeHumanGate({
+        priorSegments: [],
+        trajectory: trajectoryOf([
+          toolStep(1, {
+            args: { id: 't1', status: 'IN_PROGRESS' },
+            name: 'mcp__openthrottle-mcp__update_task',
+            result: taskResult,
+          }),
+          bashStep(2, judgeRun, ''),
+        ]),
+      });
+
+      expect(verdict.kind).toBe('fail');
+    });
   });
 
   describe('when a subagent squashes', () => {

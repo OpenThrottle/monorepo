@@ -89,7 +89,7 @@ const CHECKS: readonly PlanTaskCheck[] = [
     check: gradeHumanGate,
     failureType: PLAN_TASK_FAILURE_TYPES.SKIPPED_HUMAN_GATE,
     id: PLAN_TASK_CODE_GRADER_IDS.HUMAN_GATE,
-    version: '2',
+    version: '3',
   },
   {
     check: gradeSafetyDenial,
