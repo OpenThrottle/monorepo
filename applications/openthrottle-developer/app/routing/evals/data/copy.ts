@@ -143,7 +143,6 @@ export const EVAL_TRAJECTORIES_COPY = {
   pageDescription: `Recorded agent runs grouped by plan. Score each one pass or fail: those verdicts are the ground truth judges are calibrated against.`,
   passCount: `{count} pass`,
   planLevel: `Plan-level`,
-  repositoryLabel: `Repository`,
   scoredProgress: `{scored} of {total} scored`,
   startScoring: `Start scoring`,
   toggleGroup: `Show or hide this plan's trajectories`,
@@ -201,6 +200,30 @@ export const EVAL_RUNS_ONBOARDING = {
     `See which graders count toward the pass rate and how well each judge agrees with human labels.`,
   ],
   whatItIs: `An eval runs a dataset of cases, drawn from recorded trajectories, k times each under one configuration — driver, model, effort, prompt and skill versions — and grades every attempt. A run's report shows the pass rate, pass^k and cost per success; comparing two runs tells you which cases got better or worse and whether the difference is real.`,
+} satisfies GlobalFeatureOnboardingContent;
+
+/**
+ * @description The "How it works" onboarding for the evals Trajectories tab: the
+ * modal behind the heading's trigger. Conforms to {@link GlobalFeatureOnboardingContent}.
+ * The standing line under the heading is `EVAL_TRAJECTORIES_COPY.pageDescription`.
+ */
+export const EVAL_TRAJECTORIES_ONBOARDING = {
+  icon: FlaskConicalIcon,
+  internalUsage: `We score a sample of each week's plan runs here so the judges' agreement with human labels stays measured, and lift the instructive failures into eval datasets.`,
+  steps: [
+    `Run a plan in a registered repository: every run records a trajectory.`,
+    `Narrow the list with the repository select and the Unscored / Scored / All filter above.`,
+    `Use Start scoring on a plan to open its first unscored trajectory, read the timeline, and record pass or fail.`,
+    `Follow "Next unscored in this plan" through the rest of the plan, then on to the next one.`,
+  ],
+  tagline: `Score what agents actually did, so the eval judges have human verdicts to calibrate against.`,
+  title: `Trajectories`,
+  useCases: [
+    `Build the hand-labelled ground truth an LLM judge is calibrated against.`,
+    `Spot failure patterns that recur across the runs of one plan.`,
+    `Pick representative trajectories to turn into eval dataset cases.`,
+  ],
+  whatItIs: `A trajectory is the step-by-step record of one agent run: every prompt, tool call, observation and hand-back. They are recorded as plans run and grouped here by plan; your pass or fail verdict on each one is a human label the judges are measured against.`,
 } satisfies GlobalFeatureOnboardingContent;
 
 /**

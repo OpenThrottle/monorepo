@@ -1,9 +1,8 @@
 import { Button, cn } from '@openthrottle/react-router-shadcn';
 import {
-  GlobalHeading,
+  GlobalFeatureOnboardingModal,
   GlobalScreen,
 } from '@openthrottle/react-router-ui-global';
-import { FlaskConicalIcon } from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router';
 
@@ -11,18 +10,19 @@ import type {
   AgentTrajectoryPlanGroupPageRowFragment,
   AgentTrajectoryPlanGroupRowFragment,
 } from '~/__generated__/graphql';
-import type { EvalRepositoryPickerRepository } from '~/routing/evals/components/EvalRepositoryPicker';
-import { EvalRepositoryPicker } from '~/routing/evals/components/EvalRepositoryPicker';
+import { EvalsIntroduction } from '~/routing/evals/components/EvalsIntroduction';
 import { EvalsTabs } from '~/routing/evals/components/EvalsTabs';
+import { EvalsToolbar } from '~/routing/evals/components/EvalsToolbar';
 import { TrajectoryPlanGroup } from '~/routing/evals/components/TrajectoryPlanGroup';
 import { TrajectoryScoreFilter } from '~/routing/evals/components/TrajectoryScoreFilter';
 import type { TrajectoryScoreFilterValue } from '~/routing/evals/config/defaults';
 import { EVALS_TAB } from '~/routing/evals/config/defaults';
 import {
-  EVAL_RUNS_COPY,
   EVAL_TRAJECTORIES_COPY,
+  EVAL_TRAJECTORIES_ONBOARDING,
 } from '~/routing/evals/data/copy';
 import { useTrajectoryPlanGroupPages } from '~/routing/evals/hooks/useTrajectoryPlanGroupPages';
+import type { EvalRepository } from '~/routing/evals/types';
 import {
   buildTrajectoriesListHref,
   buildTrajectoryViewerHref,
@@ -34,14 +34,16 @@ export interface EvalTrajectoriesRouteProps {
   readonly filter: TrajectoryScoreFilterValue;
   /** The first page of plan groups, from the route loader. */
   readonly page: AgentTrajectoryPlanGroupPageRowFragment;
-  readonly repositories: readonly EvalRepositoryPickerRepository[];
+  readonly repositories: readonly EvalRepository[];
   /** Null for every repository. */
   readonly selectedRepositoryId: string | null;
 }
 
 /**
- * @description The Trajectories tab: recorded runs grouped by plan, filtered
- * by your score, a repository picker, and "Load more" for older plans.
+ * @description The Trajectories tab: the evals header, tabs and toolbar shared
+ * with Runs (its repository select offers every repository at once, beside
+ * the score filter), then recorded runs grouped by plan and "Load more" for
+ * older plans.
  */
 export const EvalTrajectoriesRoute = (
   props: EvalTrajectoriesRouteProps,
@@ -64,9 +66,6 @@ export const EvalTrajectoriesRoute = (
       filter: next,
       repositoryId: selectedRepositoryId,
     });
-  };
-  const buildRepositoryHref = (repositoryId: string | null): string => {
-    return buildTrajectoriesListHref({ after: null, filter, repositoryId });
   };
 
   // Handlers
@@ -129,28 +128,20 @@ export const EvalTrajectoriesRoute = (
     <GlobalScreen
       className={cn('flex w-full flex-col gap-6 p-4 md:p-8 lg:p-12', className)}
     >
-      <GlobalHeading
-        heading="h1"
-        icon={FlaskConicalIcon}
-        title={EVAL_RUNS_COPY.pageTitle}
-      />
+      <GlobalFeatureOnboardingModal content={EVAL_TRAJECTORIES_ONBOARDING} />
+      <EvalsIntroduction description={copy.pageDescription} />
       <EvalsTabs active={EVALS_TAB.trajectories} />
-      <p className="text-muted-foreground text-sm">{copy.pageDescription}</p>
-      <div
-        className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
-        data-testid="EvalTrajectoriesRoute"
+      <EvalsToolbar
+        allLabel={copy.allRepositories}
+        repositories={repositories}
+        selectedRepositoryId={selectedRepositoryId}
       >
-        <EvalRepositoryPicker
-          allLabel={copy.allRepositories}
-          buildHref={buildRepositoryHref}
-          label={copy.repositoryLabel}
-          repositories={repositories}
-          selectedRepositoryId={selectedRepositoryId}
-        />
         <TrajectoryScoreFilter active={filter} buildHref={buildFilterHref} />
+      </EvalsToolbar>
+      <div className="flex flex-col gap-4" data-testid="EvalTrajectoriesRoute">
+        {groups.length > 0 ? groupList : empty}
+        {hasNextPage ? loadMore : null}
       </div>
-      {groups.length > 0 ? groupList : empty}
-      {hasNextPage ? loadMore : null}
     </GlobalScreen>
   );
 };

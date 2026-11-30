@@ -25,6 +25,7 @@ import {
   EVAL_RUNS_COPY,
   EVAL_RUNS_ONBOARDING,
 } from '~/routing/evals/data/copy';
+import type { EvalRepository } from '~/routing/evals/types';
 import {
   describeRunConfig,
   formatEvalTimestamp,
@@ -37,16 +38,11 @@ export interface EvalRunsDataset {
   readonly version: number;
 }
 
-export interface EvalRunsRepository {
-  readonly displayName: string;
-  readonly id: string;
-}
-
 export interface EvalRunsRouteProps {
   readonly className?: string;
   /** Null until a repository is picked. */
   readonly datasets: readonly EvalRunsDataset[] | null;
-  readonly repositories: readonly EvalRunsRepository[];
+  readonly repositories: readonly EvalRepository[];
   readonly selectedRepositoryId: string | null;
 }
 
@@ -150,6 +146,7 @@ export const EvalRunsRoute = (
 
   const toolbar = (
     <EvalsToolbar
+      allLabel={null}
       repositories={repositories}
       selectedRepositoryId={selectedRepositoryId}
     />
@@ -166,7 +163,7 @@ export const EvalRunsRoute = (
       className={cn('flex w-full flex-col gap-6 p-4 md:p-8 lg:p-12', className)}
     >
       <GlobalFeatureOnboardingModal content={EVAL_RUNS_ONBOARDING} />
-      <EvalsIntroduction />
+      <EvalsIntroduction description={copy.pageDescription} />
       <EvalsTabs active={EVALS_TAB.runs} />
       {hasRepositories ? toolbar : null}
       <div data-testid="EvalRunsRoute">{body}</div>

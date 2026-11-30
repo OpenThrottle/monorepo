@@ -1,5 +1,5 @@
 /**
- * @description View types for the trajectory viewer. The ATIF types come from
+ * @description View types for the evals area. The ATIF types come from
  * `@openthrottle/openthrottle-agentic-utils` as TYPES ONLY: that package is
  * node-only at runtime, so the document is parsed in the route loader
  * (`utils/parse-trajectory.server.ts`) and components receive plain data.
@@ -90,4 +90,10 @@ export interface TrajectoryScoring {
   readonly next: TrajectoryScoringNext;
   readonly scoredCount: number;
   readonly trajectoryCount: number;
+}
+
+/** @description A registered repository, as the evals toolbar lists it. */
+export interface EvalRepository {
+  readonly displayName: string;
+  readonly id: string;
 }
