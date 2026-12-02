@@ -12,10 +12,12 @@ import { getDriver, runDriverAsync } from '@openthrottle/openthrottle-drivers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { TaskFragment } from '../../__generated__/graphql.ts';
+import { OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN } from './ot-loop.constants.ts';
 import {
   buildFinalValidationDescription,
   buildPlanRunWorkerGraphqlOptions,
   buildSessionOptions,
+  buildUiWorkerEnv,
   buildWorkerEnv,
   formatNarration,
   resolvePlanRunWorkerGraphqlConfigFromEnv,
@@ -117,14 +119,28 @@ describe('toLoopTask', () => {
 });
 
 describe('buildWorkerEnv', () => {
-  it('blanks every OT credential variable the MCP authenticates with', () => {
-    expect(buildWorkerEnv()).toEqual({
-      OPENTHROTTLE_MCP_AUTH_TOKEN: '',
+  it('passes only the read-only token and blanks every other OT credential variable', () => {
+    expect(buildWorkerEnv('read-only-jwt')).toEqual({
+      OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: '',
+      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '',
+      OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
       OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN: '',
       OPENTHROTTLE_WORKFLOWS_AUTH_TOKEN: '',
       OT_MCP_AUTH_TOKEN_ENV_FILE: '',
     });
   });
+
+  it.each([undefined, ''])(
+    'never leaves the MCP token blank (%j): the launcher would load .env for a blank',
+    (token) => {
+      const env = buildWorkerEnv(token);
+
+      expect(env.OPENTHROTTLE_MCP_AUTH_TOKEN).toBe(
+        OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN,
+      );
+      expect(env.OPENTHROTTLE_MCP_AUTH_TOKEN).not.toBe('');
+    },
+  );
 
   // Canary for the OT Loop spawn path: a real stub agent CLI, no child_process mock, records every
   // variable it received. A sibling covers the scheduled path (openthrottle-drivers).
@@ -154,9 +170,9 @@ describe('buildWorkerEnv', () => {
       rmSync(dir, { force: true, recursive: true });
     });
 
-    it('delivers no server secret, and only blank OT tokens', async () => {
+    it('delivers no server secret, only the read-only token, and blank other OT tokens', async () => {
       await runDriverAsync(getDriver('claude'), {
-        env: buildWorkerEnv(),
+        env: buildWorkerEnv('read-only-jwt'),
         iteration: 1,
         prompt: 'canary',
       });
@@ -165,7 +181,8 @@ describe('buildWorkerEnv', () => {
       const received = lines.map((line) => line.split('=')[0] ?? '');
       expect(received).toContain('PATH');
       expect(received.filter((name) => SENTINEL_NAMES.has(name))).toEqual([]);
-      expect(lines).toContain('OPENTHROTTLE_MCP_AUTH_TOKEN=');
+      expect(lines).toContain('OPENTHROTTLE_MCP_AUTH_TOKEN=read-only-jwt');
+      expect(lines.join('\n')).not.toContain('real-token');
     });
   });
 });
@@ -319,5 +336,43 @@ describe('buildPlanRunWorkerGraphqlOptions', () => {
         token: '  ',
       }),
     ).toEqual({ url: 'http://localhost/g' });
+  });
+});
+
+describe('buildUiWorkerEnv', () => {
+  it('names the base url, storage state and evidence dir for an available server', () => {
+    expect(
+      buildUiWorkerEnv({
+        baseUrl: 'http://localhost:7460',
+        evidenceDir: '/wt/.ot-loop/evidence/t1',
+        evidenceRelativeDir: '.ot-loop/evidence/x',
+        kind: 'available',
+        storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+      }),
+    ).toEqual({
+      OT_LOOP_UI_BASE_URL: 'http://localhost:7460',
+      OT_LOOP_UI_EVIDENCE_DIR: '/wt/.ot-loop/evidence/t1',
+      OT_LOOP_UI_STORAGE_STATE: '/wt/.ot-loop/ui/storage-state.json',
+    });
+  });
+
+  it('omits the storage state when the app needs no sign-in', () => {
+    expect(
+      buildUiWorkerEnv({
+        baseUrl: 'http://localhost:7460',
+        evidenceDir: '/e',
+        evidenceRelativeDir: '.ot-loop/evidence/x',
+        kind: 'available',
+        storageStatePath: undefined,
+      }),
+    ).toEqual({
+      OT_LOOP_UI_BASE_URL: 'http://localhost:7460',
+      OT_LOOP_UI_EVIDENCE_DIR: '/e',
+    });
+  });
+
+  it('is empty when unavailable or not asked for', () => {
+    expect(buildUiWorkerEnv({ kind: 'none' })).toEqual({});
+    expect(buildUiWorkerEnv({ kind: 'unavailable', reason: 'x' })).toEqual({});
   });
 });

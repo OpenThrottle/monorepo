@@ -9,6 +9,7 @@ import type {
   ValidationResult,
   WorkerAttemptInput,
   WorkerAttemptResult,
+  WorkerVerification,
 } from '../../types/loop.ts';
 import type {
   ConventionReviewer,
@@ -40,6 +41,7 @@ export const done = (
     commitMessage: string | null;
     followUps: readonly LoopFollowUp[];
     status: 'blocked' | 'done' | 'skipped';
+    verification: WorkerVerification | undefined;
   }> = {},
 ): WorkerAttemptResult => {
   return {
@@ -49,6 +51,7 @@ export const done = (
       followUps: [],
       reason: GOOD_REASON,
       status: 'done',
+      verification: undefined,
       ...overrides,
     },
   };
@@ -215,6 +218,7 @@ export const makeWorld = (options: FakeWorldOptions): FakeWorld => {
       },
       modelFor: (task) =>
         task.category === 'hard' ? 'big-model' : 'small-model',
+      ui: undefined,
       validator: {
         validate: ({ attempt }) => {
           log.push('validate');

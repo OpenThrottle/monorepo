@@ -6,6 +6,11 @@
  */
 
 import type { LoopPlanStatusValue, LoopTaskStatusValue } from '../data/loop.ts';
+import type {
+  LoopUiVerification,
+  UiTaskVerification,
+  UiVerificationRecord,
+} from './ui-verification.ts';
 
 /** @public */
 export interface LoopTask {
@@ -30,12 +35,38 @@ export interface LoopFollowUp {
 // Worker result (docs/workflows/ot-loop-job.md § 5)
 // ---------------------------------------------------------------------------
 
+/**
+ * @description What the worker reports about checking a task's `ui:` lines in a browser (§ 14).
+ * @public
+ */
+export interface WorkerVerification {
+  /** Up to 20 paths under `.ot-loop/evidence/`, relative to the worktree root. */
+  readonly evidence: readonly string[];
+  readonly kind: 'ui';
+  /** 1-2000 characters. */
+  readonly reason: string;
+  readonly status: 'failed' | 'passed' | 'unavailable';
+}
+
 /** @public */
 export interface WorkerResult {
   readonly commitMessage: string | null;
   readonly followUps: readonly LoopFollowUp[];
   readonly reason: string;
   readonly status: 'blocked' | 'done' | 'skipped';
+  /** `undefined` when the worker omitted the optional field. */
+  readonly verification: WorkerVerification | undefined;
+}
+
+/**
+ * @description A task's recorded UI verification outcome, carried to the PR body (§ 14): the
+ * worker's report, or `unavailable` when the job substituted one.
+ * @public
+ */
+export interface TaskUiVerification {
+  readonly evidence: readonly string[];
+  readonly reason: string;
+  readonly status: 'failed' | 'passed' | 'unavailable';
 }
 
 /** @public */
@@ -58,6 +89,11 @@ export type WorkerAttemptResult =
 export type AttemptFailure =
   | { readonly kind: 'commit'; readonly output: string }
   | {
+      readonly evidence: readonly string[];
+      readonly kind: 'ui-verification';
+      readonly reason: string;
+    }
+  | {
       readonly kind: 'validation';
       readonly command: string;
       readonly exitCode: number;
@@ -75,6 +111,8 @@ export interface WorkerAttemptInput {
   readonly previousFailure: AttemptFailure | undefined;
   readonly signal: AbortSignal;
   readonly task: LoopTask;
+  /** Whether a browser-verifiable UI server is available for this task (§ 14); carried for the worker env and prompt. */
+  readonly uiVerification: UiTaskVerification;
 }
 
 /** @public */
@@ -221,6 +259,8 @@ export interface LoopDeps {
   readonly git: LoopGit;
   /** Routed model for a task (docs § 8); undefined declares no model. */
   readonly modelFor: (task: LoopTask) => string | undefined;
+  /** The lazily booted UI server (§ 14); `undefined` when the repo configures none. */
+  readonly ui: LoopUiVerification | undefined;
   readonly validator: LoopValidator;
   readonly worker: WorkerRunner;
 }
@@ -230,9 +270,20 @@ export interface RunOtLoopOptions {
   readonly deps: LoopDeps;
   /** Default 2, clamped 0..5. */
   readonly maxRetries: number | undefined;
+  /**
+   * Names of the MCP servers the run's worker may call (docs/workflows/ot-loop-job.md § 14), already
+   * pre-approved on the driver. Carried for the worker prompt; the loop itself never reads it.
+   */
+  readonly mcpServerNames: readonly string[];
   readonly planId: string;
   /** Task-centric mode: only this task is selected and scoped for the close. */
   readonly taskId: string | undefined;
+  /**
+   * Caller-owned sink: the loop appends one record per task with `ui:` lines once its verification
+   * is recorded (§ 14). The caller keeps the array across loop re-runs and hands it to finalize for
+   * the PR body.
+   */
+  readonly uiRecords: UiVerificationRecord[];
 }
 
 /**

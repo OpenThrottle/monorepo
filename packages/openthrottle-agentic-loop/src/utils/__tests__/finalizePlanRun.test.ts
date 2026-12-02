@@ -20,6 +20,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PlanRunFinalizePort } from '../../types/plan-run-finalize-port.ts';
 import type { ConventionReviewReport } from '../../types/review.ts';
+import type { UiVerificationRecord } from '../../types/ui-verification.ts';
 import {
   finalizePlanRun,
   preparePlanRunPrDraftDir,
@@ -436,6 +437,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(result).toEqual({
@@ -472,6 +474,7 @@ describe('finalizePlanRun', () => {
         priorReason,
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
 
       expect(result).toEqual({
@@ -503,6 +506,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(runCommand).toHaveBeenCalledWith(
@@ -530,6 +534,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(runCommand).toHaveBeenCalledWith(
@@ -568,6 +573,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_tasks_exhausted',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
 
       const createCall = runCommand.mock.calls.find(
@@ -627,6 +633,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_tasks_blocked',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
 
       expect(result).toEqual({
@@ -673,6 +680,7 @@ describe('finalizePlanRun', () => {
           priorReason,
           review: undefined,
           runCommand,
+          uiVerifications: [],
         });
 
         const createCall = runCommand.mock.calls.find(
@@ -771,6 +779,7 @@ describe('finalizePlanRun', () => {
         readonly title: string;
       },
       review: ConventionReviewReport | undefined = undefined,
+      uiVerifications: readonly UiVerificationRecord[] = [],
     ) => {
       const cwd = await createCwdWithTemplate();
       const draftDir = join(cwd, '.ot-pr-draft');
@@ -802,6 +811,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_complete',
         review,
         runCommand,
+        uiVerifications,
       });
 
       const createArgs =
@@ -832,6 +842,45 @@ describe('finalizePlanRun', () => {
       expect(block).toBeLessThan(published.body.indexOf('## Follow-ups'));
       expect(block).toBeLessThan(published.body.indexOf('Plan-Id:'));
       expect(classifyPlanRunPrBody(published.body)).toBe('host');
+    });
+
+    it('appends the browser-verification section to the draft body, inside the markers and before the footer', async () => {
+      const published = await runWithDraft(
+        {
+          body: `# Summary\n\nS\n\n## Review focus\n\nlook here\n`,
+          title: `fix(openthrottle-agentic-loop): record the repo id on settle\n`,
+        },
+        undefined,
+        [
+          {
+            outcome: {
+              evidence: ['.ot-loop/evidence/t1/a.png'],
+              reason: 'held',
+              status: 'passed',
+            },
+            report: undefined,
+            taskId: 't1',
+            taskTitle: 'Show the toolbar',
+            uiLines: ['ui: /evals shows the toolbar'],
+          },
+        ],
+      );
+
+      const section = published.body.indexOf('## Browser verification');
+
+      expect(section).toBeGreaterThan(published.body.indexOf('look here'));
+      expect(section).toBeLessThan(published.body.indexOf('Plan-Id:'));
+      expect(published.body).toContain('### Show the toolbar');
+      expect(classifyPlanRunPrBody(published.body)).toBe('host');
+    });
+
+    it('adds no browser-verification section to the draft body without records', async () => {
+      const published = await runWithDraft({
+        body: `# Summary\n\nS\n`,
+        title: `fix(openthrottle-agentic-loop): record the repo id on settle\n`,
+      });
+
+      expect(published.body).not.toContain('## Browser verification');
     });
 
     it('adds no review block to the draft body without a review', async () => {
@@ -937,6 +986,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_complete',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
       const editArgs = runCommand.mock.calls.find(
         ([call]) => call.command === 'gh' && call.args[1] === 'edit',
@@ -1076,6 +1126,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(result).toEqual({
@@ -1126,6 +1177,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_complete',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
       const createCall = runCommand.mock.calls.find(
         ([call]) => call.command === 'gh' && call.args[1] === 'create',
@@ -1159,6 +1211,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_complete',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
 
       expect(result).toMatchObject({
@@ -1195,6 +1248,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(result).toEqual({
@@ -1231,6 +1285,7 @@ describe('finalizePlanRun', () => {
       priorReason: 'workflow_complete',
       review: undefined,
       runCommand,
+      uiVerifications: [],
     });
 
     expect(result).toEqual({
@@ -1275,6 +1330,7 @@ describe('finalizePlanRun', () => {
         priorReason: 'workflow_tasks_exhausted',
         review: undefined,
         runCommand,
+        uiVerifications: [],
       });
       const guardPaths = runCommand.mock.calls
         .filter(([call]) => call.command === 'bash')

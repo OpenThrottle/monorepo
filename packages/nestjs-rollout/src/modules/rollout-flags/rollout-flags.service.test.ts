@@ -36,6 +36,7 @@ const bucket99Id = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbb00000063';
 
 const userPrincipal: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: userId,
 };
 const serviceAccountPrincipal: AuthPrincipal = {
@@ -382,6 +383,7 @@ describe('RolloutService', () => {
         repo.findOne.mockResolvedValue(weighted);
         const principal: AuthPrincipal = {
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: bucket0Id,
         };
 
@@ -398,6 +400,7 @@ describe('RolloutService', () => {
         repo.findOne.mockResolvedValue(weighted);
         const principal: AuthPrincipal = {
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: bucket99Id,
         };
 
@@ -425,6 +428,7 @@ describe('RolloutService', () => {
           [bucket0Id, bucket99Id, userId].map((sub) =>
             service.evaluate('new-dashboard', {
               kind: AUTH_PRINCIPAL_KIND_USER,
+              readOnly: false,
               sub,
             }),
           ),
@@ -448,6 +452,7 @@ describe('RolloutService', () => {
         );
         const result = await service.evaluate('new-dashboard', {
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: bucket99Id,
         });
         expect(result.variationIndex).toBe(0);

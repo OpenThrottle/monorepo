@@ -24,8 +24,10 @@ describe('attempt numbers and failure reasons in loop lines', () => {
     await runOtLoop({
       deps: world.deps,
       maxRetries: 2,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(world.workerInputs.map((input) => input.attempt)).toEqual([1, 2]);
@@ -56,8 +58,10 @@ describe('attempt numbers and failure reasons in loop lines', () => {
     await runOtLoop({
       deps: world.deps,
       maxRetries: 2,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(world.narrations.map((entry) => entry.message)).toContain(
@@ -74,8 +78,10 @@ describe('attempt numbers and failure reasons in loop lines', () => {
     await runOtLoop({
       deps: world.deps,
       maxRetries: 2,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(world.workerInputs.map((input) => input.attempt)).toEqual([1, 2]);
@@ -105,8 +111,10 @@ describe('attempt numbers and failure reasons in loop lines', () => {
     await runOtLoop({
       deps: world.deps,
       maxRetries: 0,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     const warning = world.narrations.find((entry) =>

@@ -8,7 +8,9 @@
 import { createHash } from 'node:crypto';
 
 import type { ConventionReviewReport } from '../types/review.ts';
+import type { UiVerificationRecord } from '../types/ui-verification.ts';
 import { withConventionReview } from './plan-run-pr-review.ts';
+import { withUiVerification } from './plan-run-pr-ui-verification.ts';
 
 /**
  * @description Opens a host-written PR body; a refresh only rewrites a body still wrapped in these
@@ -80,6 +82,8 @@ export interface BuildPlanRunPrBodyParams {
   readonly review: ConventionReviewReport | undefined;
   readonly tasks: readonly PlanRunPrTask[];
   readonly template: string;
+  /** @description Empty adds no Browser verification section (§ 14). */
+  readonly uiVerifications: readonly UiVerificationRecord[];
 }
 
 export interface ResolvePlanRunPrTitleParams {
@@ -349,9 +353,13 @@ export const buildPlanRunPrBody = (
   const appended = `${template.trimEnd()}\n\n## Summary\n\n${summary}\n`;
   const withSummary = summaryIndex === -1 ? appended : filledInPlace;
 
-  const filled = withConventionReview({
+  const reviewed = withConventionReview({
     body: fillTesting(withSummary, buildTestingSteps(tasks)),
     review: params.review,
+  });
+  const filled = withUiVerification({
+    body: reviewed,
+    uiVerifications: params.uiVerifications,
   });
   const footer = buildPlanRunPrFooter({ footerTaskIds, planId });
 

@@ -188,13 +188,13 @@ describe('AgentConfigTrustService', () => {
           posture: 'trusted',
           reason: 'user-trusted',
         }),
-      ).toEqual({ kind: 'trusted' });
+      ).toEqual({ kind: 'trusted', mcpServerNames: [] });
     });
 
     it('maps isolated to an isolated posture with no MCP servers', () => {
       expect(
         service.toRepoAgentConfig({ posture: 'isolated', reason: 'untrusted' }),
-      ).toEqual({ kind: 'isolated', mcpServers: {} });
+      ).toEqual({ kind: 'isolated', mcpServerNames: [], mcpServers: {} });
     });
   });
 });

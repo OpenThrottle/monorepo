@@ -11,8 +11,10 @@ const run = (
   return runOtLoop({
     deps: world.deps,
     maxRetries: extra.maxRetries,
+    mcpServerNames: [],
     planId: 'plan',
     taskId: extra.taskId,
+    uiRecords: [],
   });
 };
 
@@ -514,8 +516,10 @@ describe('runOtLoop hook-claimed messages', () => {
     const outcome = await runOtLoop({
       deps: failing,
       maxRetries: undefined,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(outcome.kind).not.toBe('failed');
@@ -573,8 +577,10 @@ describe('runOtLoop failure containment', () => {
         },
       },
       maxRetries: undefined,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(outcome).toEqual({ kind: 'failed', reason: 'validator down' });
@@ -593,5 +599,97 @@ describe('runOtLoop failure containment', () => {
 
     expect(statusOf(world, '1')).toBe('BLOCKED');
     expect(world.workerInputs).toHaveLength(3);
+  });
+});
+
+describe('runOtLoop ui verification', () => {
+  const available = {
+    baseUrl: 'http://localhost:7460',
+    evidenceDir: '/wt/.ot-loop/evidence/1',
+    evidenceRelativeDir: '.ot-loop/evidence/1',
+    kind: 'available',
+    storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+  } as const;
+
+  it('hands each attempt the controller answer for its task', async () => {
+    const asked: string[] = [];
+    const world = makeWorld({
+      tasks: [
+        makeTask('1', { requirements: ['ui: /evals'] }),
+        makeTask('2', { requirements: ['plain'] }),
+      ],
+    });
+
+    await runOtLoop({
+      deps: {
+        ...world.deps,
+        ui: {
+          verificationFor: (task) => {
+            asked.push(task.id);
+
+            return Promise.resolve(
+              task.requirements.length > 0 && task.id === '1'
+                ? available
+                : { kind: 'none' },
+            );
+          },
+        },
+      },
+      maxRetries: undefined,
+      mcpServerNames: [],
+      planId: 'plan',
+      taskId: undefined,
+      uiRecords: [],
+    });
+
+    expect(asked).toEqual(['1', '2']);
+    expect(world.workerInputs.map((input) => input.uiVerification)).toEqual([
+      available,
+      { kind: 'none' },
+    ]);
+  });
+
+  it('is unavailable, not blocked, for a ui task when the repo configures none', async () => {
+    const world = makeWorld({
+      tasks: [makeTask('1', { requirements: ['ui: /evals'] })],
+    });
+    const outcome = await run(world);
+
+    expect(outcome.kind).toBe('complete');
+    expect(world.workerInputs[0]?.uiVerification).toEqual({
+      kind: 'unavailable',
+      reason: 'no uiVerification in the repo config',
+    });
+  });
+
+  it('carries none for a plain task with no controller', async () => {
+    const world = makeWorld({ tasks: [makeTask('1')] });
+
+    await run(world);
+
+    expect(world.workerInputs[0]?.uiVerification).toEqual({ kind: 'none' });
+  });
+
+  it('never fails the task when the controller throws', async () => {
+    const world = makeWorld({
+      tasks: [makeTask('1', { requirements: ['ui: /evals'] })],
+    });
+    const outcome = await runOtLoop({
+      deps: {
+        ...world.deps,
+        ui: { verificationFor: () => Promise.reject(new Error('boom')) },
+      },
+      maxRetries: undefined,
+      mcpServerNames: [],
+      planId: 'plan',
+      taskId: undefined,
+      uiRecords: [],
+    });
+
+    expect(outcome.kind).toBe('complete');
+    expect(world.workerInputs[0]?.uiVerification).toEqual({
+      kind: 'unavailable',
+      reason: 'boom',
+    });
   });
 });

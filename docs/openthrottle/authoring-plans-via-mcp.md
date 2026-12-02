@@ -247,6 +247,23 @@ create_tasks({
 // → tasks created with sortOrder 1000, 2000, 3000, 4000 in array order
 ```
 
+#### Asking for a browser check: `ui:` acceptance lines
+
+A UI task that must be checked in a real browser says so with a `requirements` entry that starts with `ui:`, naming the path and what should be there:
+
+```jsonc
+{
+  "title": "Give the evals runs index the standard chrome",
+  "category": "frontend",
+  "requirements": [
+    "ui: /evals shows the EvalsToolbar",
+    "lint, typecheck and test pass",
+  ],
+}
+```
+
+That line is the only trigger. The headless OT Loop job boots the app for the task and signs in, and the worker checks each `ui:` line with a browser tool or `pnpm run ui:verify`. An interactive `/ot-loop` does the same with its own browser. Evidence (screenshots and a report) lands under `.ot-loop/evidence/<taskId>/`, and the draft PR lists it under **Browser verification**. When no browser is available, the task still completes, marked "not browser-verified" for a reviewer to click through, and is never `BLOCKED`. Design: [OT Loop job § 14](../workflows/ot-loop-job.md#14-worker-tools-and-ui-verification).
+
 ### Re-sequence — `reorder_plan_tasks` (not delete-and-recreate)
 
 To change execution order, pass the plan id and the task UUIDs in the order you want; OT renumbers them `1000, 2000, …` atomically. **Never** delete and recreate tasks to reorder — you lose their ids, history, and any linked commits.

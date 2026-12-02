@@ -18,6 +18,7 @@ import {
 import type { LoopRunContext } from './loop-run-context.ts';
 import { runTask } from './runTask.ts';
 import { closePlan, selectNextTask } from './tasks.ts';
+import { getUiRequirements } from './uiRequirements.ts';
 
 const cancelledOutcome = async (ctx: LoopRunContext): Promise<LoopOutcome> => {
   await endTaskSession(ctx);
@@ -69,6 +70,16 @@ const step = async (
     return taskStep.outcome;
   }
 
+  if (taskStep.uiVerification !== undefined) {
+    ctx.uiRecords.push({
+      outcome: taskStep.uiVerification,
+      report: ctx.tracker.uiReports.get(next.id),
+      taskId: next.id,
+      taskTitle: next.title,
+      uiLines: getUiRequirements(next.requirements),
+    });
+  }
+
   return step(ctx, onlyTaskId);
 };
 
@@ -110,6 +121,7 @@ export const runOtLoop = async (
   const ctx: LoopRunContext = {
     deps: options.deps,
     maxRetries: clampMaxRetries(options.maxRetries),
+    mcpServerNames: options.mcpServerNames,
     planId: options.planId,
     tracker: {
       attempt: undefined,
@@ -119,7 +131,9 @@ export const runOtLoop = async (
       guidanceMessageIds: new Set(),
       sessionId: undefined,
       taskStartedAt: options.deps.clock.now(),
+      uiReports: new Map(),
     },
+    uiRecords: options.uiRecords,
   };
 
   try {

@@ -116,6 +116,7 @@ const serviceAccountId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
 const userPrincipal: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: userId,
 };
 const serviceAccountPrincipal: AuthPrincipal = {

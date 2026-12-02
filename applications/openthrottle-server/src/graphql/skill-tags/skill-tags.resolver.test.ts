@@ -22,6 +22,7 @@ describe('SkillTagsResolver', () => {
   const userId = '11111111-1111-4111-8111-111111111111';
   const user: UserAuthPrincipal = {
     kind: AUTH_PRINCIPAL_KIND_USER,
+    readOnly: false,
     sub: userId,
   };
   const serviceAccount: ServiceAccountAuthPrincipal = {

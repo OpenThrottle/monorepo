@@ -11,6 +11,7 @@ describe('assertHumanAuthPrincipal', () => {
   it('returns user principal when kind is user', () => {
     const principal = {
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       sub: 'user-1',
     };
 

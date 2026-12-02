@@ -63,6 +63,7 @@ const stringFlag: RolloutFlag = {
 
 const userPrincipal: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: 'user-1',
 };
 
@@ -307,6 +308,7 @@ describe('RolloutResolver', () => {
       expect(result).toHaveLength(2);
       expect(rolloutService.evaluateAll).toHaveBeenCalledWith({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ANONYMOUS_ID,
       });
       expect(logger.debug).toHaveBeenCalled();
@@ -325,6 +327,7 @@ describe('RolloutResolver', () => {
 
       expect(rolloutService.evaluateAll).toHaveBeenCalledWith({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
       });
     });
@@ -335,6 +338,7 @@ describe('RolloutResolver', () => {
 
       expect(rolloutService.evaluateAll).toHaveBeenCalledWith({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
       });
     });

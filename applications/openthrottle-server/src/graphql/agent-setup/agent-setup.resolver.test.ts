@@ -19,7 +19,11 @@ import { AGENT_CLI_INSTALL_ENABLED_ENV } from './agent-setup.constants.ts';
 import { AgentSetupResolver } from './agent-setup.resolver.ts';
 import type { AgentSetupService } from './agent-setup.service.ts';
 
-const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
+const human: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: 'user-1',
+};
 
 /** @description Build a resolver with a ConfigService whose flag is `enabled`, and a mocked setup service. */
 function build(

@@ -112,6 +112,7 @@ describe('opencode driver', () => {
       mcpAutoApprove: false,
       permissionMode: true,
       pluginDir: false,
+      preApprovesMcp: true,
       reportsToolCalls: true,
       skipWorktreeSetup: false,
       supportsCustomBaseUrl: true,

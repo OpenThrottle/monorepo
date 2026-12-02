@@ -21,6 +21,8 @@ export interface JwtPayload {
   readonly email?: string;
   readonly exp?: number;
   readonly iat?: number;
+  /** `true` on a read-only token: the global auth guard refuses its writes (mutations, non-GET REST). */
+  readonly readOnly?: boolean;
   /** Role identifiers for RBAC; include in token payload or set in validate(). */
   readonly roles?: readonly string[];
   readonly sub: string;

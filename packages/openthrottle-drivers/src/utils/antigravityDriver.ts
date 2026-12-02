@@ -78,6 +78,12 @@ const capabilities: DriverCapabilities = {
   permissionMode: true,
   /** Plugins install into Antigravity's own config scope; there is no out-of-repo plugin-dir flag. */
   pluginDir: false,
+  /**
+   * `--dangerously-skip-permissions` ("the non-interactive approval flag", module JSDoc) is emitted
+   * unconditionally, so tool-permission prompts, MCP calls included, are already approved. This is
+   * approval only; whether a server is reachable is {@link DriverCapabilities.attachesWorkspaceMcp}.
+   */
+  preApprovesMcp: true,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   /**

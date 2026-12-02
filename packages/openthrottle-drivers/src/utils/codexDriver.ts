@@ -62,6 +62,12 @@ const capabilities: DriverCapabilities = {
   mcpAutoApprove: false,
   permissionMode: true,
   pluginDir: false,
+  /**
+   * `false`: `codex exec --sandbox workspace-write` is a filesystem policy, and nothing in the
+   * verified `exec --help` (codex-cli 0.145.0) pre-approves MCP tool calls per invocation. Approval
+   * lives in the host's `~/.codex/config.toml`, so a codex run is shell-only as far as OT can tell.
+   */
+  preApprovesMcp: false,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: true,

@@ -6,6 +6,8 @@ import type {
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  branchAddsMigration,
+  isMigrationPath,
   resetWorktreeTo,
   resolveReviewMergeBase,
   summarizeConventionReview,
@@ -322,5 +324,99 @@ describe('summarizeConventionReview', () => {
       expect(summary).toContain('0 suggestion(s)');
       expect(summary).toContain('0 out of scope');
     });
+  });
+});
+
+describe('isMigrationPath', () => {
+  it('matches a file under a databases/<name>/migrations directory', () => {
+    expect(isMigrationPath('databases/openthrottle/migrations/101_x.sql')).toBe(
+      true,
+    );
+    expect(isMigrationPath('repo/databases/cms/migrations/1.sql')).toBe(true);
+  });
+
+  it('does not match other paths', () => {
+    expect(isMigrationPath('databases/openthrottle/README.md')).toBe(false);
+    expect(isMigrationPath('packages/x/migrations/1.sql')).toBe(false);
+  });
+});
+
+describe('branchAddsMigration', () => {
+  const run = async (responses: readonly (PlanRunCommandResult | Error)[]) => {
+    const { calls, runCommand } = scriptedRunner(responses);
+    const added = await branchAddsMigration({
+      baseBranch: 'main',
+      cwd: '/wt',
+      runCommand,
+    });
+
+    return { added, calls };
+  };
+
+  it('is true for a migration added since the merge-base', async () => {
+    const { added, calls } = await run([
+      result({ stdout: 'abc\n' }),
+      result({ stdout: 'a.ts\ndatabases/openthrottle/migrations/101_x.sql\n' }),
+      result(),
+      result(),
+    ]);
+
+    expect(added).toBe(true);
+    expect(calls[1]?.args).toEqual([
+      'diff',
+      '--name-only',
+      '--diff-filter=A',
+      'abc...HEAD',
+    ]);
+  });
+
+  it('is true for an uncommitted add (staged or untracked)', async () => {
+    const staged = await run([
+      result({ stdout: 'abc\n' }),
+      result(),
+      result({ stdout: 'databases/cms/migrations/9_y.sql\n' }),
+      result(),
+    ]);
+    const untracked = await run([
+      result({ stdout: 'abc\n' }),
+      result(),
+      result(),
+      result({ stdout: 'databases/cms/migrations/9_y.sql\n' }),
+    ]);
+
+    expect(staged.added).toBe(true);
+    expect(untracked.added).toBe(true);
+  });
+
+  it('is false when the branch adds no migration', async () => {
+    const { added } = await run([
+      result({ stdout: 'abc\n' }),
+      result({ stdout: 'src/a.ts\n' }),
+      result(),
+      result(),
+    ]);
+
+    expect(added).toBe(false);
+  });
+
+  it('still checks uncommitted adds when no merge-base is found', async () => {
+    const { added } = await run([
+      result({ exitCode: 1 }),
+      result({ stdout: 'databases/cms/migrations/9_y.sql\n' }),
+      result(),
+    ]);
+
+    expect(added).toBe(true);
+  });
+
+  it('is false, never a throw, when git fails', async () => {
+    const { added } = await run([
+      result({ stdout: 'abc\n' }),
+      result({ exitCode: 128, stderr: 'fatal' }),
+      result(),
+      result(),
+    ]);
+
+    expect(added).toBe(false);
   });
 });

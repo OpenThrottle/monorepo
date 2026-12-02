@@ -1,3 +1,5 @@
+import { mkdir } from 'node:fs/promises';
+
 import { Inject, Injectable } from '@nestjs/common';
 import { discoverAgentClis } from '@openthrottle/agentic-conversation-backend';
 import { LoggerService } from '@openthrottle/nestjs-modules';
@@ -15,6 +17,9 @@ import type {
   LoopOutcome,
   LoopTask,
   ModelRoutingPolicy,
+  UiServerController,
+  UiVerificationConfig,
+  UiVerificationRecord,
   WorkflowFailedReason,
   WorkflowRunResult,
 } from '@openthrottle/openthrottle-agentic-loop';
@@ -23,6 +28,8 @@ import {
   createCommitlintLinter,
   createLoopGit,
   createModelRouter,
+  createPlaywrightUiSignIn,
+  createUiServerController,
   DEFAULT_COMMAND_TIMEOUT_MS,
   finalizeOtLoopRun,
   findReviewSkillPath,
@@ -35,13 +42,17 @@ import {
   nodeResolverFs,
   preparePlanRunPrDraftDir,
   prepareResultDir,
+  probeUrl,
   readModelRoutingPolicyFromRoot,
   resolveOtLoopCommands,
+  resolveUiPort,
   runCommandSequence,
   runConventionReview,
   runOtLoop,
   spawnShellCommand,
   systemScheduleClock,
+  systemUiClock,
+  UI_READY_TIMEOUT_MS,
 } from '@openthrottle/openthrottle-agentic-loop';
 import type { PlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-utils';
 import type { AgentConfigTrust } from '@openthrottle/openthrottle-agentic-utils';
@@ -64,6 +75,7 @@ import {
 } from '@openthrottle/openthrottle-drivers';
 
 import { CreateTaskDocument } from '../../../__generated__/graphql.ts';
+import { ReadOnlyTokenService } from '../../../auth/read-only-token/read-only-token.service.ts';
 import { findRunExcludingTag } from '../../../graphql/plans/plan-enqueue/run-excluded-tags/run-excluded-tags.utils.ts';
 import { PlanRunWorkspaceService } from '../../../services/plan-run-workspace/plan-run-workspace.service.ts';
 import {
@@ -91,6 +103,7 @@ import { createOtLoopWorkerRunner } from '../ot-loop-worker-runner.factory.ts';
 import { createPlanOutputWriter } from '../plan-output-writer.factory.ts';
 import type { RunOtLoopJobParams } from './orchestrator.types.ts';
 import {
+  branchAddsMigration,
   resetWorktreeTo,
   resolveReviewMergeBase,
   summarizeConventionReview,
@@ -147,6 +160,7 @@ interface CloseInput {
   readonly deps: LoopDeps;
   readonly finalValidation: readonly string[];
   readonly maxRetries: number | undefined;
+  readonly mcpServerNames: readonly string[];
   readonly onlyTaskId: string | undefined;
   readonly outcome: LoopOutcome;
   readonly output: PlanOutputWriter;
@@ -155,6 +169,7 @@ interface CloseInput {
   readonly runCommand: PlanRunCommandRunner;
   readonly say: (message: string) => void;
   readonly signal: AbortSignal;
+  readonly uiRecords: UiVerificationRecord[];
   readonly usage: UsageLimit | undefined;
   readonly workSessionId: string | null | undefined;
 }
@@ -188,6 +203,7 @@ export class OtLoopOrchestratorService {
     private readonly planRunsRepository: PlanRunsRepository,
     private readonly planRunWorkspaceService: PlanRunWorkspaceService,
     private readonly planTagsRepository: PlanTagsRepository,
+    private readonly readOnlyTokenService: ReadOnlyTokenService,
   ) {}
 
   /**
@@ -270,7 +286,10 @@ export class OtLoopOrchestratorService {
     readonly cwd: string;
     readonly output: PlanOutputWriter;
     readonly params: RunOtLoopJobParams;
-    readonly run: { readonly id: string } | null;
+    readonly run: {
+      readonly actorUserId: string | null;
+      readonly id: string;
+    } | null;
     readonly say: (message: string) => void;
     readonly signal: AbortSignal;
     readonly tuning: ReturnType<typeof mergePlanRunTuningWithConfig>;
@@ -301,10 +320,15 @@ export class OtLoopOrchestratorService {
       commands.finalValidation,
     );
     const driver = parseDriverId(tuning.driver ?? jobData.driver ?? 'cursor');
-    // The OT Loop worker uses no MCP, so an untrusted checkout's worker gets none at all.
-    const repoAgentConfig = this.planRunWorkspaceService.buildRepoAgentConfig(
-      input.agentConfigTrust,
-    );
+    // The worker's tool set is resolved once per run and pre-approved on the driver, because a
+    // headless run has nobody to approve an MCP call (docs/workflows/ot-loop-job.md § 14). An
+    // isolated checkout gets no repo-defined servers.
+    const repoAgentConfig =
+      await this.planRunWorkspaceService.buildRepoAgentConfig(
+        input.agentConfigTrust,
+        cwd,
+      );
+    const { mcpServerNames } = repoAgentConfig;
     await this.planRunWorkspaceService.refuseUnlessDriverHonoursPosture({
       driver: getDriver(driver),
       planId,
@@ -319,6 +343,15 @@ export class OtLoopOrchestratorService {
       planRunId: run?.id,
       workSessionId: input.workSessionId,
     });
+
+    if (
+      mcpServerNames.length > 0 &&
+      !getDriver(driver).capabilities.preApprovesMcp
+    ) {
+      say(
+        `driver ${driver} cannot pre-approve MCP tools in a headless run, so MCP calls (${mcpServerNames.join(', ')}) are shell-only for this run`,
+      );
+    }
 
     say(
       `starting: driver=${driver}, validation from ${commands.source}; per-iteration lifecycle events are not emitted by this runner (known gap)`,
@@ -346,6 +379,19 @@ export class OtLoopOrchestratorService {
     }
 
     const usage: { current: UsageLimit | undefined } = { current: undefined };
+    const workerEnv = this.buildRunWorkerEnv(run?.actorUserId, say);
+    const baseBranch =
+      tuning.worktreeBase?.trim() || OT_LOOP_DEFAULT_BASE_BRANCH;
+    // Never booted here: the first task with a `ui:` line boots it, and `finally` below stops it.
+    const uiServer = this.buildUiServer({
+      baseBranch,
+      config: commands.uiVerification,
+      cwd,
+      output,
+      runCommand,
+      say,
+      signal,
+    });
     const deps = await this.buildDeps({
       client,
       commands: commands.validation,
@@ -361,7 +407,9 @@ export class OtLoopOrchestratorService {
       say,
       signal,
       timeoutMs: toTimeoutMs(tuning.iterationTimeoutSeconds),
+      uiServer,
       usage,
+      workerEnv,
     });
     const reviewer = this.buildReviewer({
       cwd,
@@ -373,24 +421,36 @@ export class OtLoopOrchestratorService {
       repoAgentConfig,
       timeoutMs: toTimeoutMs(tuning.iterationTimeoutSeconds),
       usage,
+      workerEnv,
     });
     const onlyTaskId = jobData.mode === 'task' ? jobData.taskId : undefined;
-    const outcome = await runOtLoop({
-      deps,
-      maxRetries: jobData.otLoop?.maxRetries,
-      planId,
-      taskId: onlyTaskId,
-    });
+    const uiRecords: UiVerificationRecord[] = [];
+    let outcome: LoopOutcome;
+
+    try {
+      outcome = await runOtLoop({
+        deps,
+        maxRetries: jobData.otLoop?.maxRetries,
+        mcpServerNames,
+        planId,
+        taskId: onlyTaskId,
+        uiRecords,
+      });
+    } finally {
+      // Every settle path (done, blocked, cancel, usage limit, a throw) stops the server it booted.
+      await uiServer?.teardown();
+    }
 
     await output.settled();
 
     return this.close({
-      baseBranch: tuning.worktreeBase?.trim() || OT_LOOP_DEFAULT_BASE_BRANCH,
+      baseBranch,
       client,
       cwd,
       deps,
       finalValidation,
       maxRetries: jobData.otLoop?.maxRetries,
+      mcpServerNames,
       onlyTaskId,
       outcome,
       output,
@@ -399,6 +459,7 @@ export class OtLoopOrchestratorService {
       runCommand,
       say,
       signal,
+      uiRecords,
       usage: usage.current,
       workSessionId: input.workSessionId,
     });
@@ -440,6 +501,26 @@ export class OtLoopOrchestratorService {
     });
   }
 
+  /**
+   * @description The worker's env for this run (§ 2, prevention): a read-only OT token minted for
+   * the run's actor user, or, when the run has none (a system or service-account run), the
+   * placeholder that gives the worker no OT access. Never the full credential.
+   */
+  private buildRunWorkerEnv(
+    actorUserId: string | null | undefined,
+    say: (message: string) => void,
+  ): Record<string, string> {
+    if (actorUserId === null || actorUserId === undefined) {
+      say(
+        `the worker gets no OT credential: this run has no actor user to scope a read-only token to`,
+      );
+
+      return buildWorkerEnv(undefined);
+    }
+
+    return buildWorkerEnv(this.readOnlyTokenService.sign(actorUserId));
+  }
+
   private async buildDeps(input: {
     readonly driver: DriversValue;
     readonly client: LoopClient;
@@ -455,7 +536,9 @@ export class OtLoopOrchestratorService {
     readonly say: (message: string) => void;
     readonly signal: AbortSignal;
     readonly timeoutMs: number | undefined;
+    readonly uiServer: UiServerController | undefined;
     readonly usage: { current: UsageLimit | undefined };
+    readonly workerEnv: Readonly<Record<string, string>>;
   }): Promise<LoopDeps> {
     const { cwd, output, planId, runCommand, signal } = input;
     const modelFor = await this.buildModelRouter(input);
@@ -488,6 +571,7 @@ export class OtLoopOrchestratorService {
         runCommand,
       }),
       modelFor,
+      ui: input.uiServer,
       validator: createCommandValidator({
         clock: systemScheduleClock,
         commands: input.commands,
@@ -507,7 +591,7 @@ export class OtLoopOrchestratorService {
         cwd,
         driver,
         effort: input.effort,
-        env: buildWorkerEnv(),
+        env: input.workerEnv,
         onUsageLimit: (usageLimit) => {
           input.usage.current = usageLimit;
         },
@@ -520,6 +604,62 @@ export class OtLoopOrchestratorService {
         timeoutMs: input.timeoutMs,
       }),
     };
+  }
+
+  /**
+   * @description The lazily booted UI server (§ 14) over this run's ports, or `undefined` when the
+   * repo declares no `uiVerification` (every `ui:` task is then `unavailable`).
+   */
+  private buildUiServer(input: {
+    readonly baseBranch: string;
+    readonly config: UiVerificationConfig | undefined;
+    readonly cwd: string;
+    readonly output: PlanOutputWriter;
+    readonly runCommand: PlanRunCommandRunner;
+    readonly say: (message: string) => void;
+    readonly signal: AbortSignal;
+  }): UiServerController | undefined {
+    const { baseBranch, config, cwd, output, runCommand, say, signal } = input;
+
+    if (config === undefined) {
+      return undefined;
+    }
+
+    // `serve.stop` must run after a cancel too, so it never sees the run's abort signal.
+    const stopSignal = new AbortController().signal;
+
+    return createUiServerController({
+      config,
+      ports: {
+        branchAddsMigration: () => {
+          return branchAddsMigration({ baseBranch, cwd, runCommand });
+        },
+        clock: systemUiClock,
+        ensureDir: async (path) => {
+          await mkdir(path, { recursive: true });
+        },
+        probe: probeUrl,
+        resolveUiPort: () => {
+          return resolveUiPort({ fs: nodeResolverFs, worktreeRoot: cwd });
+        },
+        runStart: (commands) => {
+          return this.runCommands({ commands, cwd, output, signal });
+        },
+        runStop: (commands) => {
+          return this.runCommands({
+            commands,
+            cwd,
+            output,
+            signal: stopSignal,
+          });
+        },
+        say,
+        signIn: createPlaywrightUiSignIn(process.env),
+      },
+      readyTimeoutMs: UI_READY_TIMEOUT_MS,
+      signal,
+      worktreeRoot: cwd,
+    });
   }
 
   /**
@@ -547,6 +687,7 @@ export class OtLoopOrchestratorService {
     readonly repoAgentConfig: DriverRepoAgentConfig;
     readonly timeoutMs: number | undefined;
     readonly usage: { current: UsageLimit | undefined };
+    readonly workerEnv: Readonly<Record<string, string>>;
   }): ConventionReviewer {
     const driver = getDriver(input.driver);
 
@@ -554,7 +695,7 @@ export class OtLoopOrchestratorService {
       cwd: input.cwd,
       driver,
       effort: input.effort,
-      env: buildWorkerEnv(),
+      env: input.workerEnv,
       onUsageLimit: (usageLimit) => {
         input.usage.current = usageLimit;
       },
@@ -690,6 +831,7 @@ export class OtLoopOrchestratorService {
       runCommand: input.runCommand,
       squashSubject: undefined,
       taskIds,
+      uiVerifications: input.uiRecords,
     });
 
     await input.output.settled();
@@ -808,8 +950,10 @@ export class OtLoopOrchestratorService {
         const outcome = await runOtLoop({
           deps,
           maxRetries: input.maxRetries,
+          mcpServerNames: input.mcpServerNames,
           planId,
           taskId: undefined,
+          uiRecords: input.uiRecords,
         });
 
         await input.output.settled();

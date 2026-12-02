@@ -9,9 +9,11 @@ import type { GqlContextType } from '@nestjs/graphql';
 import { GqlExecutionContext } from '@nestjs/graphql';
 import type {
   AuthenticatedRequest,
+  AuthPrincipal,
   UserAuthPrincipal,
 } from '@openthrottle/nestjs-auth';
 import {
+  AUTH_PRINCIPAL_KIND_USER,
   getAuthPrincipalFromRequest,
   IS_PUBLIC_KEY,
 } from '@openthrottle/nestjs-auth';
@@ -75,6 +77,44 @@ const assertOAuthScopeAllows = (
   throw new ForbiddenException(message);
 };
 
+/**
+ * @description Whether `principal` is a user whose credential is read-only and the request is a
+ * write: the one condition under which a read-only credential is refused or dropped.
+ */
+const isReadOnlyWrite = (
+  context: ExecutionContext,
+  principal: AuthPrincipal | undefined,
+): boolean => {
+  return (
+    principal?.kind === AUTH_PRINCIPAL_KIND_USER &&
+    principal.readOnly &&
+    isWriteOperation(context)
+  );
+};
+
+/**
+ * @description Refuses a write by a principal whose JWT carries the read-only claim (the OT
+ * Loop worker's credential, docs/workflows/ot-loop-job.md § 2). The check reads the parsed
+ * operation type, never a resolver name, so a mutation is refused whatever it is called; a
+ * GraphQL request executes exactly one operation, so a multi-operation document is judged by
+ * the one that runs. Anything that does not look like a read is a write (fail closed).
+ */
+const assertReadOnlyPrincipalAllows = (
+  context: ExecutionContext,
+  principal: AuthPrincipal | undefined,
+): void => {
+  if (!isReadOnlyWrite(context, principal)) {
+    return;
+  }
+  const message = `This credential is read-only: it cannot make changes.`;
+  if (context.getType<GqlContextType>() === 'graphql') {
+    throw new GraphQLError(message, {
+      extensions: { code: 'READ_ONLY_CREDENTIAL' },
+    });
+  }
+  throw new ForbiddenException(message);
+};
+
 const readAuthorizationHeader = (req: object): string | undefined => {
   const headers = 'headers' in req ? req.headers : undefined;
   const raw = isRecord(headers) ? headers.authorization : undefined;
@@ -93,7 +133,8 @@ const readAuthorizationHeader = (req: object): string | undefined => {
 /**
  * @description Global auth guard: service-account bearer (`ot_sa_`) first, then an OAuth
  * access token (`ot_oat_`, the consenting user's principal with its grant attached and
- * mutations refused without `mcp:write`), then JWT.
+ * mutations refused without `mcp:write`), then JWT (a token with the `readOnly` claim has
+ * every mutation and non-GET REST call refused with `READ_ONLY_CREDENTIAL`).
  * Use as APP_GUARD; mark login and health with @Public().
  * After successful auth, populates {@link GlobalClsService} via {@link GlobalClsAuthHook}.
  *
@@ -181,6 +222,8 @@ export class GlobalAuthGuard implements CanActivate {
 
     const principal = getAuthPrincipalFromRequest(req);
 
+    assertReadOnlyPrincipalAllows(context, principal);
+
     if (principal != null) {
       await this.globalClsAuthHook.populateFromPrincipal(principal);
     }
@@ -243,6 +286,12 @@ export class GlobalAuthGuard implements CanActivate {
     }
 
     const principal = getAuthPrincipalFromRequest(req);
+
+    // A read-only credential never acts as an identity on a public write: drop it.
+    if (isReadOnlyWrite(context, principal)) {
+      req.user = undefined;
+      return;
+    }
 
     if (principal != null) {
       await this.globalClsAuthHook.populateFromPrincipal(principal);

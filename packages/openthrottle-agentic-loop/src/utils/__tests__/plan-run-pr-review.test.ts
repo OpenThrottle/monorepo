@@ -163,6 +163,7 @@ describe('buildPlanRunPrBody with a review', () => {
       ...params,
       review: undefined,
       template: '# Summary\n\n**TODO:** x\n',
+      uiVerifications: [],
     });
 
     expect(body).not.toContain(REVIEW_PR_BLOCK_HEADING);
@@ -173,6 +174,7 @@ describe('buildPlanRunPrBody with a review', () => {
       ...params,
       review: reviewed({ clean: true }),
       template: REPO_TEMPLATE,
+      uiVerifications: [],
     });
     const focus = body.indexOf(REVIEW_PR_FOCUS_HEADING);
     const block = body.indexOf(REVIEW_PR_BLOCK_HEADING);
@@ -193,6 +195,7 @@ describe('buildPlanRunPrBody with a review', () => {
       ...params,
       review: { kind: 'skipped', reason: 'task mode' },
       template: '# Summary\n\n**TODO:** x\n',
+      uiVerifications: [],
     });
 
     expect(body.match(/^## Review focus$/gm)).toHaveLength(1);

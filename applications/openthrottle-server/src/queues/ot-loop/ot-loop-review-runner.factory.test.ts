@@ -56,13 +56,13 @@ describe('createOtLoopReviewRunner', () => {
       cwd,
       driver: getDriver('claude'),
       effort: 'high',
-      env: buildWorkerEnv(),
+      env: buildWorkerEnv('read-only-jwt'),
       onUsageLimit,
       output,
       planId: 'plan-1',
       planRunId: 'run-1',
       pluginDirs: ['/ot/plugins/openthrottle-workflow'],
-      repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+      repoAgentConfig: { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
       runDriver,
       timeoutMs: timeout.ms,
     });
@@ -124,10 +124,10 @@ describe('createOtLoopReviewRunner', () => {
       iteration: 2,
       model: 'opus',
       pluginDirs: ['/ot/plugins/openthrottle-workflow'],
-      repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+      repoAgentConfig: { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
     });
     expect(seen?.env).toMatchObject({
-      OPENTHROTTLE_MCP_AUTH_TOKEN: '',
+      OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
       OPENTHROTTLE_PLAN_ID: 'plan-1',
       OPENTHROTTLE_PLAN_RUN_ID: 'run-1',
       OPENTHROTTLE_TASK_ID: '',

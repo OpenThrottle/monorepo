@@ -38,6 +38,7 @@ describe('ServiceAccountsResolver', () => {
 
   const humanPrincipal: AuthPrincipal = {
     kind: AUTH_PRINCIPAL_KIND_USER,
+    readOnly: false,
     sub: 'user-id',
   };
 

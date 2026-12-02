@@ -35,6 +35,11 @@
       "type": "remote",
       "url": "http://localhost:6026/mcp"
     },
+    "playwright": {
+      "command": ["npx", "@playwright/mcp@0.0.86", "--headless"],
+      "enabled": true,
+      "type": "local"
+    },
     "shadcn": {
       "command": ["npx", "shadcn@latest", "mcp"],
       "enabled": true,

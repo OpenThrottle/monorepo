@@ -364,7 +364,11 @@ describe('runAgentPrompt — input validation', () => {
       runAgentPrompt({
         driverId: 'codex', // isolatesRepoAgentConfig: false
         prompt: 'x',
-        repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+        repoAgentConfig: {
+          kind: 'isolated',
+          mcpServerNames: [],
+          mcpServers: {},
+        },
       }),
     ).rejects.toThrow(/cannot run an untrusted checkout/u);
     expect(spawn).not.toHaveBeenCalled();
@@ -383,7 +387,7 @@ describe('runAgentPrompt — repo agent-config posture', () => {
     const promise = runAgentPrompt({
       driverId: 'claude',
       prompt: 'x',
-      repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+      repoAgentConfig: { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
     });
     child.emit('close', 0);
     await promise;
@@ -399,7 +403,7 @@ describe('runAgentPrompt — repo agent-config posture', () => {
     const promise = runAgentPrompt({
       driverId: 'claude',
       prompt: 'x',
-      repoAgentConfig: { kind: 'trusted' },
+      repoAgentConfig: { kind: 'trusted', mcpServerNames: [] },
     });
     child.emit('close', 0);
     await promise;

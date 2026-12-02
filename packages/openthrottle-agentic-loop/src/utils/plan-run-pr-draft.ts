@@ -5,12 +5,14 @@
  */
 
 import type { ConventionReviewReport } from '../types/review.ts';
+import type { UiVerificationRecord } from '../types/ui-verification.ts';
 import {
   PLAN_RUN_BODY_CLOSE_MARKER,
   PLAN_RUN_BODY_OPEN_MARKER,
   wrapPlanRunBody,
 } from './plan-run-pr-body.ts';
 import { withConventionReview } from './plan-run-pr-review.ts';
+import { withUiVerification } from './plan-run-pr-ui-verification.ts';
 
 /**
  * @description File names inside the draft directory — the contract in
@@ -66,6 +68,8 @@ export interface ValidatePlanRunPrDraftParams {
   /** @description `undefined` adds no convention-review block. */
   readonly review: ConventionReviewReport | undefined;
   readonly title: string;
+  /** @description Empty adds no Browser verification section (§ 14). */
+  readonly uiVerifications: readonly UiVerificationRecord[];
 }
 
 export type PlanRunPrDraftValidation =
@@ -119,10 +123,14 @@ export const validatePlanRunPrDraft = (
     return { ok: false, reason: 'body.md still contains template TODO text' };
   }
 
+  const reviewed = withConventionReview({ body: prose, review: params.review });
+  const withUi = withUiVerification({
+    body: reviewed,
+    uiVerifications: params.uiVerifications,
+  });
+
   return {
-    body: wrapPlanRunBody(
-      `${withConventionReview({ body: prose, review: params.review }).trim()}\n\n${footer}`,
-    ),
+    body: wrapPlanRunBody(`${withUi.trim()}\n\n${footer}`),
     ok: true,
     title,
   };

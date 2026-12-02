@@ -15,9 +15,10 @@ The pure OT Loop parent state machine (`runOtLoop`): selection, flips, per-task 
 - **The finish step lives here** (`finalizePlanRun`, `finalizeOtLoopRun`, the PR body/draft helpers). Its
   only OpenThrottle access is the injected `PlanRunFinalizePort` (append output, read plan, read tasks);
   the server implements it in `applications/openthrottle-server/src/queues/ot-loop/ot-loop-finalize-port.factory.ts`.
-  The loop never imports a GraphQL client or generated document, and depends on `agentic-utils` and
-  `drivers` only.
+  The loop never imports a GraphQL client or generated document, and depends on `agentic-utils`,
+  `drivers` and `agentic-ui-verify` (UI verification) only.
 - **Plan-run config** (`utils/plan-run-config.ts`, `utils/mergePlanRunTuningWithConfig.ts`): `loadPlanRunConfig` reads the optional `defaults` block of the repo's `.openthrottle/ot-loop.json` (the same file `resolveOtLoopCommands` reads for `validation`/`setup`/`finalValidation`), then env. It uses `node:fs`, so it stays out of any barrel a browser bundle reaches (the developer app does not import this package). Env-name constants live in `data/plan-run-config.ts`, not in the diagnostics code, which is what keeps the loader free of an import cycle.
+- **UI verification** (`utils/createUiServerController.ts`, `utils/parseUiVerificationConfig.ts`, `utils/uiRequirements.ts`, `utils/ui-node-adapters.ts`; design: docs/workflows/ot-loop-job.md § 14): only a task's `ui:` requirement lines trigger it. The controller is a pure state machine over injected `UiServerPorts`; `runTask` asks `deps.ui` once per task and carries the answer as `WorkerAttemptInput.uiVerification`. The orchestrator owns teardown (a `finally` around `runOtLoop`). The worker-to-CLI contract (the `OT_LOOP_UI_*` env keys, the `report.json` name and the `UiVerifyReport` type) is owned by `@openthrottle/openthrottle-agentic-ui-verify` and imported from its main entry; `readUiEvidenceReport` is a defensive reader that validates untrusted JSON and returns that type. `createPlaywrightUiSignIn` loads `playwright` dynamically and reads credentials only from the env it is given (`OPENTHROTTLE_BOOTSTRAP_USER_*`); never pass them to the worker env or log them.
 - Test fakes live in `src/utils/__tests__/loop-fakes.ts`.
 
 ## Pointers

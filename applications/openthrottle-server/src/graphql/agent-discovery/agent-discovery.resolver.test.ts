@@ -26,7 +26,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AgentDiscoveryResolver } from './agent-discovery.resolver.ts';
 import type { AgentDiscoveryService } from './agent-discovery.service.ts';
 
-const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
+const human: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: 'user-1',
+};
 
 const AUTH_STATE = { detail: null, status: 'unknown' } as const;
 const CAPABILITIES = {

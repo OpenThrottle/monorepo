@@ -46,7 +46,11 @@ describe('CmsWriteAuthorizerService', () => {
       const { service } = buildService([PERMISSIONS.SETTINGS_WRITE]);
 
       await expect(
-        service.authorize({ kind: AUTH_PRINCIPAL_KIND_USER, sub: 'u1' }),
+        service.authorize({
+          kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
+          sub: 'u1',
+        }),
       ).resolves.toEqual({
         ok: false,
         reason: `Missing permission: ${PERMISSIONS.CMS_WRITE}`,
@@ -66,6 +70,7 @@ describe('CmsWriteAuthorizerService', () => {
         service.authorize({
           email: 'token@example.test',
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: 'u1',
         }),
       ).resolves.toEqual({
@@ -85,6 +90,7 @@ describe('CmsWriteAuthorizerService', () => {
       const decision = await service.authorize({
         email: 'token@example.test',
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: 'u1',
       });
 
@@ -102,6 +108,7 @@ describe('CmsWriteAuthorizerService', () => {
 
       const decision = await service.authorize({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: 'u1',
       });
 
@@ -121,6 +128,7 @@ describe('CmsWriteAuthorizerService', () => {
         service.authorize({
           email: 'token@example.test',
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: 'u1',
         }),
       ).resolves.toEqual({

@@ -129,6 +129,7 @@ describe('AgentsResolver', () => {
 
   const humanPrincipal = {
     kind: AUTH_PRINCIPAL_KIND_USER,
+    readOnly: false,
     sub: 'user-id',
   } as const;
 

@@ -23,6 +23,9 @@
       "path": "../../packages/openthrottle-agentic-utils/tsconfig.lib.json"
     },
     {
+      "path": "../../packages/openthrottle-agentic-ui-verify/tsconfig.lib.json"
+    },
+    {
       "path": "../../packages/openthrottle-agentic-loop/tsconfig.lib.json"
     },
     {

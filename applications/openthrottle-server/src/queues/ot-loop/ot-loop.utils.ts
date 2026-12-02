@@ -3,17 +3,21 @@ import { getGraphQLUrl } from '@openthrottle/nodejs-graphql';
 import type {
   LoopTask,
   LoopTaskStatusValue,
+  UiTaskVerification,
 } from '@openthrottle/openthrottle-agentic-loop';
 import {
   isRunnerExecutedHookTask,
   LOOP_TASK_STATUS,
   parseRequirements,
 } from '@openthrottle/openthrottle-agentic-loop';
+import { UI_VERIFY_ENV_KEYS } from '@openthrottle/openthrottle-agentic-ui-verify';
 
 import type { TaskFragment } from '../../__generated__/graphql.ts';
 import {
   OT_LOOP_SESSION_HEADER,
   OT_LOOP_WORKER_BLANKED_ENV_KEYS,
+  OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN,
+  OT_LOOP_WORKER_TOKEN_ENV_KEY,
 } from './ot-loop.constants.ts';
 import type { PlanRunWorkerGraphqlConfig } from './ot-loop.types.ts';
 
@@ -75,14 +79,47 @@ export const toTimeoutMs = (
 };
 
 /**
- * @description The worker's explicit env (§ 2): every OT credential variable set to an empty
- * string. The engine's allowlist already keeps the server env out; the blanks win over any
- * passthrough an install configures.
+ * @description The worker's explicit env (§ 2): the run's read-only OT token as
+ * `OPENTHROTTLE_MCP_AUTH_TOKEN`, and every other OT credential variable set to an empty string.
+ * With no read-only token the MCP variable carries a non-empty placeholder instead, never a blank
+ * (the MCP launcher would load the full-access token from `.env` for a blank). The engine's
+ * allowlist already keeps the server env out; these entries win over any passthrough an install
+ * configures.
  */
-export const buildWorkerEnv = (): Record<string, string> => {
-  return Object.fromEntries(
-    OT_LOOP_WORKER_BLANKED_ENV_KEYS.map((key) => [key, '']),
-  );
+export const buildWorkerEnv = (
+  readOnlyToken: string | undefined,
+): Record<string, string> => {
+  const hasToken = readOnlyToken !== undefined && readOnlyToken !== '';
+
+  return {
+    ...Object.fromEntries(
+      OT_LOOP_WORKER_BLANKED_ENV_KEYS.map((key) => [key, '']),
+    ),
+    [OT_LOOP_WORKER_TOKEN_ENV_KEY]: hasToken
+      ? readOnlyToken
+      : OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN,
+  };
+};
+
+/**
+ * @description The per-task UI verification env (docs/workflows/ot-loop-job.md § 14): the three
+ * `OT_LOOP_UI_*` variables for a task whose UI server is available, nothing otherwise. It carries
+ * paths and a URL only; sign-in credentials stay in the job's own env and never reach the worker.
+ */
+export const buildUiWorkerEnv = (
+  verification: UiTaskVerification,
+): Record<string, string> => {
+  if (verification.kind !== 'available') {
+    return {};
+  }
+
+  return {
+    [UI_VERIFY_ENV_KEYS.BASE_URL]: verification.baseUrl,
+    [UI_VERIFY_ENV_KEYS.EVIDENCE_DIR]: verification.evidenceDir,
+    ...(verification.storageStatePath === undefined
+      ? {}
+      : { [UI_VERIFY_ENV_KEYS.STORAGE_STATE]: verification.storageStatePath }),
+  };
 };
 
 /** @description Plan-output line for a narration message, one per call. */

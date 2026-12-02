@@ -9,11 +9,13 @@ import {
   OT_LOOP_CONFIG_PATH,
   OT_LOOP_NEEDS_VALIDATION_MESSAGE,
 } from '../data/constants.ts';
+import type { UiVerificationConfig } from '../types/ui-verification.ts';
 import type {
   OtLoopTuning,
   ResolveOtLoopCommandsResult,
   ResolverFs,
 } from '../types/validation.ts';
+import { parseUiVerificationConfig } from './parseUiVerificationConfig.ts';
 
 export interface ResolveOtLoopCommandsInput {
   readonly fs: ResolverFs;
@@ -24,6 +26,7 @@ export interface ResolveOtLoopCommandsInput {
 interface RepoConfig {
   readonly finalValidation: readonly string[];
   readonly setup: readonly string[];
+  readonly uiVerification: UiVerificationConfig | undefined;
   readonly validation: readonly string[] | undefined;
 }
 
@@ -89,8 +92,9 @@ const parseRepoConfig = (raw: string): ConfigRead => {
     parsed['finalValidation'],
     'finalValidation',
   );
+  const uiVerification = parseUiVerificationConfig(parsed['uiVerification']);
 
-  for (const read of [validation, setup, finalValidation]) {
+  for (const read of [validation, setup, finalValidation, uiVerification]) {
     if (read.kind === 'invalid') {
       return read;
     }
@@ -114,6 +118,8 @@ const parseRepoConfig = (raw: string): ConfigRead => {
     config: {
       finalValidation: finalValidation.commands ?? [],
       setup: setup.commands ?? [],
+      uiVerification:
+        uiVerification.kind === 'ok' ? uiVerification.config : undefined,
       validation: validation.commands,
     },
     kind: 'ok',
@@ -185,6 +191,7 @@ export const resolveOtLoopCommands = async (
 
   const setup = read.config?.setup ?? [];
   const finalValidation = read.config?.finalValidation ?? [];
+  const uiVerification = read.config?.uiVerification;
   const planCommands = input.otLoop?.validationCommands;
 
   if (planCommands !== undefined && planCommands.length > 0) {
@@ -193,6 +200,7 @@ export const resolveOtLoopCommands = async (
       kind: 'resolved',
       setup,
       source: 'plan',
+      uiVerification,
       validation: planCommands,
     };
   }
@@ -203,6 +211,7 @@ export const resolveOtLoopCommands = async (
       kind: 'resolved',
       setup,
       source: 'repo-file',
+      uiVerification,
       validation: read.config.validation,
     };
   }
@@ -218,6 +227,7 @@ export const resolveOtLoopCommands = async (
     kind: 'resolved',
     setup,
     source: 'nx-default',
+    uiVerification,
     validation: nxCommands,
   };
 };

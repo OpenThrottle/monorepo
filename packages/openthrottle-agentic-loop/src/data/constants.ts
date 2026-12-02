@@ -37,6 +37,12 @@ export const RESULT_FOLLOW_UP_TITLE_MAX_CHARS = 200;
 /** @description Max follow-up description length (§ 5). */
 export const RESULT_FOLLOW_UP_DESCRIPTION_MAX_CHARS = 4000;
 
+/** @description Max `verification.evidence` paths per result (§ 14). */
+export const RESULT_VERIFICATION_EVIDENCE_MAX = 20;
+
+/** @description Evidence paths must sit under this prefix, relative to the worktree root (§ 14). */
+export const RESULT_VERIFICATION_EVIDENCE_PREFIX = '.ot-loop/evidence/';
+
 /** @description Failure tail line cap for a retry prompt (§ 6). */
 export const FAILURE_TAIL_MAX_LINES = 200;
 

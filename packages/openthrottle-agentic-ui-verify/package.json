@@ -1,0 +1,56 @@
+{
+  "author": {
+    "email": "matthew.scholta@gmail.com",
+    "name": "Matthew Scholta",
+    "url": "https://mattscholta.com"
+  },
+  "dependencies": {
+    "@openthrottle/nodejs-utils": "workspace:^",
+    "playwright": "catalog:"
+  },
+  "description": "The ui:verify CLI: headless Playwright Chromium checks a UI, writes a JSON report and full-page screenshots. Foreign-repo safe; never signs in.",
+  "devDependencies": {
+    "vitest": "catalog:"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "name": "@openthrottle/openthrottle-agentic-ui-verify",
+  "module": "./src/index.ts",
+  "nx": {
+    "$schema": "{workspaceRoot}/node_modules/nx/schemas/project-schema.json",
+    "projectType": "library",
+    "sourceRoot": "./",
+    "tags": [
+      "name:@openthrottle/openthrottle-agentic-ui-verify",
+      "production:true",
+      "publish:false",
+      "technology:nodejs",
+      "type:package"
+    ],
+    "targets": {
+      "__build": {},
+      "__build-package": {},
+      "lint": {},
+      "test": {},
+      "typecheck": {}
+    }
+  },
+  "peerDependencies": {},
+  "private": true,
+  "repository": "git://github.com/OpenThrottle/monorepo.git",
+  "scripts": {},
+  "sideEffects": [
+    "./src/scripts/ui-verify.ts"
+  ],
+  "type": "module",
+  "types": "./src/index.ts",
+  "version": "1.0.0",
+  "bin": {
+    "ui-verify": "./src/scripts/ui-verify.ts"
+  }
+}

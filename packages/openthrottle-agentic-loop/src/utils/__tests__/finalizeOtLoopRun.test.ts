@@ -53,6 +53,7 @@ const runFinalize = (
     review: undefined,
     squashSubject: undefined,
     taskIds: [TASK_1, TASK_2, TASK_COMMITLESS],
+    uiVerifications: [],
     ...overrides,
   });
 

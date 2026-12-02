@@ -33,6 +33,7 @@ describe('authPrincipalFromJwtPayload', () => {
     ).toEqual({
       email: 'a@b.com',
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       roles: ['admin'],
       sub: 'user-1',
     });
@@ -46,6 +47,7 @@ describe('normalizeRequestAuthPrincipal', () => {
     ).toEqual({
       email: 'x@y.z',
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       sub: 'legacy',
     });
   });
@@ -56,7 +58,11 @@ describe('normalizeRequestAuthPrincipal', () => {
         kind: AUTH_PRINCIPAL_KIND_USER,
         sub: 'u-2',
       }),
-    ).toEqual({ kind: AUTH_PRINCIPAL_KIND_USER, sub: 'u-2' });
+    ).toEqual({
+      kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
+      sub: 'u-2',
+    });
   });
 
   it('accepts service account principal', () => {
@@ -104,6 +110,7 @@ describe('authPrincipalFromOAuthGrant', () => {
     expect(authPrincipalFromOAuthGrant('u-1', grant)).toEqual({
       kind: AUTH_PRINCIPAL_KIND_USER,
       oauth: grant,
+      readOnly: false,
       sub: 'u-1',
     });
   });
@@ -111,7 +118,12 @@ describe('authPrincipalFromOAuthGrant', () => {
   it('survives request normalization, so @CurrentUser() still sees the grant', () => {
     expect(
       normalizeRequestAuthPrincipal(authPrincipalFromOAuthGrant('u-1', grant)),
-    ).toEqual({ kind: AUTH_PRINCIPAL_KIND_USER, oauth: grant, sub: 'u-1' });
+    ).toEqual({
+      kind: AUTH_PRINCIPAL_KIND_USER,
+      oauth: grant,
+      readOnly: false,
+      sub: 'u-1',
+    });
   });
 
   it('drops a malformed oauth member during normalization', () => {
@@ -121,6 +133,29 @@ describe('authPrincipalFromOAuthGrant', () => {
         oauth: { grantId: 'g-1' },
         sub: 'u-1',
       }),
-    ).toEqual({ kind: AUTH_PRINCIPAL_KIND_USER, sub: 'u-1' });
+    ).toEqual({
+      kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
+      sub: 'u-1',
+    });
+  });
+
+  it('carries the read-only JWT claim into the principal; anything but exactly true is false', () => {
+    expect(authPrincipalFromJwtPayload({ readOnly: true, sub: 'u-1' })).toEqual(
+      {
+        kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: true,
+        sub: 'u-1',
+      },
+    );
+    expect(
+      normalizeRequestAuthPrincipal({ readOnly: true, sub: 'u-1' }),
+    ).toMatchObject({ readOnly: true });
+    expect(authPrincipalFromJwtPayload({ sub: 'u-1' })).toMatchObject({
+      readOnly: false,
+    });
+    expect(
+      normalizeRequestAuthPrincipal({ readOnly: 'yes', sub: 'u-1' }),
+    ).toMatchObject({ readOnly: false });
   });
 });

@@ -72,6 +72,12 @@ export type DriverMcpServerDefinition = Readonly<Record<string, unknown>>;
  */
 export interface DriverRepoAgentConfigTrusted {
   readonly kind: 'trusted';
+  /**
+   * Names of the MCP servers this run's worker may call without a prompt, resolved by the job
+   * (docs/workflows/ot-loop-job.md § 14). Pre-approved by drivers with
+   * {@link DriverCapabilities.preApprovesMcp}; empty means none.
+   */
+  readonly mcpServerNames: readonly string[];
 }
 
 /**
@@ -81,6 +87,11 @@ export interface DriverRepoAgentConfigTrusted {
  */
 export interface DriverRepoAgentConfigIsolated {
   readonly kind: 'isolated';
+  /**
+   * Names of the MCP servers this run's worker may call without a prompt. An isolated run never
+   * gets repo-defined servers, so these are user-level or OT-supplied ones only.
+   */
+  readonly mcpServerNames: readonly string[];
   readonly mcpServers: Readonly<Record<string, DriverMcpServerDefinition>>;
 }
 
@@ -236,6 +247,16 @@ export interface DriverCapabilities {
    * Gates {@link appendPluginDirShellFlags}.
    */
   readonly pluginDir: boolean;
+  /**
+   * The driver's headless mode lets the run CALL the MCP servers named in
+   * {@link DriverRepoAgentConfig.mcpServerNames} without a prompt (Claude: `--allowedTools
+   * mcp__<server>`; Cursor: `--approve-mcps`; others: their blanket non-interactive approval flag).
+   * `false` means a headless MCP call has nobody to approve it and is denied, so the run is
+   * shell-only and the job narrates that once. Distinct from {@link DriverCapabilities.mcpAutoApprove}
+   * (which only says whether MCP-attachment flags are emitted) and from
+   * {@link DriverCapabilities.attachesWorkspaceMcp}. Each driver module records the evidence.
+   */
+  readonly preApprovesMcp: boolean;
   /**
    * In structured output mode, the CLI's stream carries discrete tool-call events, so a run
    * transcript can record what the agent did and not only what it said. A driver whose stream

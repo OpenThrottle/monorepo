@@ -4,6 +4,8 @@
  * `types/loop.ts`.
  */
 
+import type { UiVerificationConfig } from './ui-verification.ts';
+
 /** @public */
 export interface ScheduleClock {
   /** Current time in epoch milliseconds; injected so durations are deterministic in tests. */
@@ -91,5 +93,7 @@ export type ResolveOtLoopCommandsResult =
       readonly kind: 'resolved';
       readonly setup: readonly string[];
       readonly source: OtLoopCommandSource;
+      /** The repo file's optional `uiVerification` block; `undefined` turns UI verification off. */
+      readonly uiVerification: UiVerificationConfig | undefined;
       readonly validation: readonly string[];
     };

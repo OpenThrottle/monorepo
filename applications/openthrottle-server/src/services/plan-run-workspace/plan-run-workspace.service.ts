@@ -1,6 +1,7 @@
 /**
  * @description Run-start workspace setup for the OT Loop plan runner (docs/workflows/ot-loop-job.md § 1).
  */
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { Injectable } from '@nestjs/common';
@@ -9,7 +10,7 @@ import type { PlanRun } from '@openthrottle/nestjs-repositories-server';
 import { RepositoryCheckoutsRepository } from '@openthrottle/nestjs-repositories-server';
 import { PlanRunsRepository } from '@openthrottle/nestjs-repositories-server';
 import { PlanOutputStreamRepository } from '@openthrottle/nestjs-repositories-server';
-import { toErrorMessage } from '@openthrottle/nodejs-utils';
+import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
 import {
   applyPlanRunOtRootFromConfig,
   loadPlanRunConfig,
@@ -47,6 +48,46 @@ import type {
   PreparedPlanRunWorkspace,
   PreparePlanRunWorkspaceParams,
 } from './plan-run-workspace.types.ts';
+
+/**
+ * @description Relative path of the single source of truth for a repo's MCP servers.
+ */
+const AGENT_CONFIG_PATH = '.agents/agent-config.json';
+
+/**
+ * @description The sorted, de-duplicated union of server name lists.
+ */
+const mergeServerNames = (
+  ...lists: readonly (readonly string[])[]
+): readonly string[] => {
+  return [...new Set(lists.flat())].sort();
+};
+
+/**
+ * @description Names of the `defaultOn: true` servers in a checkout's `.agents/agent-config.json`.
+ * A missing, unreadable or malformed file yields none, because a run must not fail over tooling.
+ */
+const readDefaultOnMcpServerNames = async (
+  checkoutDirectory: string,
+): Promise<readonly string[]> => {
+  let parsed: unknown;
+  try {
+    const raw = await readFile(join(checkoutDirectory, AGENT_CONFIG_PATH), {
+      encoding: 'utf8',
+    });
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+
+  if (!isRecord(parsed) || !isRecord(parsed['mcpServers'])) {
+    return [];
+  }
+
+  return Object.entries(parsed['mcpServers'])
+    .filter(([, server]) => isRecord(server) && server['defaultOn'] === true)
+    .map(([name]) => name);
+};
 
 @Injectable()
 export class PlanRunWorkspaceService {
@@ -155,15 +196,40 @@ export class PlanRunWorkspaceService {
   }
 
   /**
-   * @description Turns a run's trust into the driver posture. An isolated run gets no MCP servers:
-   * the checkout's own are suppressed, and the OT Loop worker uses none of OpenThrottle's.
+   * @description Turns a run's trust into the driver posture and the MCP servers its worker may call
+   * without a prompt (docs/workflows/ot-loop-job.md § 14). A trusted checkout resolves the
+   * `defaultOn` servers of its own `.agents/agent-config.json`; an isolated one gets no repo-defined
+   * servers. User-level servers merge in for both postures.
    */
-  buildRepoAgentConfig(trust: AgentConfigTrust): DriverRepoAgentConfig {
+  async buildRepoAgentConfig(
+    trust: AgentConfigTrust,
+    checkoutDirectory: string,
+  ): Promise<DriverRepoAgentConfig> {
+    const userServerNames = this.resolveUserMcpServerNames();
+
     if (trust.posture === AGENT_CONFIG_POSTURE.TRUSTED) {
-      return { kind: 'trusted' };
+      const repoServerNames =
+        await readDefaultOnMcpServerNames(checkoutDirectory);
+
+      return {
+        kind: 'trusted',
+        mcpServerNames: mergeServerNames(repoServerNames, userServerNames),
+      };
     }
 
-    return { kind: 'isolated', mcpServers: {} };
+    return {
+      kind: 'isolated',
+      mcpServerNames: mergeServerNames([], userServerNames),
+      mcpServers: {},
+    };
+  }
+
+  /**
+   * @description The user-level MCP server names applied to every run, trusted or not. Always empty
+   * until follow-up plan 80f94d1f adds the user-level tool set; this is the seam it fills.
+   */
+  private resolveUserMcpServerNames(): readonly string[] {
+    return [];
   }
 
   /**

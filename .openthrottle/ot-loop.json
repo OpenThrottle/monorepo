@@ -14,5 +14,14 @@
       "pnpm nx affected -t typecheck --base={taskStartSha} --parallel=1",
       "pnpm nx affected -t test --base={taskStartSha} --parallel=1"
     ]
+  },
+  "uiVerification": {
+    "auth": { "kind": "form", "path": "/auth" },
+    "baseUrl": "http://localhost:{uiPort}",
+    "readyPath": "/",
+    "serve": {
+      "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
+      "stop": ["pnpm worktree:serve --stop"]
+    }
   }
 }

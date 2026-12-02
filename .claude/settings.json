@@ -8,6 +8,7 @@
     "github",
     "maestro",
     "openthrottle-mcp",
+    "playwright",
     "shadcn"
   ],
   "enabledPlugins": {

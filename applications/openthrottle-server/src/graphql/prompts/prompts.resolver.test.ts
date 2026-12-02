@@ -46,6 +46,7 @@ const USER_B = 'c1e3a2f7-7d4a-4b2f-8da5-9c1a3e1a6b22';
 
 const principal: UserAuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: USER_A,
 };
 
@@ -187,7 +188,7 @@ describe('CustomPromptsResolver', () => {
       customPromptsRepository.findVisibleById.mockResolvedValue(systemPrompt);
 
       const asUserB = await resolver.customPrompt(
-        { kind: AUTH_PRINCIPAL_KIND_USER, sub: USER_B },
+        { kind: AUTH_PRINCIPAL_KIND_USER, readOnly: false, sub: USER_B },
         systemPrompt.id,
       );
 
@@ -252,6 +253,7 @@ describe('CustomPromptsResolver', () => {
     test('scopes each caller to their own user id', async () => {
       await resolver.customPrompts({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: USER_B,
       });
 

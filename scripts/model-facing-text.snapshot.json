@@ -217,9 +217,9 @@
     "skill/ot-code-review": 8950,
     "skill/ot-folders": 15795,
     "skill/ot-generators": 6734,
-    "skill/ot-loop": 17840,
+    "skill/ot-loop": 18296,
     "skill/ot-onboarding": 17051,
-    "skill/ot-plans": 9189,
+    "skill/ot-plans": 9415,
     "skill/ot-postgres": 5672,
     "skill/ot-skill-guide": 15667,
     "skill/ot-skill-sync": 10949,
@@ -255,6 +255,6 @@
     "mcpInstructions": 2183,
     "mcpTools": 40887,
     "prompts": 138310,
-    "skills": 166908
+    "skills": 167590
   }
 }

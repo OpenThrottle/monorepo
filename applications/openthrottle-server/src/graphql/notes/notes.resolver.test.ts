@@ -30,6 +30,7 @@ const clsUser: GlobalClsUser = {
 const userPrincipal: AuthPrincipal = {
   email: 'principal@example.com',
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: 'a03cb6cf-1c62-4c1a-9a08-4bb2d9d3d1b1',
 };
 
@@ -170,6 +171,7 @@ describe('NotesResolver', () => {
         { author: null, content: 'note' },
         {
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: userPrincipal.sub,
         },
       );

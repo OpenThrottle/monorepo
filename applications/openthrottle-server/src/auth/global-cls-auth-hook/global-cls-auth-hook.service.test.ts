@@ -86,6 +86,7 @@ describe('GlobalClsAuthHook', () => {
       await hook.populateFromPrincipal({
         email: 'token@example.com',
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: userId,
       });
 
