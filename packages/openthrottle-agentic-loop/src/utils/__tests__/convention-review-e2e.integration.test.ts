@@ -35,6 +35,7 @@ import {
   createRecordingRunner,
   createRemoteFixture,
   git,
+  GIT_FIXTURE_TIMEOUT_MS,
   writeRepoFile,
 } from './git-fixtures.ts';
 import { done, makeFinding, makeTask, reviewed } from './loop-fakes.ts';
@@ -342,137 +343,144 @@ const commitBodies = (cwd: string): Promise<string> => {
   return git(cwd, ['log', '--format=%B', 'origin/main..HEAD']);
 };
 
-describe('convention review end to end', () => {
-  beforeEach(() => {
-    vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
-    vi.stubEnv('GIT_CONFIG_SYSTEM', '/dev/null');
-  });
-
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
-  it('fixes a seeded convention break, re-checks it and lands one squashed draft PR', async () => {
-    const scenario = await createScenario({ workerFixes: true });
-    const { cwd } = scenario;
-    const outcome = await scenario.runLoop();
-
-    expect(outcome).toMatchObject({ kind: 'complete' });
-    expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
-      '1',
-    );
-    expect(await commitBodies(cwd)).toContain(`Task-Id: ${TASK_1}`);
-    expect(await readFile(join(cwd, GUARD_FILE), 'utf8')).toContain(
-      'isRecord = (',
-    );
-
-    const result = await scenario.review();
-    const fixTask = fixTaskOf(scenario);
-
-    // Plan reopened, one refactor fix task, completed and committed under its own Task-Id.
-    expect(scenario.clientLog.planStatuses).toEqual(['PENDING', 'IN_PROGRESS']);
-    expect(fixTask).toMatchObject({
-      category: 'refactor',
-      status: 'COMPLETED',
-    });
-    expect(scenario.clientLog.tasks.size).toBe(2);
-    expect(await commitBodies(cwd)).toContain(`Task-Id: ${fixTask?.id}`);
-    expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
-      '2',
-    );
-
-    // The read-only guard undid the reviewer's tampering; pass 2 saw a clean tree.
-    expect(scenario.reviewerSaw.passes).toEqual([1, 2]);
-    expect(scenario.reviewerSaw.junkInPass2).toBe(false);
-    expect(await git(cwd, ['status', '--porcelain'])).toBe('');
-    expect(await readFile(join(cwd, GUARD_FILE), 'utf8')).toBe(IMPORTED);
-    expect(result).toMatchObject({
-      kind: 'loop',
-      outcome: { kind: 'complete' },
-      report: { kind: 'reviewed', stillFiring: [] },
+describe(
+  'convention review end to end',
+  { timeout: GIT_FIXTURE_TIMEOUT_MS },
+  () => {
+    beforeEach(() => {
+      vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
+      vi.stubEnv('GIT_CONFIG_SYSTEM', '/dev/null');
     });
 
-    const finalized = await scenario.finalize(result, [
-      TASK_1,
-      fixTask?.id ?? '',
-    ]);
-    const [pr] = scenario.captured;
-
-    expect(finalized).toMatchObject({ prNumber: 7, status: 'finished' });
-    expect(
-      await git(scenario.origin, ['rev-list', '--count', 'main..plan/loop']),
-    ).toBe('1');
-
-    const squash = await git(scenario.origin, [
-      'log',
-      '-1',
-      '--format=%B',
-      'plan/loop',
-    ]);
-
-    expect(squash).toContain(`Task-Id: ${TASK_1}`);
-    expect(squash).toContain(`Task-Id: ${fixTask?.id}`);
-    expect(
-      await git(scenario.origin, ['show', `plan/loop:${GUARD_FILE}`]),
-    ).toBe(IMPORTED.trim());
-
-    expect(scenario.captured).toHaveLength(1);
-    expect(pr?.args).toContain('--draft');
-    expect(
-      scenario.ghCalls.map((call) => call.slice(0, 2).join(' ')),
-    ).not.toContain('pr ready');
-    expect(pr?.body).toContain('## Review focus');
-    expect(pr?.body).toContain('### Convention review');
-    expect(pr?.body.indexOf('## Review focus')).toBeLessThan(
-      pr?.body.indexOf('### Convention review') ?? -1,
-    );
-    expect(pr?.body).toContain('· name-03 · suggestion ·');
-    expect(pr?.body).not.toContain('**Still firing**');
-  });
-
-  it('lists a finding the fix task left behind under Still firing', async () => {
-    const scenario = await createScenario({ workerFixes: false });
-    const { cwd } = scenario;
-
-    expect(await scenario.runLoop()).toMatchObject({ kind: 'complete' });
-
-    const result = await scenario.review();
-    const fixTask = fixTaskOf(scenario);
-
-    expect(fixTask?.status).toBe('COMPLETED');
-    expect(scenario.reviewerSaw.junkInPass2).toBe(false);
-    expect(result).toMatchObject({
-      kind: 'loop',
-      report: {
-        kind: 'reviewed',
-        stillFiring: [{ id: 'dup-02' }],
-        suggestions: [{ id: 'name-03' }],
-      },
+    afterEach(() => {
+      vi.unstubAllEnvs();
     });
-    // The fix task changed nothing, so the branch still carries one commit.
-    expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
-      '1',
-    );
 
-    const finalized = await scenario.finalize(result, [
-      TASK_1,
-      fixTask?.id ?? '',
-    ]);
-    const [pr] = scenario.captured;
+    it('fixes a seeded convention break, re-checks it and lands one squashed draft PR', async () => {
+      const scenario = await createScenario({ workerFixes: true });
+      const { cwd } = scenario;
+      const outcome = await scenario.runLoop();
 
-    expect(finalized).toMatchObject({ prNumber: 7, status: 'finished' });
-    expect(
-      await git(scenario.origin, ['show', `plan/loop:${GUARD_FILE}`]),
-    ).toContain('isRecord = (');
-    expect(pr?.args).toContain('--draft');
-    expect(
-      scenario.ghCalls.map((call) => call.slice(0, 2).join(' ')),
-    ).not.toContain('pr ready');
-    expect(pr?.body).toContain('### Convention review');
-    expect(pr?.body).toContain('**Still firing**');
-    expect(pr?.body).toContain('dup-02');
-    expect(pr?.body.indexOf('**Still firing**')).toBeGreaterThan(
-      pr?.body.indexOf('· name-03 · suggestion ·') ?? Infinity,
-    );
-  });
-});
+      expect(outcome).toMatchObject({ kind: 'complete' });
+      expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
+        '1',
+      );
+      expect(await commitBodies(cwd)).toContain(`Task-Id: ${TASK_1}`);
+      expect(await readFile(join(cwd, GUARD_FILE), 'utf8')).toContain(
+        'isRecord = (',
+      );
+
+      const result = await scenario.review();
+      const fixTask = fixTaskOf(scenario);
+
+      // Plan reopened, one refactor fix task, completed and committed under its own Task-Id.
+      expect(scenario.clientLog.planStatuses).toEqual([
+        'PENDING',
+        'IN_PROGRESS',
+      ]);
+      expect(fixTask).toMatchObject({
+        category: 'refactor',
+        status: 'COMPLETED',
+      });
+      expect(scenario.clientLog.tasks.size).toBe(2);
+      expect(await commitBodies(cwd)).toContain(`Task-Id: ${fixTask?.id}`);
+      expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
+        '2',
+      );
+
+      // The read-only guard undid the reviewer's tampering; pass 2 saw a clean tree.
+      expect(scenario.reviewerSaw.passes).toEqual([1, 2]);
+      expect(scenario.reviewerSaw.junkInPass2).toBe(false);
+      expect(await git(cwd, ['status', '--porcelain'])).toBe('');
+      expect(await readFile(join(cwd, GUARD_FILE), 'utf8')).toBe(IMPORTED);
+      expect(result).toMatchObject({
+        kind: 'loop',
+        outcome: { kind: 'complete' },
+        report: { kind: 'reviewed', stillFiring: [] },
+      });
+
+      const finalized = await scenario.finalize(result, [
+        TASK_1,
+        fixTask?.id ?? '',
+      ]);
+      const [pr] = scenario.captured;
+
+      expect(finalized).toMatchObject({ prNumber: 7, status: 'finished' });
+      expect(
+        await git(scenario.origin, ['rev-list', '--count', 'main..plan/loop']),
+      ).toBe('1');
+
+      const squash = await git(scenario.origin, [
+        'log',
+        '-1',
+        '--format=%B',
+        'plan/loop',
+      ]);
+
+      expect(squash).toContain(`Task-Id: ${TASK_1}`);
+      expect(squash).toContain(`Task-Id: ${fixTask?.id}`);
+      expect(
+        await git(scenario.origin, ['show', `plan/loop:${GUARD_FILE}`]),
+      ).toBe(IMPORTED.trim());
+
+      expect(scenario.captured).toHaveLength(1);
+      expect(pr?.args).toContain('--draft');
+      expect(
+        scenario.ghCalls.map((call) => call.slice(0, 2).join(' ')),
+      ).not.toContain('pr ready');
+      expect(pr?.body).toContain('## Review focus');
+      expect(pr?.body).toContain('### Convention review');
+      expect(pr?.body.indexOf('## Review focus')).toBeLessThan(
+        pr?.body.indexOf('### Convention review') ?? -1,
+      );
+      expect(pr?.body).toContain('· name-03 · suggestion ·');
+      expect(pr?.body).not.toContain('**Still firing**');
+    });
+
+    it('lists a finding the fix task left behind under Still firing', async () => {
+      const scenario = await createScenario({ workerFixes: false });
+      const { cwd } = scenario;
+
+      expect(await scenario.runLoop()).toMatchObject({ kind: 'complete' });
+
+      const result = await scenario.review();
+      const fixTask = fixTaskOf(scenario);
+
+      expect(fixTask?.status).toBe('COMPLETED');
+      expect(scenario.reviewerSaw.junkInPass2).toBe(false);
+      expect(result).toMatchObject({
+        kind: 'loop',
+        report: {
+          kind: 'reviewed',
+          stillFiring: [{ id: 'dup-02' }],
+          suggestions: [{ id: 'name-03' }],
+        },
+      });
+      // The fix task changed nothing, so the branch still carries one commit.
+      expect(await git(cwd, ['rev-list', '--count', 'origin/main..HEAD'])).toBe(
+        '1',
+      );
+
+      const finalized = await scenario.finalize(result, [
+        TASK_1,
+        fixTask?.id ?? '',
+      ]);
+      const [pr] = scenario.captured;
+
+      expect(finalized).toMatchObject({ prNumber: 7, status: 'finished' });
+      expect(
+        await git(scenario.origin, ['show', `plan/loop:${GUARD_FILE}`]),
+      ).toContain('isRecord = (');
+      expect(pr?.args).toContain('--draft');
+      expect(
+        scenario.ghCalls.map((call) => call.slice(0, 2).join(' ')),
+      ).not.toContain('pr ready');
+      expect(pr?.body).toContain('### Convention review');
+      expect(pr?.body).toContain('**Still firing**');
+      expect(pr?.body).toContain('dup-02');
+      expect(pr?.body.indexOf('**Still firing**')).toBeGreaterThan(
+        pr?.body.indexOf('· name-03 · suggestion ·') ?? Infinity,
+      );
+    });
+  },
+);

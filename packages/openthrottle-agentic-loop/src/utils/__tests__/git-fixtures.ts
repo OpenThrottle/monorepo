@@ -13,6 +13,14 @@ import { createPlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-u
 import type { PlanRunFinalizePort } from '../../types/plan-run-finalize-port.ts';
 const execFileAsync = promisify(execFile);
 
+/**
+ * @description Per-test budget for the suites that build a bare origin, clone it and drive a real
+ * finalize through it: a few dozen `git` spawns per case, ~1-2s idle but 8-15s under a parallel
+ * full-suite run, past the workspace 15s default. Real git I/O is what makes those suites
+ * `*.integration.test.ts`; the budget is the work, not a hang allowance.
+ */
+export const GIT_FIXTURE_TIMEOUT_MS = 60_000;
+
 /** @description Runs git in `cwd`, returning trimmed stdout; throws on a non-zero exit. */
 export const git = async (
   cwd: string,

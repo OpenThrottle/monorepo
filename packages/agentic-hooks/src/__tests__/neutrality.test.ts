@@ -15,6 +15,7 @@
  *      no adapter can emit unattributed events.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -120,8 +121,8 @@ const listTypeScriptFiles = (dir: string): readonly string[] => {
   return out;
 };
 
-const relativeToSrc = (absolute: string): string => {
-  return path.relative(srcRoot, absolute).split(path.sep).join('/');
+const relativeTo = (root: string, absolute: string): string => {
+  return path.relative(root, absolute).split(path.sep).join('/');
 };
 
 interface Violation {
@@ -138,10 +139,10 @@ const isAllowed = (file: string, identifier: string): boolean => {
   );
 };
 
-const findViolations = (): readonly Violation[] => {
+const findViolations = (root: string): readonly Violation[] => {
   const violations: Violation[] = [];
-  for (const absolute of listTypeScriptFiles(srcRoot)) {
-    const file = relativeToSrc(absolute);
+  for (const absolute of listTypeScriptFiles(root)) {
+    const file = relativeTo(root, absolute);
     const lines = fs.readFileSync(absolute, 'utf8').split('\n');
     lines.forEach((text, index) => {
       const haystack = text.toLowerCase();
@@ -167,7 +168,7 @@ const formatViolation = (violation: Violation): string => {
 
 describe('the neutral core names no specific tool', () => {
   it('finds no tool-specific identifier outside the per-agent files', () => {
-    const violations = findViolations();
+    const violations = findViolations(srcRoot);
     expect(violations.map(formatViolation)).toEqual([]);
   });
 
@@ -188,12 +189,15 @@ describe('the neutral core names no specific tool', () => {
   });
 
   it('turns red when a core file names a tool', () => {
-    // A guard nobody has seen fail is a guard nobody knows works. Write a file
-    // into the core, prove it is caught, remove it.
-    const probe = path.join(srcRoot, 'config', '__neutrality-probe.ts');
+    // A guard nobody has seen fail is a guard nobody knows works. Write a core
+    // file into a scratch root, prove it is caught, remove it. Never into the
+    // real src/: a concurrent run (or lint/typecheck) scanning it would see it.
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'neutrality-probe-'));
+    fs.mkdirSync(path.join(root, 'config'));
+    const probe = path.join(root, 'config', '__neutrality-probe.ts');
     fs.writeFileSync(probe, '// claude was here\nexport const probe = 1;\n');
     try {
-      const violations = findViolations();
+      const violations = findViolations(root);
       expect(
         violations.some(
           (violation) =>
@@ -202,7 +206,7 @@ describe('the neutral core names no specific tool', () => {
         ),
       ).toBe(true);
     } finally {
-      fs.rmSync(probe, { force: true });
+      fs.rmSync(root, { force: true, recursive: true });
     }
   });
 });

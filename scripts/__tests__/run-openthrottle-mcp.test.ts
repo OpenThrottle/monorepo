@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import {
   chmodSync,
   mkdirSync,
@@ -110,28 +110,59 @@ describe('resolveClientWorkspacePath', () => {
 });
 
 /**
+ * @description Run the real launcher from `cwd` and resolve with its stderr as soon as it contains
+ * `needle`, then stop it. The narration this waits for comes before the launcher's `docker ps` and
+ * server probes, whose cost depends on the machine (Docker Desktop's state, which servers are up)
+ * and once ran past 20s on a loaded run; nothing after the line matters to the assertion. Resolves
+ * with whatever stderr it has if the launcher exits first.
+ */
+const readLauncherStderrUntil = (
+  cwd: string,
+  needle: string,
+): Promise<string> => {
+  const shim = join(import.meta.dirname, '..', 'run-openthrottle-mcp.sh');
+
+  return new Promise((resolve, reject) => {
+    const child = spawn('bash', [shim], {
+      cwd,
+      env: { ...process.env, OT_MCP_RESOLVE_ONLY: '1' },
+      stdio: ['ignore', 'ignore', 'pipe'],
+    });
+    let stderr = '';
+
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => {
+      stderr += chunk;
+      if (stderr.includes(needle)) {
+        child.kill('SIGKILL');
+        resolve(stderr);
+      }
+    });
+    child.on('error', reject);
+    child.on('close', () => {
+      resolve(stderr);
+    });
+  });
+};
+
+/**
  * @description The unit tests above cover the resolver in isolation, but the invariant this
  * plan exists to protect is an ORDERING one — the caller's cwd must be read
  * BEFORE the launcher chdirs into the checkout — and no pure function can
  * assert that. So run the real shim from a directory that is deliberately not
- * the checkout and read back the workspace it reports. Resolve-only mode
- * narrates the workspace before it probes for a server, so this stays fast and
- * does not need one running.
+ * the checkout and read back the workspace it reports. The launcher narrates
+ * the workspace before it probes for a server, so the test stops it there and
+ * needs no server or Docker.
  */
 describe('the launcher reports the caller workspace, not the checkout it runs in', () => {
-  it('survives its own chdir', () => {
+  it('survives its own chdir', async () => {
     const callerCwd = realpathSync(mkdtempSync(join(tmpdir(), 'ot-mcp-cwd-')));
-    const shim = join(import.meta.dirname, '..', 'run-openthrottle-mcp.sh');
+    const expected = `author workspace ${callerCwd}`;
 
     try {
-      const result = spawnSync('bash', [shim], {
-        cwd: callerCwd,
-        encoding: 'utf8',
-        env: { ...process.env, OT_MCP_RESOLVE_ONLY: '1' },
-        timeout: 20_000,
-      });
+      const stderr = await readLauncherStderrUntil(callerCwd, expected);
 
-      expect(result.stderr).toContain(`author workspace ${callerCwd}`);
+      expect(stderr).toContain(expected);
     } finally {
       rmSync(callerCwd, { force: true, recursive: true });
     }

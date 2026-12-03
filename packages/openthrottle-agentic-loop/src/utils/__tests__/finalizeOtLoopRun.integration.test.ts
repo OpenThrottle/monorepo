@@ -9,6 +9,7 @@ import {
   createRecordingRunner,
   createRemoteFixture,
   git,
+  GIT_FIXTURE_TIMEOUT_MS,
   gitCalls,
 } from './git-fixtures.ts';
 
@@ -66,7 +67,7 @@ const pushes = (calls: readonly { args: readonly string[] }[]): string[][] => {
     .map((call) => [...call.args]);
 };
 
-describe('finalizeOtLoopRun', () => {
+describe('finalizeOtLoopRun', { timeout: GIT_FIXTURE_TIMEOUT_MS }, () => {
   beforeEach(() => {
     vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
     vi.stubEnv('GIT_CONFIG_SYSTEM', '/dev/null');

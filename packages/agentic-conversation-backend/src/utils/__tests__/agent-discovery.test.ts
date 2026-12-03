@@ -4,6 +4,10 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import type {
+  AgentCliDiscoveryResult,
+  DiscoverAgentClisOptions,
+} from '../agent-discovery.ts';
 import { AGENT_CLI_ALLOWLIST, discoverAgentClis } from '../agent-discovery.ts';
 
 // Bin-env override names (the driver registry owns these; referenced here as
@@ -16,6 +20,24 @@ const GROK_BIN_ENV = 'OPENTHROTTLE_GROK_BIN';
 const OPENCODE_BIN_ENV = 'OPENTHROTTLE_OPENCODE_BIN';
 
 let dir: string;
+
+/**
+ * @description {@link discoverAgentClis} with probe budgets sized for a loaded
+ * machine. The fake bins answer instantly, but the production defaults (3s
+ * version, 5s models) cover spawning `node` too, which a parallel full-suite
+ * run can push past them. The version probe and model listing run back to
+ * back, so the two budgets together stay under the workspace test timeout. A
+ * test about timeouts passes its own short budget, which wins.
+ */
+const discover = (
+  options: DiscoverAgentClisOptions,
+): Promise<AgentCliDiscoveryResult> => {
+  return discoverAgentClis({
+    modelListTimeoutMs: 6000,
+    probeTimeoutMs: 6000,
+    ...options,
+  });
+};
 
 /**
  * @description Write a fake CLI that branches on argv: `<bin> models` prints `modelsOut`,
@@ -127,7 +149,7 @@ describe('AGENT_CLI_ALLOWLIST', () => {
 
 describe('discoverAgentClis', () => {
   it('probes every allowlisted backend, hiding unavailable ones', async () => {
-    const result = await discoverAgentClis({ env: hermeticEnv({}) });
+    const result = await discover({ env: hermeticEnv({}) });
 
     expect(result.agents.map((agent) => agent.driver).sort()).toEqual([
       'antigravity',
@@ -150,7 +172,7 @@ describe('discoverAgentClis', () => {
       'Available models\n\nauto - Auto (current, default)\ngpt-5.2 - GPT-5.2\n',
     );
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CURSOR_AGENT_BIN_ENV]: bin }),
       scannedAt: '2026-06-19T00:00:00.000Z',
     });
@@ -168,7 +190,7 @@ describe('discoverAgentClis', () => {
   it('surfaces claude static models without spawning a list command', async () => {
     const bin = writeFakeBin('claude.js', '2.1.220 (Claude Code)\n');
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CLAUDE_BIN_ENV]: bin }),
     });
 
@@ -190,7 +212,7 @@ describe('discoverAgentClis', () => {
       subscriptionType: 'team',
     });
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({
         ANTHROPIC_API_KEY: 'sk-ant-test',
         [CLAUDE_BIN_ENV]: bin,
@@ -211,7 +233,7 @@ describe('discoverAgentClis', () => {
   it('never forwards ANTHROPIC_API_KEY to the auth probe, forwards USER, and resolves the chat config dir', async () => {
     const bin = writeEnvEchoBin('claude-env.js');
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({
         ANTHROPIC_API_KEY: 'sk-ant-test',
         [CLAUDE_BIN_ENV]: bin,
@@ -233,7 +255,7 @@ describe('discoverAgentClis', () => {
     const bin = writeFakeBin('claude-noauth.js', '2.1.220 (Claude Code)\n');
     const codex = writeFakeBin('codex-auth.js', 'codex-cli 0.145.0\n');
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CLAUDE_BIN_ENV]: bin, [CODEX_BIN_ENV]: codex }),
     });
 
@@ -248,7 +270,7 @@ describe('discoverAgentClis', () => {
   it('reports codex available with empty models (no listing descriptor)', async () => {
     const bin = writeFakeBin('codex.js', 'codex-cli 0.145.0\n');
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CODEX_BIN_ENV]: bin }),
     });
 
@@ -277,7 +299,7 @@ describe('discoverAgentClis', () => {
     );
     chmodSync(path, 0o755);
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [GROK_BIN_ENV]: path }),
     });
 
@@ -293,7 +315,7 @@ describe('discoverAgentClis', () => {
       'Available models:\n  * grok-4.5 (default)\n  * grok-4-fast\n',
     );
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [GROK_BIN_ENV]: bin }),
     });
 
@@ -303,7 +325,7 @@ describe('discoverAgentClis', () => {
   });
 
   it('reports unavailable (and empty models) when the binary is missing', async () => {
-    const result = await discoverAgentClis({ env: hermeticEnv({}) });
+    const result = await discover({ env: hermeticEnv({}) });
     expect(
       result.agents.find((agent) => agent.driver === 'opencode'),
     ).toMatchObject({ available: false, models: [], version: null });
@@ -314,7 +336,7 @@ describe('discoverAgentClis', () => {
     writeFileSync(path, `#!/usr/bin/env node\nprocess.exit(2);\n`, 'utf8');
     chmodSync(path, 0o755);
 
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [OPENCODE_BIN_ENV]: path }),
     });
 
@@ -342,7 +364,7 @@ describe('discoverAgentClis timeouts', () => {
   describe('when every probe answers in time', () => {
     it('reports timedOut false', async () => {
       const bin = writeFakeBin('grok-fast.js', 'grok 0.2.112\n', '  * a\n');
-      const result = await discoverAgentClis({
+      const result = await discover({
         env: hermeticEnv({ [GROK_BIN_ENV]: bin }),
       });
 
@@ -352,7 +374,7 @@ describe('discoverAgentClis timeouts', () => {
     });
 
     it('reports timedOut false for a missing binary (absent, not slow)', async () => {
-      const result = await discoverAgentClis({ env: hermeticEnv({}) });
+      const result = await discover({ env: hermeticEnv({}) });
 
       expect(
         result.agents.find((agent) => agent.driver === 'grok'),
@@ -363,7 +385,7 @@ describe('discoverAgentClis timeouts', () => {
   describe('when the version probe times out', () => {
     it('reports unavailable but flags it timedOut', async () => {
       const bin = writeSlowBin('grok-slow-version.js', 'version');
-      const result = await discoverAgentClis({
+      const result = await discover({
         env: hermeticEnv({ [GROK_BIN_ENV]: bin }),
         probeTimeoutMs: 300,
       });
@@ -377,7 +399,7 @@ describe('discoverAgentClis timeouts', () => {
   describe('when the model listing times out', () => {
     it('stays available with empty models and flags it timedOut', async () => {
       const bin = writeSlowBin('grok-slow-models.js', 'models');
-      const result = await discoverAgentClis({
+      const result = await discover({
         env: hermeticEnv({ [GROK_BIN_ENV]: bin }),
         modelListTimeoutMs: 300,
       });
@@ -405,10 +427,10 @@ function writeCursorBin(statusOut: string, statusCode: number): string {
 describe('discoverAgentClis authState and capabilities', () => {
   it('reports capabilities per backend, following the ACP flag', async () => {
     const bin = writeFakeBin('cursor-caps', '2026.11.05\n');
-    const base = await discoverAgentClis({
+    const base = await discover({
       env: hermeticEnv({ [CURSOR_AGENT_BIN_ENV]: bin }),
     });
-    const acp = await discoverAgentClis({
+    const acp = await discover({
       env: hermeticEnv({
         [CURSOR_AGENT_BIN_ENV]: bin,
         OPENTHROTTLE_CHAT_ACP_BACKENDS: 'cursor',
@@ -430,7 +452,7 @@ describe('discoverAgentClis authState and capabilities', () => {
 
   it('marks cursor authenticated when `status` says Logged in', async () => {
     const bin = writeCursorBin('Logged in as dev@example.com\n', 0);
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CURSOR_AGENT_BIN_ENV]: bin }),
     });
 
@@ -444,7 +466,7 @@ describe('discoverAgentClis authState and capabilities', () => {
 
   it('marks cursor unauthenticated on "Not logged in"', async () => {
     const bin = writeCursorBin('Not logged in\n', 0);
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CURSOR_AGENT_BIN_ENV]: bin }),
     });
 
@@ -456,7 +478,7 @@ describe('discoverAgentClis authState and capabilities', () => {
 
   it('marks cursor unauthenticated when `status` exits non-zero', async () => {
     const bin = writeCursorBin('', 1);
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CURSOR_AGENT_BIN_ENV]: bin }),
     });
 
@@ -471,7 +493,7 @@ describe('discoverAgentClis authState and capabilities', () => {
       email: 'dev@example.com',
       loggedIn: true,
     });
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [CLAUDE_BIN_ENV]: bin }),
     });
 
@@ -482,7 +504,7 @@ describe('discoverAgentClis authState and capabilities', () => {
 
   it('reports unknown with no detail for backends that are not probed', async () => {
     const bin = writeFakeBin('opencode-auth', '1.18.5\n');
-    const result = await discoverAgentClis({
+    const result = await discover({
       env: hermeticEnv({ [OPENCODE_BIN_ENV]: bin }),
     });
 
