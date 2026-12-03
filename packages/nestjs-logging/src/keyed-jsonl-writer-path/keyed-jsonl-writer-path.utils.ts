@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import { trimChars, WHITESPACE_CHARS } from '@openthrottle/nodejs-utils';
+
 import { KEYED_JSONL_MAX_SEGMENT_UTF16 } from './keyed-jsonl-writer-path.constants.ts';
 import type { KeyedJsonlRelativePathParams } from './keyed-jsonl-writer-path.types.ts';
 const WINDOWS_RESERVED = new Set(
@@ -80,7 +82,9 @@ const replaceAsciiControls = (input: string): string => {
 export const sanitizeKeyedJsonlSegment = (raw: string): string => {
   let s = raw.replace(/\0/g, '_');
   s = replaceAsciiControls(replacePathAndWindowsForbidden(s));
-  s = s.replace(/^[\s.]+|[\s.]+$/g, '');
+  // A string scan, not `/^[\s.]+|[\s.]+$/g`: that regex is quadratic on a long
+  // whitespace run (CodeQL js/polynomial-redos).
+  s = trimChars(s, `${WHITESPACE_CHARS}.`);
   s = s.replace(/_+/g, '_');
 
   if (s.length === 0) {

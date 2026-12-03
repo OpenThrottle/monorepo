@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description Canonicalizes a git remote URL for repository identity. Rules per
  * applications/openthrottle-server/docs/workspace-onboarding-repository-model-design.md §2:
@@ -20,7 +22,7 @@ export function normalizeRemoteUrl(raw: string): string | null {
 
   if (!/^https:\/\/[^/]+\/.+/.test(url)) return null;
 
-  url = url.replace(/\.git$/, '').replace(/\/+$/, '');
+  url = trimEndChars(url.replace(/\.git$/, ''), '/');
 
   const withoutScheme = url.slice('https://'.length);
   const slashIndex = withoutScheme.indexOf('/');

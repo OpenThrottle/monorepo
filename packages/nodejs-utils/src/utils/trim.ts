@@ -6,6 +6,14 @@
  */
 
 /**
+ * @description Every character the regex `\s` matches, as a `chars` set for the
+ * helpers below: `trimChars(value, `${WHITESPACE_CHARS}.`)` stands in for
+ * `/^[\s.]+|[\s.]+$/g`.
+ * @public
+ */
+export const WHITESPACE_CHARS = `\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff`;
+
+/**
  * @description Removes every trailing character found in `chars`, like
  * `value.replace(/[chars]+$/, '')` but linear in the input. `chars` is a set of
  * single UTF-16 code units, not a substring.

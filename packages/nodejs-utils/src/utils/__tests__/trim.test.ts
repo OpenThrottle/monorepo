@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vitest';
 
-import { trimChars, trimEndChars, trimStartChars } from '../trim.ts';
+import {
+  trimChars,
+  trimEndChars,
+  trimStartChars,
+  WHITESPACE_CHARS,
+} from '../trim.ts';
 
 // The quadratic regex these replace takes ~1 minute on this input, far past
 // the suite's test timeout; the linear scan finishes in milliseconds.
@@ -46,5 +51,19 @@ describe('trimChars', () => {
   test('is linear on a long run followed by a non-matching suffix', () => {
     const attack = `${'-'.repeat(ATTACK_LENGTH)}x${'-'.repeat(ATTACK_LENGTH)}y`;
     expect(trimChars(attack, '-')).toBe(`x${'-'.repeat(ATTACK_LENGTH)}y`);
+  });
+});
+
+describe('WHITESPACE_CHARS', () => {
+  test('holds exactly the code units the regex \\s matches', () => {
+    const matched: string[] = [];
+    for (let code = 0; code <= 0xffff; code += 1) {
+      const character = String.fromCharCode(code);
+      if (/\s/.test(character)) {
+        matched.push(character);
+      }
+    }
+
+    expect([...WHITESPACE_CHARS].sort()).toEqual(matched.sort());
   });
 });
