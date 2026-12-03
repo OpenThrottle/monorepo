@@ -502,9 +502,6 @@ export const eslintConfig = tslint.config([
    * going red on a PR's CodeQL check. Only these two rules — the plugin's
    * recommended set is mostly style and is not adopted. Test files are out of
    * scope: their regexes only ever see fixture input, never attacker input.
-   *
-   * TODO(OT plan fdf5df1d): `warn` until the existing sites are fixed; the
-   * plan's last task flips both to `error`.
    */
   {
     files: [
@@ -524,8 +521,8 @@ export const eslintConfig = tslint.config([
       regexp: pluginRegexp,
     },
     rules: {
-      'regexp/no-super-linear-backtracking': 'warn',
-      'regexp/no-super-linear-move': 'warn',
+      'regexp/no-super-linear-backtracking': 'error',
+      'regexp/no-super-linear-move': 'error',
     },
   },
 

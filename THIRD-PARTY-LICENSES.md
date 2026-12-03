@@ -13,13 +13,13 @@ Platform-specific prebuilt binaries (packages that declare `os`/`cpu`, e.g.
 `@rollup/rollup-linux-x64-gnu`, `fsevents`) are omitted: which ones install depends on
 the host OS, and each shares the license of the cross-platform toolchain already listed.
 
-**2058** third-party packages.
+**2063** third-party packages.
 
 ## License summary
 
 | License | Packages |
 | --- | --- |
-| MIT | 1789 |
+| MIT | 1794 |
 | ISC | 79 |
 | Apache-2.0 | 75 |
 | BSD-3-Clause | 51 |
@@ -1112,6 +1112,7 @@ the host OS, and each shares the license of the cross-platform toolchain already
 | `eslint-plugin-perfectionist` | 5.13.0 | MIT | [Azat S.](https://perfectionist.dev) |
 | `eslint-plugin-react` | 7.37.5 | MIT | [Yannick Croissant](https://github.com/jsx-eslint/eslint-plugin-react) |
 | `eslint-plugin-react-hooks` | 7.1.1 | MIT | [source](https://react.dev/) |
+| `eslint-plugin-regexp` | 3.3.3 | MIT | [Yosuke Ota](https://github.com/ota-meshi/eslint-plugin-regexp#readme) |
 | `eslint-plugin-simple-import-sort` | 14.0.0 | MIT | [Simon Lydell](https://github.com/lydell/eslint-plugin-simple-import-sort#readme) |
 | `eslint-scope` | 5.1.1, 9.1.2 | BSD-2-Clause | [source](https://github.com/eslint/js/blob/main/packages/eslint-scope/README.md) |
 | `eslint-visitor-keys` | 3.4.3, 5.0.1 | Apache-2.0 | [Toru Nagashima](https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md) |
@@ -1395,6 +1396,7 @@ the host OS, and each shares the license of the cross-platform toolchain already
 | `js-tiktoken` | 1.0.21 | MIT | [source](https://github.com/dqbd/tiktoken#readme) |
 | `js-tokens` | 10.0.0, 4.0.0 | MIT | [Simon Lydell](https://github.com/lydell/js-tokens#readme) |
 | `js-yaml` | 3.15.2, 4.3.2, 5.4.3 | MIT | [Vladimir Zapparov](https://github.com/nodeca/js-yaml#readme) |
+| `jsdoc-type-pratt-parser` | 9.5.0 | MIT | [Simon Seyock](https://github.com/jsdoc-type-pratt-parser/jsdoc-type-pratt-parser) |
 | `jsdom` | 31.0.0 | MIT | [source](https://github.com/jsdom/jsdom#readme) |
 | `jsesc` | 3.1.0 | MIT | [Mathias Bynens](https://mths.be/jsesc) |
 | `json-bigint` | 1.0.0 | MIT | [Andrey Sidorov](https://github.com/sidorares/json-bigint#readme) |
@@ -1767,10 +1769,12 @@ the host OS, and each shares the license of the cross-platform toolchain already
 | `redis-parser` | 3.0.0 | MIT | [Ruben Bridgewater](https://github.com/NodeRedis/node-redis-parser#readme) |
 | `redux` | 4.2.1, 5.0.1 | MIT | [source](http://redux.js.org) |
 | `redux-thunk` | 3.1.0 | MIT | [Dan Abramov](https://github.com/reduxjs/redux-thunk) |
+| `refa` | 0.12.1 | MIT | [Michael Schmidt](https://github.com/RunDevelopment/refa#readme) |
 | `reflect-metadata` | 0.2.2 | Apache-2.0 | [Ron Buckton](http://rbuckton.github.io/reflect-metadata) |
 | `reflect.getprototypeof` | 1.0.10 | MIT | [Jordan Harband](https://github.com/es-shims/Reflect.getPrototypeOf) |
 | `regenerate` | 1.5.0 | MIT | [Mathias Bynens](https://mths.be/regenerate) |
 | `regenerate-unicode-properties` | 10.3.0 | MIT | [Mathias Bynens](https://github.com/mathiasbynens/regenerate-unicode-properties) |
+| `regexp-ast-analysis` | 0.7.1 | MIT | [Michael Schmidt](https://github.com/RunDevelopment/regexp-ast-analysis#readme) |
 | `regexp.prototype.flags` | 1.5.4 | MIT | [Jordan Harband](https://github.com/es-shims/RegExp.prototype.flags#readme) |
 | `regexpu-core` | 6.5.4 | MIT | [Mathias Bynens](https://mths.be/regexpu) |
 | `regjsgen` | 0.8.0 | MIT | [Benjamin Tan](https://github.com/bnjmnt4n/regjsgen) |
@@ -1825,6 +1829,7 @@ the host OS, and each shares the license of the cross-platform toolchain already
 | `saxes` | 6.0.0 | ISC | [Louis-Dominique Dubeau](https://github.com/lddubeau/saxes#readme) |
 | `scheduler` | 0.28.0 | MIT | [source](https://react.dev/) |
 | `schema-utils` | 3.3.0, 4.3.3 | MIT | [webpack Contrib](https://github.com/webpack/schema-utils) |
+| `scslre` | 0.3.0 | MIT | [Michael Schmidt](https://github.com/RunDevelopment/scslre#readme) |
 | `secure-compare` | 3.0.1 | MIT | [Vadim Demedes](https://github.com/vdemedes/secure-compare) |
 | `seek-bzip` | 2.0.0 | MIT | [source](https://github.com/cscott/seek-bzip#readme) |
 | `semver` | 5.7.3, 6.3.2, 7.7.4, 7.8.5, 7.8.6 | ISC | [GitHub Inc.](https://github.com/npm/node-semver#readme) |

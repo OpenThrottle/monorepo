@@ -78,6 +78,7 @@ lint but never had a rule file of their own:
 | [`sideEffects` is declared and true](#sideeffects-is-declared-and-true)           | **Enforced**                            | `monorepo:check-side-effects` (CI + `check:local`)                    |
 | [Select value children](#select-value-children)                                   | **Enforced**                            | `openthrottle/select-value-children`                                  |
 | [Shared helpers come from nodejs-utils](#shared-helpers-come-from-nodejs-utils)   | **Enforced**                            | `openthrottle/prefer-nodejs-utils`                                    |
+| [No super-linear regexes](#no-super-linear-regexes)                               | **Enforced**                            | `regexp/no-super-linear-backtracking`, `regexp/no-super-linear-move`  |
 
 ## Corrections made in the move
 
@@ -245,6 +246,50 @@ under bare `node --experimental-strip-types`, or as agent hooks, and so must
 stay dependency-free. Every other script, root or nested, imports the helpers:
 add a file to that list in `tools/dotfiles/src/index.ts` only when it joins
 one of those three groups.
+
+### No super-linear regexes
+
+**Enforced** by `regexp/no-super-linear-backtracking` and `regexp/no-super-linear-move`
+(from `eslint-plugin-regexp`) at `error`, outside test files.
+
+A regex whose quantifiers can trade characters, or that `String.prototype.replace` and
+`matchAll` retry from every index, runs in polynomial time on a crafted input: CodeQL
+reports it as `js/polynomial-redos` and fails the PR. `/\/+$/` on fifty thousand slashes
+followed by an `x` takes seconds; two hundred thousand take about a minute. The two rules
+catch the same shapes locally, so they fail `lint` before CodeQL sees them. Test files are
+out of scope: their regexes only ever see fixture input.
+
+```ts
+// Wrong: quadratic on a long run of '/' that does not reach the end
+const base = url.replace(/\/+$/, '');
+// Wrong: \s* and .* can trade the same whitespace
+const match = /^#{2,3}\s+(.*\S)\s*$/.exec(line);
+
+// Right
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+const base = trimEndChars(url, '/');
+// Right: adjacent quantifiers cannot overlap; trim in code
+const match = /^#{2,3}\s+(\S.*)/.exec(line);
+const label = match?.[1]?.trimEnd();
+```
+
+The usual fixes:
+
+- **Strip a run at an end**: `trimEndChars`, `trimStartChars` or `trimChars` from
+  `@openthrottle/nodejs-utils` instead of `/x+$/`, `/^x+/` or `/^x+|x+$/g`.
+  `WHITESPACE_CHARS` is the set `\s` matches, for trimming whitespace with other
+  characters.
+- **Overlapping quantifiers** (`\s*…[\s\S]*…\s*`, `\d*\.?\d+`): rewrite so neighbours
+  cannot match the same character (`\d+(?:\.\d+)?|\.\d+`), and `.trim()` the capture in code.
+- **A match that may start anywhere in a run** (an email local part): a lookbehind for the
+  same class, `(?<![\w.%+-])`, lets it start only at the run's first character and matches
+  exactly the same strings.
+- **Tag pairs** (`<t>([\s\S]*?)</t>`): two literal searches, open then close.
+
+A rewrite must not change what the code returns: pin the old output with a test first. A
+pathological-input test needs no clock (wall-clock reads are banned in tests): give it
+about two hundred thousand repeats, which the old regex cannot finish inside the suite's
+15-second timeout.
 
 ## Types
 
