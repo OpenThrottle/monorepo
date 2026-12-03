@@ -9,6 +9,7 @@ import pluginJest from 'eslint-plugin-jest';
 import pluginPerfectionist from 'eslint-plugin-perfectionist';
 import pluginReact from 'eslint-plugin-react';
 import pluginReactHooks from 'eslint-plugin-react-hooks';
+import pluginRegexp from 'eslint-plugin-regexp';
 import pluginSimpleImportSort from 'eslint-plugin-simple-import-sort';
 import tslint from 'typescript-eslint';
 
@@ -491,6 +492,40 @@ export const eslintConfig = tslint.config([
         'asc',
         { caseSensitive: true, minKeys: 2, natural: false },
       ],
+    },
+  },
+
+  /**
+   * Regex backtracking guard (docs/monorepo/code-style.md#no-super-linear-regex):
+   * the two `eslint-plugin-regexp` rules that catch what CodeQL reports as
+   * `js/polynomial-redos`, so a slow regex fails `lint` locally instead of
+   * going red on a PR's CodeQL check. Only these two rules — the plugin's
+   * recommended set is mostly style and is not adopted. Test files are out of
+   * scope: their regexes only ever see fixture input, never attacker input.
+   *
+   * TODO(OT plan fdf5df1d): `warn` until the existing sites are fixed; the
+   * plan's last task flips both to `error`.
+   */
+  {
+    files: [
+      '**/*.cjs',
+      '**/*.js',
+      '**/*.jsx',
+      '**/*.mjs',
+      '**/*.ts',
+      '**/*.tsx',
+    ],
+    ignores: [
+      '**/__tests__/**',
+      '**/*.test.{cjs,js,jsx,mjs,ts,tsx}',
+      '**/tests/**',
+    ],
+    plugins: {
+      regexp: pluginRegexp,
+    },
+    rules: {
+      'regexp/no-super-linear-backtracking': 'warn',
+      'regexp/no-super-linear-move': 'warn',
     },
   },
 
