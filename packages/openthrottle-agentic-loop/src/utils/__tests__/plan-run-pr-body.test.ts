@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PlanRunPrTask } from '../plan-run-pr-body.ts';
+
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
 import {
   buildPlanRunPrBody,
   classifyPlanRunPrBody,
@@ -414,5 +418,31 @@ describe('replacePlanRunPrBodyRegion', () => {
     expect(
       locatePlanRunPrBody(oldBlock.replace('Old host text.', 'Mine.')).owner,
     ).toBe('edited');
+  });
+});
+
+describe('replacePlanRunPrBodyRegion trailing newlines', () => {
+  const region = locatePlanRunPrBody(
+    `Above.\n${wrapPlanRunBody('# Summary')}Below.`,
+  );
+
+  const replaceWith = (replacement: string): string => {
+    if (region.owner !== 'host') {
+      throw new Error('expected a host-owned body');
+    }
+
+    return replacePlanRunPrBodyRegion({ region, replacement });
+  };
+
+  it('drops every trailing newline of the replacement, and nothing else', () => {
+    expect(replaceWith('NEW\n\n\n')).toBe(replaceWith('NEW'));
+    expect(replaceWith('NEW \r\n')).toBe(replaceWith('NEW \r'));
+    expect(replaceWith('NEW')).toContain('NEW');
+  });
+
+  it('stays linear on a long newline run before a non-newline suffix', () => {
+    const replacement = `a${'\n'.repeat(ATTACK_LENGTH)}b`;
+
+    expect(replaceWith(replacement)).toContain(replacement);
   });
 });

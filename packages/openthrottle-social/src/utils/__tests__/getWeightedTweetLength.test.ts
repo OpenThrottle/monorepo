@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { getWeightedTweetLength } from '../getWeightedTweetLength.ts';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('getWeightedTweetLength', () => {
   it('counts plain ASCII one per character', () => {
     expect(getWeightedTweetLength('hello world')).toBe(11);
@@ -40,5 +44,21 @@ describe('getWeightedTweetLength', () => {
 
   it('counts curly quotes and dashes as 1', () => {
     expect(getWeightedTweetLength('“a—b”')).toBe(5);
+  });
+});
+
+describe('getWeightedTweetLength trailing URL punctuation', () => {
+  it('weighs a run of mixed trailing punctuation as plain text', () => {
+    expect(getWeightedTweetLength(`openthrottle.ai/docs?!".`)).toBe(23 + 4);
+  });
+
+  it('keeps punctuation that is not trailing inside the URL', () => {
+    expect(getWeightedTweetLength('https://x.co/a!b')).toBe(23);
+  });
+
+  it('stays linear on a long run of ! before a non-punctuation suffix', () => {
+    expect(
+      getWeightedTweetLength(`https://x.co/${'!'.repeat(ATTACK_LENGTH)}a`),
+    ).toBe(23);
   });
 });

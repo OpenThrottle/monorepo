@@ -7,6 +7,8 @@
 
 import { createHash } from 'node:crypto';
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import type { ConventionReviewReport } from '../types/review.ts';
 import type { UiVerificationRecord } from '../types/ui-verification.ts';
 import { withConventionReview } from './plan-run-pr-review.ts';
@@ -513,5 +515,5 @@ export const replacePlanRunPrBodyRegion = (params: {
 
   return region.owner === 'empty'
     ? replacement
-    : `${region.before}${replacement.replace(/\n+$/, '')}${region.after}`;
+    : `${region.before}${trimEndChars(replacement, '\n')}${region.after}`;
 };

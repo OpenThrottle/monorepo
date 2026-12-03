@@ -109,7 +109,17 @@ function wholeWordPattern(word: string): RegExp {
   return new RegExp(`\\b${escaped}\\b`, 'g');
 }
 
-const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+/**
+ * @description An email address. The lookbehind lets a match start only at the
+ * first character of a local-part run: without it a long run of local-part
+ * characters with no `@` is rescanned from every index (quadratic; CodeQL
+ * js/polynomial-redos). It matches exactly what the pattern without it did,
+ * because the local part cannot contain `@`, so any match starting mid-run
+ * shares its `@` and domain with the match starting at the run's first
+ * character.
+ */
+const EMAIL_PATTERN =
+  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 
 /**
  * @description Secrets that must never reach a fixture: Anthropic/OpenAI keys, GitHub

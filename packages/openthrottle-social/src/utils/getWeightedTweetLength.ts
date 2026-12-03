@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import {
   LIGHT_CODE_POINT_RANGES,
   TWEET_URL_WEIGHT,
@@ -11,8 +13,12 @@ import {
 const URL_PATTERN =
   /https?:\/\/\S+|\b(?:[a-z0-9-]+\.)+(?:ai|app|co|com|dev|io|net|org|sh)\b(?:\/\S*)?/giu;
 
-/** @description Punctuation X leaves outside a URL when it ends one. */
-const TRAILING_URL_PUNCTUATION = /[.,!?:;)\]'"]+$/u;
+/**
+ * @description Punctuation X leaves outside a URL when it ends one. A character
+ * set for `trimEndChars`: `/[…]+$/` is quadratic on a long run of `!` (CodeQL
+ * js/polynomial-redos).
+ */
+const TRAILING_URL_PUNCTUATION = `.,!?:;)]'"`;
 
 const EMOJI_PATTERN = /\p{Extended_Pictographic}|\p{Regional_Indicator}|⃣/u;
 
@@ -57,8 +63,8 @@ export const getWeightedTweetLength = (text: string): number => {
 
   for (const match of normalized.matchAll(URL_PATTERN)) {
     const start = match.index;
-    const trailing = TRAILING_URL_PUNCTUATION.exec(match[0])?.[0] ?? '';
-    const url = match[0].slice(0, match[0].length - trailing.length);
+    const url = trimEndChars(match[0], TRAILING_URL_PUNCTUATION);
+    const trailing = match[0].slice(url.length);
 
     weight += getPlainTextWeight(normalized.slice(cursor, start));
     weight += url.length > 0 ? TWEET_URL_WEIGHT : 0;
