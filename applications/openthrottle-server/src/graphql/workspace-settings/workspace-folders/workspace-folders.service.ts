@@ -30,6 +30,7 @@ import {
   RepositoryCheckoutsRepository,
 } from '@openthrottle/nestjs-repositories-server';
 import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
+import { trimChars } from '@openthrottle/nodejs-utils';
 import { resolveForeignWorkspaceContext } from '@openthrottle/openthrottle-agentic-utils';
 import {
   toContainerPath,
@@ -125,10 +126,7 @@ const MAX_CLONE_COLLISION_SUFFIX = 50;
 const execFileAsync = promisify(execFile);
 /** @description Restrict a derived folder name to a safe single path segment. */
 const sanitizeCloneDirName = (name: string): string | null => {
-  const safe = name
-    .trim()
-    .replace(/[^A-Za-z0-9._-]/g, '-')
-    .replace(/^-+|-+$/g, '');
+  const safe = trimChars(name.trim().replace(/[^A-Za-z0-9._-]/g, '-'), '-');
   return safe !== '' && safe !== '.' && safe !== '..' ? safe : null;
 };
 

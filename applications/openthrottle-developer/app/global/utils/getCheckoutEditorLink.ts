@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import { WorkspaceEditorId } from '~/__generated__/graphql';
 import { getWorkspaceEditorDeepLink } from '~/global/config/workspace-editor-deep-links';
 
@@ -39,7 +41,7 @@ const resolveCheckoutFilePath = (
   if (path.startsWith('/')) {
     return path;
   }
-  const root = filesystemPath.replace(/\/+$/, '');
+  const root = trimEndChars(filesystemPath, '/');
   const relative = path.replace(/^\.\//, '');
 
   return `${root}/${relative}`;

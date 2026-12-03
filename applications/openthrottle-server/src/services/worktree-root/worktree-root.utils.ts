@@ -27,6 +27,8 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, isAbsolute, join } from 'node:path';
 
+import { trimChars, trimEndChars } from '@openthrottle/nodejs-utils';
+
 import { expandHome } from '../paths/expand-home/expand-home.utils.ts';
 import {
   DEFAULT_WORKTREE_ROOT_RELATIVE_PATH,
@@ -44,9 +46,7 @@ import type {
  * the root.
  */
 const safeSegment = (value: string): string | null => {
-  const replaced = value
-    .replace(/[^A-Za-z0-9._-]/g, '-')
-    .replace(/^-+|-+$/g, '');
+  const replaced = trimChars(value.replace(/[^A-Za-z0-9._-]/g, '-'), '-');
   return replaced === '' || replaced === '.' || replaced === '..'
     ? null
     : replaced;
@@ -78,7 +78,7 @@ export const repositoryNamespace = (
 
 /** @description Strips trailing slashes the way the script's `${_root%/}` does, without emptying an absolute `/`. */
 const stripTrailingSlashes = (value: string): string => {
-  const stripped = value.replace(/\/+$/, '');
+  const stripped = trimEndChars(value, '/');
   return stripped === '' ? '/' : stripped;
 };
 
@@ -106,7 +106,7 @@ const cleanEnvValue = (raw: string): string => {
     return withoutCr.slice(1, closing);
   }
 
-  return withoutCr.replace(/\s+#.*$/, '').trim();
+  return withoutCr.replace(/\s#.*$/, '').trim();
 };
 
 /**

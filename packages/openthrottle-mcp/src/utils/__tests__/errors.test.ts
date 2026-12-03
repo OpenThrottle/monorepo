@@ -148,6 +148,17 @@ describe('extractApplicationErrorDetail', () => {
     expect(extractApplicationErrorDetail('GraphQL errors: unknown')).toBeNull();
   });
 
+  it('skips whitespace and blank lines between the prefix and the detail', () => {
+    expect(
+      extractApplicationErrorDetail('GraphQL errors:   \n  Bad thing  '),
+    ).toBe('Bad thing');
+    expect(
+      extractApplicationErrorDetail(
+        'openthrottle-server GraphQL error 400:\n\nBad input',
+      ),
+    ).toBe('Bad input');
+  });
+
   it('returns only the first line, dropping any multi-line stack text', () => {
     expect(
       extractApplicationErrorDetail(

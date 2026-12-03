@@ -201,7 +201,7 @@ const readObjectValue = (source: string, key: string): string | undefined => {
  * instead of rendering a row of empty boxes.
  */
 const CHILDREN_BEARING_TYPES =
-  /\bchildren\b|ComponentPropsWithoutRef|ComponentProps\b|PropsWithChildren|[A-Za-z]*HTMLAttributes/;
+  /\bchildren\b|ComponentPropsWithoutRef|ComponentProps\b|PropsWithChildren|HTMLAttributes/;
 
 /**
  * @description HTML void elements take no children — `<input>{'x'}</input>` is a React

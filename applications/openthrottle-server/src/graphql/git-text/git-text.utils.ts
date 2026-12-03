@@ -1,3 +1,5 @@
+import { trimChars, trimEndChars } from '@openthrottle/nodejs-utils';
+
 import {
   ATTRIBUTION_ALTERNATION,
   BRANCH_PREFIX,
@@ -81,12 +83,9 @@ export function wrapText(text: string, width: number): string {
 
 /** @description A git-safe branch name for a plan: `ot/<slug>-<first 8 of its id>`. */
 export function branchNameFor(plan: GitTextPlan): string {
-  const slug = plan.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/gu, '-')
-    .replace(/^-+|-+$/gu, '')
-    .slice(0, BRANCH_SLUG_MAX)
-    .replace(/-+$/u, '');
+  const dashed = plan.title.toLowerCase().replace(/[^a-z0-9]+/gu, '-');
+  const trimmed = trimChars(dashed, '-');
+  const slug = trimEndChars(trimmed.slice(0, BRANCH_SLUG_MAX), '-');
   const suffix = plan.id.slice(0, 8);
 
   return slug === ''
@@ -107,7 +106,7 @@ export function conventionalHeader(
   const cleaned = stripAttributionInline(title.trim().replace(/\s+/gu, ' '));
   const subject = cleaned.charAt(0).toLowerCase() + cleaned.slice(1);
   const prefix = scope == null ? type : `${type}(${scope})`;
-  const header = `${prefix}: ${subject.replace(/\.+$/u, '')}`;
+  const header = `${prefix}: ${trimEndChars(subject, '.')}`;
 
   return header.length <= COMMIT_LINE_MAX
     ? header

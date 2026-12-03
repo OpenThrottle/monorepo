@@ -14,6 +14,15 @@ describe('stripMarkdownJsonFence', () => {
     ).toBe('{"tool":"health"}');
   });
 
+  test('strips whitespace around the inner JSON of a fence', () => {
+    expect(
+      stripMarkdownJsonFence('```JSON  \n\n  {"tool":"health"}  \n\n  ```'),
+    ).toBe('{"tool":"health"}');
+    expect(stripMarkdownJsonFence('```\n{"a":1}\n{"b":2}\n```')).toBe(
+      '{"a":1}\n{"b":2}',
+    );
+  });
+
   test('returns trimmed text when not fenced', () => {
     expect(stripMarkdownJsonFence('  {"tool":"health"}  ')).toBe(
       '{"tool":"health"}',

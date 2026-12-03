@@ -7,6 +7,7 @@ import {
   sumUsage,
 } from '@openthrottle/agentic-token-usage';
 import { isRecord } from '@openthrottle/nodejs-utils';
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 import { getOpenThrottleRoot } from '@openthrottle/openthrottle-agentic-utils';
 
 import {
@@ -30,7 +31,7 @@ import type { PermissionDenial } from './scheduled-agent-jobs.types.ts';
  */
 const normalizeDirectoryIdentity = (cwd: string): string => {
   const trimmed = cwd.trim();
-  const stripped = trimmed.replace(/[/\\]+$/u, '');
+  const stripped = trimEndChars(trimmed, '/\\');
 
   return stripped === '' ? trimmed : stripped;
 };

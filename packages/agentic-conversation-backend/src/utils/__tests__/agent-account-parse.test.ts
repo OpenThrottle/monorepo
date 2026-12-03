@@ -115,6 +115,35 @@ describe('toCursorAgentAccount', () => {
     });
   });
 
+  describe('when the team line is padded or wrapped', () => {
+    it.each([
+      ['extra spaces', 'Logged in as a@b.co\nTeam:   Acme Corp   (id 77)\n'],
+      [
+        'no space before the id',
+        'Logged in as a@b.co\nTEAM: Acme Corp(id 77)\n',
+      ],
+      [
+        'the id on the next line',
+        'Logged in as a@b.co\nTeam: Acme Corp\n  (id 77)\n',
+      ],
+      ['spaced id', 'Logged in as a@b.co\nTeam: Acme Corp (id   77)\n'],
+    ])('reads the name and id with %s', (_label, text) => {
+      expect(toCursorAgentAccount(text, false)).toMatchObject({
+        orgId: '77',
+        orgName: 'Acme Corp',
+      });
+    });
+
+    it('does not read a team whose id is not on the same entry', () => {
+      expect(
+        toCursorAgentAccount(
+          'Logged in as a@b.co\nTeam: Acme\nfoo (id 9)\n',
+          false,
+        ),
+      ).toMatchObject({ orgId: null, orgName: null });
+    });
+  });
+
   describe('when logged in without a team', () => {
     it('leaves the org null', () => {
       expect(

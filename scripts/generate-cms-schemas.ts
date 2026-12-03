@@ -60,7 +60,7 @@ export const CMS_SCHEMAS_MANIFEST = 'schema-manifest.json';
 export const cmsSchemaFileName = (typename: string): string => {
   const kebab = typename
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .replace(/([A-Z])(?=[A-Z][a-z])/g, '$1-')
     .toLowerCase();
 
   return `schema.${kebab}.json`;

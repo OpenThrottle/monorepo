@@ -12,6 +12,7 @@
     "@nestjs/common": "catalog:",
     "@nestjs/config": "catalog:",
     "@openthrottle/nestjs-modules": "workspace:^",
+    "@openthrottle/nodejs-utils": "workspace:^",
     "bullmq": "catalog:",
     "joi": "catalog:"
   },

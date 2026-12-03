@@ -22,6 +22,21 @@ const DEFAULT_REDIS_HOST = 'localhost';
 const DEFAULT_REDIS_PORT = 6011;
 const SCAN_BATCH_SIZE = 500;
 
+/** @description Drops trailing `-` characters (a linear stand-in for `/-+$/`, which is quadratic on a long run). */
+const trimTrailingDashes = (value: string | undefined): string | undefined => {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  let end = value.length;
+
+  while (end > 0 && value.charAt(end - 1) === '-') {
+    end -= 1;
+  }
+
+  return value.slice(0, end);
+};
+
 /**
  * @description Mirrors `resolveQueuePrefix()` in `@openthrottle/nestjs-bullmq`: `OT_QUEUE_PREFIX`
  * wins, else `bull:` + `OT_CONTAINER_PREFIX` minus trailing dashes, else BullMQ's bare `bull`.
@@ -33,7 +48,7 @@ export const resolveWorktreeQueuePrefix = (
   const explicit = env.OT_QUEUE_PREFIX?.trim();
   if (explicit) return explicit;
 
-  const containerPrefix = env.OT_CONTAINER_PREFIX?.trim().replace(/-+$/, '');
+  const containerPrefix = trimTrailingDashes(env.OT_CONTAINER_PREFIX?.trim());
   if (containerPrefix) return `bull:${containerPrefix}`;
 
   return 'bull';

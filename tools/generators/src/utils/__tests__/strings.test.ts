@@ -66,6 +66,11 @@ describe('toConstantCase', () => {
     expect(toConstantCase('plans')).toBe('PLANS');
   });
 
+  test('trims leading and trailing underscores from every source', () => {
+    expect(toConstantCase('__a-')).toBe('A');
+    expect(toConstantCase('_')).toBe('');
+  });
+
   test('collapses repeated and edge separators', () => {
     expect(toConstantCase('--a__b  c-')).toBe('A_B_C');
   });

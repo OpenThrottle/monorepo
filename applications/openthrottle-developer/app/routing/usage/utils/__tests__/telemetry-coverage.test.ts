@@ -50,6 +50,7 @@ describe('repoDisplayName', () => {
     ['git@github.com:OpenThrottle/monorepo.git', 'OpenThrottle/monorepo'],
     ['ssh://git@host.example/org/repo.git', 'org/repo'],
     ['https://gitlab.com/group/sub/repo.git', 'sub/repo'],
+    ['https://github.com/OpenThrottle/monorepo///', 'OpenThrottle/monorepo'],
   ])('derives org/repo from %s', (url, expected) => {
     expect(repoDisplayName(url)).toBe(expected);
   });

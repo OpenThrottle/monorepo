@@ -1,4 +1,5 @@
 import { isRecord } from '@openthrottle/nodejs-utils';
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 
 import {
   CREDENTIAL_KEY_PATTERN,
@@ -91,7 +92,10 @@ export const truncateBytes = (
     return text;
   }
 
-  const kept = bytes.subarray(0, maxBytes).toString('utf8').replace(/�+$/u, '');
+  const kept = trimEndChars(
+    bytes.subarray(0, maxBytes).toString('utf8'),
+    '\ufffd',
+  );
   const removed = bytes.length - Buffer.byteLength(kept, 'utf8');
 
   return `${kept}…[${label} ${removed} bytes]`;

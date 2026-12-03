@@ -62,6 +62,15 @@ describe('getCommanderIdFromPath', () => {
     );
     expect(getCommanderIdFromPath('/')).toBe('nav-home');
   });
+
+  test('ignores leading and trailing slashes, query and hash', () => {
+    expect(getCommanderIdFromPath('//settings/agents///')).toBe(
+      'nav-settings-agents',
+    );
+    expect(getCommanderIdFromPath('/dashboard/?tab=1#top')).toBe(
+      'nav-dashboard',
+    );
+  });
 });
 
 describe('buildCommanderGroupsFromNavigation', () => {

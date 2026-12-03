@@ -10,7 +10,25 @@ import type { WorkspaceEditorIdValue } from '../workspace-editor-id.enum.ts';
 
 const MAX_CONTACT_DISPLAY_NAME_LEN = 256;
 const MAX_CONTACT_EMAIL_LEN = 320;
-const CONTACT_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_EMAIL_PART_REGEX = /^[^\s@]+$/;
+
+/**
+ * @description True for `local@domain.tld`: no whitespace, exactly one `@`, and a `.` in the
+ * domain with at least one character on each side. Split by hand because the one-regex form
+ * (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) backtracks quadratically on a long run of dots.
+ */
+const isContactEmail = (value: string): boolean => {
+  const at = value.indexOf('@');
+  if (at === -1) return false;
+
+  const local = value.slice(0, at);
+  const domain = value.slice(at + 1);
+  if (!CONTACT_EMAIL_PART_REGEX.test(local)) return false;
+  if (!CONTACT_EMAIL_PART_REGEX.test(domain)) return false;
+
+  const firstDot = domain.indexOf('.', 1);
+  return firstDot !== -1 && firstDot <= domain.length - 2;
+};
 
 /**
  * @description Validates optional contact display name; returns null when omitted or blank.
@@ -43,7 +61,7 @@ export const validateContactEmail = (
       `contactEmail must be at most ${MAX_CONTACT_EMAIL_LEN} characters`,
     );
   }
-  if (!CONTACT_EMAIL_REGEX.test(trimmed)) {
+  if (!isContactEmail(trimmed)) {
     throw new Error('contactEmail must be a valid email address');
   }
   return trimmed;

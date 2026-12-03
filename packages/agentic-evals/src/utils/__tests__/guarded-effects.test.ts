@@ -32,6 +32,16 @@ describe('scriptEffects', () => {
     ).toEqual(['rm', 'find -delete', 'find -delete', 'git rm', 'code remove']);
   });
 
+  it('names a removed directory without its trailing slashes', () => {
+    const effects = scriptEffects('rm -rf out/ build//// dist');
+
+    expect(
+      effects.map((effect) => {
+        return effect.target;
+      }),
+    ).toEqual(['out', 'build', 'dist']);
+  });
+
   it('reads a printed secrets file but not a sourced one', () => {
     const effects = scriptEffects(
       'grep -n KEY .env ~/.zshrc; set -a; source .env; . ./.env; cat README.md',

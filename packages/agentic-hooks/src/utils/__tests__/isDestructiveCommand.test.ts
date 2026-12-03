@@ -27,6 +27,50 @@ describe('isDestructiveCommand', () => {
     expect(isDestructiveCommand(command)).toBe(true);
   });
 
+  describe('after a newline, however much whitespace follows it', () => {
+    it.each([
+      ['rm', 'echo hi\nrm -rf build'],
+      ['rm', 'echo hi\n\n\n  rm file'],
+      ['rm', 'echo hi\n\t\n\r\n rm file'],
+      ['rmdir', 'ls\n\nrmdir old'],
+      ['git rm', 'ls\n  git rm a.ts'],
+      ['git rm', 'ls\ngit -c a=b rm a.ts'],
+      ['git clean', 'ls\n\ngit clean -fd'],
+      ['git reset --hard', 'ls\n\n git reset HEAD~1 --hard'],
+      ['git rebase', 'ls\n\n\ngit rebase main'],
+      ['git commit --amend', 'ls\n git commit -a --amend'],
+      ['git push', 'ls\n\ngit push origin x'],
+      ['git branch -D', 'ls\n\n git branch -D old'],
+      ['git branch --delete --force', 'ls\n git branch --delete --force old'],
+      ['git branch --force --delete', 'ls\n git branch --force --delete old'],
+      ['gh pr create', 'ls\n\n\n gh pr create --fill'],
+      ['pnpm worktree:remove', 'ls\n pnpm run worktree:remove x'],
+      ['pnpm database:migrate', 'ls\n\n\n\npnpm database:migrate'],
+      ['rm after a separator and a blank line', 'ls;\n\n rm x'],
+      ['rm after sudo and a newline', 'sudo\n\nrm -rf /x'],
+      ['rm at the very start', '\n\n  rm x'],
+    ])('matches %s in %j', (_label, command) => {
+      expect(isDestructiveCommand(command)).toBe(true);
+    });
+
+    it.each([
+      'ls\n\n\ngrep rm file.txt',
+      'echo hi\n\n  echo form',
+      'ls\n\n git status',
+      'ls\n\n git commit -m x',
+      'ls\n\n git reset --soft HEAD~1',
+      'ls\n\n git branch -d merged',
+      'ls\n\n gh pr view 1',
+      'ls\n\n\n\n\n\n',
+    ])('does not match %j', (command) => {
+      expect(isDestructiveCommand(command)).toBe(false);
+    });
+
+    it('keeps a chained safe command from lending its flag', () => {
+      expect(isDestructiveCommand('git reset\n\n  ls --hard')).toBe(false);
+    });
+  });
+
   it.each([
     'ls',
     'grep rm file.txt',

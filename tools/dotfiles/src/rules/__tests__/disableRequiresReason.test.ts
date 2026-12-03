@@ -45,8 +45,14 @@ ruleTester.run('disable-requires-reason', disableRequiresReason, {
       code: '/* eslint-disable no-console -- */\nconst a = 1;',
       errors: [{ messageId: 'missingReason' }],
     },
+    {
+      // Asterisks that only close the comment are not a reason.
+      code: '/* eslint-disable no-console -- ***/\nconst a = 1;',
+      errors: [{ messageId: 'missingReason' }],
+    },
   ],
   valid: [
+    '/* eslint-disable no-console -- generated **/\nconst a = 1;',
     '// eslint-disable-next-line no-console -- CLI output is the product\nconsole.log(1);',
     'console.log(1); // eslint-disable-line no-console -- CLI output',
     '/* eslint-disable no-console -- generated file */\nconst a = 1;',

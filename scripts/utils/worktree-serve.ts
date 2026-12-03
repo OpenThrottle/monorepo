@@ -414,7 +414,7 @@ export const parseProcessTable = (output: string): ProcessRow[] => {
   const rows: ProcessRow[] = [];
 
   for (const line of output.split('\n')) {
-    const match = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/.exec(line);
+    const match = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S.*|)$/.exec(line);
 
     if (
       match?.[1] !== undefined &&

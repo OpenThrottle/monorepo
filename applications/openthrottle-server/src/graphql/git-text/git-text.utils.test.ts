@@ -120,6 +120,15 @@ describe('branchNameFor', () => {
     );
   });
 
+  it('trims separators at both ends and where the slug is cut short', () => {
+    expect(branchNameFor({ ...plan, title: '--Hello, World!--' })).toBe(
+      'ot/hello-world-ea4347bf',
+    );
+    expect(branchNameFor({ ...plan, title: `${'a'.repeat(47)} b` })).toBe(
+      `ot/${'a'.repeat(47)}-ea4347bf`,
+    );
+  });
+
   it('falls back to the id alone when the title has nothing sluggable', () => {
     expect(branchNameFor({ ...plan, title: '!!!' })).toBe('ot/ea4347bf');
   });
@@ -198,6 +207,9 @@ describe('pull request drafts', () => {
 describe('scope', () => {
   it('omits the scope when there is none, the portable default', () => {
     expect(conventionalHeader('fix', null, 'Handle it')).toBe('fix: handle it');
+    expect(conventionalHeader('fix', null, 'Handle it...')).toBe(
+      'fix: handle it',
+    );
     expect(pullRequestTitleFor(plan, null)).toBe(
       'feat: source control: forge abstraction & PR sync',
     );

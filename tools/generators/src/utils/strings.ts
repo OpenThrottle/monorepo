@@ -1,3 +1,5 @@
+import { trimChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description Splits a comma-separated string into normalized values.
  * Trims each item and drops empty entries, so `a,b`, `a, b` and `a,,b` all
@@ -17,9 +19,9 @@ export const parseCommaSeparatedValues = (value: string): string[] => {
  * lodash `snakeCase`, digits stay attached to their word (`v2`, not `v_2`).
  */
 export const toConstantCase = (value: string): string => {
-  return value
+  const words = value
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-    .replace(/[^A-Za-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .toUpperCase();
+    .replace(/[^A-Za-z0-9]+/g, '_');
+
+  return trimChars(words, '_').toUpperCase();
 };

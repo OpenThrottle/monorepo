@@ -56,10 +56,12 @@ const compare = (a, b) => {
  * this script cannot parse is reported rather than silently passed.
  */
 const satisfiesComparator = (version, comparator) => {
-  const match = /^(>=|<=|>|<|=)?\s*(.+)$/.exec(comparator);
-  if (match === null) return null;
-  const operator = match[1] ?? '=';
-  const bound = parseVersion(match[2]);
+  // Longest operators first, so `>=` is not read as `>` followed by `=1`.
+  const found = ['>=', '<=', '>', '<', '='].find((candidate) => {
+    return comparator.startsWith(candidate);
+  });
+  const operator = found ?? '=';
+  const bound = parseVersion(comparator.slice(found?.length ?? 0));
   if (bound === null) return null;
   const order = compare(version, bound);
   if (operator === '>=') return order >= 0;

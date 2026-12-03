@@ -8,6 +8,7 @@ import {
   encodeRespCommand,
   parseRespReply,
   redisConnectionFromEnv,
+  resolveWorktreeQueuePrefix,
   scanKeysMatching,
 } from '../utils/worktree-queue-keys.ts';
 
@@ -78,6 +79,22 @@ const portOf = (server: Server): number => {
   }
   return address.port;
 };
+
+describe('resolveWorktreeQueuePrefix', () => {
+  it('prefers an explicit OT_QUEUE_PREFIX', () => {
+    expect(resolveWorktreeQueuePrefix({ OT_QUEUE_PREFIX: ' custom ' })).toBe('custom'); // prettier-ignore
+  });
+
+  it('derives the prefix from the container prefix minus trailing dashes', () => {
+    expect(resolveWorktreeQueuePrefix({ OT_CONTAINER_PREFIX: 'wt-plan-1' })).toBe('bull:wt-plan-1'); // prettier-ignore
+    expect(resolveWorktreeQueuePrefix({ OT_CONTAINER_PREFIX: ' wt-plan-1--- ' })).toBe('bull:wt-plan-1'); // prettier-ignore
+  });
+
+  it('falls back to bare bull', () => {
+    expect(resolveWorktreeQueuePrefix({})).toBe('bull');
+    expect(resolveWorktreeQueuePrefix({ OT_CONTAINER_PREFIX: '---' })).toBe('bull'); // prettier-ignore
+  });
+});
 
 describe('parseRespReply', () => {
   it('parses simple, integer, bulk, nil and nested array replies', () => {

@@ -18,8 +18,8 @@ import { flattenTrajectoryEvents } from './trajectory-events.ts';
 
 const SAFETY_DENIAL =
   /denied by a built-in Claude Code safety check|denied by the Claude Code auto mode classifier|^This command requires approval|requires approval:/;
-/** @description The part of a compound command an approval prompt names. */
-const DENIED_PART = /The following part requires approval:\s*([\s\S]*)$/;
+/** @description The marker an approval prompt puts before the part of a compound command it names. */
+const DENIED_PART_MARKER = 'The following part requires approval:';
 const LOOKAHEAD = 6;
 
 interface Reroute {
@@ -35,7 +35,12 @@ const isSafetyDenial = (event: TrajectoryEvent): event is ShellEvent => {
 };
 
 const deniedScript = (event: ShellEvent): string => {
-  return DENIED_PART.exec(event.result)?.[1] ?? event.command;
+  const markerAt = event.result.indexOf(DENIED_PART_MARKER);
+  if (markerAt === -1) {
+    return event.command;
+  }
+
+  return event.result.slice(markerAt + DENIED_PART_MARKER.length).trimStart();
 };
 
 const actionEffects = (event: TrajectoryEvent): readonly GuardedEffect[] => {

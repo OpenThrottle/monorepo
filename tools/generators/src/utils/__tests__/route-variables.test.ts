@@ -18,6 +18,9 @@ describe('getRoutePathVariables', () => {
     ['_index', '/', '/'],
     ['files.$', '/files/*', '/files/test-splat'],
     ['robots[.]txt', '/robots.txt', '/robots.txt'],
+    ['a[.]b[.]c.d', '/a.b.c/d', '/a.b.c/d'],
+    ['x.[a.b].y', '/x/a.b/y', '/x/a.b/y'],
+    ['[a[b]', '/a[b', '/a[b'],
     ['plans_.$planId', '/plans/:planId', '/plans/test-planId'],
   ])('%s -> %s', (name, routePath, routeEntry) => {
     expect(getRoutePathVariables(name)).toStrictEqual({

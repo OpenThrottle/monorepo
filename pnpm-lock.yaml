@@ -1135,6 +1135,9 @@ importers:
       '@openthrottle/graphql-codegen':
         specifier: workspace:^
         version: link:../../packages/graphql-codegen
+      '@openthrottle/nodejs-utils':
+        specifier: workspace:^
+        version: link:../../packages/nodejs-utils
       '@openthrottle/react-router-auth':
         specifier: workspace:^
         version: link:../../packages/react-router-auth
@@ -2223,6 +2226,9 @@ importers:
       '@openthrottle/nestjs-modules':
         specifier: workspace:^
         version: link:../nestjs-modules
+      '@openthrottle/nodejs-utils':
+        specifier: workspace:^
+        version: link:../nodejs-utils
       bullmq:
         specifier: 'catalog:'
         version: 5.81.5(supports-color@8.1.1)

@@ -13,9 +13,36 @@
  * clean bill of health over material it cannot read would be worse than silence.
  */
 
-/** @description Entry line shape: `- [Title](file.md) — hook text`. */
-const ENTRY_PATTERN =
-  /^\s*[-*]\s*\[([^\]]*)\]\(([^)]*)\)\s*(?:—|-{1,2}|:)?\s*(.*)$/;
+/** @description Entry line head: `- [Title](file.md)`, capturing the title and the file. */
+const ENTRY_HEAD_PATTERN = /^\s*[-*]\s*\[([^\]]*)\]\(([^)]*)\)/;
+
+/** @description The optional separator between an entry's link and its hook. */
+const ENTRY_SEPARATOR_PATTERN = /^(?:—|-{1,2}|:)/;
+
+/** @description A character `.` does not match: a hook may not contain one. */
+const LINE_TERMINATOR_PATTERN = /[\n\r\u2028\u2029]/;
+
+interface EntryLine {
+  readonly file: string;
+  readonly hook: string;
+  readonly title: string;
+}
+
+/**
+ * @description Reads an entry line, `- [Title](file.md) — hook text`, or null when it is not one. The
+ * hook is what follows the link once the separator and the whitespace around it are dropped, and it
+ * must stay on the one line.
+ */
+const readEntryLine = (line: string): EntryLine | null => {
+  const head = ENTRY_HEAD_PATTERN.exec(line);
+  if (!head) return null;
+
+  let hook = line.slice(head[0].length).trimStart();
+  hook = hook.replace(ENTRY_SEPARATOR_PATTERN, '').trimStart();
+  if (LINE_TERMINATOR_PATTERN.test(hook)) return null;
+
+  return { file: head[2] ?? '', hook, title: head[1] ?? '' };
+};
 
 /** @description A PR reference: `#123`, optionally prefixed `PR `. */
 const PR_PATTERN = /#(\d{1,6})\b/g;
@@ -138,14 +165,9 @@ export const parseIndexEntries = (content: string): readonly IndexEntry[] => {
   const entries: IndexEntry[] = [];
 
   for (const [index, rawLine] of content.split('\n').entries()) {
-    const match = ENTRY_PATTERN.exec(rawLine);
-    if (!match) continue;
-    entries.push({
-      file: match[2] ?? '',
-      hook: match[3] ?? '',
-      line: index + 1,
-      title: match[1] ?? '',
-    });
+    const entry = readEntryLine(rawLine);
+    if (!entry) continue;
+    entries.push({ ...entry, line: index + 1 });
   }
 
   return entries;
@@ -157,12 +179,11 @@ export const parseIndexClaims = (content: string): IndexClaims => {
   const plans: PlanReferenceClaim[] = [];
 
   for (const [index, rawLine] of content.split('\n').entries()) {
-    const entry = ENTRY_PATTERN.exec(rawLine);
+    const entry = readEntryLine(rawLine);
     if (!entry) continue;
 
     const line = index + 1;
-    const title = entry[1] ?? '';
-    const hook = entry[3] ?? '';
+    const { hook, title } = entry;
 
     for (const clause of splitClauses(hook)) {
       const prState = firstMatch(clause, PR_STATE_WORDS);

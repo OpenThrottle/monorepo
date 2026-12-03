@@ -1,3 +1,4 @@
+import { trimChars } from '@openthrottle/nodejs-utils';
 import type {
   CommanderGroup,
   CommanderItem,
@@ -54,10 +55,7 @@ const getPathFromTo = (to: LinkProps['to']): string => {
  * special-cased to `nav-home` rather than a bare `nav-`.
  */
 export const getCommanderIdFromPath = (path: string): string => {
-  const slug = path
-    .split('?')[0]!
-    .split('#')[0]!
-    .replace(/^\/+|\/+$/g, '')
+  const slug = trimChars(path.split('?')[0]!.split('#')[0]!, '/')
     .replace(/[^a-z0-9]+/gi, '-')
     .toLowerCase();
 

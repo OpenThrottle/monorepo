@@ -4,6 +4,8 @@
  */
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import { hashSecret } from '../service-account-credentials/secret/secret.utils.ts';
 import {
   OAUTH_ACCESS_TOKEN_PREFIX,
@@ -25,11 +27,12 @@ const TOKEN_PART_PATTERN = /^[a-f0-9]+$/;
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
 
 const base64Url = (bytes: Buffer): string => {
-  return bytes
+  const encoded = bytes
     .toString('base64')
     .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '');
+    .replace(/\//g, '_');
+
+  return trimEndChars(encoded, '=');
 };
 
 const tokenPrefixFor = (kind: OAuthTokenKind): string => {

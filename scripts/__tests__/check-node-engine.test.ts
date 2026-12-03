@@ -51,6 +51,18 @@ describe('satisfies', () => {
     expect(satisfies([24, 15, 0], '^24.15.0')).toBeNull();
   });
 
+  it('applies each comparison operator to the bound', () => {
+    expect(satisfies([22, 22, 3], '>=22.22.3')).toBe(true);
+    expect(satisfies([22, 22, 2], '>=22.22.3')).toBe(false);
+    expect(satisfies([22, 22, 3], '>22.22.3')).toBe(false);
+    expect(satisfies([22, 22, 3], '<=22.22.3')).toBe(true);
+    expect(satisfies([22, 22, 3], '<23')).toBe(true);
+    expect(satisfies([23, 0, 0], '<23')).toBe(false);
+    expect(satisfies([22, 0, 0], '=22')).toBe(true);
+    expect(satisfies([22, 0, 0], '22.x')).toBe(true);
+    expect(satisfies([22, 0, 0], '>=')).toBeNull();
+  });
+
   it('requires every comparator in an alternative to hold', () => {
     expect(satisfies([23, 0, 0], '>=22.22.3 <23')).toBe(false);
   });

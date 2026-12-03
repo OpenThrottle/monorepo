@@ -21,7 +21,8 @@ import { CLAUDE_ACTIVE_CREDENTIALS } from './claude-auth-status.ts';
 // eslint-disable-next-line no-control-regex -- strips terminal colour codes from CLI output
 const ANSI_PATTERN = /\u001b\[[0-9;]*m/g;
 const CURSOR_EMAIL_PATTERN = /logged in as\s+(\S+@\S+)/i;
-const CURSOR_TEAM_PATTERN = /team:\s*(.+?)\s*\(id\s*([^)\s]+)\)/i;
+const CURSOR_TEAM_PATTERN =
+  /team:\s*(\S.*?)(?:[\n\r\u2028\u2029]\s*)?\(id\s*([^)\s]+)\)/i;
 const CODEX_API_KEY_MODES = new Set(['api_key', 'apikey']);
 
 function readJsonRecord(text: string): Record<string, unknown> | null {
@@ -147,7 +148,7 @@ export function toCursorAgentAccount(
     externalAccountId: email,
     kind: 'identified',
     orgId: team?.[2] ?? null,
-    orgName: team?.[1] ?? null,
+    orgName: team?.[1]?.trimEnd() ?? null,
     plan: null,
     provider,
   };

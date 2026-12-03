@@ -6,6 +6,8 @@
  * them in lockstep when either changes.
  */
 
+import { trimChars } from '@openthrottle/nodejs-utils';
+
 import type {
   AtifObservationResult,
   AtifStep,
@@ -41,6 +43,9 @@ export const DEFAULT_TRAJECTORY_LIMITS: TrajectoryLimits = {
 /** @description Room kept for the elision marker so a capped observation still fits its limit. */
 const MARKER_RESERVE_BYTES = 40;
 
+/** @description What the decoder writes for a byte sequence it could not read (U+FFFD). */
+const REPLACEMENT_CHARACTER = '\ufffd';
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: false });
 
@@ -57,7 +62,7 @@ const elisionMarker = (elidedBytes: number): string => {
  * result is always valid text.
  */
 const decodeWhole = (bytes: Uint8Array): string => {
-  return decoder.decode(bytes).replace(/^�+|�+$/g, '');
+  return trimChars(decoder.decode(bytes), REPLACEMENT_CHARACTER);
 };
 
 /**

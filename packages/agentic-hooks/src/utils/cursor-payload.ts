@@ -64,7 +64,7 @@ export const CURSOR_INVOCATION_PATHS = Object.freeze({
 } as const);
 
 /** @description Matches a prompt that opens with `/<command-name>`, capturing the name. */
-const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)\s*([\s\S]*)$/;
+const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)/;
 
 const readString = (value: unknown): string | null => {
   return typeof value === 'string' && value ? value : null;
@@ -135,7 +135,7 @@ const normalizeSlashCommand = (
   }
 
   return {
-    args: match?.[2] ?? '',
+    args: match ? prompt.slice(match[0].length).trimStart() : '',
     cwd: resolveCwd(payload),
     hook_event_name: 'beforeSubmitPrompt',
     invocation_path: CURSOR_INVOCATION_PATHS.SLASH,

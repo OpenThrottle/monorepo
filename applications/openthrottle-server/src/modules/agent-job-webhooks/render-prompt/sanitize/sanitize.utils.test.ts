@@ -4,7 +4,7 @@ import {
   MAX_REDACTION_DEPTH,
   REDACTED_MARKER,
 } from '../render-prompt.constants.ts';
-import { redactCredentialKeys } from './sanitize.utils.ts';
+import { redactCredentialKeys, truncateBytes } from './sanitize.utils.ts';
 
 describe('redactCredentialKeys', () => {
   describe('when the value is a primitive or null', () => {
@@ -56,6 +56,27 @@ describe('redactCredentialKeys', () => {
     it('drops an array branch', () => {
       expect(redactCredentialKeys([1], MAX_REDACTION_DEPTH)).toBe(
         REDACTED_MARKER,
+      );
+    });
+  });
+});
+
+describe('truncateBytes', () => {
+  describe('when the text fits', () => {
+    it('returns it unchanged', () => {
+      expect(truncateBytes('héllo', 10, 'output')).toBe('héllo');
+    });
+  });
+
+  describe('when the text is cut', () => {
+    it('keeps whole characters and reports the bytes removed', () => {
+      expect(truncateBytes('abcdef', 3, 'output')).toBe('abc…[output 3 bytes]');
+    });
+
+    it('drops a multi-byte character the cut split in half', () => {
+      // 'é' is two bytes, so a 4-byte cut keeps 'abc' plus half of it.
+      expect(truncateBytes('abcédef', 4, 'output')).toBe(
+        'abc…[output 5 bytes]',
       );
     });
   });

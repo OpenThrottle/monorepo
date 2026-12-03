@@ -21,6 +21,17 @@ const run = (input: {
 };
 
 describe('checkIndexIntegrity', () => {
+  it('reads a link whose title opens with extra brackets', () => {
+    const report = run({
+      files: ['MEMORY.md', 'a.md', 'b.md'],
+      indexContent: '- [[[A](a.md) — x\n- [x [B](b.md) — y\n',
+    });
+
+    expect(report.orphans).toEqual([]);
+    expect(report.brokenLinks).toEqual([]);
+    expect(report.totalLinks).toBe(2);
+  });
+
   it('is clean when every file is linked and every link resolves', () => {
     const report = run({
       files: ['MEMORY.md', 'a.md', 'b.md'],

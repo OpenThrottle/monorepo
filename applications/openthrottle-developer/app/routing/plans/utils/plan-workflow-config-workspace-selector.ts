@@ -6,6 +6,8 @@
  * component-primitive-shape R4.
  */
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import { PLAN_RUN_WORKSPACE_SELECTOR_COPY } from '~/routing/plans/data/copy';
 
 export const ROOT_VALUE = 'root';
@@ -33,7 +35,7 @@ export const getWorkspaceSelectedValue = (
 
 /** @description Last path segment (repo folder name), for a friendly checkout label. */
 export const basename = (path: string): string => {
-  const trimmed = path.replace(/\/+$/, '');
+  const trimmed = trimEndChars(path, '/');
   const segments = trimmed.split('/');
   return segments[segments.length - 1] || trimmed;
 };
