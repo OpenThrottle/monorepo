@@ -7,6 +7,10 @@ import {
   parseFileMentions,
 } from '../file-mentions';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('parseFileMentions', () => {
   test('exposes the @ trigger marker', () => {
     expect(FILE_MENTION_TRIGGER).toBe('@');
@@ -127,5 +131,26 @@ describe('insertFileMention', () => {
     const result = insertFileMention('a @sr rest', 2, 5, 'src/b.ts');
     expect(result.value).toBe('a @src/b.ts  rest');
     expect(result.caret).toBe('a @src/b.ts '.length);
+  });
+});
+
+describe('parseFileMentions trailing punctuation', () => {
+  test('strips a run of mixed sentence punctuation but keeps inner dots', () => {
+    expect(parseFileMentions('see @src/app.ts.)!?"')).toEqual([
+      { path: 'src/app.ts' },
+    ]);
+    expect(parseFileMentions('(@a/b.md), and @c.ts`')).toEqual([
+      { path: 'a/b.md' },
+      { path: 'c.ts' },
+    ]);
+  });
+
+  test('drops a token that is only punctuation', () => {
+    expect(parseFileMentions('wow @!!! ok')).toEqual([]);
+  });
+
+  test('stays linear on a long run of ! before a non-punctuation suffix', () => {
+    const path = `a${'!'.repeat(ATTACK_LENGTH)}x`;
+    expect(parseFileMentions(`@${path}`)).toEqual([{ path }]);
   });
 });

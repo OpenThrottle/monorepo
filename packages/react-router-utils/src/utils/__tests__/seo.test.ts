@@ -15,6 +15,10 @@ const {
   serializeJsonLd,
 } = await import('../seo');
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('buildCanonicalUrl', () => {
   test('returns the base URL for the root path', () => {
     expect(buildCanonicalUrl('/')).toBe('https://openthrottle.ai');
@@ -29,6 +33,19 @@ describe('buildCanonicalUrl', () => {
 
   test('normalizes trailing slashes so variants share one canonical', () => {
     expect(buildCanonicalUrl('/docs/')).toBe('https://openthrottle.ai/docs');
+  });
+
+  test('strips repeated leading and trailing slashes', () => {
+    expect(buildCanonicalUrl('//docs//guide///')).toBe(
+      'https://openthrottle.ai/docs//guide',
+    );
+  });
+
+  test('stays linear on a long slash run before a non-slash suffix', () => {
+    const inner = `a${'/'.repeat(ATTACK_LENGTH)}b`;
+    expect(buildCanonicalUrl(`/${inner}`)).toBe(
+      `https://openthrottle.ai/${inner}`,
+    );
   });
 });
 

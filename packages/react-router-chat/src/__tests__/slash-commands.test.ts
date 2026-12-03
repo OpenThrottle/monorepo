@@ -7,6 +7,10 @@ import {
   SLASH_COMMAND_TRIGGER,
 } from '../slash-commands';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('detectActiveSlashCommand', () => {
   test('exposes the / trigger marker', () => {
     expect(SLASH_COMMAND_TRIGGER).toBe('/');
@@ -116,6 +120,26 @@ describe('parseSlashCommand', () => {
     expect(parseSlashCommand('/vercel:ai-sdk build a chat')).toEqual({
       args: 'build a chat',
       slug: 'vercel:ai-sdk',
+    });
+  });
+});
+
+describe('parseSlashCommand argument whitespace', () => {
+  test('trims every whitespace character between the slug and the args', () => {
+    expect(parseSlashCommand('/skills \t\n foo  bar \n')).toEqual({
+      args: 'foo  bar',
+      slug: 'skills',
+    });
+    expect(parseSlashCommand('/skills   ')).toEqual({
+      args: '',
+      slug: 'skills',
+    });
+  });
+
+  test('stays linear on a long whitespace run', () => {
+    expect(parseSlashCommand(`/skills${' '.repeat(ATTACK_LENGTH)}x`)).toEqual({
+      args: 'x',
+      slug: 'skills',
     });
   });
 });

@@ -1,3 +1,5 @@
+import { trimChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description Turn heading text into a stable, URL-safe anchor slug. Lowercases, collapses
  * every run of non-alphanumeric characters to a single hyphen, and trims
@@ -8,8 +10,5 @@
  * @public
  */
 export const slugify = (text: string): string => {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/gu, '-')
-    .replace(/^-+|-+$/gu, '');
+  return trimChars(text.toLowerCase().replace(/[^a-z0-9]+/gu, '-'), '-');
 };

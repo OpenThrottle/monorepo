@@ -10,6 +10,10 @@ import {
   resolveThemeMode,
 } from '../theme';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('isThemeMode', () => {
   test('accepts the three valid modes', () => {
     expect(isThemeMode('light')).toBe(true);
@@ -100,5 +104,40 @@ describe('buildAppearanceRootCssBlock', () => {
     expect(block).toContain('--brand: hsl(120 50% 50%);');
     expect(block).toContain('--ring: hsl(120 50% 50%);');
     expect(block).toContain('--sidebar-primary: hsl(120 50% 50%);');
+  });
+});
+
+describe('cssColorToHex hsl forms', () => {
+  test('accepts space, comma and hsla separators and decimal numbers', () => {
+    expect(cssColorToHex('hsl(208, 100%, 50%)')).toBe('#0088ff');
+    expect(cssColorToHex('hsla(208 ,100% ,50%, 0.5)')).toBe('#0088ff');
+    expect(cssColorToHex('hsl(208.0 100% 50.0%)')).toBe('#0088ff');
+    expect(cssColorToHex('HSL(.5 0% 0%)')).toBe('#000000');
+  });
+
+  test('rejects a missing separator or a trailing-dot number', () => {
+    expect(cssColorToHex('hsl(208100% 50%)')).toBeNull();
+    expect(cssColorToHex('hsl(208. 100% 50%)')).toBeNull();
+  });
+
+  test('stays linear on long digit and whitespace runs', () => {
+    expect(cssColorToHex(`hsl(${'0'.repeat(ATTACK_LENGTH)}x`)).toBeNull();
+    expect(cssColorToHex(`hsl(0${' '.repeat(ATTACK_LENGTH)}x`)).toBeNull();
+    expect(cssColorToHex(`hsl(0 0%${' '.repeat(ATTACK_LENGTH)}x`)).toBeNull();
+  });
+});
+
+describe('buildThemePrehydrationScript escaping', () => {
+  const key = 'a</script><script>alert(1)//\u2028';
+  const script = buildThemePrehydrationScript(key);
+
+  test('cannot close the script element', () => {
+    expect(script).not.toContain('</script>');
+    expect(script).not.toContain('<script>');
+  });
+
+  test('still reads back the exact storage key', () => {
+    const literal = /getItem\(("[^"]*")\)/.exec(script)?.[1] ?? '';
+    expect(JSON.parse(literal)).toBe(key);
   });
 });

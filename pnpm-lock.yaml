@@ -3595,6 +3595,9 @@ importers:
 
   packages/react-router-docs:
     dependencies:
+      '@openthrottle/nodejs-utils':
+        specifier: workspace:^
+        version: link:../nodejs-utils
       '@openthrottle/react-router-markdown':
         specifier: workspace:^
         version: link:../react-router-markdown

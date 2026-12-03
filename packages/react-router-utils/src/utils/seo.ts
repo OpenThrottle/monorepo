@@ -1,3 +1,4 @@
+import { trimChars, trimEndChars } from '@openthrottle/nodejs-utils';
 import type { MetaDescriptor } from 'react-router';
 
 import { APP_URL } from '../config/application';
@@ -10,9 +11,8 @@ import { APP_URL } from '../config/application';
  * variants (`?ref=…`, `#section`, `/docs/`) all consolidate onto one signal.
  */
 export function buildCanonicalUrl(pathname: string): string {
-  const base = (APP_URL ?? '').replace(/\/+$/, '');
-  const normalizedPath =
-    pathname === '/' ? '' : `/${pathname.replace(/^\/+|\/+$/g, '')}`;
+  const base = trimEndChars(APP_URL ?? '', '/');
+  const normalizedPath = pathname === '/' ? '' : `/${trimChars(pathname, '/')}`;
 
   return `${base}${normalizedPath}`;
 }

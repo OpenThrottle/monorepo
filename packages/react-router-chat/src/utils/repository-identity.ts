@@ -10,6 +10,8 @@
  * state → chat, and the picker that consumes it is in this package.
  */
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 /** @description Path separator used by both the filesystem paths and the remote URL paths we shorten. */
 const PATH_SEPARATOR = '/';
 
@@ -67,10 +69,10 @@ export function parseRepositoryRemote(
 
   // Trailing slashes strip BEFORE `.git`, so a `…/repo.git/` remote (which git
   // itself accepts) still yields `repo` rather than `repo.git`.
-  const withoutScheme = normalized
-    .slice('https://'.length)
-    .replace(/\/+$/, '')
-    .replace(/\.git$/, '');
+  const withoutScheme = trimEndChars(
+    normalized.slice('https://'.length),
+    PATH_SEPARATOR,
+  ).replace(/\.git$/, '');
 
   const segments = withoutScheme
     .split(PATH_SEPARATOR)
