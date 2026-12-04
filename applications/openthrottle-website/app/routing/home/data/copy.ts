@@ -20,6 +20,16 @@ export interface ApexNavLink {
 /** @description The one call to action: the nav and the close band share it. */
 const EARLY_ACCESS = { href: '/download', label: 'Get early access' } as const;
 
+/**
+ * @description The brand line. It closes the hero's headline rotation, once
+ * the first two have said what OpenThrottle does, and it is the share card's
+ * headline.
+ */
+const BRAND_HEADLINE = {
+  first: 'Clip the apex',
+  second: 'Open the throttle',
+} as const;
+
 export const APEX_NAV = {
   ariaLabel: 'Primary',
   cta: EARLY_ACCESS,
@@ -46,15 +56,28 @@ export const APEX_NAV = {
 
 export const APEX_HERO = {
   download: { href: '/download', label: 'or download the .dmg' },
-  headline: { first: 'Clip the apex', second: 'Open the throttle' },
+  /**
+   * The hero rotates through these, first to last. The first is the one the
+   * page leads with: the h1's accessible text, the server render and the only
+   * one shown when motion is reduced.
+   */
+  headlines: [
+    {
+      first: `Your agents don't need a babysitter`,
+      second: 'They need a plan',
+    },
+    { first: 'Hand your agents a plan', second: 'Come back to commits' },
+    BRAND_HEADLINE,
+  ],
   kicker: {
     badge: 'APEX',
     brand: 'OpenThrottle',
     note: 'early access on macOS',
   },
-  lede: `Hand OpenThrottle Apex a plan and it laps it on its own: take a task, run it, check it, commit, next. Every corner ends the same way, at the apex, with the throttle opening.`,
+  lede: `OpenThrottle is a Mac app that runs Claude Code, Codex and the other agent CLIs you already pay for through your plan, one task at a time. Each task runs in its own worktree and gets checked and committed before the next one starts.`,
   requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
   sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
+  shareHeadline: BRAND_HEADLINE,
 } as const;
 
 export const APEX_DIAL = {
@@ -262,6 +285,6 @@ export const APEX_CLOSE = {
 } as const;
 
 export const APEX_META = {
-  description: `OpenThrottle Apex is a native Mac app that laps your plans on its own: it drives the agent CLIs you already pay for, one task at a time, and every commit names the plan behind it.`,
-  title: 'OpenThrottle Apex · Clip the apex. Open the throttle.',
+  description: `OpenThrottle Apex is a native Mac app that runs Claude Code, Codex and the other agent CLIs you already pay for through your plan, one task at a time, and every commit names the plan behind it.`,
+  title: `OpenThrottle Apex · Your agents need a plan, not a babysitter`,
 } as const;

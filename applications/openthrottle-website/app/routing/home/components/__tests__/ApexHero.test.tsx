@@ -27,11 +27,33 @@ describe('ApexHero Component', () => {
     expect(component.getByRole('banner')).toBeInTheDocument();
   });
 
-  test('renders the headline as the only h1', () => {
-    const headings = component.getAllByRole('heading', { level: 1 });
+  describe('headline rotation', () => {
+    test('is one h1 named for the lead headline only', () => {
+      const [lead] = APEX_HERO.headlines;
+      const headings = component.getAllByRole('heading', { level: 1 });
 
-    expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent(APEX_HERO.headline.first);
+      expect(headings).toHaveLength(1);
+      expect(headings[0]).toHaveAccessibleName(`${lead.first}.${lead.second}.`);
+    });
+
+    test('stacks every headline in one grid cell, the rest hidden', () => {
+      const variants = Array.from(
+        component
+          .getByRole('heading', { level: 1 })
+          .querySelectorAll<HTMLElement>('[data-apex-headline]'),
+      );
+
+      expect(variants).toHaveLength(APEX_HERO.headlines.length);
+      variants.forEach((variant, index) => {
+        const isLead = index === 0;
+
+        expect(variant).toHaveClass('[grid-area:1/1]');
+        expect(variant.style.opacity).toBe(isLead ? '1' : '0');
+        expect(variant.getAttribute('aria-hidden')).toBe(
+          isLead ? null : 'true',
+        );
+      });
+    });
   });
 
   test('links the .dmg download to the download route', () => {

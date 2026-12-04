@@ -83,7 +83,7 @@ const renderDialLabels = (): string => {
 };
 
 const renderCard = (fontFaces: string): string => {
-  const { headline, kicker, requirements } = APEX_HERO;
+  const { kicker, requirements, shareHeadline: headline } = APEX_HERO;
   const { arcDegrees: arcEnd, startDegrees } = HERO_DIAL;
   const { speed, sweepDegrees } = HERO_RESTING_FRAME;
 

@@ -1,12 +1,15 @@
 import { describe, expect, test } from 'vitest';
 
-import { HERO_MOTION } from '~/routing/home/config/hero-motion';
+import { HERO_HEADLINE, HERO_MOTION } from '~/routing/home/config/hero-motion';
 import { HERO_LAP } from '~/routing/home/data/hero-lap';
 import { HERO_TRACK_APEXES } from '~/routing/home/data/hero-track';
 
 import {
+  buildHeadlineKeyframes,
   buildHeroStyles,
   buildKeyframes,
+  getHeadlineAnimation,
+  getHeadlineTiming,
   getLapAnimation,
   getLapCounterAnimation,
   getStopPercent,
@@ -58,7 +61,7 @@ describe('animation shorthands', () => {
 });
 
 describe('buildHeroStyles', () => {
-  const styles = buildHeroStyles();
+  const styles = buildHeroStyles(3);
 
   test('emits a full lap of stops for every sampled channel', () => {
     [
@@ -84,6 +87,49 @@ describe('buildHeroStyles', () => {
   test('stops all hero motion when the user prefers reduced motion', () => {
     expect(styles).toContain(
       '@media (prefers-reduced-motion: reduce){[data-apex-motion]{animation:none!important}}',
+    );
+  });
+});
+
+describe('headline rotation', () => {
+  test('holds each headline for two laps', () => {
+    expect(getHeadlineTiming().hold).toBeCloseTo(HERO_LAP.durationSeconds * 2);
+  });
+
+  test('hands over just after the fourth apex', () => {
+    const { firstSwap, hold } = getHeadlineTiming();
+    const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
+    const apexSeconds = HERO_LAP.durationSeconds / HERO_TRACK_APEXES.length;
+    const fourthApex =
+      HERO_LAP.delaySeconds +
+      (HERO_LAP.durationSeconds * firstApex) / 100 +
+      apexSeconds * 3;
+
+    expect(firstSwap).toBeCloseTo(fourthApex + HERO_HEADLINE.exitSeconds);
+    expect(firstSwap).toBeLessThanOrEqual(hold);
+  });
+
+  test('shows the lead at first paint and holds the rest for their turn', () => {
+    expect(getHeadlineAnimation(0, 3)).toBe(
+      'apex-headline 40.800s linear -1.084s infinite both',
+    );
+    expect(getHeadlineAnimation(1, 3)).toBe(
+      'apex-headline 40.800s linear 12.516s infinite both',
+    );
+    expect(getHeadlineAnimation(2, 3)).toBe(
+      'apex-headline 40.800s linear 26.116s infinite both',
+    );
+  });
+
+  test('the lead is past its fade-in at first paint', () => {
+    const { firstSwap, hold } = getHeadlineTiming();
+
+    expect(hold - firstSwap).toBeGreaterThanOrEqual(HERO_HEADLINE.fadeSeconds);
+  });
+
+  test('fades the outgoing headline out before the next fades in', () => {
+    expect(buildHeadlineKeyframes(3)).toBe(
+      '@keyframes apex-headline{0%,0.74%{opacity:0}1.47%,33.33%{opacity:1}34.07%,100%{opacity:0}}',
     );
   });
 });

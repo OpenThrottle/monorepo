@@ -6,6 +6,7 @@ import { HERO_MOTION } from '~/routing/home/config/hero-motion';
 import { APEX_HERO } from '~/routing/home/data/copy';
 import {
   buildHeroStyles,
+  getHeadlineAnimation,
   getRiseAnimation,
 } from '~/routing/home/utils/hero-motion';
 
@@ -21,15 +22,20 @@ export interface ApexHeroProps {
  * @description The landing page's first screen: nav, headline, install
  * command and the speedometer scene. The scene's motion is CSS emitted here,
  * so the server paints the final layout and the copy rises in on its own.
+ * The headlines share one grid cell, bottom-aligned, so the h1 is as tall as
+ * the tallest, the lede stays put as they change, and only the first is read
+ * out.
  */
 export const ApexHero = (props: ApexHeroProps): React.ReactElement => {
   const { className } = props;
 
   // Hooks
-  const heroStyles = React.useMemo(() => buildHeroStyles(), []);
+  const heroStyles = React.useMemo(() => {
+    return buildHeroStyles(APEX_HERO.headlines.length);
+  }, []);
 
   // Setup
-  const { download, headline, kicker, lede, requirements } = APEX_HERO;
+  const { download, headlines, kicker, lede, requirements } = APEX_HERO;
   const rise = (delaySeconds: number): React.CSSProperties => {
     return { animation: getRiseAnimation(delaySeconds) };
   };
@@ -38,6 +44,32 @@ export const ApexHero = (props: ApexHeroProps): React.ReactElement => {
 
   // Markup
   const dot = <span className="text-brand">.</span>;
+  const headlineVariants = headlines.map((headline, index) => {
+    const isLead = index === 0;
+
+    return (
+      <span
+        aria-hidden={isLead ? undefined : true}
+        className="block self-end [grid-area:1/1]"
+        data-apex-headline={index}
+        data-apex-motion={true}
+        key={headline.first}
+        style={{
+          animation: getHeadlineAnimation(index, headlines.length),
+          opacity: isLead ? 1 : 0,
+        }}
+      >
+        <span className="block text-balance">
+          {headline.first}
+          {dot}
+        </span>
+        <span className="block text-balance">
+          {headline.second}
+          {dot}
+        </span>
+      </span>
+    );
+  });
 
   // Life Cycle
 
@@ -77,15 +109,11 @@ export const ApexHero = (props: ApexHeroProps): React.ReactElement => {
           </p>
 
           <h1
-            className="apex-display m-0 text-[36px] leading-[1.02] [font-stretch:108%] md:text-[58px] md:[font-stretch:118%] lg:text-[66px] lg:leading-none"
+            className="apex-display m-0 grid text-[36px] leading-[1.02] [font-stretch:108%] md:text-[48px] md:[font-stretch:118%] lg:w-[680px] lg:text-[52px] lg:leading-none xl:w-[760px] xl:text-[56px]"
             data-apex-motion={true}
             style={rise(0.08)}
           >
-            {headline.first}
-            {dot}
-            <br />
-            {headline.second}
-            {dot}
+            {headlineVariants}
           </h1>
 
           <p

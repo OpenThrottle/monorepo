@@ -24,6 +24,7 @@ export const HERO_MOTION = {
   car: 'apex-car',
   fade: 'apex-fade',
   glow: 'apex-trail-glow',
+  headline: 'apex-headline',
   lap: 'apex-lap',
   lapProperty: '--apex-lap',
   pulse: 'apex-pulse',
@@ -64,3 +65,18 @@ export const RISE_EASING = 'cubic-bezier(.2,.7,.2,1)';
  * does, and the chords stay well under a pixel off the curve.
  */
 export const HERO_TRAIL_STRIDE = 6;
+
+/**
+ * @description The hero headline's rotation, timed off the lap: each headline
+ * holds for `apexesShown` apexes (two laps) and hands over `exitSeconds` after
+ * the rider passes the last of them, as the throttle opens. A handover takes
+ * `fadeSeconds`: out, then in.
+ */
+export const HERO_HEADLINE = {
+  apexesShown: 4,
+  exitSeconds: 0.3,
+  fadeSeconds: 0.6,
+} as const;
+
+export type HeroHeadlineKey = keyof typeof HERO_HEADLINE;
+export type HeroHeadlineValue = (typeof HERO_HEADLINE)[HeroHeadlineKey];

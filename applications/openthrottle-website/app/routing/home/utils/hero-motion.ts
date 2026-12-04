@@ -1,4 +1,5 @@
 import {
+  HERO_HEADLINE,
   HERO_MOTION,
   HERO_RESTING_FRAME,
   RISE_EASING,
@@ -54,6 +55,58 @@ export const getLapCounterAnimation = (): string => {
   return `${HERO_MOTION.lap} ${total}s steps(${steps},start) ${delay}s infinite`;
 };
 
+/**
+ * @description When the headline rotation hands over, in seconds of the lap
+ * clock: `hold` is how long each headline shows and `firstSwap` the moment
+ * the first one gives way, just past the apex that ends its hold.
+ */
+export const getHeadlineTiming = (): {
+  readonly firstSwap: number;
+  readonly hold: number;
+} => {
+  const { apexesShown, exitSeconds } = HERO_HEADLINE;
+  const { delaySeconds, durationSeconds } = HERO_LAP;
+  const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
+  const apexSeconds = durationSeconds / HERO_TRACK_APEXES.length;
+  const firstApexSeconds = delaySeconds + (durationSeconds * firstApex) / 100;
+
+  return {
+    firstSwap: firstApexSeconds + apexSeconds * (apexesShown - 1) + exitSeconds,
+    hold: apexSeconds * apexesShown,
+  };
+};
+
+/**
+ * @description The `animation` for headline `index` of `count`. Every one
+ * runs the same keyframes over the whole rotation, offset by its turn; the
+ * first starts part-way into its hold (a negative delay), so it is already
+ * showing at first paint, and the rest wait hidden for their turn.
+ */
+export const getHeadlineAnimation = (index: number, count: number): string => {
+  const { firstSwap, hold } = getHeadlineTiming();
+  const cycle = (hold * count).toFixed(3);
+  const delay = (firstSwap + (index - 1) * hold).toFixed(3);
+
+  return `${HERO_MOTION.headline} ${cycle}s linear ${delay}s infinite both`;
+};
+
+/**
+ * @description The headline keyframes for a rotation of `count`. A handover
+ * takes `fadeSeconds`: the outgoing headline fades out over the first half
+ * and the incoming one fades in over the second, so the two never overlap.
+ */
+export const buildHeadlineKeyframes = (count: number): string => {
+  const { fadeSeconds } = HERO_HEADLINE;
+  const { hold } = getHeadlineTiming();
+  const percent = (seconds: number): string => {
+    return `${((seconds * 100) / (hold * count)).toFixed(2)}%`;
+  };
+
+  const half = fadeSeconds / 2;
+
+  return `@keyframes ${HERO_MOTION.headline}{0%,${percent(half)}{opacity:0}${percent(fadeSeconds)},${percent(hold)}{opacity:1}${percent(hold + half)},100%{opacity:0}}`;
+};
+
 /** @description The copy column's staggered rise-in, `delay` seconds late. */
 export const getRiseAnimation = (delaySeconds: number): string => {
   return `${HERO_MOTION.rise} 0.9s ${RISE_EASING} ${delaySeconds}s both`;
@@ -80,9 +133,10 @@ const buildRingKeyframes = (name: string, at: number): string => {
 /**
  * @description Every rule the hero's motion needs, as one stylesheet: the
  * typed custom properties (whose initial values are the resting frame), the
- * lap's keyframes, the counters, the entrance and the reduced-motion stop.
+ * lap's keyframes, the headline rotation over `headlineCount` headlines, the
+ * counters, the entrance and the reduced-motion stop.
  */
-export const buildHeroStyles = (): string => {
+export const buildHeroStyles = (headlineCount: number): string => {
   const { car, glow, glowOpacity, speed, sweep, trail, trailBright } =
     HERO_LAP_SAMPLES;
   const softOpacity = trailBright.map((bright) => 1 - bright);
@@ -114,6 +168,7 @@ export const buildHeroStyles = (): string => {
       return buildRingKeyframes(`${HERO_MOTION.ringPrefix}${index}`, apex.at);
     }),
     `@keyframes ${HERO_MOTION.lap}{from{${HERO_MOTION.lapProperty}:${lap}}to{${HERO_MOTION.lapProperty}:${HERO_LAP.maxCount}}}`,
+    buildHeadlineKeyframes(headlineCount),
     `@keyframes ${HERO_MOTION.rise}{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}`,
     `@keyframes ${HERO_MOTION.fade}{from{opacity:0}to{opacity:1}}`,
     `@keyframes ${HERO_MOTION.pulse}{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--apex-blue) 55%, transparent)}100%{box-shadow:0 0 0 12px transparent}}`,
