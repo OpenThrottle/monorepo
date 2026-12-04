@@ -20,8 +20,10 @@ import {
   WORKER_PROMPT_UI_FAILURE_REASON,
   WORKER_PROMPT_UI_HEADING,
   WORKER_PROMPT_UI_LINES_INTRO,
+  WORKER_PROMPT_UI_NO_BROWSER_REASON,
   WORKER_PROMPT_UI_NO_SERVER_REASON,
   WORKER_PROMPT_UI_NO_SIGN_IN,
+  WORKER_PROMPT_UI_PLAYWRIGHT_ONLY,
   WORKER_PROMPT_UI_REPORT,
   WORKER_PROMPT_UI_SIGNED_IN,
   WORKER_PROMPT_UI_UNAVAILABLE_INSTRUCTIONS,
@@ -30,9 +32,9 @@ import {
   WORKER_PROMPT_UI_WITH_PLAYWRIGHT,
 } from '../data/worker-prompt.ts';
 import type { AttemptFailure, LoopTask } from '../types/loop.ts';
-import type { UiTaskVerification } from '../types/ui-verification.ts';
+import type { UiServerAvailability } from '../types/ui-verification.ts';
 import { stripAnsi } from './command-output.ts';
-import { getUiRequirements } from './uiRequirements.ts';
+import { getUiRequirements } from './ui-verification.ts';
 
 /** @public */
 export interface BuildWorkerPromptInput {
@@ -43,7 +45,7 @@ export interface BuildWorkerPromptInput {
   readonly previousFailure: AttemptFailure | undefined;
   readonly task: LoopTask;
   /** What the job resolved for this task's `ui:` lines (§ 14). */
-  readonly uiVerification: UiTaskVerification;
+  readonly uiVerification: UiServerAvailability;
 }
 
 /** @description The browser MCP the UI section prefers when the run has it. */
@@ -116,16 +118,38 @@ const signInInstruction = (storageStatePath: string | undefined): string => {
   return fillTemplate(WORKER_PROMPT_UI_SIGNED_IN, { storageStatePath });
 };
 
+const verifyInstruction = (
+  names: readonly string[],
+  verifyCommand: string | undefined,
+): string | undefined => {
+  const hasPlaywright = names.includes(PLAYWRIGHT_SERVER_NAME);
+
+  if (hasPlaywright) {
+    return verifyCommand === undefined
+      ? `${WORKER_PROMPT_UI_WITH_PLAYWRIGHT} ${WORKER_PROMPT_UI_PLAYWRIGHT_ONLY}`
+      : WORKER_PROMPT_UI_WITH_PLAYWRIGHT;
+  }
+
+  return verifyCommand === undefined
+    ? undefined
+    : fillTemplate(WORKER_PROMPT_UI_WITH_CLI, { verifyCommand });
+};
+
 const availableUiInstructions = (
-  verification: Extract<UiTaskVerification, { kind: 'available' }>,
+  verification: Extract<UiServerAvailability, { kind: 'available' }>,
   names: readonly string[],
 ): string => {
-  const { baseUrl, evidenceRelativeDir, storageStatePath } = verification;
-  const hasPlaywright = names.includes(PLAYWRIGHT_SERVER_NAME);
-  const how = hasPlaywright
-    ? WORKER_PROMPT_UI_WITH_PLAYWRIGHT
-    : WORKER_PROMPT_UI_WITH_CLI;
+  const { baseUrl, evidenceRelativeDir, storageStatePath, verifyCommand } =
+    verification;
+  const how = verifyInstruction(names, verifyCommand);
   const signIn = signInInstruction(storageStatePath);
+
+  if (how === undefined) {
+    return [
+      fillTemplate(WORKER_PROMPT_UI_AVAILABLE_SERVER, { baseUrl }),
+      unavailableUiInstructions(WORKER_PROMPT_UI_NO_BROWSER_REASON),
+    ].join('\n\n');
+  }
 
   return [
     fillTemplate(WORKER_PROMPT_UI_AVAILABLE_SERVER, { baseUrl }),
@@ -147,7 +171,7 @@ const unavailableUiInstructions = (reason: string): string => {
   ].join('\n\n');
 };
 
-const unavailableReason = (verification: UiTaskVerification): string => {
+const unavailableReason = (verification: UiServerAvailability): string => {
   if (verification.kind === 'unavailable') {
     return verification.reason;
   }
@@ -168,7 +192,7 @@ const wrapUiSection = (uiLines: readonly string[], body: string): string => {
 /** @description Present only for a task with `ui:` lines; `none` with lines is treated as unavailable. */
 const uiSection = (
   uiLines: readonly string[],
-  verification: UiTaskVerification,
+  verification: UiServerAvailability,
   names: readonly string[],
 ): string | undefined => {
   if (uiLines.length === 0) {

@@ -24,6 +24,7 @@ const valid = {
 const malformedError = (value: unknown): string => {
   const read = parseWorkerResult(
     typeof value === 'string' ? value : JSON.stringify(value),
+    undefined,
   );
 
   return read.kind === 'malformed' ? read.error : `not malformed: ${read.kind}`;
@@ -31,11 +32,16 @@ const malformedError = (value: unknown): string => {
 
 describe('parseWorkerResult', () => {
   it('returns missing for undefined', () => {
-    expect(parseWorkerResult(undefined)).toEqual({ kind: 'missing' });
+    expect(parseWorkerResult(undefined, undefined)).toEqual({
+      kind: 'missing',
+    });
   });
 
   it('returns ok and ignores unknown keys', () => {
-    const read = parseWorkerResult(JSON.stringify({ ...valid, extra: 1 }));
+    const read = parseWorkerResult(
+      JSON.stringify({ ...valid, extra: 1 }),
+      undefined,
+    );
 
     expect(read).toEqual({
       kind: 'ok',
@@ -52,6 +58,7 @@ describe('parseWorkerResult', () => {
   it('accepts null commitMessage and blocked status', () => {
     const read = parseWorkerResult(
       JSON.stringify({ ...valid, commitMessage: null, status: 'blocked' }),
+      undefined,
     );
 
     expect(read.kind).toBe('ok');
@@ -67,6 +74,7 @@ describe('parseWorkerResult', () => {
     const verificationOf = (value: unknown) => {
       const read = parseWorkerResult(
         JSON.stringify({ ...valid, verification: value }),
+        undefined,
       );
 
       return read.kind === 'ok' ? read.result.verification : read.kind;

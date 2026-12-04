@@ -14,7 +14,7 @@ import {
   isOnAuthRoute,
   probeUrl,
   resolveUiPort,
-} from '../ui-node-adapters.ts';
+} from '../node-adapters.ts';
 
 const listen = async (server: Server): Promise<string> => {
   await new Promise<void>((resolve) => {
@@ -96,9 +96,24 @@ describe('createPlaywrightUiSignIn without credentials', () => {
     ).toEqual({ kind: 'no_credentials' });
   });
 
+  it('never falls back to the admin login: only the read-only UI user signs in', async () => {
+    const signIn = createPlaywrightUiSignIn({
+      OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: 'developer@openthrottle.ai',
+      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 'admin-secret',
+    });
+
+    expect(
+      await signIn({
+        authPath: '/auth',
+        baseUrl: 'http://127.0.0.1:1',
+        storageStatePath: '/nowhere/state.json',
+      }),
+    ).toEqual({ kind: 'no_credentials' });
+  });
+
   it('treats a blank password as missing', async () => {
     const signIn = createPlaywrightUiSignIn({
-      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '  ',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: '  ',
     });
 
     expect(
@@ -138,7 +153,10 @@ describe.skipIf(!hasChromium)(
             body += chunk.toString();
           });
           request.on('end', () => {
-            const ok = body.includes('password=s3cret');
+            // The read-only UI user's default email (UI_DEFAULT_EMAIL), form-encoded.
+            const ok =
+              body.includes('email=ui-verify%40openthrottle.ai') &&
+              body.includes('password=s3cret');
 
             response.writeHead(303, {
               location: ok ? '/dashboard' : '/auth?error=1',
@@ -163,10 +181,10 @@ describe.skipIf(!hasChromium)(
       await rm(workDir, { force: true, recursive: true });
     });
 
-    it('signs in and writes a storage state holding the session', async () => {
+    it('signs in as the read-only UI user and writes a storage state holding the session', async () => {
       const statePath = join(workDir, 'ui', 'storage-state.json');
       const signIn = createPlaywrightUiSignIn({
-        OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 's3cret',
+        OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: 's3cret',
       });
       const result = await signIn({
         authPath: '/auth',
@@ -181,7 +199,7 @@ describe.skipIf(!hasChromium)(
     it('fails, writing no state, when the form rejects the password', async () => {
       const statePath = join(workDir, 'bad', 'storage-state.json');
       const signIn = createPlaywrightUiSignIn(
-        { OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 'wrong' },
+        { OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: 'wrong' },
         3_000,
       );
       const result = await signIn({

@@ -4,20 +4,19 @@ import { toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import {
   UI_EVIDENCE_RELATIVE_DIR,
-  UI_ISOLATE_DB_COMMAND,
   UI_NO_CREDENTIALS_REASON,
   UI_PORT_PLACEHOLDER,
   UI_READY_POLL_INTERVAL_MS,
   UI_STORAGE_STATE_RELATIVE_PATH,
 } from '../data/ui-verification.ts';
 import type {
+  UiServerAvailability,
   UiServerController,
   UiServerControllerOptions,
   UiServerState,
-  UiTaskVerification,
 } from '../types/ui-verification.ts';
 import type { CommandSequenceResult } from '../types/validation.ts';
-import { getUiRequirements } from './uiRequirements.ts';
+import { getUiRequirements } from './ui-verification.ts';
 
 /** @description The two states a boot ends in. */
 type BootOutcome = Extract<UiServerState, { kind: 'ready' | 'unavailable' }>;
@@ -95,12 +94,19 @@ export const createUiServerController = (
   };
 
   const bootServer = async (): Promise<BootOutcome> => {
-    if (await ports.branchAddsMigration()) {
+    const { isolate } = config.serve;
+    const { migrationsGlob } = config;
+
+    if (
+      isolate !== undefined &&
+      migrationsGlob !== undefined &&
+      (await ports.branchAddsMigration(migrationsGlob))
+    ) {
       ports.say(
         `this branch adds a migration: isolating the database before the ui server boots`,
       );
 
-      const isolated = await ports.runStart([UI_ISOLATE_DB_COMMAND]);
+      const isolated = await ports.runStart([isolate]);
 
       if (isolated.kind !== 'green') {
         return unavailable(
@@ -183,7 +189,7 @@ export const createUiServerController = (
   const verificationFor = async (task: {
     readonly id: string;
     readonly requirements: readonly string[];
-  }): Promise<UiTaskVerification> => {
+  }): Promise<UiServerAvailability> => {
     if (getUiRequirements(task.requirements).length === 0) {
       return { kind: 'none' };
     }
@@ -212,6 +218,7 @@ export const createUiServerController = (
       evidenceRelativeDir,
       kind: 'available',
       storageStatePath: outcome.storageStatePath,
+      verifyCommand: config.verifyCommand,
     };
   };
 

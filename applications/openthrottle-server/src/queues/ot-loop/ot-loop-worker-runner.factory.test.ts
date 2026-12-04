@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import type {
   LoopTask,
-  UiTaskVerification,
+  UiServerAvailability,
 } from '@openthrottle/openthrottle-agentic-loop';
 import { prepareResultDir } from '@openthrottle/openthrottle-agentic-loop';
 import type {
@@ -85,7 +85,7 @@ describe('createOtLoopWorkerRunner', () => {
   };
   const input = (
     signal: AbortSignal = new AbortController().signal,
-    uiVerification: UiTaskVerification = { kind: 'none' },
+    uiVerification: UiServerAvailability = { kind: 'none' },
   ) => {
     return {
       attempt: 3,
@@ -146,6 +146,8 @@ describe('createOtLoopWorkerRunner', () => {
       timeoutMs: 5000,
     });
     expect(seen?.env).toEqual({
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL: '',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: '',
       OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: '',
       OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '',
       OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
@@ -161,7 +163,7 @@ describe('createOtLoopWorkerRunner', () => {
   });
 
   describe('UI verification env', () => {
-    const run = async (verification: UiTaskVerification) => {
+    const run = async (verification: UiServerAvailability) => {
       const runner = build(
         driverThat((_config, options) => {
           options.onExit?.(0);
@@ -182,6 +184,7 @@ describe('createOtLoopWorkerRunner', () => {
         evidenceRelativeDir: '.ot-loop/evidence/x',
         kind: 'available',
         storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+        verifyCommand: 'pnpm run ui:verify --',
       });
 
       expect(env).toMatchObject({
@@ -206,6 +209,7 @@ describe('createOtLoopWorkerRunner', () => {
         evidenceRelativeDir: '.ot-loop/evidence/x',
         kind: 'available',
         storageStatePath: '/s',
+        verifyCommand: 'pnpm run ui:verify --',
       });
 
       // Present only to blank the job's own values over the inherited process env.
@@ -431,6 +435,7 @@ describe('createOtLoopWorkerRunner', () => {
           evidenceRelativeDir: '.ot-loop/evidence/x',
           kind: 'available',
           storageStatePath: '.ot-loop/ui/storage-state.json',
+          verifyCommand: 'pnpm run ui:verify --',
         }),
         task: uiTask,
       });

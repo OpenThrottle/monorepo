@@ -6,6 +6,7 @@ import {
   computePathPassed,
   exitCodeForReport,
   isRedirectedAway,
+  parseUiVerifyReport,
 } from '../report.ts';
 
 const observation = (
@@ -149,5 +150,81 @@ describe('redirects', () => {
 
     expect(report.passed).toBe(false);
     expect(report.paths[0]?.redirected).toBe(true);
+  });
+});
+
+const pathReport = (
+  path: string,
+  overrides: Record<string, unknown> = {},
+): Record<string, unknown> => {
+  return {
+    consoleErrors: [],
+    expectations: [],
+    failedRequests: [],
+    finalUrl: `http://localhost:3000${path}`,
+    httpStatus: 200,
+    pageErrors: [],
+    passed: true,
+    path,
+    redirected: false,
+    screenshot: null,
+    url: `http://localhost:3000${path}`,
+    ...overrides,
+  };
+};
+
+const REPORT = {
+  baseUrl: 'http://localhost:3000',
+  colorScheme: null,
+  passed: false,
+  paths: [
+    pathReport('/evals', {
+      consoleErrors: ['boom', 'bang'],
+      screenshot: '.ot-loop/evidence/1/evals.png',
+    }),
+    pathReport('/x', { passed: false }),
+  ],
+  startedAt: '2026-01-01T00:00:00.000Z',
+  version: 1,
+  viewport: 'desktop',
+};
+const VALID = JSON.stringify(REPORT);
+
+describe('parseUiVerifyReport', () => {
+  describe('when the report is valid', () => {
+    it('returns the full report the CLI wrote', () => {
+      expect(parseUiVerifyReport(VALID)).toEqual(REPORT);
+    });
+
+    it('accepts a report that forced a colour scheme', () => {
+      const text = JSON.stringify({ ...REPORT, colorScheme: 'dark' });
+
+      expect(parseUiVerifyReport(text)?.colorScheme).toBe('dark');
+    });
+  });
+
+  describe('when the report is malformed', () => {
+    const withPath = (patch: Record<string, unknown>): string => {
+      return JSON.stringify({
+        ...REPORT,
+        paths: [{ ...pathReport('/a'), ...patch }],
+      });
+    };
+
+    it.each([
+      ['not json', '{nope'],
+      ['not an object', '[]'],
+      ['no paths array', JSON.stringify({ ...REPORT, paths: 3 })],
+      ['a wrong version', JSON.stringify({ ...REPORT, version: 2 })],
+      ['an unknown viewport', JSON.stringify({ ...REPORT, viewport: 'tv' })],
+      ['a missing baseUrl', JSON.stringify({ ...REPORT, baseUrl: undefined })],
+      ['a path entry without a path', withPath({ path: undefined })],
+      ['non-string console errors', withPath({ consoleErrors: [1] })],
+      ['a bad expectation', withPath({ expectations: [{ kind: 'css' }] })],
+      ['a bad failed request', withPath({ failedRequests: [{ url: 1 }] })],
+      ['a non-boolean passed', withPath({ passed: 'yes' })],
+    ])('returns undefined for %s', (_label, text) => {
+      expect(parseUiVerifyReport(text)).toBeUndefined();
+    });
   });
 });

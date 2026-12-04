@@ -1,3 +1,5 @@
+import { UI_CREDENTIAL_ENV_KEYS } from '@openthrottle/openthrottle-agentic-loop';
+
 /**
  * Constants for the OT Loop runner (docs/workflows/ot-loop-job.md). It runs on the `Plans` queue under
  * the `'Plan Run'` job name; nothing here names a queue or a job.
@@ -36,7 +38,9 @@ export const OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN = 'ot-loop-no-ot-credential';
  * mid-session.
  */
 export const OT_LOOP_WORKER_BLANKED_ENV_KEYS = [
-  // The UI sign-in credentials (§ 14): only the job signs in; the worker gets a storageState.
+  // The UI sign-in credentials (§ 14): only the job signs in, as the read-only UI user; the
+  // worker gets a storageState. The admin login is blanked too: the worker needs neither.
+  ...Object.values(UI_CREDENTIAL_ENV_KEYS),
   'OPENTHROTTLE_BOOTSTRAP_USER_EMAIL',
   'OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD',
   'OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN',

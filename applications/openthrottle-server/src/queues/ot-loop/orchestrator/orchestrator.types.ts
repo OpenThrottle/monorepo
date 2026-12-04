@@ -27,3 +27,8 @@ export interface RunOtLoopJobParams {
 export type ReviewMergeBaseResult =
   | { readonly kind: 'ok'; readonly mergeBase: string }
   | { readonly kind: 'skipped'; readonly reason: string };
+
+/** @description Lines of a `git` listing, or why the command failed. */
+export type GitLinesResult =
+  | { readonly kind: 'failed'; readonly message: string }
+  | { readonly kind: 'ok'; readonly lines: readonly string[] };

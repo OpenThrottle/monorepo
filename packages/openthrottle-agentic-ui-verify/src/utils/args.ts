@@ -2,7 +2,10 @@ import { parseArgs } from 'node:util';
 
 import { toErrorMessage } from '@openthrottle/nodejs-utils';
 
-import { UI_VERIFY_ENV_KEYS } from '../data/contract.ts';
+import {
+  UI_VERIFY_ENV_KEYS,
+  UI_VERIFY_EVIDENCE_PREFIX,
+} from '../data/contract.ts';
 
 /**
  * @description Which viewport the browser context emulates.
@@ -56,7 +59,7 @@ export type UiVerifyArgsResult =
  * @description Where evidence lands when neither `--out` nor the env names a directory.
  * @public
  */
-export const DEFAULT_EVIDENCE_DIR = '.ot-loop/evidence/manual/';
+export const DEFAULT_EVIDENCE_DIR = `${UI_VERIFY_EVIDENCE_PREFIX}manual/`;
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 

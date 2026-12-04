@@ -129,11 +129,13 @@ const observePath = async (input: {
 
     status = response?.status() ?? 0;
 
-    await page
-      .waitForLoadState('networkidle', { timeout: options.timeoutMs })
-      .catch(() => {
-        process.stderr.write(`ui:verify: ${path} never reached networkidle\n`);
+    try {
+      await page.waitForLoadState('networkidle', {
+        timeout: options.timeoutMs,
       });
+    } catch {
+      process.stderr.write(`ui:verify: ${path} never reached networkidle\n`);
+    }
     // The `load` state is `document.readyState === 'complete'`.
     await page.waitForLoadState('load', { timeout: options.timeoutMs });
 

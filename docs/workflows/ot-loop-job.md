@@ -708,24 +708,34 @@ evidence.
   blocked, cancel, crash). A boot failure is narrated and makes verification `unavailable`. It never
   fails the run.
 - **Database.** The primary's shared DB by default. If the branch adds a migration (any new file
-  under a `databases/*/migrations/` directory since the merge-base), the job runs
-  `worktree:db isolate` before booting, which gives the run its own Postgres and Redis and migrates
-  and seeds them. Branch migrations never run against the shared DB.
-- **Auth.** The job signs in once, through the app's real login form, as the seeded user
-  (`bootstrap-default-user`), and writes a Playwright `storageState` to
-  `.ot-loop/ui/storage-state.json`. Both the Playwright MCP and `ui:verify` load it. No credential
-  appears in the prompt or the worker env: `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL` and
-  `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD` are blanked there like the OT tokens (§ 2). This is
-  defense in depth, not isolation: a worker on the same machine can still read a `.env` on disk.
-  The storageState is a **write-capable app session** for the seeded user: during `ui:` tasks a
-  worker can make writes through the app regardless of the read-only OT token. The follow-up is a
-  dedicated read-only UI user.
+  matching the repo's `uiVerification.migrationsGlob` since the merge-base), the job runs the repo's
+  `uiVerification.serve.isolate` command before booting. In this repo that is
+  `pnpm worktree:db isolate`, which gives the run its own Postgres and Redis and migrates and seeds
+  them. Branch migrations never run against the shared DB. A repo that sets neither key gets no
+  migration detection and no isolation.
+- **Auth.** The job signs in once, through the app's real login form, as a dedicated
+  **read-only UI user**, and writes a Playwright `storageState` to `.ot-loop/ui/storage-state.json`.
+  Both the Playwright MCP and `ui:verify` load it. `bootstrap-default-user` seeds that user
+  (`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL`, default `ui-verify@openthrottle.ai`, and
+  `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`; without the password it skips the user) with the
+  `read-only` role (migration 210). The role grants every `*:read` permission, and login signs a
+  token for anyone holding it with the same `readOnly` claim as the worker's OT token (§ 2), so
+  `GlobalAuthGuard` refuses every GraphQL mutation and non-GET REST call the session makes with
+  `READ_ONLY_CREDENTIAL`. The session reads the whole app, and cannot write through it whatever the
+  worker does. Two consequences: the user's own data (repositories, workspace settings,
+  conversations, preferences) is its own, not the seeded admin's, so user-scoped pages show their
+  empty state; and live updates are off, because minting the graphql-ws token is a mutation too. No
+  credential appears in the prompt or the worker env: the `OPENTHROTTLE_BOOTSTRAP_UI_USER_*` and
+  the admin `OPENTHROTTLE_BOOTSTRAP_USER_*` variables are blanked there like the OT tokens (§ 2).
+  This is defense in depth, not isolation: a worker on the same machine can still read a `.env` on
+  disk, which is why the server-side refusal, not the blanking, is what keeps the session read-only.
 - **Worker env.** `OT_LOOP_UI_BASE_URL`, `OT_LOOP_UI_STORAGE_STATE` and `OT_LOOP_UI_EVIDENCE_DIR`
   (`.ot-loop/evidence/<taskId>/`). The prompt's `# Verifying UI changes` section lists the task's
   `ui:` lines, says a server is already running (do not start another), and names the browser tool
-  if one is resolved, with `pnpm run ui:verify` as the fallback. That fallback exists only in repos
-  that have the script (OpenThrottle today); a foreign repo without it relies on a browser MCP until
-  the CLI is published or the fallback command is configurable. The prompt shows the evidence dir
+  if one is resolved, with the repo's `uiVerification.verifyCommand` as the fallback (this repo:
+  `pnpm run ui:verify --`; the prompt appends `--path <path> ...` to it). A repo without
+  `verifyCommand` gets a prompt that names only the browser tool and says no verify command is
+  configured; with no browser tool either, the task's verification is `unavailable`. The prompt shows the evidence dir
   worktree-relative; the result parser also accepts an absolute path inside the worktree and
   normalizes it.
 - **`ui:verify`.** A repo command, headless Playwright Chromium. It takes the base URL, a path
@@ -794,8 +804,9 @@ If the task's evidence directory (`.ot-loop/evidence/<taskId>/`) holds a readabl
 line ends `, <passedPaths>/<totalPaths> paths, <consoleErrorCount> console errors` (the count is
 summed over every path). A worker that checked with the browser MCP writes only screenshots, so the
 report may be absent, and a malformed one is ignored: the line then has no suffix. The loop reads
-four fields per path (`path`, `passed`, `consoleErrors`, `screenshot`) with its own small reader
-rather than the `ui:verify` package's types, so the runner does not depend on a browser tool.
+four fields per path (`path`, `passed`, `consoleErrors`, `screenshot`) through the `ui:verify`
+package's `parseUiVerifyReport`. That package's entry point is free of `playwright` (only the CLI
+loads the browser), so the runner still does not depend on a browser tool.
 
 **PR body.** The loop appends one record per task with `ui:` lines (title, `ui:` lines, outcome, the
 parsed report) to a caller-owned list that survives loop re-runs; a task recorded twice keeps its
@@ -821,21 +832,42 @@ before the `Plan-Id`/`Task-Id` footer, both in the host-written body and in an a
 "uiVerification": {
   "auth": { "kind": "form", "path": "/auth" },
   "baseUrl": "http://localhost:{uiPort}",
+  "migrationsGlob": "databases/*/migrations/**",
   "readyPath": "/",
   "serve": {
+    "isolate": "pnpm worktree:db isolate",
     "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
     "stop": ["pnpm worktree:serve --stop"]
-  }
+  },
+  "verifyCommand": "pnpm run ui:verify --"
 }
 ```
+
+Three keys are optional, and each is what makes a repo's setup OpenThrottle-specific, so none is
+hardcoded in the job:
+
+- `serve.isolate`: the command that gives the run its own database. Absent means no isolation.
+- `migrationsGlob`: a glob, relative to the repo root, of the migration files a branch may add (for
+  example `db/migrate/**`). Isolation runs only when both `migrationsGlob` and `serve.isolate` are
+  set and the branch adds a matching file. Absent means no migration detection.
+- `verifyCommand`: the worker's shell fallback when no browser tool is resolved, as the command
+  prefix the prompt follows with `--path <path> [--expect-...]` (so it ends in `--` when the runner
+  needs one). Absent means the prompt names only the browser tool and says no verify command is
+  configured.
+
+Each is validated like the other keys: when present it must be a non-empty string, else the run's
+config check fails.
 
 `auth.kind` is `none` or `form`. A `form` sign-in opens `baseUrl + auth.path`, fills the page's
 email and password fields (found by label, then by input type), submits, and counts only a URL
 that has left the sign-in route as signed in; otherwise verification is `unavailable: sign-in
 failed`. The credentials come from the job's own environment, never from the file or the worker:
-`OPENTHROTTLE_BOOTSTRAP_USER_EMAIL` (default `developer@openthrottle.ai`) and
-`OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD`, the variables `bootstrap-default-user` seeds from. Without
-the password the verification is `unavailable: no sign-in credentials in the job env`. This repo
+`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL` (default `ui-verify@openthrottle.ai`) and
+`OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`, the read-only UI user `bootstrap-default-user` seeds. The
+job never falls back to the admin login. Without the password the verification is
+`unavailable: no sign-in credentials in the job env`. A foreign repo's app has no `read-only` role,
+so its session is as capable as the account its operator puts in those variables: give it a
+read-only account there. This repo
 uses `/auth`, the developer app's sign-in route (the one an unauthenticated page redirects to).
 
 `{uiPort}` is the worktree's allocated UI port: `OPENTHROTTLE_DEVELOPER_PORT` in the worktree's

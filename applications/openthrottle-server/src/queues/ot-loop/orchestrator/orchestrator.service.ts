@@ -1,5 +1,3 @@
-import { mkdir } from 'node:fs/promises';
-
 import { Inject, Injectable } from '@nestjs/common';
 import { discoverAgentClis } from '@openthrottle/agentic-conversation-backend';
 import { LoggerService } from '@openthrottle/nestjs-modules';
@@ -18,7 +16,6 @@ import type {
   LoopTask,
   ModelRoutingPolicy,
   UiServerController,
-  UiVerificationConfig,
   UiVerificationRecord,
   WorkflowFailedReason,
   WorkflowRunResult,
@@ -28,8 +25,6 @@ import {
   createCommitlintLinter,
   createLoopGit,
   createModelRouter,
-  createPlaywrightUiSignIn,
-  createUiServerController,
   DEFAULT_COMMAND_TIMEOUT_MS,
   finalizeOtLoopRun,
   findReviewSkillPath,
@@ -42,17 +37,13 @@ import {
   nodeResolverFs,
   preparePlanRunPrDraftDir,
   prepareResultDir,
-  probeUrl,
   readModelRoutingPolicyFromRoot,
   resolveOtLoopCommands,
-  resolveUiPort,
   runCommandSequence,
   runConventionReview,
   runOtLoop,
   spawnShellCommand,
   systemScheduleClock,
-  systemUiClock,
-  UI_READY_TIMEOUT_MS,
 } from '@openthrottle/openthrottle-agentic-loop';
 import type { PlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-utils';
 import type { AgentConfigTrust } from '@openthrottle/openthrottle-agentic-utils';
@@ -99,11 +90,11 @@ import {
 import { createOtLoopClient } from '../ot-loop-client.factory.ts';
 import { createOtLoopFinalizePort } from '../ot-loop-finalize-port.factory.ts';
 import { createOtLoopReviewRunner } from '../ot-loop-review-runner.factory.ts';
+import { createOtLoopUiServer } from '../ot-loop-ui-server.factory.ts';
 import { createOtLoopWorkerRunner } from '../ot-loop-worker-runner.factory.ts';
 import { createPlanOutputWriter } from '../plan-output-writer.factory.ts';
 import type { RunOtLoopJobParams } from './orchestrator.types.ts';
 import {
-  branchAddsMigration,
   resetWorktreeTo,
   resolveReviewMergeBase,
   summarizeConventionReview,
@@ -383,12 +374,14 @@ export class OtLoopOrchestratorService {
     const baseBranch =
       tuning.worktreeBase?.trim() || OT_LOOP_DEFAULT_BASE_BRANCH;
     // Never booted here: the first task with a `ui:` line boots it, and `finally` below stops it.
-    const uiServer = this.buildUiServer({
+    const uiServer = createOtLoopUiServer({
       baseBranch,
       config: commands.uiVerification,
       cwd,
-      output,
       runCommand,
+      runCommands: (sequence) => {
+        return this.runCommands({ ...sequence, cwd, output });
+      },
       say,
       signal,
     });
@@ -604,62 +597,6 @@ export class OtLoopOrchestratorService {
         timeoutMs: input.timeoutMs,
       }),
     };
-  }
-
-  /**
-   * @description The lazily booted UI server (§ 14) over this run's ports, or `undefined` when the
-   * repo declares no `uiVerification` (every `ui:` task is then `unavailable`).
-   */
-  private buildUiServer(input: {
-    readonly baseBranch: string;
-    readonly config: UiVerificationConfig | undefined;
-    readonly cwd: string;
-    readonly output: PlanOutputWriter;
-    readonly runCommand: PlanRunCommandRunner;
-    readonly say: (message: string) => void;
-    readonly signal: AbortSignal;
-  }): UiServerController | undefined {
-    const { baseBranch, config, cwd, output, runCommand, say, signal } = input;
-
-    if (config === undefined) {
-      return undefined;
-    }
-
-    // `serve.stop` must run after a cancel too, so it never sees the run's abort signal.
-    const stopSignal = new AbortController().signal;
-
-    return createUiServerController({
-      config,
-      ports: {
-        branchAddsMigration: () => {
-          return branchAddsMigration({ baseBranch, cwd, runCommand });
-        },
-        clock: systemUiClock,
-        ensureDir: async (path) => {
-          await mkdir(path, { recursive: true });
-        },
-        probe: probeUrl,
-        resolveUiPort: () => {
-          return resolveUiPort({ fs: nodeResolverFs, worktreeRoot: cwd });
-        },
-        runStart: (commands) => {
-          return this.runCommands({ commands, cwd, output, signal });
-        },
-        runStop: (commands) => {
-          return this.runCommands({
-            commands,
-            cwd,
-            output,
-            signal: stopSignal,
-          });
-        },
-        say,
-        signIn: createPlaywrightUiSignIn(process.env),
-      },
-      readyTimeoutMs: UI_READY_TIMEOUT_MS,
-      signal,
-      worktreeRoot: cwd,
-    });
   }
 
   /**

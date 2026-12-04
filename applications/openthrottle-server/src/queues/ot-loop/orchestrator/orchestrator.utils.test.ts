@@ -327,17 +327,28 @@ describe('summarizeConventionReview', () => {
   });
 });
 
+const GLOB = 'databases/*/migrations/**';
+
 describe('isMigrationPath', () => {
   it('matches a file under a databases/<name>/migrations directory', () => {
-    expect(isMigrationPath('databases/openthrottle/migrations/101_x.sql')).toBe(
-      true,
-    );
-    expect(isMigrationPath('repo/databases/cms/migrations/1.sql')).toBe(true);
+    expect(
+      isMigrationPath('databases/openthrottle/migrations/101_x.sql', GLOB),
+    ).toBe(true);
+    expect(isMigrationPath('databases/cms/migrations/1.sql', GLOB)).toBe(true);
   });
 
   it('does not match other paths', () => {
-    expect(isMigrationPath('databases/openthrottle/README.md')).toBe(false);
-    expect(isMigrationPath('packages/x/migrations/1.sql')).toBe(false);
+    expect(isMigrationPath('databases/openthrottle/README.md', GLOB)).toBe(
+      false,
+    );
+    expect(isMigrationPath('packages/x/migrations/1.sql', GLOB)).toBe(false);
+  });
+
+  it('follows the configured glob, not a built-in layout', () => {
+    expect(isMigrationPath('db/migrate/1.rb', 'db/migrate/*.rb')).toBe(true);
+    expect(isMigrationPath('databases/cms/migrations/1.sql', 'db/**')).toBe(
+      false,
+    );
   });
 });
 
@@ -347,6 +358,7 @@ describe('branchAddsMigration', () => {
     const added = await branchAddsMigration({
       baseBranch: 'main',
       cwd: '/wt',
+      migrationsGlob: GLOB,
       runCommand,
     });
 

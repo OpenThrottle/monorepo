@@ -8,7 +8,11 @@ import { ConflictException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Test } from '@nestjs/testing';
+import type { JwtPayload } from '@openthrottle/nestjs-auth';
+import { authPrincipalFromJwtPayload } from '@openthrottle/nestjs-auth';
+import { ROLES } from '@openthrottle/nestjs-rbac';
 import {
+  RolesRepository,
   UsersRepository,
   validatePassword,
 } from '@openthrottle/nestjs-repositories-server';
@@ -35,10 +39,14 @@ describe('AuthService', () => {
   let service: AuthService;
   let configService: ConfigService;
   let jwtService: JwtService;
+  let roles: RolesRepository;
   let users: UsersRepositoryMock;
 
   beforeEach(async () => {
     users = createUsersRepositoryMock();
+    roles = createMock<RolesRepository>({
+      findRoleNamesByUserId: vi.fn().mockResolvedValue([]),
+    });
     const app = await Test.createTestingModule({
       providers: [
         AuthService,
@@ -50,6 +58,7 @@ describe('AuthService', () => {
           provide: JwtService,
           useValue: createMock<JwtService>({ sign: vi.fn() }),
         },
+        { provide: RolesRepository, useValue: roles },
         { provide: UsersRepository, useValue: users },
       ],
     }).compile();
@@ -76,6 +85,40 @@ describe('AuthService', () => {
     test('omits issuer from sign options when JWT_ISSUER is unset', async () => {
       vi.mocked(configService.get).mockReturnValue(undefined);
       vi.mocked(jwtService.sign).mockReturnValue('signed-jwt');
+
+      await service.login(mockUser);
+
+      expect(jwtService.sign).toHaveBeenCalledWith(
+        { email: mockUser.email, sub: mockUser.id },
+        { expiresIn: '24h' },
+      );
+    });
+
+    test('adds the readOnly claim for a user holding the read-only role', async () => {
+      vi.mocked(configService.get).mockReturnValue(undefined);
+      vi.mocked(jwtService.sign).mockReturnValue('signed-jwt');
+      vi.mocked(roles.findRoleNamesByUserId).mockResolvedValue([
+        ROLES.VIEWER,
+        ROLES.READ_ONLY,
+      ]);
+
+      await service.login(mockUser);
+
+      expect(roles.findRoleNamesByUserId).toHaveBeenCalledWith(mockUser.id);
+      expect(jwtService.sign).toHaveBeenCalledWith(
+        { email: mockUser.email, readOnly: true, sub: mockUser.id },
+        { expiresIn: '24h' },
+      );
+    });
+
+    test('leaves the readOnly claim off for every other role, admin included', async () => {
+      vi.mocked(configService.get).mockReturnValue(undefined);
+      vi.mocked(jwtService.sign).mockReturnValue('signed-jwt');
+      vi.mocked(roles.findRoleNamesByUserId).mockResolvedValue([
+        ROLES.ADMIN,
+        ROLES.USER,
+        ROLES.VIEWER,
+      ]);
 
       await service.login(mockUser);
 
@@ -286,6 +329,27 @@ describe('AuthService', () => {
       await expect(service.register(registerInput)).resolves.toMatchObject({
         id: mockUser.id,
       });
+    });
+  });
+
+  describe('login token for a read-only user, signed for real', () => {
+    test('verifies to a principal the global auth guard treats as read-only', async () => {
+      const realJwt = new JwtService({ secret: 'x'.repeat(32) });
+      const realService = new AuthService(
+        createMock<ConfigService>({ get: vi.fn().mockReturnValue(undefined) }),
+        realJwt,
+        createMock<RolesRepository>({
+          findRoleNamesByUserId: vi.fn().mockResolvedValue([ROLES.READ_ONLY]),
+        }),
+        createMock<UsersRepository>(),
+      );
+
+      const { accessToken } = await realService.login(mockUser);
+      const principal = authPrincipalFromJwtPayload(
+        realJwt.verify<JwtPayload>(accessToken),
+      );
+
+      expect(principal).toMatchObject({ readOnly: true, sub: mockUser.id });
     });
   });
 });

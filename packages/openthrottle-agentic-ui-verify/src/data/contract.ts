@@ -22,3 +22,22 @@ export type UiVerifyEnvKeysValue =
  * @public
  */
 export const UI_VERIFY_REPORT_FILE_NAME = 'report.json';
+
+/**
+ * @description The directory (relative to a worktree root) the OT Loop owns: the worker result file,
+ * patches and `ui:verify` evidence all live under it.
+ * @public
+ */
+export const OT_LOOP_DIR_NAME = '.ot-loop';
+
+/**
+ * @description Self-ignoring `.gitignore` body for `OT_LOOP_DIR_NAME`, so nothing in it can be staged.
+ * @public
+ */
+export const OT_LOOP_GITIGNORE_CONTENT = '*\n';
+
+/**
+ * @description Prefix of every evidence path, relative to the worktree root.
+ * @public
+ */
+export const UI_VERIFY_EVIDENCE_PREFIX = `${OT_LOOP_DIR_NAME}/evidence/`;

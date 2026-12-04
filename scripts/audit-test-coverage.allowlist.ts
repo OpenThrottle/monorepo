@@ -145,7 +145,6 @@ export const TEST_COVERAGE_ALLOWLIST: readonly string[] = [
   'packages/agentic-replay-testing/src/utils/runRecordingShim.ts',
   'packages/agentic-replay-testing/src/utils/stub-bin.ts',
   'packages/openthrottle-agentic-loop/src/utils/loop-run-context.ts',
-  'packages/openthrottle-agentic-loop/src/utils/node-adapters.ts',
   'packages/openthrottle-agentic-loop/src/utils/plan-run-pr-draft.ts',
   'packages/openthrottle-agentic-utils/src/utils/createPlanRunCommandRunner.ts',
   'packages/openthrottle-agentic-utils/src/utils/foreign-skill-ledger.ts',

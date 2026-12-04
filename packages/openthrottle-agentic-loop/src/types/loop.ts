@@ -8,7 +8,7 @@
 import type { LoopPlanStatusValue, LoopTaskStatusValue } from '../data/loop.ts';
 import type {
   LoopUiVerification,
-  UiTaskVerification,
+  UiServerAvailability,
   UiVerificationRecord,
 } from './ui-verification.ts';
 
@@ -58,17 +58,6 @@ export interface WorkerResult {
   readonly verification: WorkerVerification | undefined;
 }
 
-/**
- * @description A task's recorded UI verification outcome, carried to the PR body (§ 14): the
- * worker's report, or `unavailable` when the job substituted one.
- * @public
- */
-export interface TaskUiVerification {
-  readonly evidence: readonly string[];
-  readonly reason: string;
-  readonly status: 'failed' | 'passed' | 'unavailable';
-}
-
 /** @public */
 export type WorkerResultRead =
   | { readonly kind: 'malformed'; readonly error: string }
@@ -112,7 +101,7 @@ export interface WorkerAttemptInput {
   readonly signal: AbortSignal;
   readonly task: LoopTask;
   /** Whether a browser-verifiable UI server is available for this task (§ 14); carried for the worker env and prompt. */
-  readonly uiVerification: UiTaskVerification;
+  readonly uiVerification: UiServerAvailability;
 }
 
 /** @public */

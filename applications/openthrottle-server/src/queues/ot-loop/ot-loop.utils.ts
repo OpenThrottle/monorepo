@@ -3,7 +3,7 @@ import { getGraphQLUrl } from '@openthrottle/nodejs-graphql';
 import type {
   LoopTask,
   LoopTaskStatusValue,
-  UiTaskVerification,
+  UiServerAvailability,
 } from '@openthrottle/openthrottle-agentic-loop';
 import {
   isRunnerExecutedHookTask,
@@ -107,7 +107,7 @@ export const buildWorkerEnv = (
  * paths and a URL only; sign-in credentials stay in the job's own env and never reach the worker.
  */
 export const buildUiWorkerEnv = (
-  verification: UiTaskVerification,
+  verification: UiServerAvailability,
 ): Record<string, string> => {
   if (verification.kind !== 'available') {
     return {};

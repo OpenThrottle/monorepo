@@ -13,8 +13,14 @@ const GREEN: CommandSequenceResult = { kind: 'green' };
 const CONFIG: UiVerificationConfig = {
   auth: { kind: 'form', path: '/auth' },
   baseUrl: 'http://localhost:{uiPort}',
+  migrationsGlob: 'databases/*/migrations/**',
   readyPath: '/',
-  serve: { start: ['start server', 'start ui'], stop: ['stop all'] },
+  serve: {
+    isolate: 'pnpm worktree:db isolate',
+    start: ['start server', 'start ui'],
+    stop: ['stop all'],
+  },
+  verifyCommand: 'pnpm run ui:verify --',
 };
 const UI_TASK = { id: 't1', requirements: ['ui: /evals renders'] };
 const PLAIN_TASK = { id: 't2', requirements: ['tests pass'] };
@@ -142,6 +148,7 @@ describe('createUiServerController', () => {
         evidenceRelativeDir: '.ot-loop/evidence/t1',
         kind: 'available',
         storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+        verifyCommand: 'pnpm run ui:verify --',
       });
       expect(harness.calls).toEqual([
         'migration-check',
@@ -232,6 +239,43 @@ describe('createUiServerController', () => {
       expect(harness.calls.some((call) => call.includes('start server'))).toBe(
         false,
       );
+    });
+  });
+
+  describe('a repo without isolation config', () => {
+    it.each([
+      [
+        'serve.isolate',
+        { ...CONFIG, serve: { ...CONFIG.serve, isolate: undefined } },
+      ],
+      ['migrationsGlob', { ...CONFIG, migrationsGlob: undefined }],
+    ])(
+      'never checks for or isolates on a migration without %s',
+      async (_name, config) => {
+        const harness = makeHarness({ addsMigration: true, config });
+
+        await harness.controller.verificationFor(UI_TASK);
+
+        expect(
+          harness.calls.filter((call) => {
+            return call === 'migration-check' || call.startsWith('start:');
+          }),
+        ).toEqual(['start:start server|start ui']);
+      },
+    );
+
+    it('carries verifyCommand (or its absence) to the worker', async () => {
+      const withCommand = makeHarness();
+      const without = makeHarness({
+        config: { ...CONFIG, verifyCommand: undefined },
+      });
+
+      expect(
+        await withCommand.controller.verificationFor(UI_TASK),
+      ).toMatchObject({ verifyCommand: 'pnpm run ui:verify --' });
+      expect(await without.controller.verificationFor(UI_TASK)).toMatchObject({
+        verifyCommand: undefined,
+      });
     });
   });
 

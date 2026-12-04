@@ -1,7 +1,32 @@
+import { matchesGlob } from 'node:path';
+
 import type { ConventionReviewReport } from '@openthrottle/openthrottle-agentic-loop';
 import type { PlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-utils';
 
-import type { ReviewMergeBaseResult } from './orchestrator.types.ts';
+import type {
+  GitLinesResult,
+  ReviewMergeBaseResult,
+} from './orchestrator.types.ts';
+
+/**
+ * @description `git merge-base HEAD origin/<baseBranch>`: the trimmed sha, or `undefined` when git
+ * finds none. Throws only when the runner itself throws.
+ */
+export const resolveMergeBase = async (input: {
+  readonly baseBranch: string;
+  readonly cwd: string;
+  readonly runCommand: PlanRunCommandRunner;
+}): Promise<string | undefined> => {
+  const { baseBranch, cwd, runCommand } = input;
+  const base = await runCommand({
+    args: ['merge-base', 'HEAD', `origin/${baseBranch}`],
+    command: 'git',
+    cwd,
+  });
+  const mergeBase = base.stdout.trim();
+
+  return base.exitCode === 0 && mergeBase !== '' ? mergeBase : undefined;
+};
 
 /**
  * @description Finds `git merge-base HEAD origin/<baseBranch>` and checks the branch has commits
@@ -15,14 +40,9 @@ export const resolveReviewMergeBase = async (input: {
   const { baseBranch, cwd, runCommand } = input;
 
   try {
-    const base = await runCommand({
-      args: ['merge-base', 'HEAD', `origin/${baseBranch}`],
-      command: 'git',
-      cwd,
-    });
-    const mergeBase = base.stdout.trim();
+    const mergeBase = await resolveMergeBase({ baseBranch, cwd, runCommand });
 
-    if (base.exitCode !== 0 || mergeBase === '') {
+    if (mergeBase === undefined) {
       return {
         kind: 'skipped',
         reason: `no merge-base with origin/${baseBranch}`,
@@ -95,20 +115,22 @@ export const summarizeConventionReview = (
   return `convention review: ${report.stillFiring.length} still firing, ${report.suggestions.length} suggestion(s), ${report.outOfScope.length} out of scope`;
 };
 
-const MIGRATION_PATH = /(^|\/)databases\/[^/]+\/migrations\//;
-
 /**
- * @description Whether a changed path is under a `databases/<name>/migrations/` directory (§ 14).
+ * @description Whether a changed path matches the repo's `uiVerification.migrationsGlob` (§ 14),
+ * a glob relative to the repo root.
  */
-export const isMigrationPath = (path: string): boolean => {
-  return MIGRATION_PATH.test(path);
+export const isMigrationPath = (
+  path: string,
+  migrationsGlob: string,
+): boolean => {
+  return matchesGlob(path, migrationsGlob);
 };
 
 const listLines = async (input: {
   readonly args: readonly string[];
   readonly cwd: string;
   readonly runCommand: PlanRunCommandRunner;
-}): Promise<readonly string[]> => {
+}): Promise<GitLinesResult> => {
   const result = await input.runCommand({
     args: [...input.args],
     command: 'git',
@@ -116,21 +138,27 @@ const listLines = async (input: {
   });
 
   if (result.exitCode !== 0) {
-    throw new Error(`git ${input.args.join(' ')} failed: ${result.stderr}`);
+    return {
+      kind: 'failed',
+      message: `git ${input.args.join(' ')} failed: ${result.stderr}`,
+    };
   }
 
-  return result.stdout.split('\n').filter((line) => line.trim() !== '');
+  return {
+    kind: 'ok',
+    lines: result.stdout.split('\n').filter((line) => line.trim() !== ''),
+  };
 };
 
 const listCommittedAdds = async (input: {
   readonly cwd: string;
   readonly mergeBase: string | undefined;
   readonly runCommand: PlanRunCommandRunner;
-}): Promise<readonly string[]> => {
+}): Promise<GitLinesResult> => {
   const { cwd, mergeBase, runCommand } = input;
 
   if (mergeBase === undefined) {
-    return [];
+    return { kind: 'ok', lines: [] };
   }
 
   return listLines({
@@ -142,31 +170,22 @@ const listCommittedAdds = async (input: {
 
 /**
  * @description Whether the branch adds a migration (§ 14): any added file under a
- * `databases/*\/migrations/` directory in `git diff --diff-filter=A <merge-base>...HEAD`, staged
+ * file matching `migrationsGlob` in `git diff --diff-filter=A <merge-base>...HEAD`, staged
  * adds, or untracked files. A branch whose merge-base cannot be found reads as "adds none", because
  * the shared-DB migration guard refuses a stray migration anyway. Never throws.
  */
 export const branchAddsMigration = async (input: {
   readonly baseBranch: string;
   readonly cwd: string;
+  readonly migrationsGlob: string;
   readonly runCommand: PlanRunCommandRunner;
 }): Promise<boolean> => {
-  const { baseBranch, cwd, runCommand } = input;
+  const { baseBranch, cwd, migrationsGlob, runCommand } = input;
 
   try {
-    const base = await runCommand({
-      args: ['merge-base', 'HEAD', `origin/${baseBranch}`],
-      command: 'git',
-      cwd,
-    });
-    const mergeBase = base.stdout.trim();
-    const hasMergeBase = base.exitCode === 0 && mergeBase !== '';
-    const [committed, staged, untracked] = await Promise.all([
-      listCommittedAdds({
-        cwd,
-        mergeBase: hasMergeBase ? mergeBase : undefined,
-        runCommand,
-      }),
+    const mergeBase = await resolveMergeBase({ baseBranch, cwd, runCommand });
+    const listings = await Promise.all([
+      listCommittedAdds({ cwd, mergeBase, runCommand }),
       listLines({
         args: ['diff', '--name-only', '--diff-filter=A', 'HEAD'],
         cwd,
@@ -179,7 +198,17 @@ export const branchAddsMigration = async (input: {
       }),
     ]);
 
-    return [...committed, ...staged, ...untracked].some(isMigrationPath);
+    const paths: string[] = [];
+
+    for (const listing of listings) {
+      if (listing.kind === 'failed') {
+        return false;
+      }
+
+      paths.push(...listing.lines);
+    }
+
+    return paths.some((path) => isMigrationPath(path, migrationsGlob));
   } catch {
     return false;
   }

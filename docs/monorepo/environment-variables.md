@@ -76,21 +76,23 @@ Consumed by docker-compose (which maps them onto the un-namespaced `PORT`,
 
 ## 3. Auth and bootstrap
 
-| Variable                                 | Used for                                                                                                                | Defaults                                                                                                     |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `OPENTHROTTLE_MCP_AUTH_TOKEN`            | Bearer token the OT MCP server presents to the GraphQL API                                                              | ✅ root `.env.default` (empty), ✅ server `.env.default` (empty), ✅ `applications/openthrottle` (empty)     |
-| `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN` | Token for the OT Loop BullMQ worker's GraphQL calls                                                                     | ✅ root (empty), ✅ server (empty)                                                                           |
-| `OPENTHROTTLE_WORKFLOWS_AUTH_TOKEN`      | Fallback token for the OT Loop worker and `memory-reconcile` when the worker token is unset                             | ❌                                                                                                           |
-| `OPENTHROTTLE_AUTH_TOKEN`                | Generic token accepted by the OT MCP server (documented in `databases/openthrottle/README.md`)                          | ❌                                                                                                           |
-| `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`      | Seeded login user                                                                                                       | ✅ root `developer@openthrottle.ai` (code default same)                                                      |
-| `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD`   | Seeded login password                                                                                                   | ✅ root local-dev value; **no code default** — the bootstrap scripts fail without it                         |
-| `OPENTHROTTLE_BOOTSTRAP_USER_GITHUB`     | Seeded user's GitHub handle                                                                                             | ✅ root (empty); code default `openthrottle-developer`                                                       |
-| `OPENTHROTTLE_ADMIN_URL`                 | Admin URL passed to `scripts/bootstrap-default-user.ts`; one of six required keys in `.bootstrap-secrets.local`         | ❌ (lives in `.bootstrap-secrets.local`)                                                                     |
-| `OPENTHROTTLE_DEVELOPER_URL`             | Same, for the developer app. Also the origin the OT MCP uses for blog editor links (`<url>/blog/<postId>`)              | ✅ root `.env.default` `http://localhost:6020` (code default same); also a key in `.bootstrap-secrets.local` |
-| `OPENTHROTTLE_GITHUB_USER`               | Forces the author/assignee handle the OT MCP writes; falls back to `GITHUB_USER`                                        | ❌                                                                                                           |
-| `OPENTHROTTLE_GITHUB_OWNER`              | Default GitHub org for the developer app                                                                                | ✅ developer `.env.default` `visormatt`; code default `openthrottle`                                         |
-| `OPENTHROTTLE_GITHUB_REPO`               | Default GitHub repo                                                                                                     | ✅ developer `.env.default` `monorepo`; code default `monorepo`                                              |
-| `OPENTHROTTLE_USER_CONFIG_DIR`           | Directory holding the user-global `.env` the writers fill (instead of `~/.openthrottle`); also lifts the container skip | ❌ (set by docker-compose for the host mount)                                                                |
+| Variable                                  | Used for                                                                                                                | Defaults                                                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `OPENTHROTTLE_MCP_AUTH_TOKEN`             | Bearer token the OT MCP server presents to the GraphQL API                                                              | ✅ root `.env.default` (empty), ✅ server `.env.default` (empty), ✅ `applications/openthrottle` (empty)     |
+| `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN`  | Token for the OT Loop BullMQ worker's GraphQL calls                                                                     | ✅ root (empty), ✅ server (empty)                                                                           |
+| `OPENTHROTTLE_WORKFLOWS_AUTH_TOKEN`       | Fallback token for the OT Loop worker and `memory-reconcile` when the worker token is unset                             | ❌                                                                                                           |
+| `OPENTHROTTLE_AUTH_TOKEN`                 | Generic token accepted by the OT MCP server (documented in `databases/openthrottle/README.md`)                          | ❌                                                                                                           |
+| `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`       | Seeded login user                                                                                                       | ✅ root `developer@openthrottle.ai` (code default same)                                                      |
+| `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD`    | Seeded login password                                                                                                   | ✅ root local-dev value; **no code default** — the bootstrap scripts fail without it                         |
+| `OPENTHROTTLE_BOOTSTRAP_USER_GITHUB`      | Seeded user's GitHub handle                                                                                             | ✅ root (empty); code default `openthrottle-developer`                                                       |
+| `OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL`    | OT Loop UI verification user (role `read-only`; the job signs in as it, docs/workflows/ot-loop-job.md § 14)             | ✅ root `ui-verify@openthrottle.ai` (code default same)                                                      |
+| `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD` | Its password; the job reads it from its own env, blanked for workers                                                    | ✅ root local-dev value; **no code default** — unset skips the user and `ui:` checks report unavailable      |
+| `OPENTHROTTLE_ADMIN_URL`                  | Admin URL passed to `scripts/bootstrap-default-user.ts`; one of six required keys in `.bootstrap-secrets.local`         | ❌ (lives in `.bootstrap-secrets.local`)                                                                     |
+| `OPENTHROTTLE_DEVELOPER_URL`              | Same, for the developer app. Also the origin the OT MCP uses for blog editor links (`<url>/blog/<postId>`)              | ✅ root `.env.default` `http://localhost:6020` (code default same); also a key in `.bootstrap-secrets.local` |
+| `OPENTHROTTLE_GITHUB_USER`                | Forces the author/assignee handle the OT MCP writes; falls back to `GITHUB_USER`                                        | ❌                                                                                                           |
+| `OPENTHROTTLE_GITHUB_OWNER`               | Default GitHub org for the developer app                                                                                | ✅ developer `.env.default` `visormatt`; code default `openthrottle`                                         |
+| `OPENTHROTTLE_GITHUB_REPO`                | Default GitHub repo                                                                                                     | ✅ developer `.env.default` `monorepo`; code default `monorepo`                                              |
+| `OPENTHROTTLE_USER_CONFIG_DIR`            | Directory holding the user-global `.env` the writers fill (instead of `~/.openthrottle`); also lifts the container skip | ❌ (set by docker-compose for the host mount)                                                                |
 
 `~/.openthrottle/.env` is the user-global layer the hooks read last. The server, the credential
 bootstrap and `pnpm run user-env:write` fill it with the endpoint and MCP token for agents in other
@@ -303,8 +305,9 @@ Read only by `scripts/gcs-docker-upload.ts`. None are in a `.env.default`.
 
 ## Defaults checklist — at a glance
 
-**Shipped in the root `.env.default`** (28 active): `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`,
+**Shipped in the root `.env.default`** (30 active): `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`,
 `OPENTHROTTLE_BOOTSTRAP_USER_GITHUB`, `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD`,
+`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL`, `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`,
 `OPENTHROTTLE_MCP_AUTH_TOKEN`, `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN`,
 `OPENTHROTTLE_WORKTREE_ROOT`, `OPENTHROTTLE_DEVELOPER_API_URL_EXTERNAL`,
 `OPENTHROTTLE_DEVELOPER_API_URL_INTERNAL`, `OPENTHROTTLE_DEVELOPER_APP_NAME`,

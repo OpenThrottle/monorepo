@@ -68,7 +68,11 @@ export const WORKER_PROMPT_UI_CHECK_EACH = `Check each line above in a real brow
 
 export const WORKER_PROMPT_UI_WITH_PLAYWRIGHT = `Use the playwright tool: open pages on the running server (load the storage state above if there is one), look at what each line describes, and take a full-page screenshot per check.`;
 
-export const WORKER_PROMPT_UI_WITH_CLI = `Run \`pnpm run ui:verify -- --path <path> [--expect-testid <id>] [--expect-role <role[:name]>] [--expect-text <text>]\` (repeat --path and the --expect-* flags as needed). OT_LOOP_UI_BASE_URL, OT_LOOP_UI_STORAGE_STATE and OT_LOOP_UI_EVIDENCE_DIR are already set in your shell, so pass only the path and what you expect to see. A redirect away from the path fails the check unless you pass --allow-redirect. Example for a line about /evals: \`pnpm run ui:verify -- --path /evals --expect-testid evals-toolbar\``;
+export const WORKER_PROMPT_UI_WITH_CLI = `Run \`{verifyCommand} --path <path> [--expect-testid <id>] [--expect-role <role[:name]>] [--expect-text <text>]\` (repeat --path and the --expect-* flags as needed). OT_LOOP_UI_BASE_URL, OT_LOOP_UI_STORAGE_STATE and OT_LOOP_UI_EVIDENCE_DIR are already set in your shell, so pass only the path and what you expect to see. A redirect away from the path fails the check unless you pass --allow-redirect. Example for a line about /evals: \`{verifyCommand} --path /evals --expect-testid evals-toolbar\``;
+
+export const WORKER_PROMPT_UI_PLAYWRIGHT_ONLY = `This repo configures no verify command, so the playwright tool is the only way to check.`;
+
+export const WORKER_PROMPT_UI_NO_BROWSER_REASON = `no browser tool was resolved for this run and the repo configures no verify command`;
 
 export const WORKER_PROMPT_UI_EVIDENCE = `Save every screenshot under {evidenceDir}/.`;
 
