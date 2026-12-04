@@ -68,12 +68,12 @@ export const HERO_TRAIL_STRIDE = 6;
 
 /**
  * @description The hero headline's rotation, timed off the lap: each headline
- * holds for `apexesShown` apexes (two laps) and hands over `exitSeconds` after
+ * holds for `apexesShown` apexes (one lap) and hands over `exitSeconds` after
  * the rider passes the last of them, as the throttle opens. A handover takes
  * `fadeSeconds`: out, then in.
  */
 export const HERO_HEADLINE = {
-  apexesShown: 4,
+  apexesShown: 2,
   exitSeconds: 0.3,
   fadeSeconds: 0.6,
 } as const;

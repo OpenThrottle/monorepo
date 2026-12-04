@@ -92,32 +92,32 @@ describe('buildHeroStyles', () => {
 });
 
 describe('headline rotation', () => {
-  test('holds each headline for two laps', () => {
-    expect(getHeadlineTiming().hold).toBeCloseTo(HERO_LAP.durationSeconds * 2);
+  test('holds each headline for one lap', () => {
+    expect(getHeadlineTiming().hold).toBeCloseTo(HERO_LAP.durationSeconds);
   });
 
-  test('hands over just after the fourth apex', () => {
+  test('hands over just after the second apex', () => {
     const { firstSwap, hold } = getHeadlineTiming();
     const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
     const apexSeconds = HERO_LAP.durationSeconds / HERO_TRACK_APEXES.length;
-    const fourthApex =
+    const secondApex =
       HERO_LAP.delaySeconds +
       (HERO_LAP.durationSeconds * firstApex) / 100 +
-      apexSeconds * 3;
+      apexSeconds;
 
-    expect(firstSwap).toBeCloseTo(fourthApex + HERO_HEADLINE.exitSeconds);
+    expect(firstSwap).toBeCloseTo(secondApex + HERO_HEADLINE.exitSeconds);
     expect(firstSwap).toBeLessThanOrEqual(hold);
   });
 
   test('shows the lead at first paint and holds the rest for their turn', () => {
     expect(getHeadlineAnimation(0, 3)).toBe(
-      'apex-headline 40.800s linear -1.084s infinite both',
+      'apex-headline 20.400s linear -1.084s infinite both',
     );
     expect(getHeadlineAnimation(1, 3)).toBe(
-      'apex-headline 40.800s linear 12.516s infinite both',
+      'apex-headline 20.400s linear 5.716s infinite both',
     );
     expect(getHeadlineAnimation(2, 3)).toBe(
-      'apex-headline 40.800s linear 26.116s infinite both',
+      'apex-headline 20.400s linear 12.516s infinite both',
     );
   });
 
@@ -129,7 +129,7 @@ describe('headline rotation', () => {
 
   test('fades the outgoing headline out before the next fades in', () => {
     expect(buildHeadlineKeyframes(3)).toBe(
-      '@keyframes apex-headline{0%,0.74%{opacity:0}1.47%,33.33%{opacity:1}34.07%,100%{opacity:0}}',
+      '@keyframes apex-headline{0%,1.47%{opacity:0}2.94%,33.33%{opacity:1}34.80%,100%{opacity:0}}',
     );
   });
 });
