@@ -11,7 +11,7 @@ import {
   HERO_TRACK_PATH,
 } from '~/routing/home/data/hero-track';
 import { getLapAnimation } from '~/routing/home/utils/hero-motion';
-import { thinPolyline } from '~/routing/home/utils/hero-track';
+import { thinPolyline } from '~/routing/home/utils/thinPolyline';
 
 export interface ApexTrackProps {
   readonly className?: string;

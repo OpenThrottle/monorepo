@@ -8,7 +8,7 @@ import {
   HERO_TRACK_APEXES,
   HERO_TRACK_PATH,
 } from '~/routing/home/data/hero-track';
-import { thinPolyline } from '~/routing/home/utils/hero-track';
+import { thinPolyline } from '~/routing/home/utils/thinPolyline';
 
 import { ApexTrack } from '../ApexTrack';
 

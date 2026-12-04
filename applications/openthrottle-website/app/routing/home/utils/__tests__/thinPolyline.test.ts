@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { thinPolyline } from '../hero-track';
+import { thinPolyline } from '../thinPolyline';
 
 describe('thinPolyline', () => {
   test('keeps every stride-th vertex, starting from the first, and closes the path', () => {
