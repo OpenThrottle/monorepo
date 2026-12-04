@@ -108,8 +108,10 @@ export const buildHeroStyles = (): string => {
     `@keyframes ${HERO_MOTION.rise}{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}`,
     `@keyframes ${HERO_MOTION.fade}{from{opacity:0}to{opacity:1}}`,
     `@keyframes ${HERO_MOTION.pulse}{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--apex-blue) 55%, transparent)}100%{box-shadow:0 0 0 12px transparent}}`,
-    `[data-apex-speed]::after{counter-reset:apex-speed var(${HERO_MOTION.speedProperty});content:counter(apex-speed)}`,
-    `[data-apex-lap]::after{counter-reset:apex-lap var(${HERO_MOTION.lapProperty});content:counter(apex-lap)}`,
+    // WebKit interpolates an <integer> property through fractions, which a
+    // counter rejects (it shows 0); calc() rounds it in the counter's slot.
+    `[data-apex-speed]::after{counter-reset:apex-speed calc(var(${HERO_MOTION.speedProperty}));content:counter(apex-speed)}`,
+    `[data-apex-lap]::after{counter-reset:apex-lap calc(var(${HERO_MOTION.lapProperty}));content:counter(apex-lap)}`,
     `@media (prefers-reduced-motion: reduce){[data-apex-motion]{animation:none!important}}`,
   ].join('\n');
 };

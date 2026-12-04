@@ -1,12 +1,17 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
-import { HERO_MOTION } from '~/routing/home/config/hero-motion';
+import {
+  HERO_MOTION,
+  HERO_TRAIL_STRIDE,
+} from '~/routing/home/config/hero-motion';
+import { HERO_LAP } from '~/routing/home/data/hero-lap';
 import {
   HERO_TRACK_APEXES,
   HERO_TRACK_PATH,
 } from '~/routing/home/data/hero-track';
 import { getLapAnimation } from '~/routing/home/utils/hero-motion';
+import { thinPolyline } from '~/routing/home/utils/hero-track';
 
 export interface ApexTrackProps {
   readonly className?: string;
@@ -14,9 +19,11 @@ export interface ApexTrackProps {
 
 /**
  * @description The figure-of-eight circuit, tilted into perspective, with the
- * rider, its light trails and the apex rings. The path is defined once and
- * reused; on a phone the strokes, rings and rider are thickened so they
- * survive the small scale.
+ * rider, its light trails and the apex rings. The still strokes reuse one
+ * defined path. The three animated trails are their own paths, thinned to
+ * {@link HERO_TRAIL_STRIDE} and measured with `pathLength` in the samples'
+ * units, because WebKit scatters a dash along the full circuit. On a phone
+ * the strokes, rings and rider are thickened so they survive the small scale.
  */
 export const ApexTrack = (props: ApexTrackProps): React.ReactElement => {
   const { className } = props;
@@ -28,6 +35,8 @@ export const ApexTrack = (props: ApexTrackProps): React.ReactElement => {
   const href = `#${pathId}`;
   const thinStroke = '[stroke-width:5] md:[stroke-width:2]';
   const trailStroke = '[stroke-width:12] md:[stroke-width:5]';
+  const { trackLength } = HERO_LAP;
+  const trailPath = thinPolyline(HERO_TRACK_PATH, HERO_TRAIL_STRIDE);
 
   // Handlers
 
@@ -95,30 +104,33 @@ export const ApexTrack = (props: ApexTrackProps): React.ReactElement => {
         strokeLinejoin="round"
         strokeOpacity="0.4"
       />
-      <use
+      <path
         className="[stroke-width:28] blur-[6px] md:[stroke-width:12]"
+        d={trailPath}
         data-apex-motion={true}
-        href={href}
+        pathLength={trackLength}
         stroke="var(--apex-blue)"
         strokeLinecap="round"
         strokeOpacity="0.35"
         style={{ animation: getLapAnimation(HERO_MOTION.glow) }}
       />
-      <use
+      <path
         className={cn(
           trailStroke,
           'drop-shadow-[0_0_6px_color-mix(in_srgb,var(--apex-blue-glow)_90%,transparent)]',
         )}
+        d={trailPath}
         data-apex-motion={true}
-        href={href}
+        pathLength={trackLength}
         stroke="var(--apex-blue-pale)"
         strokeLinecap="round"
         style={{ animation: getLapAnimation(HERO_MOTION.trailSoft) }}
       />
-      <use
+      <path
         className={cn(trailStroke, 'drop-shadow-[0_0_6px_var(--apex-blue)]')}
+        d={trailPath}
         data-apex-motion={true}
-        href={href}
+        pathLength={trackLength}
         stroke="#ffffff"
         strokeLinecap="round"
         style={{ animation: getLapAnimation(HERO_MOTION.trailBright) }}

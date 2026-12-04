@@ -2,23 +2,41 @@ import { render } from '@testing-library/react';
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 
+import { HERO_TRAIL_STRIDE } from '~/routing/home/config/hero-motion';
+import { HERO_LAP } from '~/routing/home/data/hero-lap';
 import {
   HERO_TRACK_APEXES,
   HERO_TRACK_PATH,
 } from '~/routing/home/data/hero-track';
+import { thinPolyline } from '~/routing/home/utils/hero-track';
 
 import { ApexTrack } from '../ApexTrack';
 
 describe('ApexTrack Component', () => {
-  test('defines the circuit once and reuses it for every stroke', () => {
+  test('reuses the defined circuit for the still strokes', () => {
     const component = render(<ApexTrack />);
     const svg = component.getByTestId('ApexTrack');
-    const paths = svg.querySelectorAll('path');
+    const definition = svg.querySelector('defs path');
 
-    expect(paths).toHaveLength(1);
-    expect(paths[0]).toHaveAttribute('d', HERO_TRACK_PATH);
+    expect(definition).toHaveAttribute('d', HERO_TRACK_PATH);
     svg.querySelectorAll('use').forEach((use) => {
-      expect(use).toHaveAttribute('href', `#${paths[0]?.id}`);
+      expect(use).toHaveAttribute('href', `#${definition?.id}`);
+      expect(use).not.toHaveAttribute('data-apex-motion');
+    });
+  });
+
+  test("draws each animated trail as a path measured in the samples' units", () => {
+    const component = render(<ApexTrack />);
+    const svg = component.getByTestId('ApexTrack');
+    const trails = svg.querySelectorAll('path[data-apex-motion]');
+
+    expect(trails).toHaveLength(3);
+    trails.forEach((trail) => {
+      expect(trail).toHaveAttribute(
+        'd',
+        thinPolyline(HERO_TRACK_PATH, HERO_TRAIL_STRIDE),
+      );
+      expect(trail).toHaveAttribute('pathLength', String(HERO_LAP.trackLength));
     });
   });
 

@@ -56,3 +56,11 @@ export type HeroRestingFrameValue =
 
 /** @description The easing of the hero copy's entrance. */
 export const RISE_EASING = 'cubic-bezier(.2,.7,.2,1)';
+
+/**
+ * @description How many of the circuit's vertices the animated trails skip
+ * between the ones they keep. WebKit scatters or drops a dash drawn on the
+ * full 800-vertex circuit; at a sixth of them it draws the one dash Chromium
+ * does, and the chords stay well under a pixel off the curve.
+ */
+export const HERO_TRAIL_STRIDE = 6;
