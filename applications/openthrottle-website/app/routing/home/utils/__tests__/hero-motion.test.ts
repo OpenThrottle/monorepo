@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { HERO_MOTION } from '~/routing/home/config/hero-motion';
 import { HERO_LAP } from '~/routing/home/data/hero-lap';
+import { HERO_TRACK_APEXES } from '~/routing/home/data/hero-track';
 
 import {
   buildHeroStyles,
@@ -34,10 +35,25 @@ describe('animation shorthands', () => {
     );
   });
 
-  test('step the LOOP counter once per lap', () => {
-    expect(getLapCounterAnimation()).toContain(
-      `steps(${HERO_LAP.maxLaps - 1},end)`,
+  test('step the LOOP counter at each apex, the first one reached first', () => {
+    const { delaySeconds, durationSeconds, maxCount } = HERO_LAP;
+    const stepSeconds = durationSeconds / HERO_TRACK_APEXES.length;
+    const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
+    const delay = delaySeconds + (durationSeconds * firstApex) / 100;
+
+    expect(getLapCounterAnimation()).toBe(
+      `${HERO_MOTION.lap} ${(stepSeconds * (maxCount - 1)).toFixed(3)}s steps(${maxCount - 1},start) ${delay.toFixed(3)}s infinite`,
     );
+  });
+
+  test('relies on the apexes being evenly spaced round the lap', () => {
+    const spacing = 100 / HERO_TRACK_APEXES.length;
+
+    HERO_TRACK_APEXES.forEach((apex, index) => {
+      const first = HERO_TRACK_APEXES[0]?.at ?? 0;
+
+      expect(apex.at - first).toBeCloseTo(spacing * index, 1);
+    });
   });
 });
 

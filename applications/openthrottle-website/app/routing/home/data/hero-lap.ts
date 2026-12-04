@@ -6,8 +6,8 @@
 export const HERO_LAP = {
   delaySeconds: 0.6,
   durationSeconds: 6.8,
-  /** Laps the LOOP counter counts to before it wraps. */
-  maxLaps: 400,
+  /** Where the LOOP counter, one count per apex, wraps back round. */
+  maxCount: 400,
   stops: 121,
   /** Length of `HERO_TRACK_PATH` in its own units: a trail's dash + gap. */
   trackLength: 3444,

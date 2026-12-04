@@ -37,12 +37,21 @@ export const getLapAnimation = (name: string): string => {
   return `${name} ${durationSeconds}s linear ${delaySeconds}s infinite both`;
 };
 
-/** @description The LOOP counter: one step per lap, wrapping at `maxLaps`. */
+/**
+ * @description The LOOP counter: one count each time the rider passes an
+ * apex. It rests on 1, steps as the first apex is reached, then once per
+ * apex (they are evenly spaced round the lap) until it wraps at `maxCount`.
+ * No fill mode, so the resting value shows until the first apex.
+ */
 export const getLapCounterAnimation = (): string => {
-  const { delaySeconds, durationSeconds, maxLaps } = HERO_LAP;
-  const total = (durationSeconds * (maxLaps - 1)).toFixed(1);
+  const { delaySeconds, durationSeconds, maxCount } = HERO_LAP;
+  const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
+  const stepSeconds = durationSeconds / HERO_TRACK_APEXES.length;
+  const steps = maxCount - 1;
+  const total = (stepSeconds * steps).toFixed(3);
+  const delay = (delaySeconds + (durationSeconds * firstApex) / 100).toFixed(3);
 
-  return `${HERO_MOTION.lap} ${total}s steps(${maxLaps - 1},end) ${delaySeconds}s infinite both`;
+  return `${HERO_MOTION.lap} ${total}s steps(${steps},start) ${delay}s infinite`;
 };
 
 /** @description The copy column's staggered rise-in, `delay` seconds late. */
@@ -104,7 +113,7 @@ export const buildHeroStyles = (): string => {
     ...HERO_TRACK_APEXES.map((apex, index) => {
       return buildRingKeyframes(`${HERO_MOTION.ringPrefix}${index}`, apex.at);
     }),
-    `@keyframes ${HERO_MOTION.lap}{from{${HERO_MOTION.lapProperty}:1}to{${HERO_MOTION.lapProperty}:${HERO_LAP.maxLaps}}}`,
+    `@keyframes ${HERO_MOTION.lap}{from{${HERO_MOTION.lapProperty}:${lap}}to{${HERO_MOTION.lapProperty}:${HERO_LAP.maxCount}}}`,
     `@keyframes ${HERO_MOTION.rise}{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}`,
     `@keyframes ${HERO_MOTION.fade}{from{opacity:0}to{opacity:1}}`,
     `@keyframes ${HERO_MOTION.pulse}{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--apex-blue) 55%, transparent)}100%{box-shadow:0 0 0 12px transparent}}`,
