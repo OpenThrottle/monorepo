@@ -66,7 +66,7 @@ export const APEX_HERO = {
       first: `Your agents don't need a babysitter`,
       second: 'They need a plan',
     },
-    { first: 'Hand your agents a plan', second: 'Come back to commits' },
+    { first: 'Hand them a plan', second: 'Come back to commits' },
     BRAND_HEADLINE,
   ],
   kicker: {
