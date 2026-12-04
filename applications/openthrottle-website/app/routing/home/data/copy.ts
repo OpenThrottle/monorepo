@@ -56,7 +56,7 @@ export const APEX_HERO = {
       first: `Your agents don't need a babysitter`,
       second: 'They need a plan',
     },
-    { first: 'Hand them a plan', second: 'Come back to commits' },
+    { first: 'Hand your agents a plan', second: 'Come back to commits' },
     { first: 'Bring your own agents', second: 'Keep your own bill' },
   ],
   kicker: {
@@ -67,8 +67,14 @@ export const APEX_HERO = {
   lede: `OpenThrottle is a Mac app that runs Claude Code, Codex and the other agent CLIs you already pay for through your plan, one task at a time. Each task runs in its own worktree and gets checked and committed before the next one starts.`,
   requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
   sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
-  /** The share card's headline: the brand line, not the hero's. */
-  shareHeadline: { first: 'Clip the apex', second: 'Open the throttle' },
+  /**
+   * The share card's headline. It is seen on its own, so it names the agents
+   * the hero's second headline calls `them`.
+   */
+  shareHeadline: {
+    first: 'Hand your agents a plan',
+    second: 'Come back to commits',
+  },
 } as const;
 
 export const APEX_DIAL = {

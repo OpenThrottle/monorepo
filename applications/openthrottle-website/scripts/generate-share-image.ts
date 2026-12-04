@@ -95,7 +95,8 @@ html, body { margin: 0; padding: 0; background: #0b0d11; }
 .mark { height: 1.05em; color: #0088ff; }
 .accent { color: #0088ff; }
 .badge { margin-left: 6px; font-family: 'Archivo'; font-weight: 800; font-stretch: 118%; font-size: 17px; letter-spacing: 0.16em; padding: 6px 10px 5px 13px; border: 1px solid rgba(0,136,255,0.7); border-radius: 8px; background: rgba(0,136,255,0.14); color: #cfe7ff; }
-h1 { position: absolute; left: 72px; top: 200px; margin: 0; font-family: 'Archivo'; font-weight: 800; font-stretch: 118%; letter-spacing: -0.035em; font-size: 70px; line-height: 1.02; }
+h1 { position: absolute; left: 72px; top: 50%; transform: translateY(-50%); width: 600px; margin: 0; font-family: 'Archivo'; font-weight: 800; font-stretch: 118%; letter-spacing: -0.035em; font-size: 62px; line-height: 1.02; }
+h1 > span { display: block; text-wrap: balance; }
 .dot { color: #0088ff; }
 .meta { position: absolute; left: 72px; bottom: 60px; font-family: 'Geist Mono'; font-size: 18px; color: rgba(243,240,234,0.58); }
 .dial { position: absolute; right: 70px; top: 135px; width: 360px; height: 360px; border-radius: 50%; }
@@ -107,7 +108,7 @@ h1 { position: absolute; left: 72px; top: 200px; margin: 0; font-family: 'Archiv
 .unit { position: absolute; left: 50%; top: 68%; transform: translate(-50%, -50%); font-family: 'Geist Mono'; font-size: 15px; letter-spacing: 0.22em; color: #5cb3ff; }
 </style></head><body><div class="card">
 <div class="brand">${renderMark()}<span>${BRAND_LOGO.first}<span class="accent">${BRAND_LOGO.second}</span></span><span class="badge">${kicker.badge}</span></div>
-<h1>${headline.first}<span class="dot">.</span><br>${headline.second}<span class="dot">.</span></h1>
+<h1><span>${headline.first}<span class="dot">.</span></span><span>${headline.second}<span class="dot">.</span></span></h1>
 <div class="dial"><div class="face"></div><div class="arc"></div>${renderDialLabels()}<span class="speed">${speed}</span><span class="unit">${APEX_DIAL.unit}</span></div>
 <div class="meta">${requirements}</div>
 </div></body></html>`;
