@@ -69,4 +69,31 @@ describe('OpenThrottleClipboard Component', () => {
       });
     });
   });
+
+  describe('with an ariaLabel and a copiedLabel', () => {
+    test('names the button by ariaLabel and shows copiedLabel after a copy', async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText },
+      });
+      const custom = render(
+        <OpenThrottleClipboard
+          ariaLabel="Copy the command"
+          copiedLabel="Done"
+          label="Copy"
+          text="echo hi"
+        />,
+      );
+      const button = custom.getByRole('button', { name: 'Copy the command' });
+
+      expect(button).toHaveTextContent('Copy');
+      await userEvent.click(button);
+
+      expect(writeText).toHaveBeenCalledWith('echo hi');
+      await waitFor(() => {
+        expect(button).toHaveTextContent('Done');
+      });
+    });
+  });
 });

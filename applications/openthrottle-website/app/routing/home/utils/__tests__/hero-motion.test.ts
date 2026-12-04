@@ -1,0 +1,73 @@
+import { describe, expect, test } from 'vitest';
+
+import { HERO_MOTION } from '~/routing/home/config/hero-motion';
+import { HERO_LAP } from '~/routing/home/data/hero-lap';
+
+import {
+  buildHeroStyles,
+  buildKeyframes,
+  getLapAnimation,
+  getLapCounterAnimation,
+  getStopPercent,
+} from '../hero-motion';
+
+describe('getStopPercent', () => {
+  test('spreads stops evenly from 0% to 100%', () => {
+    expect(getStopPercent(0, 121)).toBe('0.00%');
+    expect(getStopPercent(1, 121)).toBe('0.83%');
+    expect(getStopPercent(120, 121)).toBe('100.00%');
+  });
+});
+
+describe('buildKeyframes', () => {
+  test('writes one stop per frame', () => {
+    expect(buildKeyframes('x', ['a:1', 'a:2'])).toBe(
+      '@keyframes x{0.00%{a:1}100.00%{a:2}}',
+    );
+  });
+});
+
+describe('animation shorthands', () => {
+  test('loop on the lap period after the shared delay', () => {
+    expect(getLapAnimation('apex-car')).toBe(
+      `apex-car ${HERO_LAP.durationSeconds}s linear ${HERO_LAP.delaySeconds}s infinite both`,
+    );
+  });
+
+  test('step the LOOP counter once per lap', () => {
+    expect(getLapCounterAnimation()).toContain(
+      `steps(${HERO_LAP.maxLaps - 1},end)`,
+    );
+  });
+});
+
+describe('buildHeroStyles', () => {
+  const styles = buildHeroStyles();
+
+  test('emits a full lap of stops for every sampled channel', () => {
+    [
+      HERO_MOTION.car,
+      HERO_MOTION.glow,
+      HERO_MOTION.speed,
+      HERO_MOTION.sweep,
+      HERO_MOTION.trailBright,
+      HERO_MOTION.trailSoft,
+    ].forEach((name) => {
+      const rule = new RegExp(`@keyframes ${name}\\{([^\\n]*)\\}`).exec(styles);
+      const stops = rule?.[1]?.match(/%\{/g) ?? [];
+
+      expect(stops).toHaveLength(HERO_LAP.stops);
+    });
+  });
+
+  test('declares the resting frame as typed property defaults', () => {
+    expect(styles).toContain(`@property ${HERO_MOTION.sweepProperty}`);
+    expect(styles).toContain(`@property ${HERO_MOTION.speedProperty}`);
+  });
+
+  test('stops all hero motion when the user prefers reduced motion', () => {
+    expect(styles).toContain(
+      '@media (prefers-reduced-motion: reduce){[data-apex-motion]{animation:none!important}}',
+    );
+  });
+});

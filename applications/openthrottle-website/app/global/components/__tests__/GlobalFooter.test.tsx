@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, within } from '@testing-library/react';
 import * as React from 'react';
 import { createRoutesStub } from 'react-router';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -27,19 +27,34 @@ describe('GlobalFooter Component', () => {
     isBlogEnabled.mockReturnValue(false);
   });
 
-  test('renders brand and tagline', () => {
+  test('renders a contentinfo landmark with the home logo link', () => {
     const component = renderFooter();
 
-    expect(component.getByTestId('GlobalFooter')).toBeInTheDocument();
     expect(component.getByRole('contentinfo')).toBeInTheDocument();
-    expect(component.getByText('Open')).toBeInTheDocument();
-    expect(component.getByText('Throttle')).toBeInTheDocument();
     expect(
-      component.getByText(
-        'Context-driven AI tools and workflows for the Agentic Developer.',
-      ),
-    ).toBeInTheDocument();
-    expect(component.getByText('Open source')).toBeInTheDocument();
+      component.getByRole('link', { name: GLOBAL_FOOTER.homeLabel }),
+    ).toHaveAttribute('href', '/');
+  });
+
+  test('links Docs and GitHub out in a new tab', () => {
+    const { docsLink, githubLink } = GLOBAL_FOOTER;
+    const component = renderFooter();
+    const nav = component.getByRole('navigation', {
+      name: GLOBAL_FOOTER.navAriaLabel,
+    });
+
+    [docsLink, githubLink].forEach((expected) => {
+      const link = within(nav).getByRole('link', { name: expected.label });
+
+      expect(link).toHaveAttribute('href', expected.href);
+      expect(link).toHaveAttribute('target', '_blank');
+    });
+  });
+
+  test('passes the caller className through', () => {
+    const component = renderFooter({ className: 'bg-transparent' });
+
+    expect(component.getByTestId('GlobalFooter')).toHaveClass('bg-transparent');
   });
 
   describe('Version', () => {
@@ -57,10 +72,7 @@ describe('GlobalFooter Component', () => {
       const component = renderFooter();
 
       expect(
-        component.queryByRole('link', { name: 'Blog' }),
-      ).not.toBeInTheDocument();
-      expect(
-        component.queryByRole('navigation', { name: 'Footer' }),
+        component.queryByRole('link', { name: GLOBAL_FOOTER.blogLink.label }),
       ).not.toBeInTheDocument();
     });
 
@@ -69,10 +81,9 @@ describe('GlobalFooter Component', () => {
 
       const component = renderFooter();
 
-      expect(component.getByRole('link', { name: 'Blog' })).toHaveAttribute(
-        'href',
-        '/blog',
-      );
+      expect(
+        component.getByRole('link', { name: GLOBAL_FOOTER.blogLink.label }),
+      ).toHaveAttribute('href', GLOBAL_FOOTER.blogLink.href);
     });
   });
 

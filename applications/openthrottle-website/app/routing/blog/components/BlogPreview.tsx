@@ -36,7 +36,7 @@ export const BlogPreview = (props: BlogPreviewProps): React.ReactElement => {
   const coverPlaceholder = (
     <div
       aria-hidden="true"
-      className="landing-close-ground border-border aspect-video w-full border-b"
+      className="blog-cover-ground border-border aspect-video w-full border-b"
     />
   );
   const excerptText = (

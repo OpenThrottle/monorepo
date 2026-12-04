@@ -1,0 +1,267 @@
+import { GLOBAL_FOOTER } from '~/global/data/copy';
+
+/**
+ * Copy for the Apex landing page. Components under `routing/home/` read their
+ * strings from here; the shared footer's copy lives in `~/global/data/copy`.
+ */
+
+/**
+ * @description How a nav link navigates: `anchor` jumps within the page,
+ * `route` is a client-side route, `external` opens a new tab.
+ */
+export interface ApexNavLink {
+  readonly href: string;
+  readonly kind: 'anchor' | 'external' | 'route';
+  readonly label: string;
+  /** Hidden unless the blog is published (`isBlogEnabled()`). */
+  readonly requiresBlog: boolean;
+}
+
+/** @description The one call to action: the nav and the close band share it. */
+const EARLY_ACCESS = { href: '/download', label: 'Get early access' } as const;
+
+export const APEX_NAV = {
+  ariaLabel: 'Primary',
+  cta: EARLY_ACCESS,
+  homeLabel: GLOBAL_FOOTER.homeLabel,
+  links: [
+    { href: '#install', kind: 'anchor', label: 'Install', requiresBlog: false },
+    { href: '#product', kind: 'anchor', label: 'Product', requiresBlog: false },
+    { href: '#faq', kind: 'anchor', label: 'Questions', requiresBlog: false },
+    { href: '/blog', kind: 'route', label: 'Blog', requiresBlog: true },
+    {
+      href: GLOBAL_FOOTER.githubLink.href,
+      kind: 'external',
+      label: GLOBAL_FOOTER.githubLink.label,
+      requiresBlog: false,
+    },
+  ] satisfies readonly ApexNavLink[],
+  menu: {
+    close: 'Close the menu',
+    open: 'Open the menu',
+    requirements: 'macOS 14 or later · Apple silicon',
+    title: 'Menu',
+  },
+} as const;
+
+export const APEX_HERO = {
+  download: { href: '/download', label: 'or download the .dmg' },
+  headline: { first: 'Clip the apex', second: 'Open the throttle' },
+  kicker: {
+    badge: 'APEX',
+    brand: 'OpenThrottle',
+    note: 'early access on macOS',
+  },
+  lede: `Hand OpenThrottle Apex a plan and it laps it on its own: take a task, run it, check it, commit, next. Every corner ends the same way, at the apex, with the throttle opening.`,
+  requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
+  sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
+} as const;
+
+export const APEX_DIAL = {
+  loop: 'LOOP',
+  unit: 'MPH',
+} as const;
+
+export type ApexDialKey = keyof typeof APEX_DIAL;
+export type ApexDialValue = (typeof APEX_DIAL)[ApexDialKey];
+
+export const APEX_INSTALL = {
+  command: 'brew install --cask openthrottle/tap/openthrottle',
+  copied: 'Copied',
+  copy: 'Copy',
+  copyLabel: 'Copy the install command',
+  prompt: '$',
+} as const;
+
+export const APEX_AGENTS = {
+  ariaLabel: 'Supported agent CLIs',
+  commands: ['claude', 'codex', 'cursor', 'opencode', 'copilot', 'antigravity'],
+  lede: `Drives the agent CLIs already on your Mac, on the subscriptions you already pay for.`,
+  prompt: '$',
+} as const;
+
+export const APEX_NUMBERS = [
+  {
+    body: 'From clicking the icon to a thread you can read.',
+    unit: 'ms',
+    value: '283',
+  },
+  {
+    body: 'One process, while an agent streams 2,000 lines a second.',
+    unit: 'MB',
+    value: '96',
+  },
+  {
+    body: 'App to install. The daemon and your data come with it.',
+    unit: '',
+    value: '1',
+  },
+] as const;
+
+export const APEX_SETUP = {
+  footnote: 'One app. One daemon. One file.',
+  heading: 'Drag it to Applications. That was the setup.',
+  installer: {
+    appLabel: 'OpenThrottle',
+    ariaLabel: `Installer window: drag the OpenThrottle app onto the Applications folder`,
+    file: 'OpenThrottle-macos-arm64.dmg',
+    folderLabel: 'Applications',
+    note: 'That is the whole installer.',
+    title: 'OpenThrottle Apex',
+  },
+  kicker: 'The whole install',
+  lede: `Everything Apex puts on your Mac fits in the list beside the window, and you only ever open one of them. Removing it means dragging the app to the Bin and deleting one folder.`,
+  parts: [
+    {
+      body: `Native on macOS, with an iPhone companion. Not a browser tab in a frame.`,
+      name: 'OpenThrottle.app',
+      title: 'The app',
+    },
+    {
+      body: `A single Rust binary. It runs your agents, keeps the queue and talks to your phone.`,
+      name: 'otd',
+      title: 'One daemon',
+    },
+    {
+      body: `Plans, runs, search and history in a single SQLite file. Back it up by copying it.`,
+      name: 'otd.db',
+      title: 'One file',
+    },
+  ],
+} as const;
+
+export const APEX_BYO = {
+  found: {
+    agents: [
+      { command: 'claude', name: 'Claude Code', plan: 'Claude Max' },
+      { command: 'codex', name: 'Codex', plan: 'ChatGPT plan' },
+      { command: 'copilot', name: 'Copilot', plan: 'GitHub Copilot' },
+      { command: 'opencode', name: 'OpenCode', plan: 'Your API key' },
+    ],
+    heading: 'Found on this Mac',
+    planHeading: 'Your plan',
+    status: 'signed in',
+  },
+  heading: 'Bring the subscription you already pay for.',
+  kicker: 'Your models, your bill',
+  lede: `Apex does not resell tokens or sit between you and your provider. It drives the agent CLIs you have already signed in to, so the work runs on your own plan or API key, with the models you choose.`,
+  note: 'Tokens are billed by your provider, on the plan you already have.',
+  picker: {
+    label: 'This thread runs on',
+    options: ['Claude Code', 'Opus', 'medium'],
+  },
+  points: [
+    'No OpenThrottle account and no OpenThrottle API key',
+    'Choose the agent, model and effort for each thread',
+    'Sessions, tokens and spend tracked per provider',
+  ],
+} as const;
+
+export const APEX_APP_WINDOW = {
+  alt: `The OpenThrottle Mac app: a thread list on the left and an agent's finished fix on the right, with its tool calls, an approval notice and the reply composer`,
+} as const;
+
+export const APEX_PRODUCT = {
+  heading: 'Fast is the first thing you notice. The rest is why you stay.',
+  rows: [
+    {
+      alt: `A plan in the OpenThrottle app: three of seven tasks done, one running, with a progress bar and Run plan button`,
+      body: `Break the work into tasks and press Run. Apex takes them in order, and you watch the plan fill in instead of babysitting a terminal.`,
+      heading: 'Hand over a plan, not a prompt.',
+      kicker: 'Plans',
+      points: [
+        'Each run works in its own git worktree',
+        'Tasks grouped into waves that can run side by side',
+        'Every commit names the plan and task behind it',
+      ],
+      shot: 'plans',
+    },
+    {
+      alt: `The Scheduled screen: five schedules, one made by an agent waiting for approval, with its configuration`,
+      body: `Triage new issues at 8:30. Check dependencies every six hours. Have the digest written before you sit down.`,
+      heading: 'Work that starts without you.',
+      kicker: 'Scheduled',
+      points: [
+        'Daily, interval, one-off or cron',
+        'Catches up if your Mac was asleep',
+        'A schedule an agent creates stays off until you approve it',
+      ],
+      shot: 'scheduled',
+    },
+    {
+      alt: `The Usage screen: estimated cost for 30 days, a cost per day chart and a breakdown by provider`,
+      body: `Sessions, tokens and estimated spend across every provider, day by day, without opening four billing pages.`,
+      heading: 'Know what the week cost.',
+      kicker: 'Usage',
+      points: [
+        'Cost and tokens by day, up to 90 days back',
+        'Split by provider and by token type',
+        'Shows what caching saved you',
+      ],
+      shot: 'usage',
+    },
+  ],
+} as const;
+
+export const APEX_VIGNETTES = {
+  approval: {
+    actions: ['Allow once', 'Always for this repo', 'Deny'],
+    body: `Risky commands pause for you. Allow one once, allow it for the repository, or say no.`,
+    command: 'git push origin fix/pairing-timeout',
+    heading: 'It asks before it pushes',
+  },
+  commits: {
+    body: `Each commit names the plan and task that asked for it, so the reason outlives the chat.`,
+    heading: 'Commits that remember why',
+    lines: {
+      planId: '3101b3b4',
+      planLabel: 'Plan-Id:',
+      subject: 'fix: wait for the pairing handshake',
+      taskId: '01a23ac2',
+      taskLabel: 'Task-Id:',
+    },
+  },
+  phone: {
+    body: `Pair the iPhone app with a QR code. Follow a run and approve the push from wherever you are.`,
+    caption: { first: 'Scan once.', second: 'No account.' },
+    heading: 'Your phone comes along',
+  },
+} as const;
+
+export const APEX_FAQ = {
+  heading: 'Before you install.',
+  kicker: 'Questions',
+  questions: [
+    {
+      answer: `No. Apex runs the agent CLIs you have already signed in to, and pairing your phone is a QR code. There is nothing to sign up for.`,
+      question: 'Do I need an account?',
+    },
+    {
+      answer: `Claude Code, Codex, Cursor, OpenCode, Copilot and Antigravity. Apex finds the ones installed on your Mac and leaves the rest out.`,
+      question: 'Which agents does it run?',
+    },
+    {
+      answer: `Not today. Apex needs Apple silicon and macOS 14 or later. The iPhone companion needs iOS 17.`,
+      question: 'Does it run on an Intel Mac?',
+    },
+    {
+      answer: `In one folder in your home directory, mostly a single SQLite file. Nothing leaves your Mac except what your agents send to their own providers.`,
+      question: 'Where does my data live?',
+    },
+    {
+      answer: `Drag OpenThrottle to the Bin and delete that one folder. Nothing else was installed.`,
+      question: 'How do I remove it?',
+    },
+  ],
+} as const;
+
+export const APEX_CLOSE = {
+  cta: EARLY_ACCESS,
+  heading: 'Install once',
+  note: 'Apex is in early access.',
+} as const;
+
+export const APEX_META = {
+  description: `OpenThrottle Apex is a native Mac app that laps your plans on its own: it drives the agent CLIs you already pay for, one task at a time, and every commit names the plan behind it.`,
+  title: 'OpenThrottle Apex · Clip the apex. Open the throttle.',
+} as const;
