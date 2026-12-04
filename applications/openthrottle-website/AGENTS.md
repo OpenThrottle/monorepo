@@ -25,6 +25,12 @@ app in the family.
 
 ## Invariants & gotchas
 
+- **`public/oauth/client-metadata.json` is apex's permanent OAuth `client_id`.** otd signs in to MCP servers
+  that take Client ID Metadata Documents by sending `https://openthrottle.ai/oauth/client-metadata.json` as its
+  client id, and the authorization server fetches it from here. Never move, rename or redirect it, and never
+  edit it here alone: the canonical copy is `crates/oauth/client-metadata.json` in OpenThrottle/apex, and this
+  file must match it byte-for-byte (`tests/oauth-client-metadata.test.ts` pins the fields apex checks).
+  `vercel.json` sets its `Content-Type` and `Cache-Control`; no route, redirect or middleware may shadow the path.
 - **One blog switch: `FEATURE_BLOG_ENABLED`** (public env tier in `@openthrottle/react-router-utils`, string
   `true`/`1`/`yes`; default **off** in `.env.default` and in code). It is read through `isBlogEnabled()` /
   `assertBlogEnabled()` in `app/global/utils/blog-enabled.ts` and gates **every** blog surface:
