@@ -352,7 +352,7 @@
     "./src/register-workspace-type-stripping.ts"
   ],
   "type": "module",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "devDependencies": {
     "@golevelup/ts-vitest": "catalog:",
     "@nestjs/testing": "catalog:",

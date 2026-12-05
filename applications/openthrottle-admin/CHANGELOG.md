@@ -1,3 +1,17 @@
+## 3.1.0 (2026-12-05)
+
+### 🩹 Fixes
+
+- **monorepo:** clear the CodeQL regex alerts and guard against new ones ([#1054](https://github.com/OpenThrottle/monorepo/pull/1054))
+
+### 🏡 Chore
+
+- **graphql-codegen:** upgrade codegen and graphql-subscriptions ahead of graphql 17 ([#920](https://github.com/OpenThrottle/monorepo/pull/920))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features

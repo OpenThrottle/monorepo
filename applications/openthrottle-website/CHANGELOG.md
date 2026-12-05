@@ -1,3 +1,17 @@
+## 3.1.0 (2026-12-05)
+
+### 🚀 Features
+
+- **openthrottle-website:** serve apex's oauth client metadata document ([#1057](https://github.com/OpenThrottle/monorepo/pull/1057))
+
+### 🏡 Chore
+
+- **graphql-codegen:** upgrade codegen and graphql-subscriptions ahead of graphql 17 ([#920](https://github.com/OpenThrottle/monorepo/pull/920))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features
