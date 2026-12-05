@@ -166,9 +166,22 @@ export const APEX_BYO = {
   kicker: 'Your models, your bill',
   lede: `Apex does not resell tokens or sit between you and your provider. It drives the agent CLIs you have already signed in to, so the work runs on your own plan or API key, with the models you choose.`,
   note: 'Tokens are billed by your provider, on the plan you already have.',
+  /**
+   * The per-thread picker. Claude Code's models are the Claude driver's
+   * aliases; the other CLIs report their models at run time, so the page
+   * offers their default. Efforts are the drivers' shared levels.
+   */
   picker: {
+    agents: [
+      { models: ['Opus', 'Fable', 'Sonnet', 'Haiku'], name: 'Claude Code' },
+      { models: ['Default'], name: 'Codex' },
+      { models: ['Default'], name: 'Copilot' },
+      { models: ['Default'], name: 'OpenCode' },
+    ],
+    efforts: ['low', 'medium', 'high', 'extra high', 'max'],
+    initialEffort: 'medium',
     label: 'This thread runs on',
-    options: ['Claude Code', 'Opus', 'medium'],
+    labels: { agent: 'Agent', effort: 'Effort', model: 'Model' },
   },
   points: [
     'No OpenThrottle account and no OpenThrottle API key',

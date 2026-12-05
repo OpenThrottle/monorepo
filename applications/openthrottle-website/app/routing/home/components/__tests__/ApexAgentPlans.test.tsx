@@ -16,10 +16,9 @@ describe('ApexAgentPlans Component', () => {
     );
   });
 
-  test('shows the per-thread picker as static text, not controls', () => {
+  test('includes the working per-thread picker', () => {
     const component = render(<ApexAgentPlans />);
 
-    expect(component.queryByRole('button')).not.toBeInTheDocument();
-    expect(component.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(component.getByTestId('ApexThreadPicker')).toBeInTheDocument();
   });
 });

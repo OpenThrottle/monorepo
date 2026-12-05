@@ -1,6 +1,7 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { ApexThreadPicker } from '~/routing/home/components/ApexThreadPicker';
 import { APEX_AGENTS, APEX_BYO } from '~/routing/home/data/copy';
 
 export interface ApexAgentPlansProps {
@@ -10,7 +11,7 @@ export interface ApexAgentPlansProps {
 /**
  * @description The "Found on this Mac" card: each detected agent CLI with
  * the plan it bills to, then the per-thread agent, model and effort picker
- * as it appears in the app. Illustrative, not interactive.
+ * as it appears in the app. The rows are illustrative; the picker works.
  */
 export const ApexAgentPlans = (
   props: ApexAgentPlansProps,
@@ -20,8 +21,7 @@ export const ApexAgentPlans = (
   // Hooks
 
   // Setup
-  const { found, note, picker } = APEX_BYO;
-  const chevron = `border-apex-paper/60 size-1.5 -translate-y-0.5 rotate-45 border-r-[1.5px] border-b-[1.5px]`;
+  const { found, note } = APEX_BYO;
 
   // Handlers
 
@@ -51,19 +51,6 @@ export const ApexAgentPlans = (
     </li>
   ));
 
-  const options = picker.options.map((option, index) => (
-    <span
-      className={cn(
-        'border-apex-paper/16 bg-apex-paper/4 flex items-center gap-[7px] rounded-[9px] border px-3 py-2 text-[14px] font-medium',
-        index === 0 ? 'text-apex-paper' : 'text-apex-paper/80',
-      )}
-      key={option}
-    >
-      {option}
-      <span aria-hidden="true" className={chevron} />
-    </span>
-  ));
-
   // Life Cycle
 
   // 🔌 Short Circuit
@@ -82,12 +69,7 @@ export const ApexAgentPlans = (
           {rows}
         </ul>
       </div>
-      <div className="border-apex-paper/14 bg-apex-ink flex flex-wrap items-center gap-2.5 rounded-[14px] border px-4 py-3.5">
-        <span className="text-apex-paper/60 mr-1 text-[13px]">
-          {picker.label}
-        </span>
-        {options}
-      </div>
+      <ApexThreadPicker className={undefined} />
       <p className="font-label text-apex-paper/60 m-0 px-1 text-[12.5px]">
         {note}
       </p>
