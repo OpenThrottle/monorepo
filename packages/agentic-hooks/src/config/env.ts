@@ -23,6 +23,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { isRecord } from '@openthrottle/nodejs-utils';
+
 import { logHookError } from '../utils/logging.ts';
 import { normalizeRemoteUrl } from '../utils/normalizeRemoteUrl.ts';
 
@@ -54,6 +56,21 @@ const OT_MARKER_REL = path.join(
 const OT_MARKER_NAME = 'openthrottle-server';
 
 const checkoutCache = new Map<string, boolean>();
+
+/**
+ * @description Budget for one local `git` probe (`rev-parse`, `config --get`).
+ * These answer in milliseconds; the timeout only guards against a hung git
+ * (a stale lock, a network filesystem). It was 1–2s, which a loaded machine
+ * (a parallel full test suite, a busy CI runner) exceeds just spawning the
+ * process, silently resolving an opted-in repo as having no remote.
+ */
+const GIT_PROBE_TIMEOUT_MS = 5000;
+
+/**
+ * @description Exit status `git config --get` uses for "key not set": a real,
+ * cacheable answer, unlike a timeout or a spawn failure.
+ */
+const GIT_CONFIG_KEY_UNSET_STATUS = 1;
 
 /**
  * @description Is `repoRoot` an OpenThrottle checkout? Fails CLOSED — an unreadable or
@@ -103,7 +120,7 @@ export const resolveGitBranch = (repoRoot: string): string => {
       cwd: repoRoot,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
-      timeout: 2000,
+      timeout: GIT_PROBE_TIMEOUT_MS,
     }).trim();
   } catch {
     return '';
@@ -136,12 +153,18 @@ export const resolveRepoIdentity = (repoRoot: string): string | null => {
         cwd: repoRoot,
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'ignore'],
-        timeout: 1000,
+        timeout: GIT_PROBE_TIMEOUT_MS,
       },
     );
     identity = normalizeRemoteUrl(remote);
-  } catch {
-    identity = null;
+  } catch (err) {
+    // Only "no such key" is an answer. A timeout or spawn failure says nothing
+    // about the repo, so fail closed for this call without caching it.
+    const isKeyUnset =
+      isRecord(err) && err.status === GIT_CONFIG_KEY_UNSET_STATUS;
+    if (!isKeyUnset) {
+      return null;
+    }
   }
 
   repoIdentityCache.set(repoRoot, identity);

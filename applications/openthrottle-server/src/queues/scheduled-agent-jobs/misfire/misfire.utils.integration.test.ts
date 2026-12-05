@@ -1,3 +1,5 @@
+import { createConnection } from 'node:net';
+
 import { sleep } from '@openthrottle/nodejs-utils';
 import type { Job } from 'bullmq';
 import { Queue, Worker } from 'bullmq';
@@ -22,6 +24,7 @@ const CONNECTION = {
   maxRetriesPerRequest: null,
   port: Number(process.env.REDIS_PORT ?? 6011),
 };
+const REDIS_PROBE_TIMEOUT_MS = 2_000;
 const DOWN_MS = 12_000;
 const OBSERVE_MS = 8_000;
 const PATTERN = '*/5 * * * * *';
@@ -52,6 +55,39 @@ interface ScenarioResult {
   readonly lateFires: readonly ProcessedFire[];
   readonly missedSlots: number;
   readonly processed: readonly ProcessedFire[];
+}
+
+/**
+ * @description Whether a Redis answers `PING` at {@link CONNECTION} within
+ * {@link REDIS_PROBE_TIMEOUT_MS}. BullMQ's connection retries forever
+ * (`maxRetriesPerRequest: null`), so without this gate an enabled suite with no
+ * Redis up hangs until the hook timeout instead of saying why.
+ */
+const isRedisReachable = (): Promise<boolean> => {
+  return new Promise((resolve) => {
+    const socket = createConnection({
+      host: CONNECTION.host,
+      port: CONNECTION.port,
+    });
+    const finish = (reachable: boolean): void => {
+      socket.destroy();
+      resolve(reachable);
+    };
+
+    socket.setTimeout(REDIS_PROBE_TIMEOUT_MS, () => finish(false));
+    socket.on('error', () => finish(false));
+    socket.on('connect', () => socket.write('PING\r\n'));
+    socket.on('data', (data) => finish(data.toString().startsWith('+PONG')));
+  });
+};
+
+// Top-level await, so `describe.runIf` sees the probe's answer rather than an
+// initial value a `beforeAll` has not replaced yet.
+const REACHABLE = ENABLED && (await isRedisReachable());
+if (ENABLED && !REACHABLE) {
+  console.warn(
+    `misfire.utils.integration.test.ts: OT_BULLMQ_REDIS_INTEGRATION is on but no Redis answered at ${CONNECTION.host}:${CONNECTION.port} — skipping. Start it from the main checkout (pnpm run database:start).`,
+  );
 }
 
 const slotOf = (jobId: string | undefined): number => {
@@ -142,7 +178,7 @@ const bootServer = async (
   }
 };
 
-describe.runIf(ENABLED)('BullMQ cron fire missed while no worker ran', () => {
+describe.runIf(REACHABLE)('BullMQ cron fire missed while no worker ran', () => {
   const results = new Map<BootOrder, ScenarioResult>();
 
   beforeAll(async () => {

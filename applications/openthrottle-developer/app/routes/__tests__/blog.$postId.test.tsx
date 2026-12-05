@@ -54,6 +54,17 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: toastError, success: toastSuccess }),
 }));
 
+/**
+ * @description Budget for each test's first wait on the mounted editor. The
+ * route stub runs its loader, then renders the whole editor form (tooltips,
+ * selects, the lifecycle bar) — a few hundred ms warm, but past Testing
+ * Library's 1000ms `asyncUtilTimeout` default under a parallel full-suite run,
+ * where it timed out on an empty body. Passed per call rather than via
+ * `configure`, which is process-global and would leak into sibling suites
+ * sharing a worker. Vitest's 15s `testTimeout` still bounds a genuine failure.
+ */
+const MOUNT = { timeout: 10_000 } as const;
+
 type LoaderData = Route.ComponentProps['loaderData'];
 
 interface Harness {
@@ -143,7 +154,7 @@ const editTitle = async (
   title: string,
 ): Promise<UserEvent> => {
   const user = userEvent.setup();
-  const input = await component.findByRole('textbox', { name: 'Title' });
+  const input = await component.findByRole('textbox', { name: 'Title' }, MOUNT);
 
   await user.clear(input);
   await user.type(input, title);
@@ -184,7 +195,7 @@ describe('routes/blog.$postId.tsx', () => {
   test('Save draft is disabled until something changes', async () => {
     const { component } = renderEditor({});
 
-    await component.findByRole('textbox', { name: 'Title' });
+    await component.findByRole('textbox', { name: 'Title' }, MOUNT);
 
     expect(saveButton(component)).toBeDisabled();
   });
@@ -249,7 +260,11 @@ describe('routes/blog.$postId.tsx', () => {
     });
 
     expect(
-      await component.findByText('Only an admin can edit a published post'),
+      await component.findByText(
+        'Only an admin can edit a published post',
+        undefined,
+        MOUNT,
+      ),
     ).toBeInTheDocument();
     expect(component.queryByRole('textbox')).not.toBeInTheDocument();
     expect(
@@ -267,7 +282,7 @@ describe('routes/blog.$postId.tsx', () => {
     });
 
     expect(
-      await component.findByRole('textbox', { name: 'Title' }),
+      await component.findByRole('textbox', { name: 'Title' }, MOUNT),
     ).toBeInTheDocument();
     expect(
       component.queryByTestId('BlogPostReadOnlyNotice'),
@@ -281,7 +296,7 @@ describe('routes/blog.$postId.tsx', () => {
       ],
     });
     const user = userEvent.setup();
-    const slug = await component.findByRole('textbox', { name: 'Slug' });
+    const slug = await component.findByRole('textbox', { name: 'Slug' }, MOUNT);
 
     await user.clear(slug);
     await user.type(slug, 'hello-world-2');
@@ -324,7 +339,7 @@ describe('routes/blog.$postId.tsx', () => {
     test('are hidden without blog:write', async () => {
       const { component } = renderEditor({ canWrite: false });
 
-      await component.findByRole('textbox', { name: 'Title' });
+      await component.findByRole('textbox', { name: 'Title' }, MOUNT);
 
       expect(lifecycleButtons(component)).toEqual([]);
       expect(
@@ -340,7 +355,11 @@ describe('routes/blog.$postId.tsx', () => {
     ])('with blog:write, %s offers %j', async (_name, post, expected) => {
       const { component } = renderEditor({ canWrite: true, post });
 
-      await component.findByTestId('BlogPostLifecycleControls');
+      await component.findByTestId(
+        'BlogPostLifecycleControls',
+        undefined,
+        MOUNT,
+      );
 
       expect(lifecycleButtons(component)).toEqual(expected);
     });
@@ -368,7 +387,7 @@ describe('routes/blog.$postId.tsx', () => {
       const user = userEvent.setup();
 
       await user.click(
-        await component.findByRole('button', { name: 'Publish' }),
+        await component.findByRole('button', { name: 'Publish' }, MOUNT),
       );
       await user.type(
         component.getByLabelText('Go-live date and time'),
@@ -398,7 +417,7 @@ describe('routes/blog.$postId.tsx', () => {
       const user = userEvent.setup();
 
       await user.click(
-        await component.findByRole('button', { name: 'Archive' }),
+        await component.findByRole('button', { name: 'Archive' }, MOUNT),
       );
       const callsBefore = loaderCalls();
 
@@ -425,7 +444,7 @@ describe('routes/blog.$postId.tsx', () => {
       const user = userEvent.setup();
 
       await user.click(
-        await component.findByRole('button', { name: 'Unpublish' }),
+        await component.findByRole('button', { name: 'Unpublish' }, MOUNT),
       );
       const callsBefore = loaderCalls();
 

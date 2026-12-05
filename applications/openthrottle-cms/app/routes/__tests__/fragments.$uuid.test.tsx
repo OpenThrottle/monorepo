@@ -105,6 +105,15 @@ const Nav = () => {
   );
 };
 
+/**
+ * @description Budget for each render test's first wait on the mounted route. The stub runs the
+ * loader, then renders the detail list and the fragment editor: well under a second warm, but it
+ * overran Testing Library's 1000ms `asyncUtilTimeout` default (1135ms, empty body) under a
+ * parallel full-suite run. Passed per call rather than via `configure`, which is process-global;
+ * Vitest's `testTimeout` still bounds a genuine failure.
+ */
+const MOUNT = { timeout: 10_000 } as const;
+
 const renderRoute = () => {
   const Stub = createRoutesStub([
     {
@@ -418,7 +427,7 @@ describe('routes/fragments.$uuid.tsx', () => {
       const component = renderRoute();
 
       expect(
-        await component.findByRole('heading', { level: 1 }),
+        await component.findByRole('heading', { level: 1 }, MOUNT),
       ).toBeInTheDocument();
       expect(component.getByTestId('GlobalDetailList')).toBeInTheDocument();
       expect(component.getByTestId('FragmentEditor')).toBeInTheDocument();
@@ -437,7 +446,11 @@ describe('routes/fragments.$uuid.tsx', () => {
       });
 
       const component = renderRoute();
-      const field = await component.findByRole('textbox', { name: 'text' });
+      const field = await component.findByRole(
+        'textbox',
+        { name: 'text' },
+        MOUNT,
+      );
 
       await userEvent.type(field, ' edited');
       expect(field).toHaveValue('One edited');
@@ -467,7 +480,11 @@ describe('routes/fragments.$uuid.tsx', () => {
       );
 
       const component = renderRoute();
-      const field = await component.findByRole('textbox', { name: 'text' });
+      const field = await component.findByRole(
+        'textbox',
+        { name: 'text' },
+        MOUNT,
+      );
 
       await userEvent.clear(field);
       await userEvent.type(field, 'x');
@@ -488,7 +505,7 @@ describe('routes/fragments.$uuid.tsx', () => {
 
       const component = renderRoute();
 
-      await component.findByTestId('FragmentEditor');
+      await component.findByTestId('FragmentEditor', undefined, MOUNT);
       await userEvent.click(component.getByRole('button', { name: 'Save' }));
 
       expect(await component.findByRole('status')).toHaveTextContent(
@@ -508,6 +525,8 @@ describe('routes/fragments.$uuid.tsx', () => {
       expect(
         await component.findByText(
           FRAGMENT_EDITOR_UNAVAILABLE_COPY['missing-schema'],
+          undefined,
+          MOUNT,
         ),
       ).toBeInTheDocument();
       expect(component.queryByTestId('FragmentEditor')).toBeNull();
