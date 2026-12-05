@@ -4,6 +4,7 @@
  */
 import { OAUTH_SUPPORTED_SCOPES } from '@openthrottle/nestjs-repositories-server';
 import { isRecord } from '@openthrottle/nodejs-utils';
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 
 import type {
   AuthorizationServerMetadata,
@@ -36,7 +37,7 @@ export function canonicalizeOAuthUrl(raw: string): string | null {
     return null;
   }
 
-  return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
+  return `${url.origin}${trimEndChars(url.pathname, '/')}`;
 }
 
 /**
@@ -73,7 +74,7 @@ export function resolveOAuthServerConfig(
     };
   }
 
-  const developerUrl = (env.APP_URL_DEVELOPER ?? '').trim().replace(/\/+$/, '');
+  const developerUrl = trimEndChars((env.APP_URL_DEVELOPER ?? '').trim(), '/');
   const consentUrl =
     env.OT_OAUTH_CONSENT_URL?.trim() || `${developerUrl}/oauth/consent`;
   if (canonicalizeOAuthUrl(consentUrl) === null) {

@@ -18,6 +18,31 @@ import {
   redactHostUser,
 } from '../sanitizer.ts';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
+/**
+ * @description The email pattern as it was before the ReDoS fix, kept only as
+ * a test oracle: the sanitizer must redact exactly what it used to.
+ */
+const LEGACY_EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+
+const EMAIL_CORPUS: readonly string[] = [
+  'owner: alice.b+ot@corp.io',
+  'a@b.co and c.d%e@f-g.h.dev, then x+y@z.museum.',
+  '<alice@corp.io>',
+  '"bob_1@corp.io"',
+  'mailto:carol@corp.io?subject=hi',
+  'two in a row alice@corp.io,bob@corp.io',
+  'at sign only @corp.io and user@ and user@host',
+  'trailing dots a@b.c.d. and a@b..co',
+  'weird run %%%..++--a@b.cd',
+  '中文alice@corp.io',
+  'git@github.com:openthrottle/monorepo.git',
+  'path /Users/x/a@b.io/file',
+];
+
 const HOME = '/Users/alice';
 const CWD = '/Users/alice/work/repo';
 
@@ -271,5 +296,59 @@ describe('createSanitizer hostUser', () => {
     it('leaves the user name alone', () => {
       expect(newSanitizer().sanitizeText('by alice')).toBe('by alice');
     });
+  });
+});
+
+describe('email redaction after the ReDoS fix', () => {
+  const plainSanitizer = createSanitizer({
+    hostUser: undefined,
+    paths: [],
+    redactKeys: [],
+  });
+
+  it.each(EMAIL_CORPUS)(
+    'redacts exactly what the old pattern did: %s',
+    (text) => {
+      expect(plainSanitizer.sanitizeText(text)).toBe(
+        text.replace(LEGACY_EMAIL_PATTERN, REDACTED_EMAIL),
+      );
+    },
+  );
+
+  it.each(EMAIL_CORPUS)('reports exactly the old leaks: %s', (text) => {
+    const legacyLeaks = (text.match(LEGACY_EMAIL_PATTERN) ?? [])
+      .filter((email) => {
+        return email !== REDACTED_EMAIL;
+      })
+      .map((email) => {
+        return `email: ${email}`;
+      });
+
+    expect(
+      findSanitizerLeaks(text, { forbidden: [], forbiddenWords: [] }),
+    ).toEqual(legacyLeaks);
+  });
+
+  it('leaves no email behind in sanitized corpus text', () => {
+    const sanitized = plainSanitizer.sanitizeText(EMAIL_CORPUS.join('\n'));
+
+    expect(
+      findSanitizerLeaks(sanitized, { forbidden: [], forbiddenWords: [] }),
+    ).toEqual([]);
+  });
+
+  it('stays linear on a long local-part run with no @', () => {
+    const text = `${'%'.repeat(ATTACK_LENGTH)}!`;
+
+    expect(plainSanitizer.sanitizeText(text)).toBe(text);
+    expect(
+      findSanitizerLeaks(text, { forbidden: [], forbiddenWords: [] }),
+    ).toEqual([]);
+  });
+
+  it('still redacts an email at the end of a long local-part run', () => {
+    expect(
+      plainSanitizer.sanitizeText(`${'%'.repeat(ATTACK_LENGTH)}a@b.co`),
+    ).toBe(REDACTED_EMAIL);
   });
 });

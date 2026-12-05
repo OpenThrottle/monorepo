@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import type { ChatFileMention } from './types';
 
 /**
@@ -20,8 +22,12 @@ export const FILE_MENTION_TRIGGER = '@';
  */
 const FILE_MENTION_PATTERN = /(?:^|[\s([{<"'`])@([^\s@]+)/g;
 
-/** @description Trailing punctuation stripped from a captured token (sentence boundaries). */
-const TRAILING_PUNCTUATION = /[.,;:!?)\]}>'"`]+$/;
+/**
+ * @description Trailing punctuation stripped from a captured token (sentence boundaries).
+ * A character set for `trimEndChars`, not a regex: `/[…]+$/` is quadratic on a
+ * long run of `!` (CodeQL js/polynomial-redos).
+ */
+const TRAILING_PUNCTUATION = `.,;:!?)]}>'"\``;
 
 /** @description Characters that may precede `@` and still open a mention (token boundary). */
 const MENTION_BOUNDARY_BEFORE = /[\s([{<"'`]/;
@@ -106,7 +112,7 @@ export const parseFileMentions = (
   const mentions: ChatFileMention[] = [];
 
   for (const match of message.matchAll(FILE_MENTION_PATTERN)) {
-    const path = (match[1] ?? '').replace(TRAILING_PUNCTUATION, '');
+    const path = trimEndChars(match[1] ?? '', TRAILING_PUNCTUATION);
     if (path === '' || seen.has(path)) {
       continue;
     }

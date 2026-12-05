@@ -10,6 +10,7 @@
   "dependencies": {
     "@graphql-typed-document-node/core": "catalog:",
     "@openthrottle/graphql-codegen": "workspace:^",
+    "@openthrottle/nodejs-utils": "workspace:^",
     "@openthrottle/react-router-auth": "workspace:^",
     "@openthrottle/react-router-chat": "workspace:^",
     "@openthrottle/react-router-chat-state": "workspace:^",

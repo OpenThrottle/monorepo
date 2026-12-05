@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description The full webhook URL a sender POSTs to: the API's public origin plus the ingress path
  * the server returned once on create or rotate. The origin is `API_URL_EXTERNAL` from `window.env`
@@ -9,5 +11,5 @@ export const buildWebhookUrl = (
 ): string => {
   const path = webhookPath.startsWith('/') ? webhookPath : `/${webhookPath}`;
 
-  return `${(origin ?? '').replace(/\/+$/, '')}${path}`;
+  return `${trimEndChars(origin ?? '', '/')}${path}`;
 };

@@ -232,9 +232,9 @@ export function extractApplicationErrorDetail(
   rawMessage: string,
 ): string | null {
   const match =
-    rawMessage.match(/^GraphQL errors:\s*([\s\S]+)$/) ??
+    rawMessage.match(/^GraphQL errors:([\s\S]+)$/) ??
     rawMessage.match(
-      /^openthrottle-server GraphQL error (?:400|422):\s*([\s\S]+)$/,
+      /^openthrottle-server GraphQL error (?:400|422):([\s\S]+)$/,
     );
 
   if (match == null) return null;

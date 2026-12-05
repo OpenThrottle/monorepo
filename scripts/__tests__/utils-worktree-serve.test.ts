@@ -284,6 +284,8 @@ describe('process and output parsing', () => {
     );
 
     expect(table).toHaveLength(4);
+    expect(table[0]).toEqual({ command: 'pnpm nx run server:dev', pgid: 10, pid: 10, ppid: 1 }); // prettier-ignore
+    expect(parseProcessTable('  20   1   20   ')[0]?.command).toBe('');
     expect(table[1]).toEqual({ command: 'node nx.js', pgid: 11, pid: 11, ppid: 10 }); // prettier-ignore
     expect(descendantPids(table, 10).sort()).toEqual([10, 11, 12]);
     expect(descendantPids(table, 13)).toEqual([13]);

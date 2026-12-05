@@ -15,6 +15,10 @@ import { isAtifTrajectory } from '../trajectory-parse-atif.ts';
 
 const FIXTURES = join(import.meta.dirname, 'fixtures');
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 const eventsOf = (name: string): readonly unknown[] => {
   return readFileSync(join(FIXTURES, name), 'utf8')
     .split('\n')
@@ -431,6 +435,107 @@ describe('buildClaudeSessionTrajectory', () => {
         /System reminder: tools-used-before-summary/i,
       );
       expect(reminder?.message).not.toContain('<system-reminder>');
+    });
+  });
+});
+
+describe('system step messages', () => {
+  const baseEvents = eventsOf('non-agent-turns.synthetic.jsonl');
+
+  /**
+   * @description The message of the `kind` system step built when the
+   * `u-notif` user line carries `content` instead of its fixture text.
+   */
+  const systemMessageFor = (
+    content: string,
+    kind: 'system_reminder' | 'task_notification',
+  ): string | undefined => {
+    const events = baseEvents.map((event) => {
+      if (
+        typeof event !== 'object' ||
+        event === null ||
+        !('uuid' in event) ||
+        event.uuid !== 'u-notif'
+      ) {
+        return event;
+      }
+      return { ...event, message: { content, role: 'user' } };
+    });
+    const steps =
+      buildClaudeSessionTrajectory({
+        agentVersion: '2.1.317',
+        openthrottle: { planRunId: 'run-sys', taskId: 'task-na' },
+        segmentEvents: events,
+        subagents: [],
+        taskId: 'task-na',
+      })?.trajectory.steps ?? [];
+    const step = steps.find((candidate) => {
+      const extra = candidate.extra?.openthrottle;
+
+      return (
+        typeof extra === 'object' &&
+        extra !== null &&
+        'kind' in extra &&
+        extra.kind === kind &&
+        candidate.timestamp === '2026-11-06T17:00:06.000Z'
+      );
+    });
+
+    return step?.message;
+  };
+
+  describe('a task notification', () => {
+    it('joins the first summary and status, case-insensitively', () => {
+      expect(
+        systemMessageFor(
+          '<task-notification><STATUS> failed </STATUS><Summary> Build </Summary><summary>later</summary></task-notification>',
+          'task_notification',
+        ),
+      ).toBe('Build (failed)');
+    });
+
+    it('falls back when the summary is unclosed', () => {
+      expect(
+        systemMessageFor(
+          '<task-notification><summary>never closed</task-notification>',
+          'task_notification',
+        ),
+      ).toBe('Background task notification');
+    });
+
+    it('stays linear on many unclosed summary tags', () => {
+      expect(
+        systemMessageFor(
+          `<task-notification>${'<summary>a'.repeat(ATTACK_LENGTH / 10)}`,
+          'task_notification',
+        ),
+      ).toBe('Background task notification');
+    });
+  });
+
+  describe('a system reminder', () => {
+    it('names the first inner tag and its body', () => {
+      expect(
+        systemMessageFor(
+          '<system-reminder>\n<Todo-State> 2 open </Todo-State>\n</system-reminder>',
+          'system_reminder',
+        ),
+      ).toBe('System reminder: Todo-State (2 open)');
+    });
+
+    it('uses the whole text when the reminder is unclosed', () => {
+      expect(
+        systemMessageFor('<system-reminder><x-y>z</x-y>', 'system_reminder'),
+      ).toBe('System reminder: system-reminder');
+    });
+
+    it('stays linear on many unclosed reminder tags', () => {
+      expect(
+        systemMessageFor(
+          '<system-reminder>a'.repeat(ATTACK_LENGTH / 10),
+          'system_reminder',
+        ),
+      ).toBe('System reminder: system-reminder');
     });
   });
 });

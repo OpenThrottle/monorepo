@@ -51,7 +51,7 @@ export const readCodexShellSessionId = (
 };
 
 /** @description Matches a prompt that opens with `/<command-name>`, capturing the name. */
-const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)\s*([\s\S]*)$/;
+const SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)/;
 
 const readString = (value: unknown): string | null => {
   return typeof value === 'string' && value ? value : null;
@@ -117,7 +117,7 @@ const normalizeSlashCommand = (
   }
 
   const normalized: NormalizedInvocation = {
-    args: match?.[2] ?? '',
+    args: match ? prompt.slice(match[0].length).trimStart() : '',
     cwd: readString(payload.cwd),
     hook_event_name: 'UserPromptSubmit',
     invocation_path: 'slash',

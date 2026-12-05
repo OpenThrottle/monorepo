@@ -28,7 +28,7 @@ import type { NormalizedInvocation } from '../types.ts';
 import { normalizeClaudePayload } from './claude-payload.ts';
 
 const COMMAND_HEAD = /^\s*<command-(?:message|name)>/;
-const COMMAND_NAME = /<command-name>\s*([^<]*?)\s*<\/command-name>/;
+const COMMAND_NAME = /<command-name>([^<]*)<\/command-name>/;
 const COMMAND_ARGS = /<command-args>([\s\S]*?)<\/command-args>/;
 const LOCAL_STDOUT = '<local-command-stdout>';
 
@@ -187,7 +187,7 @@ const fromSlashCommand = (
   fallbackSessionId: string | null,
   text: string,
 ): PendingCommand | null => {
-  const name = COMMAND_NAME.exec(text)?.[1]?.replace(/^\//, '') ?? '';
+  const name = COMMAND_NAME.exec(text)?.[1]?.trim().replace(/^\//, '') ?? '';
   const {
     gitBranch,
     occurredAt,

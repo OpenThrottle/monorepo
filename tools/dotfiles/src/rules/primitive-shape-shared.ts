@@ -31,7 +31,7 @@ export interface ExpectedNameOptions {
 
 /** @description `use-foo-bar` → `useFooBar`; names without a hyphen are returned as-is. */
 const toCamelCase = (name: string): string => {
-  return name.replace(/-+([a-zA-Z0-9])/g, (_match, char: string) =>
+  return name.replace(/(?<!-)-+([a-zA-Z0-9])/g, (_match, char: string) =>
     char.toUpperCase(),
   );
 };

@@ -150,7 +150,6 @@ export const TEST_COVERAGE_ALLOWLIST: readonly string[] = [
   'packages/openthrottle-agentic-utils/src/utils/foreign-skill-ledger.ts',
   'packages/openthrottle-agentic-utils/src/utils/foreign-skill-materialize.ts',
   'packages/openthrottle-agentic-utils/src/utils/listAllPlans.ts',
-  'packages/openthrottle-agentic-utils/src/utils/memory-claims.ts',
   'packages/openthrottle-agentic-utils/src/utils/metrics.ts',
   'packages/openthrottle-agentic-utils/src/utils/normalizeUsage.ts',
   'packages/openthrottle-agentic-utils/src/utils/structured-output-chunk-reader.ts',

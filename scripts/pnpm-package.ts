@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { createLogger } from './utils/logger.ts';
+import { parseCatalogEntry } from './utils/parseCatalogEntry.ts';
 
 const logger = createLogger();
 
@@ -73,9 +74,6 @@ const readWorkspaceCatalogs = async (): Promise<Catalogs> => {
   const text = await readFile(workspaceFile, 'utf8');
   const catalogs: Catalogs = { default: {} };
 
-  // Match `  'name': 'version'` (quotes optional), stripping any inline comment.
-  const entryPattern = /^\s+(['"]?)(.+?)\1\s*:\s*(['"]?)(.+?)\3\s*$/;
-
   let mode: 'default' | 'named' | null = null;
   let currentNamed: string | null = null;
 
@@ -113,14 +111,12 @@ const readWorkspaceCatalogs = async (): Promise<Catalogs> => {
       }
     }
 
-    const entry = rawLine.match(entryPattern);
-    if (!entry) {
+    // Match `  'name': 'version'` (quotes optional).
+    const entry = parseCatalogEntry(rawLine);
+    if (entry === undefined) {
       continue;
     }
-    const [, , dependency, , version] = entry;
-    if (dependency === undefined || version === undefined) {
-      continue;
-    }
+    const { dependency, version } = entry;
     if (mode === 'default') {
       catalogs.default ??= {};
       catalogs.default[dependency] = version;

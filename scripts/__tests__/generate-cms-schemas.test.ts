@@ -80,6 +80,11 @@ describe('cmsSchemaFileName', () => {
     expect(cmsSchemaFileName('Button')).toBe('schema.button.json');
     expect(cmsSchemaFileName('LayoutColumn')).toBe('schema.layout-column.json');
     expect(cmsSchemaFileName('HTMLBlock')).toBe('schema.html-block.json');
+    expect(cmsSchemaFileName('ABCDe')).toBe('schema.abc-de.json');
+    expect(cmsSchemaFileName('ABcDEf')).toBe('schema.a-bc-d-ef.json');
+    expect(cmsSchemaFileName('Layout2Column')).toBe(
+      'schema.layout2-column.json',
+    );
   });
 });
 

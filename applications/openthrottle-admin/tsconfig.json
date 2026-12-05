@@ -18,6 +18,9 @@
       "path": "../../packages/graphql-codegen"
     },
     {
+      "path": "../../packages/nodejs-utils"
+    },
+    {
       "path": "../../packages/react-router-chat-state"
     },
     {

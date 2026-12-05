@@ -35,6 +35,9 @@ describe('worktreeOfCwd', () => {
     expect(worktreeOfCwd(`${BASE}/plan-1`, BASE)).toBe(`${BASE}/plan-1`);
     expect(worktreeOfCwd(`${BASE}/plan-1/applications/server`, BASE)).toBe(`${BASE}/plan-1`); // prettier-ignore
     expect(worktreeOfCwd(`${BASE}/plan-1`, `${BASE}/`)).toBe(`${BASE}/plan-1`);
+    expect(worktreeOfCwd(`${BASE}/plan-1`, `${BASE}///`)).toBe(
+      `${BASE}/plan-1`,
+    );
   });
 
   it('is undefined outside the base directory, or for the base directory itself', () => {

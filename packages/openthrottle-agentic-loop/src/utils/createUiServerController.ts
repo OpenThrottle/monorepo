@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { toErrorMessage } from '@openthrottle/nodejs-utils';
+import { toErrorMessage, trimEndChars } from '@openthrottle/nodejs-utils';
 
 import {
   UI_EVIDENCE_RELATIVE_DIR,
@@ -36,7 +36,7 @@ const describeFailure = (
 };
 
 const joinUrl = (baseUrl: string, path: string): string => {
-  return `${baseUrl.replace(/\/+$/, '')}${path}`;
+  return `${trimEndChars(baseUrl, '/')}${path}`;
 };
 
 /**

@@ -30,7 +30,12 @@ export const normalizeRemoteUrl = (raw: string): string | null => {
     return null;
   }
 
-  url = url.replace(/\.git$/, '').replace(/\/+$/, '');
+  url = url.replace(/\.git$/, '');
+  let urlEnd = url.length;
+  while (urlEnd > 0 && url.charAt(urlEnd - 1) === '/') {
+    urlEnd -= 1;
+  }
+  url = url.slice(0, urlEnd);
 
   const withoutScheme = url.slice('https://'.length);
   const slashIndex = withoutScheme.indexOf('/');

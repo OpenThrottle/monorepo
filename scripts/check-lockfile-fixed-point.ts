@@ -73,7 +73,8 @@ export const parseLockfileEntries = (text: string): Map<string, string> => {
     }
 
     if (!line.startsWith(' ')) {
-      section = line.replace(/:.*$/, '');
+      const colon = line.indexOf(':');
+      section = colon === -1 ? line : line.slice(0, colon);
       currentKey = section;
       entries.set(currentKey, line);
       continue;

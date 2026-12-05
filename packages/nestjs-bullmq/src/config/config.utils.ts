@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import type { RedisConnectionOptions } from './config.types.ts';
 /** @description BullMQ's default key prefix; the main checkout keeps it so existing Redis state stays reachable. */
 const DEFAULT_QUEUE_PREFIX = 'bull';
@@ -39,9 +41,9 @@ export const resolveQueuePrefix = (): string => {
     return explicit;
   }
 
-  const containerPrefix = process.env.OT_CONTAINER_PREFIX?.trim().replace(
-    /-+$/,
-    '',
+  const containerPrefix = trimEndChars(
+    process.env.OT_CONTAINER_PREFIX?.trim() ?? '',
+    '-',
   );
   if (containerPrefix) {
     return `${DEFAULT_QUEUE_PREFIX}:${containerPrefix}`;

@@ -19,7 +19,7 @@ const LlmRoutingSchema = z.object({
  */
 export const stripMarkdownJsonFence = (raw: string): string => {
   const t = raw.trim();
-  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/im.exec(t);
+  const fenced = /^```(?:json)?([\s\S]*?)```$/im.exec(t);
 
   if (fenced?.[1] != null) {
     return fenced[1].trim();

@@ -45,7 +45,7 @@ const DOCS_GLOB = 'docs/**/*.md';
 const MAX_HOPS = 2;
 
 /** @description Markdown inline links and reference definitions: `[text](target)`. */
-const LINK_PATTERN = /\[[^\]]*\]\(([^)\s]+)/g;
+const LINK_PATTERN = /\[[^[\]]*\]\(([^)\s]+)/g;
 
 export interface DocsIndexReport {
   readonly allowlisted: readonly string[];

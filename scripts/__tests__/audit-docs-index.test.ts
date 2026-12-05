@@ -27,6 +27,16 @@ describe('extractLinks', () => {
     ).toEqual(['./one.md', '../two.md']);
   });
 
+  it('reads the target of a link whose text holds a stray bracket', () => {
+    expect(extractLinks('[a [b](./b.md) and [[c]](./c.md)')).toEqual([
+      './b.md',
+    ]);
+    expect(extractLinks('[x](./x.md)[y](./y.md)')).toEqual([
+      './x.md',
+      './y.md',
+    ]);
+  });
+
   it('returns nothing for prose with no links', () => {
     expect(extractLinks('# Heading\n\nJust words.\n')).toEqual([]);
   });

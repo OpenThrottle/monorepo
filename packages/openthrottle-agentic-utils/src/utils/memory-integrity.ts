@@ -27,7 +27,7 @@
  */
 
 /** @description A markdown link target inside an index or archive: `[Title](file.md)`. */
-const LINK_PATTERN = /\[([^\]]*)\]\(([^)]+\.md)\)/g;
+const LINK_PATTERN = /(?<!\[)\[([^\]]*)\]\(([^)]+\.md)\)/g;
 
 export interface IntegrityIssue {
   /** The file this concerns. */

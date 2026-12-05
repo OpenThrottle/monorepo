@@ -19,7 +19,7 @@ import type { RecordTelemetryHeartbeatInput } from './telemetry-heartbeat.input.
 import type { TelemetryHeartbeatObject } from './telemetry-heartbeat.object.ts';
 
 const MACHINE_ID_MAX_LENGTH = 64;
-const EMAIL_LIKE = /[^\s@]+@[^\s@]+/;
+const EMAIL_LIKE = /[^\s@]@[^\s@]/;
 const ABSOLUTE_PATH_LIKE = /^(?:[/~]|[a-zA-Z]:[\\/])/;
 
 const assertNoEmail = (

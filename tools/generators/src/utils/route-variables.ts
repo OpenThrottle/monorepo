@@ -2,6 +2,59 @@ import lodash from 'lodash';
 import pluralize from 'pluralize';
 
 /**
+ * @description Replaces each `[x]` escape with its contents, like
+ * `replace(/\[(.+?)\]/g, '$1')` — each `[` pairs with the first `]` at least
+ * two characters on — but in one pass rather than a rescan per `[`.
+ */
+const unwrapBrackets = (segment: string): string => {
+  let result = '';
+  let cursor = 0;
+  let open = segment.indexOf('[');
+
+  while (open !== -1) {
+    const close = segment.indexOf(']', open + 2);
+
+    if (close === -1) {
+      break;
+    }
+
+    result += segment.slice(cursor, open) + segment.slice(open + 1, close);
+    cursor = close + 1;
+    open = segment.indexOf('[', cursor);
+  }
+
+  return result + segment.slice(cursor);
+};
+
+/**
+ * @description Splits a flat-route filename on `.`, except a `.` inside `[...]`
+ * (an escaped literal). A dot is escaped when the next bracket to its right is
+ * a `]`; one backward pass tracks that, instead of a lookahead per dot.
+ */
+const splitRouteSegments = (name: string): string[] => {
+  const pieces: string[] = [];
+  let end = name.length;
+  let nextBracketCloses = false;
+
+  for (let index = name.length - 1; index >= 0; index -= 1) {
+    const char = name.charAt(index);
+
+    if (char === '[') {
+      nextBracketCloses = false;
+    } else if (char === ']') {
+      nextBracketCloses = true;
+    } else if (char === '.' && !nextBracketCloses) {
+      pieces.push(name.slice(index + 1, end));
+      end = index;
+    }
+  }
+
+  pieces.push(name.slice(0, end));
+
+  return pieces.reverse();
+};
+
+/**
  * @description Maps one flat-route filename segment to its URL segment, or
  * `undefined` when the segment adds nothing to the URL (`_index`, a pathless
  * `_layout`).
@@ -10,7 +63,7 @@ const toPathSegment = (segment: string): string | undefined => {
   if (segment === '_index' || segment.startsWith('_')) return undefined;
 
   const withoutOptOut = segment.endsWith('_') ? segment.slice(0, -1) : segment;
-  const unescaped = withoutOptOut.replace(/\[(.+?)\]/g, '$1');
+  const unescaped = unwrapBrackets(withoutOptOut);
 
   if (unescaped === '$') return '*';
   if (unescaped.startsWith('$')) return `:${unescaped.slice(1)}`;
@@ -36,8 +89,7 @@ export interface RoutePathVariables {
  */
 export const getRoutePathVariables = (name: string): RoutePathVariables => {
   // A `.` inside `[...]` is an escaped literal, not a segment separator.
-  const segments = name
-    .split(/\.(?![^[]*\])/)
+  const segments = splitRouteSegments(name)
     .filter(Boolean)
     .map(toPathSegment)
     .filter((segment): segment is string => {

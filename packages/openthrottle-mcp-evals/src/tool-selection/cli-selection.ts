@@ -43,7 +43,33 @@ export type CliSelectionOutcome =
       readonly selection: Extract<Selection, { readonly kind: 'calls' }>;
     };
 
-const MCP_PREFIX = /^mcp__(.+?)__(.+)$/;
+const MCP_PREFIX = 'mcp__';
+const MCP_SEPARATOR = '__';
+const LINE_TERMINATOR = /[\n\r\u2028\u2029]/;
+
+interface McpFunctionName {
+  readonly server: string;
+  readonly tool: string;
+}
+
+/**
+ * @description Split `mcp__<server>__<tool>` at the first `__` after a non-empty server segment. A hand-written
+ * scan keeps this linear where the equivalent lazy-quantifier regex backtracks quadratically on underscore runs.
+ */
+const parseMcpFunctionName = (name: string): McpFunctionName | undefined => {
+  if (!name.startsWith(MCP_PREFIX) || LINE_TERMINATOR.test(name)) {
+    return undefined;
+  }
+
+  const separator = name.indexOf(MCP_SEPARATOR, MCP_PREFIX.length + 1);
+  const tool = name.slice(separator + MCP_SEPARATOR.length);
+
+  if (separator === -1 || tool === '') {
+    return undefined;
+  }
+
+  return { server: name.slice(MCP_PREFIX.length, separator), tool };
+};
 
 /**
  * @description The OpenThrottle call `call` represents, or `undefined` for a harness call (Bash, Read, …) or an
@@ -54,10 +80,10 @@ export function otCallOf(
   call: AtifToolCall,
   otToolNames: ReadonlySet<string>,
 ): OtCallRef | undefined {
-  const prefixed = MCP_PREFIX.exec(call.function_name);
-  if (prefixed?.[1] !== undefined && prefixed[2] !== undefined) {
-    return otToolNames.has(prefixed[2])
-      ? { server: prefixed[1], tool: prefixed[2] }
+  const prefixed = parseMcpFunctionName(call.function_name);
+  if (prefixed !== undefined) {
+    return otToolNames.has(prefixed.tool)
+      ? { server: prefixed.server, tool: prefixed.tool }
       : undefined;
   }
 

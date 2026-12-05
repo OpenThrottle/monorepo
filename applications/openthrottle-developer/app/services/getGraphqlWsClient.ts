@@ -8,6 +8,7 @@
  * HttpOnly cookie never leaves the dev-app origin and reconnects re-authenticate
  * without a page reload.
  */
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 import type { GraphqlWsClient } from '@openthrottle/react-router-graphql';
 import { createGraphqlWsClient } from '@openthrottle/react-router-graphql';
 import { IS_BROWSER } from '@openthrottle/react-router-utils';
@@ -18,7 +19,7 @@ let cached: GraphqlWsClient | null = null;
  * @description http(s)://host -> ws(s)://host/graphql
  */
 function toWsUrl(httpUrl: string): string {
-  return `${httpUrl.replace(/\/+$/, '').replace(/^http/, 'ws')}/graphql`;
+  return `${trimEndChars(httpUrl, '/').replace(/^http/, 'ws')}/graphql`;
 }
 
 /**

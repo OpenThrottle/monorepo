@@ -24,6 +24,11 @@ caught-error-to-message helper and `sleep`. Consumers span
   blank-to-fallback behavior is visible at the call site.
 - [src/utils/async.ts](src/utils/async.ts) — `sleep(ms)`. Tests use fake
   timers instead.
+- [src/utils/trim.ts](src/utils/trim.ts) — `trimEndChars`, `trimStartChars`
+  and `trimChars`: linear-time stand-ins for `/x+$/`, `/^x+/` and
+  `/^x+|x+$/` replaces, which CodeQL flags as `js/polynomial-redos` and the
+  `regexp/no-super-linear-move` lint rule rejects. `WHITESPACE_CHARS` is the
+  exact set `\s` matches, for trimming whitespace alongside other characters.
 
 ## Invariants & gotchas
 

@@ -34,6 +34,25 @@ describe('validateContactEmail', () => {
     expect(validateContactEmail(null)).toBeNull();
   });
 
+  test.each(['a@b.c', 'a@b.c.d', 'a.b@c..d', 'a@.b.c'])('accepts %j', (v) => {
+    expect(validateContactEmail(v)).toBe(v);
+  });
+
+  test.each([
+    'a@b',
+    'a@.b',
+    'a@b.',
+    'a@.',
+    'a@..',
+    '@b.c',
+    'a@@b.c',
+    'a@b@c.d',
+    'a b@c.d',
+    'a@b c.d',
+  ])('rejects %j', (v) => {
+    expect(() => validateContactEmail(v)).toThrow(/valid email address/);
+  });
+
   test('throws for invalid email format', () => {
     expect(() => validateContactEmail('not-an-email')).toThrow(
       /valid email address/,

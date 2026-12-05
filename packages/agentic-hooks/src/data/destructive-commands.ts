@@ -5,7 +5,7 @@
  * or `form` never matches, and keeps its arguments inside one command
  * (`[^;&|\n]*`) so a chained safe command cannot borrow a flag.
  */
-const AT_COMMAND = String.raw`(?:^|[;&|({\n]|\b(?:sudo|xargs|then|do|else))\s*`;
+const AT_COMMAND = String.raw`(?:(?:^|[;&|({]|\b(?:sudo|xargs|then|do|else))\s*|\n[^\S\n]*)`;
 const GIT = String.raw`git\s+(?:-[cC]\s+\S+\s+)*`;
 const ANY_ARGS = String.raw`[^;&|\n]*`;
 

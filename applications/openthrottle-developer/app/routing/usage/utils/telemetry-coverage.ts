@@ -1,3 +1,5 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import type {
   UsageTelemetryCoverageMachineFragment,
   UsageTelemetryCoverageRepoFragment,
@@ -64,7 +66,7 @@ export const repoDisplayName = (
     return null;
   }
 
-  const withoutSuffix = identity.replace(/\/+$/, '').replace(/\.git$/, '');
+  const withoutSuffix = trimEndChars(identity, '/').replace(/\.git$/, '');
   const afterScheme = withoutSuffix.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '');
   const hostSeparator = afterScheme.search(/[/:]/);
 

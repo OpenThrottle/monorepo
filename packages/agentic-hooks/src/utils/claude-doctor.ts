@@ -61,10 +61,40 @@ const MIN_SCRUBBED_TOKEN_LENGTH = 6;
 /** @description Shortest hostname worth scrubbing, for the same reason. */
 const MIN_SCRUBBED_HOSTNAME_LENGTH = 4;
 
-const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+/** @description The `@host.tld` half of an email address. */
+const EMAIL_DOMAIN_PATTERN = /@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+
+/** @description One character of an email's local part. */
+const EMAIL_LOCAL_CHAR_PATTERN = /[A-Za-z0-9._%+-]/;
 
 const ID_COLUMN_WIDTH = 14;
 const STATUS_COLUMN_WIDTH = 4;
+
+/**
+ * @description Replaces every email address with `<email>`. Finds each `@host.tld` first, then walks
+ * back over the local part, so the scan is linear however long a run of local-part characters is.
+ * A local part never reaches back into an address already replaced.
+ */
+const scrubEmails = (text: string): string => {
+  let out = '';
+  let copiedTo = 0;
+  for (const match of text.matchAll(EMAIL_DOMAIN_PATTERN)) {
+    const domainStart = match.index;
+    let localStart = domainStart;
+    while (
+      localStart > copiedTo &&
+      EMAIL_LOCAL_CHAR_PATTERN.test(text.charAt(localStart - 1))
+    ) {
+      localStart -= 1;
+    }
+    if (localStart === domainStart) {
+      continue;
+    }
+    out += `${text.slice(copiedTo, localStart)}<email>`;
+    copiedTo = domainStart + match[0].length;
+  }
+  return out + text.slice(copiedTo);
+};
 
 /**
  * @description What must never appear in output.
@@ -96,7 +126,7 @@ export const scrubText = (text: string, scrubber: Scrubber): string => {
   for (const home of homes) {
     out = out.split(home).join('~');
   }
-  out = out.replace(EMAIL_PATTERN, '<email>');
+  out = scrubEmails(out);
   const host = scrubber.hostname;
   if (
     host !== null &&

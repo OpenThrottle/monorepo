@@ -64,13 +64,20 @@ const expandShortHex = (hex: string): string => {
   return `#${r}${r}${g}${g}${b}${b}`;
 };
 
+/**
+ * @description `hsl(h s% l%)` / `hsla(h, s%, l%, …)`. Each number is
+ * `\d+(?:\.\d+)?|\.\d+` and each separator `\s+(?:,\s*)?|,\s*` — the same language
+ * as the old `\d*\.?\d+` and `\s*(?:[, ]\s*|\s+)`, but with no two adjacent
+ * quantifiers able to trade characters, so it runs in linear time (CodeQL
+ * js/polynomial-redos).
+ */
+const HSL_PATTERN =
+  /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s+(?:,\s*)?|,\s*)([+-]?(?:\d+(?:\.\d+)?|\.\d+))%(?:\s+(?:,\s*)?|,\s*)([+-]?(?:\d+(?:\.\d+)?|\.\d+))%/i;
+
 const parseHslComponents = (
   color: string,
 ): { readonly h: number; readonly l: number; readonly s: number } | null => {
-  const match =
-    /^hsla?\(\s*([+-]?\d*\.?\d+)\s*(?:[, ]\s*|\s+)([+-]?\d*\.?\d+)%\s*(?:[, ]\s*|\s+)([+-]?\d*\.?\d+)%/i.exec(
-      color.trim(),
-    );
+  const match = HSL_PATTERN.exec(color.trim());
   if (!match) {
     return null;
   }
@@ -210,6 +217,18 @@ export const buildAppearanceRootCssBlock = (
 };
 
 /**
+ * @description `JSON.stringify` for a string spliced into an inline `<script>`:
+ * also escapes `<`, `>`, `/` and the U+2028/U+2029 line separators, so a value
+ * can neither close the script element nor break the JS string (CodeQL
+ * js/bad-code-sanitization).
+ */
+const toInlineScriptString = (value: string): string => {
+  return JSON.stringify(value).replace(/[<>/\u2028\u2029]/g, (character) => {
+    return `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`;
+  });
+};
+
+/**
  * @description Build the inline pre-hydration script that reads the persisted
  * appearance config from localStorage and applies the palette (`data-theme`) and
  * the light/dark class on `<html>` before first paint, preventing a
@@ -231,7 +250,7 @@ export const buildAppearanceRootCssBlock = (
  * @param storageKey localStorage key holding the serialized appearance config.
  */
 export const buildThemePrehydrationScript = (storageKey: string): string => {
-  return `(function(){try{var d=document.documentElement;var raw=window.localStorage.getItem(${JSON.stringify(
+  return `(function(){try{var d=document.documentElement;var raw=window.localStorage.getItem(${toInlineScriptString(
     storageKey,
   )});var c=raw?JSON.parse(raw):null;if(c&&typeof c.themeId==='string'){d.setAttribute('data-theme',c.themeId);}var t=(c&&c.theme)||'system';var dark=t==='dark'||(t==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark){d.classList.add('dark');}else{d.classList.remove('dark');}}catch(e){}})();`;
 };

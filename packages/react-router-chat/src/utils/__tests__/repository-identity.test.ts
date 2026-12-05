@@ -5,6 +5,10 @@ import {
   shortenFilesystemPath,
 } from '../repository-identity';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('parseRepositoryRemote', () => {
   it('parses ssh shorthand remotes', () => {
     expect(
@@ -83,5 +87,25 @@ describe('shortenFilesystemPath', () => {
   it('returns the path unchanged when it is already short enough', () => {
     expect(shortenFilesystemPath('/srv/monorepo')).toBe('/srv/monorepo');
     expect(shortenFilesystemPath('monorepo')).toBe('monorepo');
+  });
+});
+
+describe('parseRepositoryRemote trailing slashes', () => {
+  test('strips trailing slashes before .git', () => {
+    expect(
+      parseRepositoryRemote('https://github.com/openthrottle/monorepo.git///'),
+    ).toEqual({ host: 'github.com', name: 'monorepo', owner: 'openthrottle' });
+  });
+
+  test('stays linear on a long slash run before a non-slash suffix', () => {
+    expect(
+      parseRepositoryRemote(
+        `https://github.com/openthrottle/monorepo${'/'.repeat(ATTACK_LENGTH)}x`,
+      ),
+    ).toEqual({
+      host: 'github.com',
+      name: 'x',
+      owner: 'openthrottle/monorepo',
+    });
   });
 });

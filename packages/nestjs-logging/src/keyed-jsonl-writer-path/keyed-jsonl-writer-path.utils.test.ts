@@ -8,6 +8,10 @@ import {
   sanitizeKeyedJsonlSegment,
 } from './keyed-jsonl-writer-path.utils.ts';
 
+// Pathological input for CodeQL js/polynomial-redos: the old regex takes about a
+// minute on a run this long, well past the suite's test timeout.
+const ATTACK_LENGTH = 200_000;
+
 describe('sanitizeKeyedJsonlSegment', () => {
   it('replaces path separators and control characters with underscores', () => {
     expect(sanitizeKeyedJsonlSegment('a/b\\c')).toBe('a_b_c');
@@ -88,5 +92,24 @@ describe('keyedJsonlPairHash8', () => {
     expect(keyedJsonlPairHash8('a', 'b')).not.toBe(
       keyedJsonlPairHash8('a', 'c'),
     );
+  });
+});
+
+describe('sanitizeKeyedJsonlSegment edge trimming', () => {
+  it('trims leading and trailing dots and Unicode whitespace, keeping inner ones', () => {
+    expect(sanitizeKeyedJsonlSegment(' .a. b .\u00a0\u3000\ufeff')).toBe(
+      'a. b',
+    );
+  });
+
+  it('does not trim tabs, which became underscores first', () => {
+    expect(sanitizeKeyedJsonlSegment('\ta\t')).toBe('_a_');
+  });
+
+  it('stays linear on a long whitespace run before a non-whitespace suffix', () => {
+    const out = sanitizeKeyedJsonlSegment(`a${' '.repeat(ATTACK_LENGTH)}b`);
+
+    expect(out.startsWith('a ')).toBe(true);
+    expect(out.length).toBeLessThanOrEqual(KEYED_JSONL_MAX_SEGMENT_UTF16);
   });
 });

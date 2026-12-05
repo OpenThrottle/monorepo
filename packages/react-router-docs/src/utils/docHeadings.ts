@@ -10,14 +10,20 @@ export interface DocHeading {
   readonly text: string;
 }
 
-const HEADING_RE = /^(#{2,3})\s+(.*\S)\s*$/u;
+/**
+ * @description `#`/`##`/`###`, whitespace, then the label up to the first line
+ * terminator. Deliberately has no trailing `\s*$`: `(.*\S)\s*$` is quadratic on a
+ * long whitespace run (CodeQL js/polynomial-redos), so {@link extractDocHeadings}
+ * trims the label and checks the remainder is blank in code instead.
+ */
+const HEADING_RE = /^(#{2,3})\s+(\S.*)/u;
 const FENCE_RE = /^(?:```|~~~)/u;
 
 /** @description Strip the inline Markdown that MDX would render away, leaving plain text. */
 const stripInlineMarkdown = (value: string): string => {
   return value
     .replace(/`([^`]*)`/gu, '$1')
-    .replace(/\[([^\]]+)\]\([^)]*\)/gu, '$1')
+    .replace(/\[([^[\]]+)\]\([^)]*\)/gu, '$1')
     .replace(/[*_~]/gu, '')
     .trim();
 };
@@ -49,8 +55,13 @@ export const extractDocHeadings = (content: string): readonly DocHeading[] => {
     if (match === null) {
       continue;
     }
+    // `.` stops at a line terminator; anything after it must be whitespace.
+    const isRestBlank = rawLine.slice(match[0].length).trim() === '';
+    if (!isRestBlank) {
+      continue;
+    }
 
-    const text = stripInlineMarkdown(match[2] ?? '');
+    const text = stripInlineMarkdown((match[2] ?? '').trimEnd());
     if (text.length === 0) {
       continue;
     }

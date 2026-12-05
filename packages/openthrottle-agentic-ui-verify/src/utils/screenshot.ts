@@ -1,3 +1,5 @@
+import { trimChars, trimEndChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description A file-name stem for a URL path: `/` is `root`, `/evals` is `evals`,
  * `/evals/runs?x=1` is `evals-runs-x-1`. Anything outside `[a-z0-9]` collapses to a
@@ -5,12 +7,8 @@
  * @public
  */
 export const screenshotStem = (path: string): string => {
-  const stem = path
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80)
-    .replace(/-+$/g, '');
+  const dashed = path.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const stem = trimEndChars(trimChars(dashed, '-').slice(0, 80), '-');
 
   return stem.length === 0 ? 'root' : stem;
 };

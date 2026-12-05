@@ -12,9 +12,11 @@ export const SLASH_COMMAND_TRIGGER = '/';
  * non-whitespace as the slug, then optional whitespace-separated arguments.
  * Deliberately permissive on slug characters (kebab-case slugs, plugin-prefixed
  * `plugin:skill`, and namespaced `group:skill` slugs all pass through) — the
- * caller validates the slug against the real skill listing.
+ * caller validates the slug against the real skill listing. The arguments group
+ * starts after a single whitespace character and the caller trims it: `\s+`
+ * followed by `[\s\S]*` would backtrack quadratically on a whitespace run.
  */
-const SLASH_COMMAND_PATTERN = /^\/(\S+)(?:\s+([\s\S]*))?$/;
+const SLASH_COMMAND_PATTERN = /^\/(\S+)(?:\s([\s\S]*))?$/;
 
 /**
  * @description The in-progress slash command the caret currently sits inside, if any. Drives

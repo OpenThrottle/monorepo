@@ -835,9 +835,28 @@ export interface ClaudeSessionTrajectoryRecord {
 const HAND_BACK_EXCERPT_CHARS = 480;
 
 const AGENT_MESSAGE_FROM = /<agent-message\s+from="([A-Za-z0-9_-]+)"/i;
-const TASK_NOTIFICATION_SUMMARY = /<summary>([\s\S]*?)<\/summary>/i;
-const TASK_NOTIFICATION_STATUS = /<status>([\s\S]*?)<\/status>/i;
-const SYSTEM_REMINDER_INNER = /<system-reminder>([\s\S]*?)<\/system-reminder>/i;
+
+/**
+ * @description The text between the first `<tagName>` and the first
+ * `</tagName>` after it, case-insensitively, or `undefined` when either is
+ * missing — what `/<tag>([\s\S]*?)<\/tag>/i` captured, found with two literal
+ * searches. The regex retried its lazy scan from every `<tag>`, so a long run
+ * of unclosed tags cost quadratic time (CodeQL js/polynomial-redos).
+ * `tagName` must hold no regex metacharacters.
+ */
+const firstTagBody = (text: string, tagName: string): string | undefined => {
+  const open = new RegExp(`<${tagName}>`, 'i').exec(text);
+  if (open === null) {
+    return undefined;
+  }
+
+  const bodyStart = open.index + open[0].length;
+  const close = new RegExp(`</${tagName}>`, 'gi');
+  close.lastIndex = bodyStart;
+  const end = close.exec(text);
+
+  return end === null ? undefined : text.slice(bodyStart, end.index);
+};
 
 /** @description Plain text on a `user` line: a string content, or joined `text` blocks. */
 const userTurnText = (event: Record<string, unknown>): string | undefined => {
@@ -959,8 +978,8 @@ const handBackStep = (
 };
 
 const taskNotificationMessage = (text: string): string => {
-  const summary = TASK_NOTIFICATION_SUMMARY.exec(text)?.[1]?.trim();
-  const status = TASK_NOTIFICATION_STATUS.exec(text)?.[1]?.trim();
+  const summary = firstTagBody(text, 'summary')?.trim();
+  const status = firstTagBody(text, 'status')?.trim();
 
   if (summary === undefined) {
     return 'Background task notification';
@@ -989,13 +1008,11 @@ const systemReminderTagBody = (
   inner: string,
   tagName: string,
 ): string | undefined => {
-  return new RegExp(`<${tagName}>([\\s\\S]*?)</${tagName}>`, 'i')
-    .exec(inner)?.[1]
-    ?.trim();
+  return firstTagBody(inner, tagName)?.trim();
 };
 
 const systemReminderMessage = (text: string): string => {
-  const inner = SYSTEM_REMINDER_INNER.exec(text)?.[1]?.trim() ?? text.trim();
+  const inner = firstTagBody(text, 'system-reminder')?.trim() ?? text.trim();
   const tagName = /<([a-zA-Z][\w-]*)>/.exec(inner)?.[1];
 
   if (tagName === undefined) {

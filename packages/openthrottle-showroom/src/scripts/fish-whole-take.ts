@@ -464,6 +464,17 @@ const normWord = (word: string): string => {
   return word.toLowerCase().replaceAll(/[^a-z0-9']/g, '');
 };
 
+/** @description The run of non-word characters at the end of `token` (a linear scan, not a `$`-anchored regex). */
+const trailingPunctuation = (token: string): string => {
+  let start = token.length;
+
+  while (start > 0 && !/[a-z0-9']/i.test(token.charAt(start - 1))) {
+    start -= 1;
+  }
+
+  return token.slice(start);
+};
+
 /** @description Token-level diff of submitted text vs timing entries: reports merges, splits, drops, extras. */
 const coverage = (submitted: string, words: readonly Word[]): string[] => {
   const expected = submitted
@@ -663,7 +674,7 @@ const analyseTake = async (
     }
 
     const next = rawTokens[n + 1] ?? '';
-    const trailing = /[^a-z0-9']+$/i.exec(token)?.[0] ?? '';
+    const trailing = trailingPunctuation(token);
     punctuationAfter.push(
       normWord(next).length === 0 && next.length > 0
         ? `${trailing}${next}`

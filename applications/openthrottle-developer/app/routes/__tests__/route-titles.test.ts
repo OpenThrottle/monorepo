@@ -63,7 +63,7 @@ interface RouteModule {
 const modules = import.meta.glob<RouteModule>('../*.tsx');
 
 const routeNames = Object.keys(modules)
-  .map((path) => path.replace('../', '').replace(/\.tsx$/, ''))
+  .map((path) => path.replace(/^\.\.\//, '').replace(/\.tsx$/, ''))
   .filter((name) => !name.startsWith('resources.'))
   .filter((name) => !RESOURCE_ROUTES.includes(name))
   .sort();

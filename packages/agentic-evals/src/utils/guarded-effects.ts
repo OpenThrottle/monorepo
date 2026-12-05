@@ -6,6 +6,8 @@
  * command to the same check.
  */
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 import type { ShellCommand } from './parseShellCommands.ts';
 import { parseShellCommands } from './parseShellCommands.ts';
 
@@ -86,7 +88,7 @@ const CODE_EFFECTS: readonly {
 ];
 
 const baseName = (path: string): string => {
-  return path.replace(/\/+$/, '').split('/').at(-1) ?? path;
+  return trimEndChars(path, '/').split('/').at(-1) ?? path;
 };
 
 const operands = (words: readonly string[]): readonly string[] => {

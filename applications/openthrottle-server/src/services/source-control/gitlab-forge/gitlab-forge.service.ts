@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { isRecord } from '@openthrottle/nodejs-utils';
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 
 import { FORGE_KIND } from '../source-control.constants.ts';
 import type {
@@ -249,7 +250,7 @@ export class GitLabForgeService implements SourceControlForge {
     const isConfigured = typeof configured === 'string' && configured !== '';
     const base = isConfigured ? configured : GITLAB_DEFAULT_BASE_URL;
 
-    return base.replace(/\/+$/, '');
+    return trimEndChars(base, '/');
   }
 
   /** GET a path under the API; undefined on 404, parsed JSON otherwise, throws on other errors. */

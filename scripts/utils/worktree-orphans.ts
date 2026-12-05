@@ -65,7 +65,13 @@ export const worktreeOfCwd = (
   cwd: string,
   baseDir: string,
 ): string | undefined => {
-  const prefix = `${baseDir.replace(/\/+$/, '')}/`;
+  let end = baseDir.length;
+
+  while (end > 0 && baseDir.charAt(end - 1) === '/') {
+    end -= 1;
+  }
+
+  const prefix = `${baseDir.slice(0, end)}/`;
 
   if (!cwd.startsWith(prefix)) {
     return undefined;

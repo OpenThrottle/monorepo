@@ -24,6 +24,13 @@ const DIRECTIVE_PATTERN =
 /** @description ESLint's own separator between a directive and its description. */
 const DESCRIPTION_SEPARATOR = /\s-{2,}\s/;
 
+/** @description Drops trailing `*` characters — linear, unlike `/\*+$/` on a long run. */
+const trimTrailingAsterisks = (value: string): string => {
+  let end = value.length;
+  while (end > 0 && value.charAt(end - 1) === '*') end -= 1;
+  return value.slice(0, end);
+};
+
 /**
  * @description The reason text of a directive comment, or `null` when the
  * comment is not a disable directive at all.
@@ -37,10 +44,9 @@ const directiveReason = (
   const rest = ` ${match[2] ?? ''}`;
   const separator = DESCRIPTION_SEPARATOR.exec(rest);
   if (separator === null) return { directive, reason: '' };
-  const reason = rest
-    .slice(separator.index + separator[0].length)
-    .replace(/\*+$/, '')
-    .trim();
+  const reason = trimTrailingAsterisks(
+    rest.slice(separator.index + separator[0].length),
+  ).trim();
   return { directive, reason };
 };
 

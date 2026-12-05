@@ -1,4 +1,8 @@
-import { isRecord, isStringArray } from '@openthrottle/nodejs-utils';
+import {
+  isRecord,
+  isStringArray,
+  trimEndChars,
+} from '@openthrottle/nodejs-utils';
 
 import type {
   UiVerifyColorScheme,
@@ -87,7 +91,7 @@ export const isRedirectedAway = (
   const requested = new URL(requestedUrl);
   const final = new URL(finalUrl);
   const trim = (pathname: string): string => {
-    return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    return pathname.length > 1 ? trimEndChars(pathname, '/') : pathname;
   };
 
   return (

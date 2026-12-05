@@ -10,6 +10,8 @@
  * docs/openthrottle/mcp-oauth-design.md.
  */
 
+import { trimEndChars } from '@openthrottle/nodejs-utils';
+
 /**
  * @description The scopes a public-mode MCP client can request. `mcp:write` implies `mcp:read`.
  * @public
@@ -118,7 +120,7 @@ const canonicalizeIdentifierUrl = (
     };
   }
 
-  const path = parsed.pathname.replace(/\/+$/, '');
+  const path = trimEndChars(parsed.pathname, '/');
 
   return { ok: true, url: `${parsed.origin}${path}` };
 };
@@ -176,7 +178,7 @@ export const resolveMcpHttpAuthMode = (
 export const getProtectedResourceMetadataPaths = (
   mode: McpPublicAuthMode,
 ): readonly string[] => {
-  const resourcePath = new URL(mode.resource).pathname.replace(/\/+$/, '');
+  const resourcePath = trimEndChars(new URL(mode.resource).pathname, '/');
 
   if (resourcePath === '') {
     return [PRM_WELL_KNOWN];

@@ -1,3 +1,4 @@
+import { trimEndChars } from '@openthrottle/nodejs-utils';
 import type { PubSubEngine } from 'graphql-subscriptions';
 import { PubSub } from 'graphql-subscriptions';
 
@@ -50,9 +51,9 @@ export function resolvePubSubChannelPrefix(): string {
     return explicit;
   }
 
-  const containerPrefix = process.env.OT_CONTAINER_PREFIX?.trim().replace(
-    /-+$/,
-    '',
+  const containerPrefix = trimEndChars(
+    process.env.OT_CONTAINER_PREFIX?.trim() ?? '',
+    '-',
   );
   if (containerPrefix) {
     return `${CHANNEL_NAMESPACE}:${containerPrefix}:`;
