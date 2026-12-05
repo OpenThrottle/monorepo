@@ -12,12 +12,34 @@ export type UiVerificationAuth =
   { readonly kind: 'form'; readonly path: string } | { readonly kind: 'none' };
 
 /**
+ * @description Where to read a worktree's UI port: the `KEY=value` line named `key` in `file`,
+ * a path relative to the worktree root that stays inside it.
+ * @public
+ */
+export interface UiPortSource {
+  readonly file: string;
+  readonly key: string;
+}
+
+/**
+ * @description The optional `uiPort` block: the sources tried in order, the first that yields a
+ * port wins. Never empty.
+ * @public
+ */
+export interface UiPortConfig {
+  readonly sources: readonly UiPortSource[];
+}
+
+/**
  * @description The optional `uiVerification` block of `.openthrottle/ot-loop.json`.
  * @public
  */
 export interface UiVerificationConfig {
   readonly auth: UiVerificationAuth;
-  /** May contain `{uiPort}`, replaced by the worktree's allocated UI port. */
+  /**
+   * May contain `{uiPort}`, replaced by the port `uiPort` resolves. A `baseUrl` without the
+   * placeholder needs no `uiPort`.
+   */
   readonly baseUrl: string;
   /**
    * Glob (relative to the repo root, `**` allowed) of the migration files a branch may add. Absent:
@@ -31,6 +53,11 @@ export interface UiVerificationConfig {
     readonly start: readonly string[];
     readonly stop: readonly string[];
   };
+  /**
+   * Where the worktree's UI port is written, for a `baseUrl` containing `{uiPort}`. Absent: the
+   * placeholder cannot be resolved and verification is unavailable.
+   */
+  readonly uiPort: UiPortConfig | undefined;
   /**
    * The worker's shell fallback when no browser tool is resolved: the command prefix the prompt
    * follows with `--path <path> ...` (for example `pnpm run ui:verify --`). Absent: the prompt names

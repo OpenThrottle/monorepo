@@ -2,7 +2,9 @@
  * @description One-shot provisioning entry for the Docker-native install, run from
  * the already-published `openthrottle/server` image (so there is no separate
  * `bootstrap` image to build/publish/pull). Creates the default login user and,
- * when OPENTHROTTLE_MCP_AUTH_TOKEN / OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN are set,
+ * seeds the read-only UI verification user the OT Loop job signs in as (skipped with a
+ * warning when OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD is empty) and, when
+ * OPENTHROTTLE_MCP_AUTH_TOKEN / OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN are set,
  * upserts matching `ot_sa` service-account credentials. Idempotent.
  *
  * Compose runs it via a `command` override on the server image:
@@ -11,9 +13,11 @@
  * Mirrors the host scripts scripts/bootstrap-default-user.ts and
  * scripts/bootstrap-service-account-credentials.ts (host `setup.sh` /
  * `pnpm run database:bootstrap-service-accounts` still use those). Keep the three
- * in sync; DRY-ing them behind a shared @openthrottle/nestjs-repositories-server export is
- * a tracked follow-up.
+ * in sync (the default user, the UI verification user and the service accounts);
+ * DRY-ing them behind a shared @openthrottle/nestjs-repositories-server export is a
+ * tracked follow-up.
  */
+import { ROLES } from '@openthrottle/nestjs-rbac';
 import {
   getOpenThrottleTypeOrmOptions,
   hashPassword,
@@ -25,6 +29,10 @@ import {
   User,
   UsersRepository,
 } from '@openthrottle/nestjs-repositories-server';
+import {
+  UI_CREDENTIAL_ENV_KEYS,
+  UI_DEFAULT_EMAIL,
+} from '@openthrottle/openthrottle-agentic-loop';
 import { DataSource } from 'typeorm';
 
 const USER_EMAIL: string = process.env.OPENTHROTTLE_BOOTSTRAP_USER_EMAIL?.trim() || 'developer@openthrottle.ai'; // prettier-ignore
@@ -33,7 +41,12 @@ const USER_GITHUB: string = process.env.OPENTHROTTLE_BOOTSTRAP_USER_GITHUB?.trim
 // login for every Docker-native install that forgot to set one.
 const USER_PASSWORD: string = process.env.OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD?.trim() ?? ''; // prettier-ignore
 
-const ROLE_NAMES = ['admin', 'user', 'viewer'] as const;
+const UI_USER_EMAIL: string = process.env[UI_CREDENTIAL_ENV_KEYS.EMAIL]?.trim() || UI_DEFAULT_EMAIL; // prettier-ignore
+// Empty means "no UI user": hosted installs without one just report `ui:` checks unavailable.
+const UI_USER_PASSWORD: string = process.env[UI_CREDENTIAL_ENV_KEYS.PASSWORD]?.trim() ?? ''; // prettier-ignore
+const UI_USER_GITHUB = 'openthrottle-ui-verify';
+
+const ROLE_NAMES = [ROLES.ADMIN, ROLES.USER, ROLES.VIEWER] as const;
 
 const BOOTSTRAP_ACCOUNTS = [
   { envVar: 'OPENTHROTTLE_MCP_AUTH_TOKEN', label: 'bootstrap-openthrottle-mcp', name: 'openthrottle-mcp' }, // prettier-ignore
@@ -89,6 +102,53 @@ async function ensureAllRoles(
     await rolesRepository.assignRoleToUser(userId, role.id);
     console.log(`Role ${roleName}: assigned.`);
   }
+}
+
+/**
+ * @description Create the UI verification user, or reset its password to the env value, and
+ * assign it the `read-only` role only. Refuses an email equal to the default user's: that would
+ * make the admin login read-only. An absent password skips with a warning, never a failure.
+ */
+async function ensureUiVerifyUser(
+  usersRepository: UsersRepository,
+  rolesRepository: RolesRepository,
+): Promise<void> {
+  if (UI_USER_PASSWORD === '') {
+    console.warn(
+      `${UI_CREDENTIAL_ENV_KEYS.PASSWORD} is not set: skipped the UI verification user (OT Loop \`ui:\` checks report unavailable).`,
+    );
+    return;
+  }
+
+  if (UI_USER_EMAIL.toLowerCase() === USER_EMAIL.toLowerCase()) {
+    throw new Error(
+      `${UI_CREDENTIAL_ENV_KEYS.EMAIL} must differ from the default user's email (${USER_EMAIL}).`,
+    );
+  }
+
+  const role = await rolesRepository.findByName(ROLES.READ_ONLY);
+  if (role == null) {
+    throw new Error(
+      `Missing role "${ROLES.READ_ONLY}". Apply migrations first.`,
+    );
+  }
+
+  const passwordHash = await hashPassword(UI_USER_PASSWORD);
+  const existing = await usersRepository.findByEmail(UI_USER_EMAIL);
+  let user: User;
+
+  if (existing == null) {
+    user = await usersRepository.create({
+      email: UI_USER_EMAIL,
+      githubUsername: UI_USER_GITHUB,
+      passwordHash,
+    });
+  } else {
+    user = await usersRepository.update(existing.id, { passwordHash });
+  }
+
+  await rolesRepository.assignRoleToUser(user.id, role.id);
+  console.log(`UI verification user ready: ${UI_USER_EMAIL} (read-only).`);
 }
 
 async function provisionServiceAccount(
@@ -158,9 +218,12 @@ async function main(): Promise<void> {
         dataSource.getRepository(ServiceAccount),
       );
 
-    console.log('🔐 OpenThrottle bootstrap — default user + service accounts');
+    console.log(
+      '🔐 OpenThrottle bootstrap — default user + UI user + service accounts',
+    );
     const user = await ensureDefaultUser(usersRepository);
     await ensureAllRoles(rolesRepository, user.id);
+    await ensureUiVerifyUser(usersRepository, rolesRepository);
     for (const account of BOOTSTRAP_ACCOUNTS) {
       // eslint-disable-next-line no-await-in-loop -- provision sequentially for readable logs
       await provisionServiceAccount(

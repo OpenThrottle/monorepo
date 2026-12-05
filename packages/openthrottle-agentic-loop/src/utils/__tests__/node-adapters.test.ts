@@ -38,30 +38,82 @@ const makeFs = (files: Record<string, string>): ResolverFs => {
 };
 
 describe('resolveUiPort', () => {
-  it('reads OPENTHROTTLE_DEVELOPER_PORT from the worktree .env', async () => {
+  const SOURCES = [
+    { file: '.env', key: 'APP_PORT' },
+    { file: '.ports', key: 'PORT_BASE' },
+  ];
+
+  it('reads the first source', async () => {
     const port = await resolveUiPort({
       fs: makeFs({
-        '/wt/.env': `A=1\nOPENTHROTTLE_DEVELOPER_PORT=7460\nOPENTHROTTLE_SERVER_PORT=7461\n`,
+        '/wt/.env': `A=1\nAPP_PORT=7460\nOTHER=7461\n`,
+        '/wt/.ports': 'PORT_BASE=7470\n',
       }),
+      sources: SOURCES,
       worktreeRoot: '/wt',
     });
 
     expect(port).toBe(7460);
   });
 
-  it('falls back to the allocated block base', async () => {
+  it('falls back to a later source', async () => {
     const port = await resolveUiPort({
-      fs: makeFs({ '/wt/.worktree-ports': 'OT_PORT_BASE=7470\n' }),
+      fs: makeFs({ '/wt/.ports': 'PORT_BASE=7470\n' }),
+      sources: SOURCES,
       worktreeRoot: '/wt',
     });
 
     expect(port).toBe(7470);
   });
 
+  it('reads a quoted value', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/wt/.env': `APP_PORT="7480"\n` }),
+      sources: SOURCES,
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBe(7480);
+  });
+
   it('is undefined when nothing says', async () => {
     expect(
-      await resolveUiPort({ fs: makeFs({}), worktreeRoot: '/wt' }),
+      await resolveUiPort({
+        fs: makeFs({}),
+        sources: SOURCES,
+        worktreeRoot: '/wt',
+      }),
     ).toBeUndefined();
+  });
+
+  it('is undefined with no sources', async () => {
+    expect(
+      await resolveUiPort({
+        fs: makeFs({ '/wt/.env': 'APP_PORT=7460\n' }),
+        sources: [],
+        worktreeRoot: '/wt',
+      }),
+    ).toBeUndefined();
+  });
+
+  it('refuses a source that escapes the worktree', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/other/.env': 'APP_PORT=7460\n' }),
+      sources: [{ file: '../other/.env', key: 'APP_PORT' }],
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBeUndefined();
+  });
+
+  it('refuses an absolute source path', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/etc/ports': 'APP_PORT=7460\n' }),
+      sources: [{ file: '/etc/ports', key: 'APP_PORT' }],
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBeUndefined();
   });
 });
 

@@ -715,7 +715,8 @@ evidence.
   migration detection and no isolation.
 - **Auth.** The job signs in once, through the app's real login form, as a dedicated
   **read-only UI user**, and writes a Playwright `storageState` to `.ot-loop/ui/storage-state.json`.
-  Both the Playwright MCP and `ui:verify` load it. `bootstrap-default-user` seeds that user
+  Both the Playwright MCP and `ui:verify` load it. `bootstrap-default-user` and the hosted
+  `bootstrap` seed that user
   (`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL`, default `ui-verify@openthrottle.ai`, and
   `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`; without the password it skips the user) with the
   `read-only` role (migration 210). The role grants every `*:read` permission, and login signs a
@@ -839,11 +840,17 @@ before the `Plan-Id`/`Task-Id` footer, both in the host-written body and in an a
     "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
     "stop": ["pnpm worktree:serve --stop"]
   },
+  "uiPort": {
+    "sources": [
+      { "file": ".env", "key": "OPENTHROTTLE_DEVELOPER_PORT" },
+      { "file": ".worktree-ports", "key": "OT_PORT_BASE" }
+    ]
+  },
   "verifyCommand": "pnpm run ui:verify --"
 }
 ```
 
-Three keys are optional, and each is what makes a repo's setup OpenThrottle-specific, so none is
+Four keys are optional, and each is what makes a repo's setup OpenThrottle-specific, so none is
 hardcoded in the job:
 
 - `serve.isolate`: the command that gives the run its own database. Absent means no isolation.
@@ -854,9 +861,14 @@ hardcoded in the job:
   prefix the prompt follows with `--path <path> [--expect-...]` (so it ends in `--` when the runner
   needs one). Absent means the prompt names only the browser tool and says no verify command is
   configured.
+- `uiPort`: where to read the worktree's UI port when `baseUrl` contains `{uiPort}`. See below.
+  Absent with a `{uiPort}` placeholder means every `ui:` task is `unavailable: could not resolve the
+worktree's ui port: the uiVerification.uiPort key is not configured`. A `baseUrl` without the
+  placeholder needs no `uiPort`.
 
-Each is validated like the other keys: when present it must be a non-empty string, else the run's
-config check fails.
+The three string keys are validated like the other keys: when present each must be a non-empty
+string, else the run's config check fails. `uiPort` must be an object whose `sources` is a non-empty
+array of `{ "file", "key" }`, else the same check fails.
 
 `auth.kind` is `none` or `form`. A `form` sign-in opens `baseUrl + auth.path`, fills the page's
 email and password fields (found by label, then by input type), submits, and counts only a URL
@@ -864,14 +876,29 @@ that has left the sign-in route as signed in; otherwise verification is `unavail
 failed`. The credentials come from the job's own environment, never from the file or the worker:
 `OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL` (default `ui-verify@openthrottle.ai`) and
 `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`, the read-only UI user `bootstrap-default-user` seeds. The
+hosted `bootstrap` (`applications/openthrottle-server/src/bootstrap.ts`) seeds it too, and the
+compose `bootstrap` and `server` services both receive the two variables. The
 job never falls back to the admin login. Without the password the verification is
-`unavailable: no sign-in credentials in the job env`. A foreign repo's app has no `read-only` role,
+`unavailable: no sign-in credentials in the job env: set OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD and seed the user (docs/workflows/ot-loop-job.md § 14)`. A foreign repo's app has no `read-only` role,
 so its session is as capable as the account its operator puts in those variables: give it a
 read-only account there. This repo
 uses `/auth`, the developer app's sign-in route (the one an unauthenticated page redirects to).
 
-`{uiPort}` is the worktree's allocated UI port: `OPENTHROTTLE_DEVELOPER_PORT` in the worktree's
-root `.env`, else the block base in `.worktree-ports`. Each `start` command runs in the worktree,
+A checkout set up before the UI user existed has no `OPENTHROTTLE_BOOTSTRAP_UI_USER_*` in its
+`.env` (`setup` keeps an existing `.env`). Heal appends whichever of the two keys is absent, copying
+the value from `.env.default`, and never changes a key that is present, even an empty one (an empty
+password turns the UI user off). Then seed the user:
+
+1. In a worktree run `pnpm worktree:heal`; in the primary checkout run `./scripts/setup.sh`, whose `setup.ts` does the
+   same back-fill after its environment step (heal only runs in linked worktrees).
+2. Run `pnpm database:bootstrap-default-user`.
+
+`{uiPort}` is the worktree's allocated UI port, read from `uiPort.sources`: tried in order, the first
+that yields a number wins. Each source names a `file` (a path relative to the worktree root; absolute
+paths and `..` segments are refused at parse time and again at resolve time) and a `key`
+(an env-style identifier) whose `KEY=value` line (optional quotes) holds the port. This repo lists
+`OPENTHROTTLE_DEVELOPER_PORT` in `.env` (what `worktree:serve developer` binds), then `OT_PORT_BASE`
+in `.worktree-ports` (the developer app is `base + 0`). Each `start` command runs in the worktree,
 in order, and must return once its process is listening, which `worktree:serve` already does. The
 job then polls `readyPath` on `baseUrl` until it answers with a status below 500. A malformed
 block fails the run's config check like any other invalid `ot-loop.json` section.

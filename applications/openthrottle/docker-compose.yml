@@ -16,8 +16,10 @@
 #     image ships the schema but NO login user, and migrations don't create one.
 #     The one-shot `bootstrap` seeds the login user (OPENTHROTTLE_BOOTSTRAP_USER_EMAIL,
 #     default developer@openthrottle.ai; OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD is
-#     required — set it in .env first) and provisions
-#     the MCP service-account credential. Idempotent — safe to re-run.
+#     required — set it in .env first), the read-only UI verification user the OT Loop
+#     job signs in as (OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL / _PASSWORD; skipped with a
+#     warning when the password is empty) and provisions the MCP service-account
+#     credential. Idempotent — safe to re-run.
 #
 #     First boot: the `migrations` service applies the schema + incremental
 #     migrations and exits before the server starts; then run `bootstrap`.
@@ -92,6 +94,10 @@ x-server: &server
   # Lines it writes carry a `# managed by openthrottle-server` marker; a value
   # you set yourself is never touched. Empty token = nothing written.
   OPENTHROTTLE_MCP_AUTH_TOKEN: ${OPENTHROTTLE_MCP_AUTH_TOKEN}
+  # The OT Loop job signs in to the app as the read-only UI user from its own env
+  # (docs/workflows/ot-loop-job.md § 14); `bootstrap` seeds that user.
+  OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL: ${OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL:-}
+  OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: ${OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD:-}
   OPENTHROTTLE_USER_CONFIG_DIR: /host-openthrottle
   # Chat image uploads live under the bind-mounted host config dir, so they survive
   # container recreation (the container's own ~/.openthrottle is ephemeral).
@@ -248,7 +254,9 @@ services:
   #     but REQUIRED once on a clean volume: there is no baked login user, and
   #     migrations don't create one. Seeds the login user from
   #     OPENTHROTTLE_BOOTSTRAP_USER_EMAIL / _PASSWORD (the password is required; it
-  #     fails fast without one) and, when OPENTHROTTLE_MCP_AUTH_TOKEN is set,
+  #     fails fast without one), the read-only UI verification user from
+  #     OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL / _PASSWORD (an empty password skips it
+  #     with a warning) and, when OPENTHROTTLE_MCP_AUTH_TOKEN is set,
   #     upserts the matching `ot_sa` credential the mcp service needs. Idempotent:
   #
   #         docker compose run --rm bootstrap
@@ -267,6 +275,8 @@ services:
       <<: *common
       OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: ${OPENTHROTTLE_BOOTSTRAP_USER_EMAIL:-}
       OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: ${OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD:-}
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL: ${OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL:-}
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: ${OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD:-}
       OPENTHROTTLE_MCP_AUTH_TOKEN: ${OPENTHROTTLE_MCP_AUTH_TOKEN}
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_HOST: postgres

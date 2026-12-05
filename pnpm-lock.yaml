@@ -900,6 +900,9 @@ importers:
       '@openthrottle/nestjs-postgres':
         specifier: workspace:^
         version: link:packages/nestjs-postgres
+      '@openthrottle/nestjs-rbac':
+        specifier: workspace:^
+        version: link:packages/nestjs-rbac
       '@openthrottle/nestjs-repositories-cms':
         specifier: workspace:^
         version: link:packages/nestjs-repositories-cms

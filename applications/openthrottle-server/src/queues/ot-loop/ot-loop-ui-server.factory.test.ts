@@ -37,6 +37,7 @@ const CONFIG: UiVerificationConfig = {
   migrationsGlob: 'databases/**/migrations/*.sql',
   readyPath: '/',
   serve: { isolate: undefined, start: ['start'], stop: ['stop'] },
+  uiPort: { sources: [{ file: '.env', key: 'APP_PORT' }] },
   verifyCommand: undefined,
 };
 

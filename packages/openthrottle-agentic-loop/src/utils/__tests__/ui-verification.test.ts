@@ -261,6 +261,23 @@ describe('parseUiVerificationConfig', () => {
       });
     });
 
+    it('reads uiPort sources in order', () => {
+      const block = {
+        ...VALID_BLOCK,
+        uiPort: {
+          sources: [
+            { file: '.env', key: 'APP_PORT' },
+            { file: 'config/ports', key: 'PORT_BASE' },
+          ],
+        },
+      };
+
+      expect(parseUiVerificationConfig(block)).toEqual({
+        config: block,
+        kind: 'ok',
+      });
+    });
+
     it('leaves the foreign-repo keys undefined when not configured', () => {
       const result = parseUiVerificationConfig(VALID_BLOCK);
 
@@ -268,6 +285,7 @@ describe('parseUiVerificationConfig', () => {
         config: {
           migrationsGlob: undefined,
           serve: { isolate: undefined },
+          uiPort: undefined,
           verifyCommand: undefined,
         },
         kind: 'ok',
@@ -312,6 +330,46 @@ describe('parseUiVerificationConfig', () => {
         'a blank verifyCommand',
         { ...VALID_BLOCK, verifyCommand: '' },
         '"verifyCommand"',
+      ],
+      ['a non-object uiPort', { ...VALID_BLOCK, uiPort: 'x' }, '"uiPort"'],
+      [
+        'non-array uiPort.sources',
+        { ...VALID_BLOCK, uiPort: { sources: 'x' } },
+        '"uiPort.sources"',
+      ],
+      [
+        'empty uiPort.sources',
+        { ...VALID_BLOCK, uiPort: { sources: [] } },
+        '"uiPort.sources" must be a non-empty array',
+      ],
+      [
+        'a uiPort source without a key',
+        { ...VALID_BLOCK, uiPort: { sources: [{ file: '.env' }] } },
+        '"uiPort.sources[0].key"',
+      ],
+      [
+        'a uiPort source with a non-identifier key',
+        {
+          ...VALID_BLOCK,
+          uiPort: { sources: [{ file: '.env', key: 'A-B' }] },
+        },
+        '"uiPort.sources[0].key"',
+      ],
+      [
+        'an absolute uiPort file',
+        {
+          ...VALID_BLOCK,
+          uiPort: { sources: [{ file: '/etc/ports', key: 'P' }] },
+        },
+        '"uiPort.sources[0].file"',
+      ],
+      [
+        'a uiPort file escaping the worktree',
+        {
+          ...VALID_BLOCK,
+          uiPort: { sources: [{ file: 'a/../../x', key: 'P' }] },
+        },
+        '"uiPort.sources[0].file"',
       ],
       ['no serve block', { ...VALID_BLOCK, serve: undefined }, '"serve"'],
       [

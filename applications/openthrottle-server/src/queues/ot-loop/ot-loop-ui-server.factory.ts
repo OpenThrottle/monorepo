@@ -49,7 +49,11 @@ export const createOtLoopUiServer = (
       },
       probe: probeUrl,
       resolveUiPort: () => {
-        return resolveUiPort({ fs: nodeResolverFs, worktreeRoot: cwd });
+        return resolveUiPort({
+          fs: nodeResolverFs,
+          sources: config.uiPort?.sources ?? [],
+          worktreeRoot: cwd,
+        });
       },
       runStart: (commands) => {
         return runCommands({ commands, signal });

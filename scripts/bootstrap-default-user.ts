@@ -9,6 +9,7 @@
  * Requires migrations 026/031/034/210 and a running OpenThrottle Postgres.
  */
 
+import { ROLES } from '@openthrottle/nestjs-rbac';
 import {
   getOpenThrottleTypeOrmOptions,
   hashPassword,
@@ -18,6 +19,10 @@ import {
   User,
   UsersRepository,
 } from '@openthrottle/nestjs-repositories-server';
+import {
+  UI_CREDENTIAL_ENV_KEYS,
+  UI_DEFAULT_EMAIL,
+} from '@openthrottle/openthrottle-agentic-loop';
 import { DataSource } from 'typeorm';
 
 import { upsertLocalSecrets } from './local-secrets-file.ts';
@@ -43,15 +48,15 @@ const DEFAULT_USER = {
 const ADMIN_URL: string = process.env.OPENTHROTTLE_DEVELOPER_APP_URL_ADMIN?.trim() || 'http://localhost:6022'; // prettier-ignore
 const DEVELOPER_URL: string = process.env.OPENTHROTTLE_DEVELOPER_APP_URL?.trim() || 'http://localhost:6020'; // prettier-ignore
 
-const ROLE_NAMES = ['admin', 'user', 'viewer'] as const;
+const ROLE_NAMES = [ROLES.ADMIN, ROLES.USER, ROLES.VIEWER] as const;
 
 // The OT Loop job's UI verification user. Optional: without a password it is skipped and the
 // job reports `ui:` checks as unavailable. Its password is re-set from the env on every run, so
 // the env (which the job signs in from) is always the source of truth.
-const UI_USER_EMAIL: string = process.env.OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL?.trim() || 'ui-verify@openthrottle.ai'; // prettier-ignore
-const UI_USER_PASSWORD: string = process.env.OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD?.trim() ?? ''; // prettier-ignore
+const UI_USER_EMAIL: string = process.env[UI_CREDENTIAL_ENV_KEYS.EMAIL]?.trim() || UI_DEFAULT_EMAIL; // prettier-ignore
+const UI_USER_PASSWORD: string = process.env[UI_CREDENTIAL_ENV_KEYS.PASSWORD]?.trim() ?? ''; // prettier-ignore
 const UI_USER_GITHUB = 'openthrottle-ui-verify';
-const UI_USER_ROLE_NAME = 'read-only';
+const UI_USER_ROLE_NAME = ROLES.READ_ONLY;
 
 async function ensureDefaultUser(
   usersRepository: UsersRepository,

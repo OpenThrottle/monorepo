@@ -12,9 +12,9 @@ OpenThrottle is context-driven AI for developers: plans, tasks, and knowledge st
 
 Bring the full stack up from published images — you need only Docker and this folder's `.env`. Run all three from `applications/openthrottle/`:
 
-1. **Configure** — `cp .env.default .env`, then edit the ✏️-marked values (Postgres creds, `JWT_SECRET`, `OPENTHROTTLE_WORKSPACES_DIR`, and `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD` — there is no built-in login password).
+1. **Configure** — `cp .env.default .env`, then edit the ✏️-marked values (Postgres creds, `JWT_SECRET`, `OPENTHROTTLE_WORKSPACES_DIR`, and `OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD` — there is no built-in login password; optionally `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`, the read-only user the OT Loop job signs in as for `ui:` checks).
 2. **Start** — `docker compose up -d` (brings up postgres, redis, migrations, server, developer).
-3. **Provision + log in** — `docker compose run --rm bootstrap` (creates the default user on a clean volume), then open **http://localhost:9020** and sign in with `developer@openthrottle.ai` (or your `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`) and the password you set.
+3. **Provision + log in** — `docker compose run --rm bootstrap` (creates the default user, and the read-only UI user when its password is set, on a clean volume), then open **http://localhost:9020** and sign in with `developer@openthrottle.ai` (or your `OPENTHROTTLE_BOOTSTRAP_USER_EMAIL`) and the password you set.
 
 **Skill-usage telemetry needs no setup.** Once `OPENTHROTTLE_MCP_AUTH_TOKEN` is set (below), the server fills its URL and that token into your `~/.openthrottle/.env` on boot (bind-mounted into the container), so agent hooks in every checkout on this machine record skill usage instead of buffering locally. A value you set there yourself is never overwritten. On Linux Docker Engine, `mkdir -p ~/.openthrottle` before the first `up`.
 
