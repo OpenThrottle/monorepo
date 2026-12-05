@@ -14,10 +14,6 @@ describe('routes/_index.tsx', () => {
       {
         Component,
         index: true,
-        loader: () => ({
-          introduction: 'This is a test intro',
-          repo: 'openthrottle/example-repo',
-        }),
         path: '/',
       },
     ]);
@@ -25,29 +21,33 @@ describe('routes/_index.tsx', () => {
     component = render(<RoutesStub initialEntries={['/']} />);
   });
 
-  test('renders the landing sections with the hero GitHub CTA', async () => {
+  test('renders the landing sections under the Apex hero', async () => {
     expect(
-      await component.findByRole('link', { name: /view on github/i }),
+      await component.findByRole('heading', { level: 1 }),
     ).toBeInTheDocument();
 
-    // Each translated section is present.
-    expect(component.getByTestId('LandingHero')).toBeInTheDocument();
-    expect(component.getByTestId('LandingPromise')).toBeInTheDocument();
-    expect(component.getByTestId('LandingFlow')).toBeInTheDocument();
-    expect(component.getByTestId('LandingFeatures')).toBeInTheDocument();
-    expect(component.getByTestId('LandingRoadmap')).toBeInTheDocument();
-    expect(component.getByTestId('LandingClose')).toBeInTheDocument();
+    // Every Apex section is present, under one main landmark.
+    [
+      'ApexHero',
+      'ApexAppWindow',
+      'ApexAgentsStrip',
+      'ApexNumbers',
+      'ApexInstaller',
+      'ApexProductRow',
+      'ApexVignettes',
+      'ApexClose',
+    ].forEach((testId) => {
+      expect(component.getAllByTestId(testId).length).toBeGreaterThan(0);
+    });
+    expect(component.getByRole('main')).toBeInTheDocument();
+    expect(component.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  test('threads the loader repo into the self-host clone CTA', async () => {
-    expect(
-      await component.findByRole('link', { name: /clone the monorepo/i }),
-    ).toHaveAttribute('href', 'https://github.com/openthrottle/example-repo');
-  });
+  test('carries every in-page anchor the nav links to', async () => {
+    await component.findByRole('heading', { level: 1 });
 
-  test('threads the loader introduction into the self-host lede', async () => {
-    expect(
-      await component.findByText('This is a test intro'),
-    ).toBeInTheDocument();
+    ['top', 'install', 'product', 'faq'].forEach((id) => {
+      expect(document.getElementById(id)).not.toBeNull();
+    });
   });
 });

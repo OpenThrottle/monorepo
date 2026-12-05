@@ -8,6 +8,9 @@
     "url": "https://developer.openthrottle.ai"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "catalog:",
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
     "@graphql-typed-document-node/core": "catalog:",
     "@openthrottle/graphql-codegen": "workspace:^",
     "@openthrottle/openthrottle-product": "workspace:^",
@@ -18,7 +21,6 @@
     "@openthrottle/react-router-ui": "workspace:^",
     "@openthrottle/react-router-ui-global": "workspace:^",
     "@openthrottle/react-router-utils": "workspace:^",
-    "@phosphor-icons/react": "catalog:",
     "@react-router/dev": "catalog:",
     "@react-router/fs-routes": "catalog:",
     "@react-router/node": "catalog:",
@@ -27,6 +29,7 @@
     "@vercel/react-router": "catalog:",
     "dotenv": "catalog:",
     "isbot": "catalog:",
+    "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "catalog:",
@@ -34,8 +37,6 @@
     "tw-animate-css": "catalog:"
   },
   "devDependencies": {
-    "@fontsource/inter": "catalog:",
-    "@fontsource/jetbrains-mono": "catalog:",
     "@openthrottle/react-router-testing": "workspace:^",
     "@tailwindcss/vite": "catalog:",
     "@testing-library/jest-dom": "catalog:",
@@ -70,7 +71,7 @@
         "cache": false,
         "executor": "nx:run-commands",
         "metadata": {
-          "description": "Rasterise the hero's share layout (renderHeroSvg from @openthrottle/openthrottle-product) to public/og-image.png with headless Chromium, for og:image and twitter:image. Run after changing the hero, then commit the PNG."
+          "description": "Rasterise the Apex share card (gauge mark, hero copy and dial scale from app/) to public/og-image.png with headless Chromium, for og:image and twitter:image. Run after changing the hero, then commit the PNG."
         },
         "options": {
           "command": "pnpm exec tsx ./scripts/generate-share-image.ts",
