@@ -103,13 +103,15 @@ h1 > span { display: block; text-wrap: balance; }
 .face { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,13,17,0.92) 70%, rgba(11,13,17,0.7) 100%); box-shadow: 0 0 90px rgba(0,136,255,0.25); }
 .arc { position: absolute; inset: 5%; border-radius: 50%; -webkit-mask: radial-gradient(closest-side, transparent 92%, #000 93%);
   background: conic-gradient(from ${startDegrees}deg, #0057b8 0deg, #0088ff ${sweepDegrees * 0.6}deg, #7cc2ff ${sweepDegrees}deg, rgba(243,240,234,0.12) ${sweepDegrees}deg ${arcEnd}deg, transparent ${arcEnd}deg); }
+.ticks { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from ${startDegrees}deg, rgba(243,240,234,0.5) 0deg 0.7deg, transparent 0.7deg 6deg);
+  mask: radial-gradient(closest-side, transparent 90.5%, #000 91%, #000 97%, transparent 97.5%), conic-gradient(from ${startDegrees}deg, #000 0deg ${arcEnd + 1}deg, transparent ${arcEnd + 1}deg); mask-composite: intersect; }
 .label { position: absolute; transform: translate(-50%, -50%); font-family: 'Geist Mono'; font-size: 14px; color: rgba(243,240,234,0.6); }
 .speed { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); font-family: 'Archivo'; font-weight: 800; font-stretch: 118%; font-size: 84px; letter-spacing: -0.04em; }
 .unit { position: absolute; left: 50%; top: 68%; transform: translate(-50%, -50%); font-family: 'Geist Mono'; font-size: 15px; letter-spacing: 0.22em; color: #5cb3ff; }
 </style></head><body><div class="card">
 <div class="brand">${renderMark()}<span>${BRAND_LOGO.first}<span class="accent">${BRAND_LOGO.second}</span></span><span class="badge">${kicker.badge}</span></div>
 <h1><span>${headline.first}<span class="dot">.</span></span><span>${headline.second}<span class="dot">.</span></span></h1>
-<div class="dial"><div class="face"></div><div class="arc"></div>${renderDialLabels()}<span class="speed">${speed}</span><span class="unit">${APEX_DIAL.unit}</span></div>
+<div class="dial"><div class="face"></div><div class="ticks"></div><div class="arc"></div>${renderDialLabels()}<span class="speed">${speed}</span><span class="unit">${APEX_DIAL.unit}</span></div>
 <div class="meta">${requirements}</div>
 </div></body></html>`;
 };

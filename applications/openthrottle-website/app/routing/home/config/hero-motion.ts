@@ -47,8 +47,8 @@ export type HeroMotionValue = (typeof HERO_MOTION)[HeroMotionKey];
  */
 export const HERO_RESTING_FRAME = {
   lap: 1,
-  speed: 186,
-  sweepDegrees: 222,
+  speed: 210,
+  sweepDegrees: 236.2,
 } as const;
 
 export type HeroRestingFrameKey = keyof typeof HERO_RESTING_FRAME;
