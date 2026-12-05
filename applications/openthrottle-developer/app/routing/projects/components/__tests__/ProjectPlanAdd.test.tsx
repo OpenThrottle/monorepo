@@ -11,7 +11,6 @@ import { ProjectPlanAdd } from '../ProjectPlanAdd';
 
 const plans: ProjectPlanCandidateFragment[] = [
   {
-    __typename: 'PlanObject',
     id: 'plan-1',
     projectId: null,
     projectRelation: null,
@@ -19,11 +18,9 @@ const plans: ProjectPlanCandidateFragment[] = [
     title: 'Alpha',
   },
   {
-    __typename: 'PlanObject',
     id: 'plan-2',
     projectId: 'proj-2',
     projectRelation: {
-      __typename: 'ProjectObject',
       id: 'proj-2',
       name: 'Beacon',
     },

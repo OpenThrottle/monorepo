@@ -215,7 +215,15 @@ describe('loadSocialPostReview', () => {
 
   test('is null for a plan without the social tag', async () => {
     const plan = {
-      tags: [{ dimension: 'topic', id: '1', source: 'user', tag: 'other' }],
+      tags: [
+        {
+          confidence: null,
+          dimension: 'topic',
+          id: '1',
+          source: 'user',
+          tag: 'other',
+        },
+      ],
     };
 
     expect(await loadSocialPostReview(task, plan)).toBeNull();
@@ -227,7 +235,15 @@ describe('loadSocialPostReview', () => {
 
   test('is null for an unparseable payload on a social plan', async () => {
     const plan = {
-      tags: [{ dimension: 'topic', id: '1', source: 'user', tag: 'social' }],
+      tags: [
+        {
+          confidence: null,
+          dimension: 'topic',
+          id: '1',
+          source: 'user',
+          tag: 'social',
+        },
+      ],
     };
 
     expect(await loadSocialPostReview(task, plan)).toBeNull();

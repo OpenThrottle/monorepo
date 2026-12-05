@@ -1,5 +1,5 @@
 import type {
-  SearchChunk,
+  SearchChunkFragment,
   SearchCodeIndexStatusFragment,
   SearchCodeMatchFragment,
   SearchCodeRepositoryFragment,
@@ -22,7 +22,7 @@ interface SearchIndexLoaderBase {
 /** @description The knowledge scope: plans, tasks and docs. */
 export interface SearchIndexKnowledgeData extends SearchIndexLoaderBase {
   readonly results: {
-    readonly chunks: readonly SearchChunk[];
+    readonly chunks: readonly SearchChunkFragment[];
     readonly reason: string | null;
   };
   readonly scope: 'knowledge';

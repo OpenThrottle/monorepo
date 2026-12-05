@@ -231,7 +231,7 @@ import {
   WorktreeDiscoveryProblemKind,
   WorktreeRemovalAuditInput,
   WorktreeRootSource,
-} from './graphql.js';
+} from './schema-types.js';
 
 type Properties<T> = Required<{
   [K in keyof T]: z.ZodType<T[K]>;

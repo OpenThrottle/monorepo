@@ -20,10 +20,10 @@ const checkout = (
   displayName: string,
 ): PlanRunConfigCheckoutFragment => {
   return {
-    __typename: 'RepositoryCheckoutObject',
     displayName,
     filesystemPath: `/repos/${displayName}`,
     id,
+    inspection: null,
     kind: 'worktree',
     managed: true,
   };
@@ -35,8 +35,8 @@ const repository = (
   projectId?: string | null,
 ): PlanRunConfigRepositoryFieldsFragment => {
   return {
-    __typename: 'RepositoryObject',
     checkouts: [...checkouts],
+    defaultBranch: null,
     id,
     name: id,
     normalizedRemoteUrl: null,

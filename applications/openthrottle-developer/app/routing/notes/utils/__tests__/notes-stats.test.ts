@@ -14,12 +14,11 @@ const makeNote = (
   overrides: Partial<NoteCardFragment> = {},
 ): NoteCardFragment => {
   return {
-    __typename: 'NoteObject',
     author: 'visormatt',
     content: 'Body',
     createdAt: daysAgo(1),
     id: 'note-1',
-    updatedAt: null,
+    updatedAt: daysAgo(1),
     ...overrides,
   };
 };
@@ -77,15 +76,6 @@ describe('countNoteStats', () => {
       const notes = [
         makeNote({ createdAt: daysAgo(40), id: '1', updatedAt: daysAgo(3) }),
         makeNote({ createdAt: daysAgo(3), id: '2', updatedAt: daysAgo(10) }),
-      ];
-
-      expect(countNoteStats(notes, NOW).updatedLast7Days).toBe(1);
-    });
-
-    test('falls back to createdAt when updatedAt is missing', () => {
-      const notes = [
-        makeNote({ createdAt: daysAgo(6), id: '1', updatedAt: null }),
-        makeNote({ createdAt: daysAgo(8), id: '2', updatedAt: null }),
       ];
 
       expect(countNoteStats(notes, NOW).updatedLast7Days).toBe(1);

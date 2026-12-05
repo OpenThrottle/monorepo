@@ -32,8 +32,7 @@ const isWithinDays = (raw: unknown, days: number, now: number): boolean => {
 };
 
 /**
- * @description Counts for the notes stats panel. A note never updated falls
- * back to its `createdAt` for the "updated" window. Authors are counted by
+ * @description Counts for the notes stats panel. Authors are counted by
  * trimmed name; blank authors are not counted.
  */
 export const countNoteStats = (
@@ -53,7 +52,7 @@ export const countNoteStats = (
     }).length,
     total: notes.length,
     updatedLast7Days: notes.filter((note) => {
-      return isWithinDays(note.updatedAt ?? note.createdAt, 7, now);
+      return isWithinDays(note.updatedAt, 7, now);
     }).length,
   };
 };

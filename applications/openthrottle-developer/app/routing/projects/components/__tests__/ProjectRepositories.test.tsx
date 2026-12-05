@@ -15,7 +15,6 @@ const repo = (
   name: string,
 ): ProjectRepositoriesProps['linked'][number] => {
   return {
-    __typename: 'RepositoryObject',
     defaultBranch: 'main',
     id,
     name,

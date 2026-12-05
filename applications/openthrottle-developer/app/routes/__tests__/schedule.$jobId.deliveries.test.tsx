@@ -20,7 +20,6 @@ describe('routes/schedule.$jobId.deliveries.tsx', () => {
         loaderData={{
           deliveries: [scheduleWebhookDeliveryFixture()],
           job: {
-            __typename: 'ScheduledAgentJobObject',
             id: 'job-1',
             name: 'Nightly audit',
           },

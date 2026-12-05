@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import * as React from 'react';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import {
   SEARCH_PREVIEW_COPY,
   SEARCH_TABLE_COPY,
@@ -16,10 +16,10 @@ import { toSearchResultView } from '~/routing/search/utils/toSearchResultView';
 
 export interface SearchResultsTableCellActionsProps {
   readonly onPreview: (
-    result: SearchChunk,
+    result: SearchChunkFragment,
     trigger: HTMLElement | null,
   ) => void;
-  readonly result: SearchChunk;
+  readonly result: SearchChunkFragment;
 }
 
 /** @description Per-row actions: preview, then open in the app or on GitHub. */

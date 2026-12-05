@@ -2,14 +2,14 @@ import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_PREVIEW_COPY } from '~/routing/search/data/copy';
 import { renderRoutesStub } from '~/testing/route-fixtures';
 import { searchChunkFixture } from '~/testing/search-route-fixtures';
 
 import { SearchResultsTableCellResult } from '../SearchResultsTableCellResult';
 
-const taskChunk: SearchChunk = {
+const taskChunk: SearchChunkFragment = {
   ...searchChunkFixture,
   planId: 'plan-1',
   planTitle: 'Parent',

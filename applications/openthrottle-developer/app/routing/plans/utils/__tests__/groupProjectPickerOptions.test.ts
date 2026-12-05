@@ -9,7 +9,7 @@ const project = (
   name: string,
   isFavorite: boolean,
 ): PlanProjectOptionFragment => {
-  return { __typename: 'ProjectObject', id, isFavorite, name };
+  return { id, isFavorite, name };
 };
 
 describe('groupProjectPickerOptions', () => {

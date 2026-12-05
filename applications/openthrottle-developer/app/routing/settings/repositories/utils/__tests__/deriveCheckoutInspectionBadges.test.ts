@@ -11,7 +11,9 @@ const inspection: NonNullable<
     agentsMd: true,
     claudeMd: true,
     cursorRules: false,
+    hookCount: null,
     mcpJson: true,
+    mcpServerCount: null,
     skillsDir: false,
   },
   git: {
@@ -22,6 +24,7 @@ const inspection: NonNullable<
     linkedWorktrees: [],
     normalizedRemoteUrl: 'https://github.com/acme/monorepo',
   },
+  hookTelemetry: null,
   scannedAt: '2026-07-24T00:00:00.000Z',
   stack: {
     languages: ['typescript'],

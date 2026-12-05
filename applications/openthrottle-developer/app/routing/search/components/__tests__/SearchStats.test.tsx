@@ -21,7 +21,6 @@ describe('SearchStats', () => {
           view={{
             coverage: [
               {
-                __typename: 'EmbeddingCoverageObject',
                 embedded: 3,
                 entity: 'plan',
                 total: 4,

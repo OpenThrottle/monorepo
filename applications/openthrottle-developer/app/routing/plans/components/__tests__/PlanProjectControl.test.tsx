@@ -17,19 +17,16 @@ import { PlanProjectControl } from '../PlanProjectControl';
 
 const options: PlanProjectOptionFragment[] = [
   {
-    __typename: 'ProjectObject',
     id: 'project-1',
     isFavorite: false,
     name: 'Atlas',
   },
   {
-    __typename: 'ProjectObject',
     id: 'project-2',
     isFavorite: false,
     name: 'Beacon',
   },
   {
-    __typename: 'ProjectObject',
     id: 'project-3',
     isFavorite: true,
     name: 'Cairn',
@@ -37,7 +34,6 @@ const options: PlanProjectOptionFragment[] = [
 ];
 
 const atlas: ProjectDetailsFragment = {
-  __typename: 'ProjectObject',
   id: 'project-1',
   name: 'Atlas',
 };

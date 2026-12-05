@@ -8,9 +8,7 @@ import { BlogPostState } from '~/__generated__/graphql';
 
 /** @description A draft last written by a person. */
 export const MOCK_HUMAN_DRAFT: BlogPostListRowFragment = {
-  __typename: 'BlogPostAdminObject',
   author: {
-    __typename: 'BlogAuthorObject',
     displayName: 'Ada Lovelace',
     slug: 'ada',
   },
@@ -25,7 +23,6 @@ export const MOCK_HUMAN_DRAFT: BlogPostListRowFragment = {
 
 /** @description A draft last written by the MCP service account. */
 export const MOCK_AGENT_DRAFT: BlogPostListRowFragment = {
-  __typename: 'BlogPostAdminObject',
   author: null,
   id: 'post-agent',
   lastEditedBy: 'openthrottle-mcp',
@@ -38,9 +35,7 @@ export const MOCK_AGENT_DRAFT: BlogPostListRowFragment = {
 
 /** @description A post scheduled for a future go-live time. */
 export const MOCK_SCHEDULED_POST: BlogPostListRowFragment = {
-  __typename: 'BlogPostAdminObject',
   author: {
-    __typename: 'BlogAuthorObject',
     displayName: 'Ada Lovelace',
     slug: 'ada',
   },
@@ -55,9 +50,8 @@ export const MOCK_SCHEDULED_POST: BlogPostListRowFragment = {
 
 /** @description Every author the editor's author select offers. */
 export const MOCK_BLOG_AUTHORS: BlogEditorAuthorFragment[] = [
-  { __typename: 'BlogAuthorObject', displayName: 'Ada Lovelace', slug: 'ada' },
+  { displayName: 'Ada Lovelace', slug: 'ada' },
   {
-    __typename: 'BlogAuthorObject',
     displayName: 'Grace Hopper',
     slug: 'grace',
   },
@@ -65,15 +59,13 @@ export const MOCK_BLOG_AUTHORS: BlogEditorAuthorFragment[] = [
 
 /** @description Every tag the editor's tag multi-select offers. */
 export const MOCK_BLOG_TAGS: BlogEditorTagFragment[] = [
-  { __typename: 'BlogTagObject', name: 'Engineering', slug: 'engineering' },
-  { __typename: 'BlogTagObject', name: 'Releases', slug: 'releases' },
+  { name: 'Engineering', slug: 'engineering' },
+  { name: 'Releases', slug: 'releases' },
 ];
 
 /** @description A draft as the `/blog/:postId` loader returns it. */
 export const MOCK_EDITOR_DRAFT: BlogPostEditorPostFragment = {
-  __typename: 'BlogPostAdminObject',
   author: {
-    __typename: 'BlogAuthorObject',
     displayName: 'Ada Lovelace',
     slug: 'ada',
   },
@@ -88,9 +80,7 @@ export const MOCK_EDITOR_DRAFT: BlogPostEditorPostFragment = {
   seoTitle: null,
   slug: 'hello-world',
   state: BlogPostState.Draft,
-  tags: [
-    { __typename: 'BlogTagObject', name: 'Engineering', slug: 'engineering' },
-  ],
+  tags: [{ name: 'Engineering', slug: 'engineering' }],
   title: 'Hello world',
   updatedAt: '2026-10-20T15:30:00.000Z',
 };

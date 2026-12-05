@@ -19,7 +19,6 @@ const plan = (
   status: string,
 ): ProjectPlansListProps['plans'][number] => {
   return {
-    __typename: 'PlanObject',
     id,
     projectSortOrder: 1000,
     status,

@@ -11,7 +11,6 @@ const basePayload = (
   overrides: Partial<CancelPlanRunResultFragment> = {},
 ): CancelPlanRunResultFragment => {
   return {
-    __typename: 'CancelPlanRunResultObject',
     activeJobIdsCouldNotCancel: [],
     cancelRequested: false,
     noMatchingJob: false,

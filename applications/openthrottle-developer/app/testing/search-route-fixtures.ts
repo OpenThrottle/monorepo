@@ -1,5 +1,5 @@
 import type {
-  SearchChunk,
+  SearchChunkFragment,
   SearchCodeIndexStatusFragment,
   SearchCodeMatchFragment,
   SearchCodeRepositoryFragment,
@@ -13,8 +13,7 @@ import type {
 /**
  * @description Stable mock chunk for search route and results table tests; extend or override per case.
  */
-export const searchChunkFixture: SearchChunk = {
-  __typename: 'SearchChunk',
+export const searchChunkFixture: SearchChunkFragment = {
   content: 'A plan or task snippet',
   id: 'chunk-1',
   planId: 'plan-1',
@@ -36,7 +35,7 @@ export interface SearchIndexLoaderFixture {
   readonly limit: number;
   readonly page: number;
   readonly query: string;
-  readonly results: { readonly chunks: readonly SearchChunk[] };
+  readonly results: { readonly chunks: readonly SearchChunkFragment[] };
   readonly scope: 'knowledge';
   readonly stats: SearchStatsCorpusView | SearchStatsKnowledgeView;
   readonly total: number;
@@ -53,7 +52,6 @@ export const createSearchKnowledgeStats = (
     mode: 'hybrid',
     reason: null,
     sourceCounts: {
-      __typename: 'SearchSourceCounts',
       documentation: 0,
       plan: total,
       task: 0,
@@ -80,8 +78,8 @@ export const searchIndexLoaderFixture: SearchIndexLoaderFixture = {
  */
 export const createSearchTestChunks = (
   count: number,
-  base: SearchChunk = searchChunkFixture,
-): SearchChunk[] => {
+  base: SearchChunkFragment = searchChunkFixture,
+): SearchChunkFragment[] => {
   return Array.from({ length: count }, (_, i) => ({
     ...base,
     id: `chunk-${i + 1}`,
@@ -111,7 +109,6 @@ export const searchIndexLoaderFixtureEmptyQuery: SearchIndexLoaderFixture = {
   stats: {
     coverage: [
       {
-        __typename: 'EmbeddingCoverageObject',
         embedded: 4,
         entity: 'plan',
         total: 5,
@@ -124,7 +121,6 @@ export const searchIndexLoaderFixtureEmptyQuery: SearchIndexLoaderFixture = {
 
 /** @description A registered primary checkout with a GitHub remote, for code-scope tests. */
 export const searchCodeRepositoryFixture: SearchCodeRepositoryFragment = {
-  __typename: 'WorkspaceLocalRepositoryObject',
   displayName: 'monorepo',
   gitDefaultBranch: 'main',
   gitRemoteUrl: 'git@github.com:acme/monorepo.git',
@@ -134,7 +130,6 @@ export const searchCodeRepositoryFixture: SearchCodeRepositoryFragment = {
 
 /** @description One code match, for code-scope tests. */
 export const searchCodeMatchFixture: SearchCodeMatchFragment = {
-  __typename: 'CodeSearchMatch',
   content: 'export const settle = () => {};',
   endLine: 12,
   path: 'src/settle.ts',
@@ -144,7 +139,6 @@ export const searchCodeMatchFixture: SearchCodeMatchFragment = {
 
 /** @description A ready index with chunks, for code-scope tests. */
 export const searchCodeIndexFixture: SearchCodeIndexStatusFragment = {
-  __typename: 'CodeIndexStatusObject',
   failedReason: null,
   indexedChunks: 42,
   repositoryId: 'repo-1',

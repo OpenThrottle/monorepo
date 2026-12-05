@@ -53,7 +53,9 @@ describe('ScheduleWebhookFilterRows Component', () => {
     const user = userEvent.setup();
     const component = render(
       <ScheduleWebhookFilterRows
-        filters={[{ op: 'equals', path: 'action', value: 'opened' }]}
+        filters={[
+          { op: 'equals', path: 'action', value: 'opened', values: null },
+        ]}
       />,
     );
 
@@ -69,7 +71,9 @@ describe('ScheduleWebhookFilterRows Component', () => {
   test('keeps the value column aligned by making exists rows read-only', () => {
     const component = render(
       <ScheduleWebhookFilterRows
-        filters={[{ op: 'exists', path: 'pull_request' }]}
+        filters={[
+          { op: 'exists', path: 'pull_request', value: null, values: null },
+        ]}
       />,
     );
     const value = component.getByLabelText(
@@ -87,6 +91,7 @@ describe('ScheduleWebhookFilterRows Component', () => {
         op: 'equals',
         path: `field${i}`,
         value: 'x',
+        values: null,
       }),
     );
     const component = render(<ScheduleWebhookFilterRows filters={filters} />);

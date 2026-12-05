@@ -15,8 +15,8 @@ import * as React from 'react';
 import { Form } from 'react-router';
 
 import type {
-  DiscoveredFolderObject,
-  WorkspacePickerCapabilitiesObject,
+  DiscoveredFolderFragment,
+  WorkspacePickerCapabilitiesFragment,
 } from '~/__generated__/graphql';
 import { WORKSPACE_FOLDERS_COPY } from '~/routing/settings/data/copy';
 import { AddFolderCandidate } from '~/routing/settings/repositories/components/AddFolderCandidate';
@@ -26,16 +26,10 @@ import { useAddFolderDialog } from '~/routing/settings/repositories/hooks/useAdd
 
 export interface AddFolderDialogProps {
   actionError?: string | null;
-  discoveredFolders: readonly Pick<
-    DiscoveredFolderObject,
-    'alreadyRegistered' | 'name' | 'path'
-  >[];
+  discoveredFolders: readonly DiscoveredFolderFragment[];
   /** The workspace-root scan is still streaming in, so an empty list means "not yet", not "none". */
   isDiscoveringFolders: boolean;
-  pickerCapabilities: Pick<
-    WorkspacePickerCapabilitiesObject,
-    'canUseNativeDialog' | 'defaultBrowsePath' | 'roots'
-  >;
+  pickerCapabilities: WorkspacePickerCapabilitiesFragment;
 }
 
 export const AddFolderDialog = (

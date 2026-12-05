@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event';
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import {
   SEARCH_PREVIEW_COPY,
   SEARCH_TABLE_COPY,
@@ -12,7 +12,7 @@ import { searchChunkFixture } from '~/testing/search-route-fixtures';
 
 import { SearchResultsTableCellActions } from '../SearchResultsTableCellActions';
 
-const documentationChunk: SearchChunk = {
+const documentationChunk: SearchChunkFragment = {
   ...searchChunkFixture,
   source: 'documentation',
   sourcePath: 'docs/a.md',
@@ -20,7 +20,7 @@ const documentationChunk: SearchChunk = {
   sourceSha: 'abc',
 };
 
-const orphanChunk: SearchChunk = {
+const orphanChunk: SearchChunkFragment = {
   ...searchChunkFixture,
   planId: null,
   planTitle: null,

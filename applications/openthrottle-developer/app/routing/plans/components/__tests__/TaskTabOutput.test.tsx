@@ -13,11 +13,11 @@ const chunk = (
   overrides: Partial<PlanOutputChunkFragment>,
 ): PlanOutputChunkFragment => {
   return {
-    __typename: 'PlanOutputStreamChunkObject',
     content: 'PlanOutputChunkFragment content',
     createdAt: '2026-02-01T22:00:00.000Z',
     id: 'chunk-1',
     iteration: 1,
+    kind: null,
     planId: 'plan-1',
     taskId: 'task-1',
     ...overrides,

@@ -1,7 +1,7 @@
 import { OpenThrottlePagination } from '@openthrottle/react-router-ui';
 import * as React from 'react';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { GlobalSemanticSearchOffNotice } from '~/global/components/GlobalSemanticSearchOffNotice';
 import { SearchResultPreview } from '~/routing/search/components/SearchResultPreview';
 import { SearchResultsTable } from '~/routing/search/components/SearchResultsTable';
@@ -30,9 +30,8 @@ export const SearchKnowledgeResults = (
   const { limit, page, results, total } = data;
 
   // Hooks
-  const [previewResult, setPreviewResult] = React.useState<SearchChunk | null>(
-    null,
-  );
+  const [previewResult, setPreviewResult] =
+    React.useState<SearchChunkFragment | null>(null);
   const previewTriggerRef = React.useRef<HTMLElement | null>(null);
 
   // Setup
@@ -47,7 +46,7 @@ export const SearchKnowledgeResults = (
   // Handlers
   // Stable, so the results table keeps its column (and cell) identities across renders.
   const handlePreview = React.useCallback(
-    (result: SearchChunk, trigger: HTMLElement | null): void => {
+    (result: SearchChunkFragment, trigger: HTMLElement | null): void => {
       previewTriggerRef.current = trigger;
       setPreviewResult(result);
     },

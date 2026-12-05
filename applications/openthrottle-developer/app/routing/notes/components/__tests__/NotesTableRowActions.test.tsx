@@ -11,12 +11,11 @@ import { NOTES_ROW_ACTIONS_COPY } from '~/routing/notes/data/copy';
 import { NotesTableRowActions } from '../NotesTableRowActions';
 
 const NOTE: NoteCardFragment = {
-  __typename: 'NoteObject',
   author: 'visormatt',
   content: '# Shopping list\n\nEggs',
   createdAt: '2025-01-01T00:00:00Z',
   id: 'note-1',
-  updatedAt: null,
+  updatedAt: '2025-01-01T00:00:00Z',
 };
 
 const ARIA_LABEL = `${NOTES_ROW_ACTIONS_COPY.menuAriaLabelPrefix} Shopping list`;

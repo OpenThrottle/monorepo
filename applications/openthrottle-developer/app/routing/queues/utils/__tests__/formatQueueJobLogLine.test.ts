@@ -51,24 +51,4 @@ describe('formatQueueJobLogLine', () => {
       ' INFO  worker  started processing',
     );
   });
-
-  test('renders an empty timestamp segment when the timestamp is neither a string nor a number', () => {
-    const event: QueueJobLogEventFragment = {
-      ...baseEvent,
-      timestamp: { iso: '2026-08-12T09:00:00.000Z' },
-    };
-    expect(formatQueueJobLogLine(event)).toBe(
-      ' INFO  worker  started processing',
-    );
-  });
-
-  test('accepts a numeric epoch timestamp', () => {
-    const event: QueueJobLogEventFragment = {
-      ...baseEvent,
-      timestamp: Date.parse('2026-08-12T09:00:00.000Z'),
-    };
-    expect(formatQueueJobLogLine(event)).toBe(
-      '2026-08-12T09:00:00.000Z INFO  worker  started processing',
-    );
-  });
 });

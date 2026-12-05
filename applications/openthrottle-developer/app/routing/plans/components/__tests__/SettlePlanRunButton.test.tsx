@@ -24,7 +24,6 @@ vi.mock('sonner', () => ({
 }));
 
 const settledPayload: ForceSettledPlanRunFragment = {
-  __typename: 'PlanRunObject',
   heartbeatExpected: false,
   id: 'run-1',
   isStale: false,

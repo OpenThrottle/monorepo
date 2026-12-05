@@ -5,14 +5,15 @@ import * as React from 'react';
 import { createRoutesStub } from 'react-router';
 import { describe, expect, test, vi } from 'vitest';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 
 import type { SearchResultPreviewProps } from '../SearchResultPreview';
 import { SearchResultPreview } from '../SearchResultPreview';
 
-function chunk(overrides: Partial<SearchChunk> = {}): SearchChunk {
+function chunk(
+  overrides: Partial<SearchChunkFragment> = {},
+): SearchChunkFragment {
   return {
-    __typename: 'SearchChunk',
     content: 'Full body of the result',
     id: 'chunk-1',
     planId: 'plan-1',

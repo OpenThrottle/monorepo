@@ -3,7 +3,7 @@ import { cn, DataTable } from '@openthrottle/react-router-shadcn';
 import { OpenThrottleEmptyState } from '@openthrottle/react-router-ui';
 import * as React from 'react';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import { SEARCH_TABLE_COPY } from '~/routing/search/data/copy';
 import { buildSearchTableColumns } from '~/routing/search/utils/buildSearchTableColumns';
 import { isInteractiveTarget } from '~/routing/search/utils/isInteractiveTarget';
@@ -14,10 +14,10 @@ export interface SearchResultsTableProps {
   readonly hasQuery: boolean;
   /** Opens a result in the preview sheet; `trigger` gets focus back when it closes. */
   readonly onPreview: (
-    result: SearchChunk,
+    result: SearchChunkFragment,
     trigger: HTMLElement | null,
   ) => void;
-  readonly results: readonly SearchChunk[];
+  readonly results: readonly SearchChunkFragment[];
 }
 
 export const SearchResultsTable = (
@@ -41,7 +41,7 @@ export const SearchResultsTable = (
   // Handlers
   // A click anywhere on a row previews it, except on the row's own links and controls.
   const getRowProps = React.useCallback(
-    (row: DataTableRow<SearchChunk>) => {
+    (row: DataTableRow<SearchChunkFragment>) => {
       return {
         className: 'cursor-pointer',
         onClick: (event: React.MouseEvent<HTMLTableRowElement>) => {
@@ -73,7 +73,7 @@ export const SearchResultsTable = (
       className={cn('ui-border rounded-lg border', className)}
       data-testid="SearchResultsTable"
     >
-      <DataTable<SearchChunk, unknown>
+      <DataTable<SearchChunkFragment, unknown>
         columns={columns}
         data={data}
         emptyState={emptyState}

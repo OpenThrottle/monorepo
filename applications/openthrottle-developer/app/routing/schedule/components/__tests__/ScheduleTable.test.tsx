@@ -17,7 +17,6 @@ const job = (
   overrides: Partial<ScheduledJobCardFragment> = {},
 ): ScheduledJobCardFragment => {
   return {
-    __typename: 'ScheduledAgentJobObject',
     allowedCommands: [],
     approvalState: 'not_required',
     createdVia: 'ui',
@@ -25,10 +24,14 @@ const job = (
     driverId: 'claude',
     enabled: true,
     id: 'job-1',
+    intervalMs: null,
     lastRunAt: null,
     model: 'opus',
     name: 'Nightly digest',
     nextRunAt: '2026-08-13T09:00:00.000Z',
+    repository: null,
+    repositoryCheckoutId: null,
+    runAt: null,
     scheduleKind: 'cron',
     timezone: 'UTC',
     updatedAt: '2026-08-12T00:00:00.000Z',
@@ -88,6 +91,9 @@ describe('ScheduleTable Component', () => {
         job({
           cronPattern: null,
           intervalMs: 30 * 60_000,
+          repository: null,
+          repositoryCheckoutId: null,
+          runAt: null,
           scheduleKind: 'interval',
         }),
       ],

@@ -12,7 +12,6 @@ import { ProjectsTable } from '../ProjectsTable';
 
 const mockProjects: ProjectCardFragment[] = [
   {
-    __typename: 'ProjectObject',
     createdAt: '2025-01-01T00:00:00Z',
     description: 'First project description',
     id: 'proj-1',
@@ -20,18 +19,13 @@ const mockProjects: ProjectCardFragment[] = [
     name: 'First Project',
     nxProjectName: 'applications/openthrottle-developer',
     plans: [
-      { __typename: 'PlanObject', id: 'plan-a', status: 'COMPLETED' },
-      { __typename: 'PlanObject', id: 'plan-b', status: 'PENDING' },
+      { id: 'plan-a', status: 'COMPLETED' },
+      { id: 'plan-b', status: 'PENDING' },
     ],
-    tasks: [
-      { __typename: 'TaskObject', title: 'Task 1' },
-      { __typename: 'TaskObject', title: 'Task 2' },
-      { __typename: 'TaskObject', title: 'Task 3' },
-    ],
+    tasks: [{ title: 'Task 1' }, { title: 'Task 2' }, { title: 'Task 3' }],
     updatedAt: '2025-01-02T00:00:00Z',
   },
   {
-    __typename: 'ProjectObject',
     createdAt: '2025-01-03T00:00:00Z',
     description: null,
     id: 'proj-2',

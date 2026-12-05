@@ -13,7 +13,6 @@ const connection = (
   scopes: string[],
 ): SettingsConnectionsTableProps['connections'][number] => {
   return {
-    __typename: 'OAuthGrantObject',
     clientHost: 'claude.ai',
     clientName: `Client ${id}`,
     createdAt: '2026-11-01T00:00:00.000Z',

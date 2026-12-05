@@ -30,12 +30,11 @@ function asMock(value: unknown): unknown {
 type LoaderData = Route.ComponentProps['loaderData'];
 
 const NOTE: NoteCardFragment = {
-  __typename: 'NoteObject',
   author: 'visormatt',
   content: '# First Note\n\nBody',
   createdAt: '2026-11-20T00:00:00.000Z',
   id: 'note-1',
-  updatedAt: null,
+  updatedAt: '2026-11-20T00:00:00.000Z',
 };
 
 const makeNotes = (count: number): NoteCardFragment[] => {

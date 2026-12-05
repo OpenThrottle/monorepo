@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router';
 
-import type { SearchChunk } from '~/__generated__/graphql';
+import type { SearchChunkFragment } from '~/__generated__/graphql';
 import type { SearchRankMeta } from '~/routing/search/types/search-rank-meta';
 import { formatRankSummary } from '~/routing/search/utils/formatRankSummary';
 import { githubBlobHref } from '~/routing/search/utils/githubBlobHref';
@@ -18,7 +18,7 @@ export interface SearchWhyThisResultProps {
   /** When set (e.g. `details=ranking`), sections start expanded. */
   defaultOpen?: boolean;
   rankMeta?: SearchRankMeta;
-  result: SearchChunk;
+  result: SearchChunkFragment;
 }
 
 /**

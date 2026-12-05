@@ -8,7 +8,6 @@ import type {
 } from '~/__generated__/graphql';
 
 export const MOCK_GITHUB_CONNECTOR: McpConnectorFieldsFragment = {
-  __typename: 'McpConnectorObject',
   authType: 'oauth',
   category: 'Development',
   description: 'Repositories, issues, and pull requests.',
@@ -22,7 +21,6 @@ export const MOCK_GITHUB_CONNECTOR: McpConnectorFieldsFragment = {
 };
 
 export const MOCK_POSTGRES_CONNECTOR: McpConnectorFieldsFragment = {
-  __typename: 'McpConnectorObject',
   authType: 'api_token',
   category: 'Database',
   description: 'Read-only SQL over Postgres.',
@@ -36,7 +34,6 @@ export const MOCK_POSTGRES_CONNECTOR: McpConnectorFieldsFragment = {
 };
 
 export const MOCK_SLACK_CONNECTOR: McpConnectorFieldsFragment = {
-  __typename: 'McpConnectorObject',
   authType: 'oauth',
   category: 'Communication',
   description: 'Slack channels, messages, and search.',
@@ -50,7 +47,6 @@ export const MOCK_SLACK_CONNECTOR: McpConnectorFieldsFragment = {
 };
 
 export const MOCK_GITHUB_CONNECTION: McpConnectorConnectionFieldsFragment = {
-  __typename: 'McpConnectorConnectionObject',
   authType: 'oauth',
   connectedAt: '2026-02-02T10:00:00.000Z',
   connectorKey: 'github',

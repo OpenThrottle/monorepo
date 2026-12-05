@@ -17,6 +17,7 @@ const rule = {
   enabled: true,
   environment: null,
   id: 'rule-1',
+  projectId: null,
   repositoryId: null,
   status: 'PENDING',
   tagAll: ['breakdown'],

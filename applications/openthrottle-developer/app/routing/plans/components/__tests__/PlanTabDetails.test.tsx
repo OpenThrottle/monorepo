@@ -17,7 +17,6 @@ import type { PlanTabDetailsProps } from '../PlanTabDetails';
 import { PlanTabDetails } from '../PlanTabDetails';
 
 const mockPlan: PlanDetailsFragment = {
-  __typename: 'PlanObject',
   afterHooks: [],
   assignee: 'visormatt',
   author: 'visormatt',
@@ -27,14 +26,16 @@ const mockPlan: PlanDetailsFragment = {
   description: 'Plan description',
   id: '0c2720a9-920f-4b16-865a-f803eb444e18',
   jobRunHooksJson: '[]',
+  project: null,
   projectId: '11111111-1111-4111-8111-111111111111',
   projectRelation: {
-    __typename: 'ProjectObject',
     id: '11111111-1111-4111-8111-111111111111',
     name: 'Test Project',
   },
   runConfigJson: '{}',
   runnableTaskCount: 1,
+  scheduledRunAt: null,
+  scheduledRunId: null,
   status: 'IN_PROGRESS',
   summary: 'Plan summary',
   tags: [],
@@ -81,11 +82,11 @@ describe('PlanTabDetails Component', () => {
 
   test('skips a task with malformed requirementsJson instead of throwing', async () => {
     const baseTask: PlanTaskRowFragment = {
-      __typename: 'TaskObject',
       assignee: null,
       category: 'feature',
       createdAt: '2025-01-01T00:00:00Z',
       description: null,
+      hookRole: null,
       id: 'task-1',
       planId: mockPlan.id,
       projectRelation: null,
@@ -95,6 +96,7 @@ describe('PlanTabDetails Component', () => {
       summary: null,
       title: 'Malformed task',
       updatedAt: '2025-01-02T00:00:00Z',
+      wave: null,
     };
     const validTask: PlanTaskRowFragment = {
       ...baseTask,
