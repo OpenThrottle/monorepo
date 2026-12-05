@@ -1,3 +1,13 @@
+## 3.1.0 (2026-12-05)
+
+### 🚀 Features
+
+- **openthrottle-website:** serve apex's oauth client metadata document ([#1057](https://github.com/OpenThrottle/monorepo/pull/1057))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features

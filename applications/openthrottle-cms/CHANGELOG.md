@@ -1,3 +1,13 @@
+## 3.1.0 (2026-12-05)
+
+### 🩹 Fixes
+
+- stabilize tests that flake under a parallel full-suite run ([#1055](https://github.com/OpenThrottle/monorepo/pull/1055))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features

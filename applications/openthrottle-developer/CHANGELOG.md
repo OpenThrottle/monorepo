@@ -1,3 +1,14 @@
+## 3.1.0 (2026-12-05)
+
+### 🩹 Fixes
+
+- **monorepo:** clear the CodeQL regex alerts and guard against new ones ([#1054](https://github.com/OpenThrottle/monorepo/pull/1054))
+- stabilize tests that flake under a parallel full-suite run ([#1055](https://github.com/OpenThrottle/monorepo/pull/1055))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features
