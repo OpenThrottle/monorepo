@@ -12,6 +12,12 @@ export const ROLES = {
   ADMIN: 'admin',
   MCP: 'mcp',
   PLAN_RUNNER: 'plan-runner',
+  /**
+   * Every session of a user holding it is read-only: login signs the token with the `readOnly`
+   * claim, so the server refuses its writes. Grants every `*:read` permission so it can read the
+   * whole app (the OT Loop job's UI verification user, docs/workflows/ot-loop-job.md § 14).
+   */
+  READ_ONLY: 'read-only',
   USER: 'user',
   VIEWER: 'viewer',
 } as const;
@@ -84,4 +90,12 @@ export const ROLE_PERMISSIONS: Readonly<Record<Role, readonly Permission[]>> = {
     PERMISSIONS.SCHEDULES_WRITE,
   ],
   [ROLES.PLAN_RUNNER]: [PERMISSIONS.PLANS_READ, PERMISSIONS.PLANS_WRITE],
+  [ROLES.READ_ONLY]: [
+    PERMISSIONS.CODE_READ,
+    PERMISSIONS.FLAGS_READ,
+    PERMISSIONS.PLANS_READ,
+    PERMISSIONS.SCHEDULES_READ,
+    PERMISSIONS.SETTINGS_READ,
+    PERMISSIONS.USERS_READ,
+  ],
 };

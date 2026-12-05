@@ -31,9 +31,14 @@ describe('agents-chat-persistence', () => {
       expect(
         resolveHumanUserForPersist({
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: 'user-1',
         }),
-      ).toEqual({ kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' });
+      ).toEqual({
+        kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
+        sub: 'user-1',
+      });
     });
 
     test('returns null for service account', () => {

@@ -1,8 +1,10 @@
+import { OT_LOOP_DIR_NAME } from '@openthrottle/openthrottle-agentic-ui-verify';
+
 /** @description Directory prefix no staged path may start with (§ 5): the worker result dir. */
-export const LOOP_DIR_PREFIX = '.ot-loop/';
+export const LOOP_DIR_PREFIX = `${OT_LOOP_DIR_NAME}/`;
 
 /** @description Where a discarded task's patch is saved, relative to the worktree root (§ 5). */
-export const LOOP_PATCHES_DIR = '.ot-loop/patches';
+export const LOOP_PATCHES_DIR = `${OT_LOOP_DIR_NAME}/patches`;
 
 /** @description Conventional-commit header cap (§ 7). */
 export const COMMIT_HEADER_MAX_CHARS = 100;

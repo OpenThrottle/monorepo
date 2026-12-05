@@ -25,7 +25,11 @@ import {
 const userId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const serviceAccountId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
-const userPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: userId } as const;
+const userPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: userId,
+} as const;
 const serviceAccountPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_SERVICE_ACCOUNT,
   sub: serviceAccountId,

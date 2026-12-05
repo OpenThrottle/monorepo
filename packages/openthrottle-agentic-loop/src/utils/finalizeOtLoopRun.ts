@@ -15,6 +15,7 @@ import {
 } from '../data/git.ts';
 import type { PlanRunFinalizePort } from '../types/plan-run-finalize-port.ts';
 import type { ConventionReviewReport } from '../types/review.ts';
+import type { UiVerificationRecord } from '../types/ui-verification.ts';
 import type { WorkflowRunResult } from '../types/workflow-run-result.ts';
 import { appendCommitFooters } from './commit.ts';
 import { finalizeHandoffOwed, finalizePlanRun } from './finalizePlanRun.ts';
@@ -36,6 +37,8 @@ export interface FinalizeOtLoopRunParams {
   readonly squashSubject: string | undefined;
   /** Ids of the plan's COMPLETED tasks from OT, in task order; commitless tasks are carried too. */
   readonly taskIds: readonly string[];
+  /** One record per task with `ui:` lines for the Browser verification section (§ 14); empty adds none. */
+  readonly uiVerifications: readonly UiVerificationRecord[];
 }
 
 interface Failure {
@@ -555,5 +558,6 @@ export const finalizeOtLoopRun = async (
     priorReason: FINALIZE_PRIOR_REASONS[params.outcome],
     review: params.review,
     runCommand,
+    uiVerifications: params.uiVerifications,
   });
 };

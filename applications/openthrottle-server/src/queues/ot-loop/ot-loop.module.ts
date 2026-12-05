@@ -5,6 +5,7 @@ import {
   PlanTagsModule,
 } from '@openthrottle/nestjs-repositories-server';
 
+import { ReadOnlyTokenModule } from '../../auth/read-only-token/read-only-token.module.ts';
 import { PlanRunWorkspaceModule } from '../../services/plan-run-workspace/plan-run-workspace.module.ts';
 import { OtLoopOrchestratorService } from './orchestrator/orchestrator.service.ts';
 import { otLoopExecuteGraphqlProvider } from './ot-loop-execute-graphql.provider.ts';
@@ -21,6 +22,7 @@ import { otLoopExecuteGraphqlProvider } from './ot-loop-execute-graphql.provider
     PlanRunsModule,
     PlanRunWorkspaceModule,
     PlanTagsModule,
+    ReadOnlyTokenModule,
   ],
   providers: [OtLoopOrchestratorService, otLoopExecuteGraphqlProvider],
 })

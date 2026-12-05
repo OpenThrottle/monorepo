@@ -24,6 +24,7 @@ const valid = {
 const malformedError = (value: unknown): string => {
   const read = parseWorkerResult(
     typeof value === 'string' ? value : JSON.stringify(value),
+    undefined,
   );
 
   return read.kind === 'malformed' ? read.error : `not malformed: ${read.kind}`;
@@ -31,11 +32,16 @@ const malformedError = (value: unknown): string => {
 
 describe('parseWorkerResult', () => {
   it('returns missing for undefined', () => {
-    expect(parseWorkerResult(undefined)).toEqual({ kind: 'missing' });
+    expect(parseWorkerResult(undefined, undefined)).toEqual({
+      kind: 'missing',
+    });
   });
 
   it('returns ok and ignores unknown keys', () => {
-    const read = parseWorkerResult(JSON.stringify({ ...valid, extra: 1 }));
+    const read = parseWorkerResult(
+      JSON.stringify({ ...valid, extra: 1 }),
+      undefined,
+    );
 
     expect(read).toEqual({
       kind: 'ok',
@@ -44,6 +50,7 @@ describe('parseWorkerResult', () => {
         followUps: [{ category: null, description: 'd', title: 't' }],
         reason: 'did it',
         status: 'done',
+        verification: undefined,
       },
     });
   });
@@ -51,9 +58,150 @@ describe('parseWorkerResult', () => {
   it('accepts null commitMessage and blocked status', () => {
     const read = parseWorkerResult(
       JSON.stringify({ ...valid, commitMessage: null, status: 'blocked' }),
+      undefined,
     );
 
     expect(read.kind).toBe('ok');
+  });
+
+  describe('verification', () => {
+    const verification = {
+      evidence: ['.ot-loop/evidence/t1/a.png'],
+      kind: 'ui',
+      reason: '2/2 paths held',
+      status: 'passed',
+    };
+    const verificationOf = (value: unknown) => {
+      const read = parseWorkerResult(
+        JSON.stringify({ ...valid, verification: value }),
+        undefined,
+      );
+
+      return read.kind === 'ok' ? read.result.verification : read.kind;
+    };
+
+    it('is absent when omitted', () => {
+      expect(verificationOf(undefined)).toBeUndefined();
+    });
+
+    it.each(['passed', 'failed', 'unavailable'])('accepts %s', (status) => {
+      expect(verificationOf({ ...verification, status })).toEqual({
+        ...verification,
+        status,
+      });
+    });
+
+    it('names a bad status', () => {
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, status: 'maybe' },
+        }),
+      ).toContain('verification.status');
+    });
+
+    it('names a bad shape, kind, reason or evidence', () => {
+      expect(malformedError({ ...valid, verification: 'x' })).toContain(
+        'verification must be an object',
+      );
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, kind: 'api' },
+        }),
+      ).toContain('verification.kind');
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, reason: '' },
+        }),
+      ).toContain('verification.reason');
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, evidence: 'a.png' },
+        }),
+      ).toContain('verification.evidence');
+    });
+
+    it('rejects more than 20 evidence paths', () => {
+      const evidence = Array.from(
+        { length: 21 },
+        (_, i) => `.ot-loop/evidence/${i}.png`,
+      );
+
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, evidence },
+        }),
+      ).toContain('verification.evidence must have at most 20');
+    });
+
+    it('rejects evidence outside .ot-loop/evidence/', () => {
+      expect(
+        malformedError({
+          ...valid,
+          verification: { ...verification, evidence: ['/etc/passwd'] },
+        }),
+      ).toContain('verification.evidence[0]');
+      expect(
+        malformedError({
+          ...valid,
+          verification: {
+            ...verification,
+            evidence: ['.ot-loop/evidence/../../x'],
+          },
+        }),
+      ).toContain('verification.evidence[0]');
+    });
+  });
+
+  describe('evidence path normalization', () => {
+    const evidenceOf = (evidence: readonly string[]) => {
+      return parseWorkerResult(
+        JSON.stringify({
+          ...valid,
+          verification: {
+            evidence,
+            kind: 'ui',
+            reason: 'ok',
+            status: 'passed',
+          },
+        }),
+        '/wt',
+      );
+    };
+
+    it('keeps a relative path as given', () => {
+      const read = evidenceOf(['.ot-loop/evidence/t1/a.png']);
+
+      expect(read.kind === 'ok' && read.result.verification?.evidence).toEqual([
+        '.ot-loop/evidence/t1/a.png',
+      ]);
+    });
+
+    it('normalizes an absolute path inside the worktree evidence dir', () => {
+      const read = evidenceOf(['/wt/.ot-loop/evidence/t1/a.png']);
+
+      expect(read.kind === 'ok' && read.result.verification?.evidence).toEqual([
+        '.ot-loop/evidence/t1/a.png',
+      ]);
+    });
+
+    it('rejects an absolute path outside the evidence dir', () => {
+      expect(evidenceOf(['/wt/src/a.png']).kind).toBe('malformed');
+      expect(evidenceOf(['/other/.ot-loop/evidence/a.png']).kind).toBe(
+        'malformed',
+      );
+    });
+
+    it('rejects a .. segment in either form', () => {
+      expect(evidenceOf(['/wt/.ot-loop/evidence/../../x.png']).kind).toBe(
+        'malformed',
+      );
+      expect(evidenceOf(['.ot-loop/evidence/../x.png']).kind).toBe('malformed');
+    });
   });
 
   describe('malformed', () => {

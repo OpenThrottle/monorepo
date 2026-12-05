@@ -385,6 +385,7 @@ fi
 #     cd /opt/openthrottle
 #     OPENTHROTTLE_MCP_AUTH_TOKEN='ot_sa_...' \
 #     OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD='...' \
+#     OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD='...' \
 #       docker compose run --rm bootstrap
 #
 # Idempotent, so it is safe to re-run — and safe to run before you have decided

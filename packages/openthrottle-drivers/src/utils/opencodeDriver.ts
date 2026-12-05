@@ -41,6 +41,12 @@ const capabilities: DriverCapabilities = {
   mcpAutoApprove: false,
   permissionMode: true,
   pluginDir: false,
+  /**
+   * `run --auto` ("auto-approves permissions", module JSDoc) is emitted unconditionally, so a
+   * permission prompt for an MCP tool is approved without a human. The CLI documents no
+   * per-server allowlist, so the resolved names are not emitted, only covered by `--auto`.
+   */
+  preApprovesMcp: true,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: true,

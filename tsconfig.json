@@ -252,6 +252,9 @@
     },
     {
       "path": "./packages/agentic-conversation-backend"
+    },
+    {
+      "path": "./packages/openthrottle-agentic-ui-verify"
     }
   ]
 }

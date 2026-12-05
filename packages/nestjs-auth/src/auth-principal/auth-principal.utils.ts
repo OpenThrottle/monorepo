@@ -47,6 +47,7 @@ export const authPrincipalFromOAuthGrant = (
       grantId: grant.grantId,
       scopes: [...grant.scopes],
     },
+    readOnly: false,
     sub: userId,
   };
 };
@@ -59,6 +60,7 @@ export const authPrincipalFromJwtPayload = (
     ...(payload.email !== undefined ? { email: payload.email } : {}),
     ...(payload.exp !== undefined ? { exp: payload.exp } : {}),
     ...(payload.iat !== undefined ? { iat: payload.iat } : {}),
+    readOnly: payload.readOnly === true,
     ...(payload.roles !== undefined ? { roles: payload.roles } : {}),
     sub: payload.sub,
   };
@@ -124,6 +126,7 @@ const userPrincipalFromUnknown = (
     ...(typeof expUnknown === 'number' ? { exp: expUnknown } : {}),
     ...(typeof iatUnknown === 'number' ? { iat: iatUnknown } : {}),
     ...(oauth !== undefined ? { oauth } : {}),
+    readOnly: userUnknown.readOnly === true,
     ...(roles !== undefined ? { roles } : {}),
   };
 };

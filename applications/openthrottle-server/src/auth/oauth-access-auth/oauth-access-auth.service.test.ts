@@ -59,6 +59,7 @@ describe('OAuthAccessAuthService', () => {
     ).toEqual({
       kind: 'user',
       oauth: { clientId: 'ot_client_x', grantId: 'g-1', scopes: ['mcp:read'] },
+      readOnly: false,
       sub: 'u-1',
     });
   });

@@ -54,6 +54,10 @@ export const describeAttemptFailure = (failure: AttemptFailure): string => {
     return error === '' ? head : `${head}: ${error}`;
   }
 
+  if (failure.kind === 'ui-verification') {
+    return firstLine(failure.reason) || `ui verification failed`;
+  }
+
   const text = failure.kind === 'worker' ? failure.message : failure.output;
 
   return firstLine(text) || `${failure.kind} failed`;

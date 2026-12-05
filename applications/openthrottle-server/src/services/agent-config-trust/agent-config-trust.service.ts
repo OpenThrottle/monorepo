@@ -73,10 +73,10 @@ export class AgentConfigTrustService {
    */
   toRepoAgentConfig(trust: AgentConfigTrust): DriverRepoAgentConfig {
     if (trust.posture === AGENT_CONFIG_POSTURE.TRUSTED) {
-      return { kind: 'trusted' };
+      return { kind: 'trusted', mcpServerNames: [] };
     }
 
-    return { kind: 'isolated', mcpServers: {} };
+    return { kind: 'isolated', mcpServerNames: [], mcpServers: {} };
   }
 
   private async findCheckout(

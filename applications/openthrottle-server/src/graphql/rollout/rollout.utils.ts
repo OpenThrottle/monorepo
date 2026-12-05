@@ -33,12 +33,14 @@ export const resolveEvaluationPrincipal = (
   if (trimmed != null && ROLLOUT_ANONYMOUS_ID_PATTERN.test(trimmed)) {
     return {
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       sub: trimmed,
     };
   }
 
   return {
     kind: AUTH_PRINCIPAL_KIND_USER,
+    readOnly: false,
     sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
   };
 };

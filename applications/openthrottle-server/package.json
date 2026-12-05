@@ -49,6 +49,7 @@
     "@openthrottle/nodejs-graphql": "workspace:^",
     "@openthrottle/nodejs-utils": "workspace:^",
     "@openthrottle/openthrottle-agentic-loop": "workspace:^",
+    "@openthrottle/openthrottle-agentic-ui-verify": "workspace:^",
     "@openthrottle/openthrottle-agentic-utils": "workspace:^",
     "@openthrottle/openthrottle-drivers": "workspace:^",
     "@openthrottle/openthrottle-notifications": "workspace:^",

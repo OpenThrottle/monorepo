@@ -62,7 +62,11 @@ vi.mock(
   }),
 );
 
-const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
+const human: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: 'user-1',
+};
 const serviceAccount: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_SERVICE_ACCOUNT,
   sub: 'sa-1',

@@ -85,6 +85,12 @@ const capabilities: DriverCapabilities = {
   permissionMode: true,
   pluginDir: false,
   /**
+   * `false`: `--permission-mode acceptEdits` only covers edits, and `--allow` is documented here for
+   * `Bash(<pattern>)` rules alone. No verified flag pre-approves an MCP server, so the run is
+   * treated as shell-only rather than guessing at an MCP rule syntax.
+   */
+  preApprovesMcp: false,
+  /**
    * grok 1.x `streaming-json` carries `tool_call` / `tool_call_update` events (verified against
    * grok 1.0.77); 0.2.112 emitted only `thought` / `text` / `end`.
    */

@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
 
+import type { ConfigService } from '@nestjs/config';
+import type { JwtModuleOptions } from '@nestjs/jwt';
+
 import type { JwtSecretPolicyInput } from './auth.types.ts';
 
 /**
@@ -46,4 +49,34 @@ export function assertJwtSecretAllowed(input: JwtSecretPolicyInput): void {
       `JWT_SECRET is the default committed to this repository, so anyone can forge login tokens. Set JWT_SECRET (OPENTHROTTLE_DEVELOPER_JWT_SECRET in compose) to a long random value, e.g. \`openssl rand -base64 48\`, and restart.`,
     );
   }
+}
+
+/**
+ * @description The `JwtModule` options every token this server signs shares: the API login token,
+ * the subscription token and the OT Loop worker's read-only token. One factory, so a token signed
+ * anywhere is accepted by `JwtStrategy` (same secret, algorithm, audience and issuer). Refuses a
+ * committed secret in production, like the login path.
+ */
+export function buildJwtModuleOptions(config: ConfigService): JwtModuleOptions {
+  const audience = config.get<string>('JWT_AUDIENCE');
+  const issuer = config.get<string>('JWT_ISSUER');
+  const secret = config.get<string>('JWT_SECRET');
+
+  assertJwtSecretAllowed({
+    allowDefault: config.get<string>('OPENTHROTTLE_ALLOW_DEFAULT_JWT_SECRET'),
+    nodeEnv: config.get<string>('NODE_ENV'),
+    secret,
+  });
+
+  return {
+    secret,
+    signOptions: {
+      algorithm: 'HS256',
+      expiresIn: '24h',
+      // Opt-in: stamp `aud` so audience-bound verifiers accept the token.
+      // Omitted when JWT_AUDIENCE is unset to preserve existing tokens.
+      ...(audience ? { audience } : {}),
+      ...(issuer ? { issuer } : {}),
+    },
+  };
 }

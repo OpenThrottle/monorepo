@@ -59,6 +59,8 @@ const capabilities: DriverCapabilities = {
    * at the CURSOR payload (`pluginDirRels` below), never the Claude one.
    */
   pluginDir: true,
+  /** `--approve-mcps --trust` ({@link CURSOR_MCP_FLAGS}) approve the workspace's MCP servers headlessly. */
+  preApprovesMcp: true,
   reportsToolCalls: true,
   skipWorktreeSetup: true,
   supportsCustomBaseUrl: false,

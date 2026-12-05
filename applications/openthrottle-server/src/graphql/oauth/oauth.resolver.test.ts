@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OAuthResolver } from './oauth.resolver.ts';
 
-const human: AuthPrincipal = { kind: 'user', sub: 'user-1' };
+const human: AuthPrincipal = { kind: 'user', readOnly: false, sub: 'user-1' };
 const machine: AuthPrincipal = { kind: 'service_account', sub: 'sa-1' };
 
 const pendingRequest = {
@@ -74,6 +74,7 @@ describe('OAuthResolver', () => {
           grantId: 'g',
           scopes: ['mcp:read', 'mcp:write'],
         },
+        readOnly: false,
         sub: 'user-1',
       };
 
@@ -192,6 +193,7 @@ describe('OAuthResolver', () => {
         resolver.viewerOAuthScopes({
           kind: 'user',
           oauth: { clientId: 'c', grantId: 'g', scopes: ['mcp:read'] },
+          readOnly: false,
           sub: 'u',
         }),
       ).toEqual(['mcp:read']);

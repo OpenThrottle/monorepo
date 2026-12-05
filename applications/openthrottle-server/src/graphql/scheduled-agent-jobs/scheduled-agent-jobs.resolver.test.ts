@@ -29,7 +29,11 @@ import { ScheduledAgentJobRunRepositoryResolver } from './scheduled-agent-job-ru
 import { ScheduledAgentJobsResolver } from './scheduled-agent-jobs.resolver.ts';
 import type { ScheduledAgentJobsGraphqlService } from './scheduled-agent-jobs.service.ts';
 
-const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
+const human: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: 'user-1',
+};
 const serviceAccount: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_SERVICE_ACCOUNT,
   sub: 'sa-1',
@@ -159,6 +163,7 @@ describe('ScheduledAgentJobsResolver.approveScheduledAgentJob', () => {
     const { approve, resolver } = buildApprove();
     const stranger: AuthPrincipal = {
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       sub: 'user-2',
     };
 

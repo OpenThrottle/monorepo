@@ -12,9 +12,14 @@ import type { ScheduledAgentJobsGraphqlService } from '../scheduled-agent-jobs.s
 import { ScheduledAgentJobWebhookTriggerResolver } from './scheduled-agent-job-webhook-trigger.resolver.ts';
 import type { ScheduledAgentJobWebhookTriggerService } from './scheduled-agent-job-webhook-trigger.service.ts';
 
-const owner: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: 'user-1' };
+const owner: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: 'user-1',
+};
 const stranger: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: 'user-2',
 };
 const input = { scheduledAgentJobId: 'job-1' };

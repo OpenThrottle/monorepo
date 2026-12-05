@@ -42,14 +42,14 @@ const config = (
 const isolated = (
   mcpServers: DriverRepoAgentConfigIsolated['mcpServers'],
 ): DriverRepoAgentConfig => {
-  return { kind: 'isolated', mcpServers };
+  return { kind: 'isolated', mcpServerNames: [], mcpServers };
 };
 
 describe('claude driver repo agent config', () => {
   it('leaves a trusted command byte-identical', () => {
     expect(
       claudeDriver.buildShellCommand(
-        config({ repoAgentConfig: { kind: 'trusted' } }),
+        config({ repoAgentConfig: { kind: 'trusted', mcpServerNames: [] } }),
       ),
     ).toBe(BASE);
     expect(claudeDriver.buildShellCommand(config({}))).toBe(BASE);
@@ -118,7 +118,9 @@ describe('checkRepoAgentConfig', () => {
     for (const driver of [claudeDriver, ...incapable]) {
       expect(checkRepoAgentConfig(driver, {})).toEqual({ ok: true });
       expect(
-        checkRepoAgentConfig(driver, { repoAgentConfig: { kind: 'trusted' } }),
+        checkRepoAgentConfig(driver, {
+          repoAgentConfig: { kind: 'trusted', mcpServerNames: [] },
+        }),
       ).toEqual({ ok: true });
     }
   });

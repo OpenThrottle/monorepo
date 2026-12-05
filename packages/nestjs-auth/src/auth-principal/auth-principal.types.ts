@@ -27,6 +27,11 @@ export interface UserAuthPrincipal {
   readonly iat?: number;
   readonly kind: typeof AUTH_PRINCIPAL_KIND_USER;
   readonly oauth?: OAuthPrincipalGrant;
+  /**
+   * `true` when the JWT carries the read-only claim (see `JwtPayload.readOnly`): the global
+   * auth guard refuses every write by this principal. Always set; `false` on a normal token.
+   */
+  readonly readOnly: boolean;
   readonly roles?: readonly string[];
   readonly sub: string;
 }

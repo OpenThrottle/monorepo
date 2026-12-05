@@ -234,6 +234,7 @@ const createScenario = async (options: {
       runCommand,
     }),
     modelFor: () => undefined,
+    ui: undefined,
     validator: { validate: () => Promise.resolve({ kind: 'green' }) },
     worker: { run: worker },
   };
@@ -241,8 +242,10 @@ const createScenario = async (options: {
     return runOtLoop({
       deps,
       maxRetries: undefined,
+      mcpServerNames: [],
       planId: PLAN_ID,
       taskId: undefined,
+      uiRecords: [],
     });
   };
 
@@ -311,6 +314,7 @@ const createScenario = async (options: {
       runCommand,
       squashSubject: undefined,
       taskIds,
+      uiVerifications: [],
     });
   };
 

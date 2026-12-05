@@ -6,10 +6,12 @@
   },
   "dependencies": {
     "@openthrottle/nodejs-utils": "workspace:^",
+    "@openthrottle/openthrottle-agentic-ui-verify": "workspace:^",
     "@openthrottle/openthrottle-agentic-utils": "workspace:^",
-    "@openthrottle/openthrottle-drivers": "workspace:^"
+    "@openthrottle/openthrottle-drivers": "workspace:^",
+    "playwright": "catalog:"
   },
-  "description": "OT Loop core: the pure, dependency-injected parent state machine that runs a plan one task at a time (select, start, work, validate, complete or block, commit). No NestJS, GraphQL or process spawning.",
+  "description": "OT Loop core: the dependency-injected parent state machine that runs a plan one task at a time (select, start, work, validate, complete or block, commit), including the browser verification of `ui:` tasks (Playwright sign-in, the ui-verify report contract). No NestJS, GraphQL or process spawning.",
   "devDependencies": {
     "vitest": "catalog:"
   },

@@ -360,7 +360,7 @@ describe('ScheduledAgentJobsProcessor', () => {
       await processor.process(makeJob({ cwd: process.cwd() }));
 
       expect(vi.mocked(runner.run).mock.calls[0]?.[0]?.repoAgentConfig).toEqual(
-        { kind: 'trusted' },
+        { kind: 'trusted', mcpServerNames: [] },
       );
       expect(checkouts.findByUserAndPath).not.toHaveBeenCalled();
     });
@@ -376,7 +376,10 @@ describe('ScheduledAgentJobsProcessor', () => {
       );
       const runConfig = vi.mocked(runner.run).mock.calls[0]?.[0];
       expect(runConfig?.cwd).toBe(foreignDir);
-      expect(runConfig?.repoAgentConfig).toEqual({ kind: 'trusted' });
+      expect(runConfig?.repoAgentConfig).toEqual({
+        kind: 'trusted',
+        mcpServerNames: [],
+      });
     });
 
     it('isolates an untrusted checkout on a driver that can suppress its config', async () => {
@@ -385,7 +388,7 @@ describe('ScheduledAgentJobsProcessor', () => {
       await processor.process(makeJob({ repositoryCheckoutId: 'checkout-1' }));
 
       expect(vi.mocked(runner.run).mock.calls[0]?.[0]?.repoAgentConfig).toEqual(
-        { kind: 'isolated', mcpServers: {} },
+        { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
       );
       expect(runsRepository.markRunFinished).toHaveBeenCalledWith(
         'run-1',
@@ -401,7 +404,7 @@ describe('ScheduledAgentJobsProcessor', () => {
         foreignDir,
       );
       expect(vi.mocked(runner.run).mock.calls[0]?.[0]?.repoAgentConfig).toEqual(
-        { kind: 'isolated', mcpServers: {} },
+        { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
       );
     });
 
@@ -433,7 +436,7 @@ describe('ScheduledAgentJobsProcessor', () => {
       );
 
       expect(vi.mocked(runner.run).mock.calls[0]?.[0]?.repoAgentConfig).toEqual(
-        { kind: 'trusted' },
+        { kind: 'trusted', mcpServerNames: [] },
       );
     });
   });

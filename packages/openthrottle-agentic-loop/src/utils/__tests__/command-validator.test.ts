@@ -277,8 +277,10 @@ describe('runOtLoop wired to the command validator', () => {
         validator: build(['lint', 'test'], fake.spawn),
       },
       maxRetries: 2,
+      mcpServerNames: [],
       planId: 'plan',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(world.workerInputs).toHaveLength(3);

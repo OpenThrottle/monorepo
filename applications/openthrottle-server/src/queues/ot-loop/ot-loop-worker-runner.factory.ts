@@ -19,6 +19,7 @@ import {
 import { buildRunIdentityEnv } from '@openthrottle/openthrottle-agentic-utils';
 
 import type { OtLoopWorkerRunnerOptions } from './ot-loop.types.ts';
+import { buildUiWorkerEnv } from './ot-loop.utils.ts';
 
 const ERROR_SENTINEL = '<promise>ERROR</promise>';
 
@@ -36,6 +37,10 @@ export const createOtLoopWorkerRunner = (
 ): WorkerRunner => {
   const { cwd, driver, effort, env, output, planId, planRunId } = options;
   const { pluginDirs, repoAgentConfig, runDriver, timeoutMs } = options;
+  // A driver that cannot pre-approve MCP in a headless run gets the shell only, so name no server.
+  const mcpServerNames = driver.capabilities.preApprovesMcp
+    ? repoAgentConfig.mcpServerNames
+    : [];
   let attempts = 0;
 
   return {
@@ -80,6 +85,7 @@ export const createOtLoopWorkerRunner = (
             effort,
             env: {
               ...env,
+              ...buildUiWorkerEnv(input.uiVerification),
               ...buildRunIdentityEnv({ planId, planRunId, taskId: task.id }),
             },
             iteration: attempts,
@@ -90,8 +96,10 @@ export const createOtLoopWorkerRunner = (
             pluginDirs,
             prompt: buildWorkerPrompt({
               guidance: input.guidance,
+              mcpServerNames,
               previousFailure: input.previousFailure,
               task,
+              uiVerification: input.uiVerification,
             }),
             repoAgentConfig,
             signal,
@@ -142,7 +150,7 @@ export const createOtLoopWorkerRunner = (
         };
       }
 
-      return parseWorkerResult(await readResultFile(cwd));
+      return parseWorkerResult(await readResultFile(cwd), cwd);
     },
   };
 };

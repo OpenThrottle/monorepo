@@ -47,6 +47,10 @@ import type {
   PreparedPlanRunWorkspace,
   PreparePlanRunWorkspaceParams,
 } from './plan-run-workspace.types.ts';
+import {
+  mergeServerNames,
+  readDefaultOnMcpServerNames,
+} from './plan-run-workspace.utils.ts';
 
 @Injectable()
 export class PlanRunWorkspaceService {
@@ -155,15 +159,40 @@ export class PlanRunWorkspaceService {
   }
 
   /**
-   * @description Turns a run's trust into the driver posture. An isolated run gets no MCP servers:
-   * the checkout's own are suppressed, and the OT Loop worker uses none of OpenThrottle's.
+   * @description Turns a run's trust into the driver posture and the MCP servers its worker may call
+   * without a prompt (docs/workflows/ot-loop-job.md § 14). A trusted checkout resolves the
+   * `defaultOn` servers of its own `.agents/agent-config.json`; an isolated one gets no repo-defined
+   * servers. User-level servers merge in for both postures.
    */
-  buildRepoAgentConfig(trust: AgentConfigTrust): DriverRepoAgentConfig {
+  async buildRepoAgentConfig(
+    trust: AgentConfigTrust,
+    checkoutDirectory: string,
+  ): Promise<DriverRepoAgentConfig> {
+    const userServerNames = this.resolveUserMcpServerNames();
+
     if (trust.posture === AGENT_CONFIG_POSTURE.TRUSTED) {
-      return { kind: 'trusted' };
+      const repoServerNames =
+        await readDefaultOnMcpServerNames(checkoutDirectory);
+
+      return {
+        kind: 'trusted',
+        mcpServerNames: mergeServerNames(repoServerNames, userServerNames),
+      };
     }
 
-    return { kind: 'isolated', mcpServers: {} };
+    return {
+      kind: 'isolated',
+      mcpServerNames: mergeServerNames([], userServerNames),
+      mcpServers: {},
+    };
+  }
+
+  /**
+   * @description The user-level MCP server names applied to every run, trusted or not. Always empty
+   * until follow-up plan 80f94d1f adds the user-level tool set; this is the seam it fills.
+   */
+  private resolveUserMcpServerNames(): readonly string[] {
+    return [];
   }
 
   /**

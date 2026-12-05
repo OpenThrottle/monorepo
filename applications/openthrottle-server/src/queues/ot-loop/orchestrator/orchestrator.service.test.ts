@@ -31,8 +31,10 @@ import {
   GetTasksByPlanIdDocument,
   UpdatePlanDocument,
 } from '../../../__generated__/graphql.ts';
+import type { ReadOnlyTokenService } from '../../../auth/read-only-token/read-only-token.service.ts';
 import type { PlanRunWorkspaceService } from '../../../services/plan-run-workspace/plan-run-workspace.service.ts';
 import type { PreparedPlanRunWorkspace } from '../../../services/plan-run-workspace/plan-run-workspace.types.ts';
+import { OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN } from '../ot-loop.constants.ts';
 import type { OtLoopExecuteGraphql } from '../ot-loop.types.ts';
 import { OtLoopOrchestratorService } from './orchestrator.service.ts';
 
@@ -156,8 +158,12 @@ describe('OtLoopOrchestratorService', () => {
   let tasks: LoopTask[];
   let planRunsRepository: PlanRunsRepositoryMock;
   let planTagsRepository: ReturnType<typeof createPlanTagsRepositoryMock>;
+  let buildRepoAgentConfig: ReturnType<
+    typeof vi.fn<PlanRunWorkspaceService['buildRepoAgentConfig']>
+  >;
   let prepare: ReturnType<typeof vi.fn<PlanRunWorkspaceService['prepare']>>;
   let service: OtLoopOrchestratorService;
+  let signReadOnlyToken: ReturnType<typeof vi.fn<ReadOnlyTokenService['sign']>>;
 
   const execute = async (
     document: unknown,
@@ -216,12 +222,21 @@ describe('OtLoopOrchestratorService', () => {
     planRunsRepository = createPlanRunsRepositoryMock();
     planRunsRepository.readCancelRequested.mockResolvedValue(null);
     planTagsRepository = createPlanTagsRepositoryMock();
+    buildRepoAgentConfig =
+      vi.fn<PlanRunWorkspaceService['buildRepoAgentConfig']>();
+    buildRepoAgentConfig.mockResolvedValue({
+      kind: 'trusted',
+      mcpServerNames: [],
+    });
     prepare = vi.fn<PlanRunWorkspaceService['prepare']>();
+    signReadOnlyToken = vi.fn<ReadOnlyTokenService['sign']>();
+    signReadOnlyToken.mockReturnValue('read-only-jwt');
     prepare.mockResolvedValue(
       asMock<PreparedPlanRunWorkspace>({
+        agentConfigTrust: { posture: 'trusted', reason: 'user-trusted' },
         config: {},
         injectedSkillNames: [],
-        run: { id: 'run-1' },
+        run: { actorUserId: 'user-1', id: 'run-1' },
         workingDirectory: WORKTREE,
       }),
     );
@@ -255,8 +270,12 @@ describe('OtLoopOrchestratorService', () => {
       asMock<OtLoopExecuteGraphql>(execute),
       createMock<LoggerService>(),
       createMock<PlanRunsRepository>(planRunsRepository),
-      createMock<PlanRunWorkspaceService>({ prepare }),
+      createMock<PlanRunWorkspaceService>({
+        buildRepoAgentConfig,
+        prepare,
+      }),
       asMock<PlanTagsRepository>(planTagsRepository),
+      createMock<ReadOnlyTokenService>({ sign: signReadOnlyToken }),
     );
   });
 
@@ -412,9 +431,68 @@ describe('OtLoopOrchestratorService', () => {
     });
   });
 
+  describe('worker tool set', () => {
+    const narrated = (): string => {
+      return JSON.stringify(callsTo(AppendPlanOutputDocument));
+    };
+    const resolveServers = (names: readonly string[]): void => {
+      buildRepoAgentConfig.mockResolvedValue({
+        kind: 'trusted',
+        mcpServerNames: names,
+      });
+    };
+
+    it('resolves the tool set from the worktree and hands the names to the loop', async () => {
+      resolveServers(['openthrottle-mcp', 'playwright']);
+
+      await runJob();
+
+      expect(buildRepoAgentConfig).toHaveBeenCalledWith(
+        expect.anything(),
+        WORKTREE,
+      );
+      expect(mocks.runOtLoop).toHaveBeenCalledWith(
+        expect.objectContaining({
+          mcpServerNames: ['openthrottle-mcp', 'playwright'],
+        }),
+      );
+    });
+
+    it('says nothing about MCP when the driver pre-approves it', async () => {
+      resolveServers(['playwright']);
+      mocks.merge.mockReturnValue({ driver: 'claude', model: 'm' });
+
+      await runJob();
+
+      expect(narrated()).not.toContain('shell-only');
+    });
+
+    it('says once that MCP is shell-only when the driver cannot pre-approve it', async () => {
+      resolveServers(['playwright']);
+      mocks.merge.mockReturnValue({ driver: 'codex', model: 'm' });
+
+      await runJob();
+
+      expect(narrated().match(/shell-only/g)).toHaveLength(1);
+      expect(narrated()).toContain('playwright');
+    });
+
+    it('says nothing when no server resolved, whatever the driver', async () => {
+      mocks.merge.mockReturnValue({ driver: 'codex', model: 'm' });
+
+      await runJob();
+
+      expect(narrated()).not.toContain('shell-only');
+    });
+  });
+
   describe('worker env', () => {
-    it('drops the OT credentials from the env the agent CLI runs with, in the worktree', async () => {
-      process.env.OPENTHROTTLE_MCP_AUTH_TOKEN = 'ot_sa_secret';
+    const narrated = (): string => {
+      return JSON.stringify(callsTo(AppendPlanOutputDocument));
+    };
+    const runWorkerOnce = async (): Promise<
+      Record<string, string | undefined>
+    > => {
       mocks.runDriver.mockResolvedValue('no result file written');
       mocks.runOtLoop.mockImplementation(
         async ({ deps }: { deps: LoopDeps }) => {
@@ -425,6 +503,7 @@ describe('OtLoopOrchestratorService', () => {
             previousFailure: undefined,
             signal: new AbortController().signal,
             task: task({ status: 'IN_PROGRESS' }),
+            uiVerification: { kind: 'none' },
           });
 
           return { completedTaskIds: [], kind: 'complete' };
@@ -436,13 +515,43 @@ describe('OtLoopOrchestratorService', () => {
       const config = mocks.runDriver.mock.calls[0]?.[1];
 
       expect(config.cwd).toBe(WORKTREE);
-      expect(config.env).toMatchObject({
-        OPENTHROTTLE_MCP_AUTH_TOKEN: '',
+
+      return config.env;
+    };
+
+    it('gives the agent CLI only a read-only token minted for the run actor', async () => {
+      process.env.OPENTHROTTLE_MCP_AUTH_TOKEN = 'ot_sa_secret';
+
+      const env = await runWorkerOnce();
+
+      expect(signReadOnlyToken).toHaveBeenCalledWith('user-1');
+      expect(env).toMatchObject({
+        OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
         OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN: '',
         OPENTHROTTLE_WORKFLOWS_AUTH_TOKEN: '',
         OT_MCP_AUTH_TOKEN_ENV_FILE: '',
       });
-      expect(JSON.stringify(config.env)).not.toContain('ot_sa_secret');
+      expect(JSON.stringify(env)).not.toContain('ot_sa_secret');
+    });
+
+    it('gives a run with no actor user a placeholder, never a token or a blank', async () => {
+      prepare.mockResolvedValue(
+        asMock<PreparedPlanRunWorkspace>({
+          agentConfigTrust: { posture: 'trusted', reason: 'user-trusted' },
+          config: {},
+          injectedSkillNames: [],
+          run: { actorUserId: null, id: 'run-1' },
+          workingDirectory: WORKTREE,
+        }),
+      );
+
+      const env = await runWorkerOnce();
+
+      expect(signReadOnlyToken).not.toHaveBeenCalled();
+      expect(env.OPENTHROTTLE_MCP_AUTH_TOKEN).toBe(
+        OT_LOOP_WORKER_NO_CREDENTIAL_TOKEN,
+      );
+      expect(narrated()).toContain('no OT credential');
     });
   });
 
@@ -538,6 +647,120 @@ describe('OtLoopOrchestratorService', () => {
       controller.abort();
       expect(await cancel.isCancelled()).toBe(true);
       expect(cancel.signal).toBe(controller.signal);
+    });
+  });
+
+  describe('ui verification', () => {
+    const UI_CONFIG = {
+      auth: { kind: 'none' },
+      baseUrl: 'http://localhost:{uiPort}',
+      readyPath: '/',
+      serve: { start: ['serve start'], stop: ['serve stop'] },
+    } as const;
+    const stopCalls = (): { signal: AbortSignal }[] => {
+      return mocks.runCommandSequence.mock.calls
+        .map((call) => call[0])
+        .filter((options) => options.commands.join('|') === 'serve stop');
+    };
+    /** The loop asks about a `ui:` task, as `runTask` does, then settles with `outcome`. */
+    const loopAsksForUi = (settle: () => Promise<LoopOutcome>): void => {
+      mocks.runOtLoop.mockImplementation(async (options) => {
+        await options.deps.ui?.verificationFor({
+          id: 't1',
+          requirements: ['ui: /evals renders'],
+        });
+
+        return settle();
+      });
+    };
+
+    beforeEach(() => {
+      mocks.resolveCommands.mockResolvedValue({
+        ...RESOLVED,
+        uiVerification: UI_CONFIG,
+      });
+    });
+
+    it('wires no ui server into the loop when the repo declares none', async () => {
+      mocks.resolveCommands.mockResolvedValue(RESOLVED);
+
+      await runJob();
+
+      expect(capturedDeps().ui).toBeUndefined();
+    });
+
+    it('never boots or stops the server when no task asks for it', async () => {
+      await runJob();
+
+      expect(capturedDeps().ui).toBeDefined();
+      expect(stopCalls()).toEqual([]);
+    });
+
+    it('stops the server it booted when the loop completes', async () => {
+      loopAsksForUi(() =>
+        Promise.resolve({ completedTaskIds: [], kind: 'complete' }),
+      );
+
+      await runJob();
+
+      expect(stopCalls()).toHaveLength(1);
+    });
+
+    it('stops it when the loop ends blocked', async () => {
+      loopAsksForUi(() =>
+        Promise.resolve({ blockedTaskIds: ['t1'], kind: 'tasks_blocked' }),
+      );
+
+      await runJob();
+
+      expect(stopCalls()).toHaveLength(1);
+    });
+
+    it('stops it on a cancel, with a signal that is not the aborted run signal', async () => {
+      const controller = new AbortController();
+
+      loopAsksForUi(() => {
+        controller.abort();
+
+        return Promise.resolve({ kind: 'cancelled', taskId: 't1' });
+      });
+
+      await runJob({ signal: controller.signal });
+
+      const [stop] = stopCalls();
+
+      expect(stop).toBeDefined();
+      expect(stop?.signal.aborted).toBe(false);
+    });
+
+    it('stops it when the loop reports a usage limit', async () => {
+      loopAsksForUi(() =>
+        Promise.resolve({ kind: 'usage_limited', taskId: 't1' }),
+      );
+
+      await runJob();
+
+      expect(stopCalls()).toHaveLength(1);
+    });
+
+    it('stops it when the loop throws, and the run still ends failed', async () => {
+      loopAsksForUi(() => Promise.reject(new Error('loop exploded')));
+
+      expect(await runJob()).toMatchObject({ status: 'failed' });
+      expect(stopCalls()).toHaveLength(1);
+    });
+
+    it('never fails the run when stopping fails', async () => {
+      loopAsksForUi(() =>
+        Promise.resolve({ completedTaskIds: [], kind: 'complete' }),
+      );
+      mocks.runCommandSequence.mockImplementation(async (options) => {
+        return options.commands.join('|') === 'serve stop'
+          ? { command: 'serve stop', exitCode: 1, kind: 'red', tail: '' }
+          : { kind: 'green' };
+      });
+
+      expect(await runJob()).toMatchObject({ status: 'finished' });
     });
   });
 
@@ -858,6 +1081,7 @@ describe('OtLoopOrchestratorService', () => {
         createMock<PlanRunsRepository>(planRunsRepository),
         createMock<PlanRunWorkspaceService>({ prepare }),
         asMock<PlanTagsRepository>(planTagsRepository),
+        createMock<ReadOnlyTokenService>({ sign: signReadOnlyToken }),
       );
 
       const result = await runJob();
@@ -909,6 +1133,7 @@ describe('OtLoopOrchestratorService', () => {
             previousFailure: undefined,
             signal: new AbortController().signal,
             task: task({ status: 'IN_PROGRESS' }),
+            uiVerification: { kind: 'none' },
           });
 
           return { kind: 'usage_limited', taskId: 't1' };

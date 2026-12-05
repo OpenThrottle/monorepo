@@ -46,6 +46,13 @@
       "transport": "http",
       "url": "http://localhost:6026/mcp"
     },
+    "playwright": {
+      "args": ["@playwright/mcp@0.0.86", "--headless"],
+      "command": "npx",
+      "defaultOn": true,
+      "description": "Playwright browser automation over headless Chromium (version pinned on purpose: it is pre-approved for headless workers, so bump it deliberately): navigate, snapshot, click, screenshot. The same engine as `pnpm run ui:verify`, so both paths give the same behavior and evidence. OT Loop workers get it pre-approved (docs/workflows/ot-loop-job.md § 14). No token.",
+      "transport": "stdio"
+    },
     "shadcn": {
       "args": ["shadcn@latest", "mcp"],
       "command": "npx",

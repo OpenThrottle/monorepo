@@ -196,6 +196,131 @@ describe('GlobalAuthGuard', () => {
     });
   });
 
+  describe('with a read-only JWT (the OT Loop worker credential)', () => {
+    const readOnlyPayload = { readOnly: true, sub: 'user-1' };
+    const normalPayload = { sub: 'user-1' };
+
+    const graphqlContext = (
+      req: object,
+      operation: 'mutation' | 'query' | 'subscription',
+    ): ExecutionContext => {
+      vi.spyOn(GqlExecutionContext, 'create').mockReturnValue(
+        createMock<GqlExecutionContext>({
+          getContext: vi.fn().mockReturnValue({ req }),
+          getInfo: vi.fn().mockReturnValue({ operation: { operation } }),
+        }),
+      );
+      return createMock<ExecutionContext>({
+        getArgs: vi.fn().mockReturnValue([{}, {}, { req }, {}]),
+        getClass: vi.fn().mockImplementation(() => class {}),
+        getHandler: vi.fn().mockReturnValue(() => undefined),
+        getType: vi.fn().mockReturnValue('graphql'),
+      });
+    };
+
+    beforeEach(() => {
+      vi.mocked(reflector.getAllAndOverride).mockReturnValue(false);
+      vi.mocked(
+        serviceAccountAuthService.isServiceAccountAuthorization,
+      ).mockReturnValue(false);
+      vi.mocked(jwtAuthGuard.canActivate).mockResolvedValue(true);
+    });
+
+    it('refuses a GraphQL mutation with READ_ONLY_CREDENTIAL', async () => {
+      const ctx = graphqlContext({ user: readOnlyPayload }, 'mutation');
+
+      await expect(guard.canActivate(ctx)).rejects.toMatchObject({
+        extensions: { code: 'READ_ONLY_CREDENTIAL' },
+      });
+      expect(globalClsAuthHook.populateFromPrincipal).not.toHaveBeenCalled();
+    });
+
+    it('refuses a mutation when the operation info is unreadable', async () => {
+      vi.spyOn(GqlExecutionContext, 'create').mockReturnValue(
+        createMock<GqlExecutionContext>({
+          getContext: vi
+            .fn()
+            .mockReturnValue({ req: { user: readOnlyPayload } }),
+          getInfo: vi.fn().mockReturnValue(undefined),
+        }),
+      );
+      const ctx = createMock<ExecutionContext>({
+        getArgs: vi
+          .fn()
+          .mockReturnValue([{}, {}, { req: { user: readOnlyPayload } }, {}]),
+        getClass: vi.fn().mockImplementation(() => class {}),
+        getHandler: vi.fn().mockReturnValue(() => undefined),
+        getType: vi.fn().mockReturnValue('graphql'),
+      });
+
+      await expect(guard.canActivate(ctx)).rejects.toMatchObject({
+        extensions: { code: 'READ_ONLY_CREDENTIAL' },
+      });
+    });
+
+    it.each(['query', 'subscription'] as const)(
+      'allows a GraphQL %s',
+      async (operation) => {
+        const ctx = graphqlContext({ user: readOnlyPayload }, operation);
+
+        await expect(guard.canActivate(ctx)).resolves.toBe(true);
+        expect(globalClsAuthHook.populateFromPrincipal).toHaveBeenCalledTimes(
+          1,
+        );
+      },
+    );
+
+    it.each(['POST', 'PUT', 'PATCH', 'DELETE'])(
+      'refuses a %s REST call',
+      async (method) => {
+        const ctx = createHttpExecutionContext({
+          method,
+          user: readOnlyPayload,
+        });
+
+        await expect(guard.canActivate(ctx)).rejects.toBeInstanceOf(
+          ForbiddenException,
+        );
+      },
+    );
+
+    it.each(['GET', 'HEAD'])('allows a %s REST call', async (method) => {
+      const ctx = createHttpExecutionContext({
+        method,
+        user: readOnlyPayload,
+      });
+
+      await expect(guard.canActivate(ctx)).resolves.toBe(true);
+    });
+
+    it('does not restrict a normal JWT: it may run a mutation or a POST', async () => {
+      await expect(
+        guard.canActivate(graphqlContext({ user: normalPayload }, 'mutation')),
+      ).resolves.toBe(true);
+      await expect(
+        guard.canActivate(
+          createHttpExecutionContext({ method: 'POST', user: normalPayload }),
+        ),
+      ).resolves.toBe(true);
+    });
+
+    it('drops the identity on a @Public mutation instead of acting as the user', async () => {
+      vi.mocked(reflector.getAllAndOverride).mockReturnValue(true);
+      vi.mocked(jwtAuthGuard.tryAuthenticate).mockResolvedValue(true);
+      const req: { headers: { authorization: string }; user?: unknown } = {
+        headers: { authorization: 'Bearer eyJ.test' },
+        user: readOnlyPayload,
+      };
+
+      await expect(
+        guard.canActivate(graphqlContext(req, 'mutation')),
+      ).resolves.toBe(true);
+
+      expect(req.user).toBeUndefined();
+      expect(globalClsAuthHook.populateFromPrincipal).not.toHaveBeenCalled();
+    });
+  });
+
   it('allows @Public routes with no Authorization without running auth or CLS', async () => {
     vi.mocked(reflector.getAllAndOverride).mockReturnValue(true);
     const ctx = createHttpExecutionContext({});

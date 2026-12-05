@@ -62,6 +62,12 @@ const capabilities: DriverCapabilities = {
    * `--bare` would skip hooks and plugins outright; this driver must never emit it.
    */
   pluginDir: true,
+  /**
+   * `--allowedTools mcp__<server>` allows every tool of one MCP server (Claude Code permission
+   * syntax), so a headless `-p` run may call exactly the resolved servers and no others. Emitted by
+   * {@link buildClaudeAllowedToolsFlag}.
+   */
+  preApprovesMcp: true,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: false,
@@ -91,21 +97,27 @@ const buildClaudeIsolationFlags = (
 };
 
 /**
- * @description `--allowedTools` with one quoted `Bash(<pattern>)` per entry, so a headless run may
- * execute exactly those commands without a prompt. Empty when the list is empty or omitted, which
- * keeps every existing command byte-identical. The flag is variadic, so it is only ever followed by
- * another `--` flag or the end of the command.
+ * @description `--allowedTools` with one quoted `Bash(<pattern>)` per allowed command and one
+ * `mcp__<server>` per resolved MCP server (Claude Code's syntax for every tool of one server), so a
+ * headless run may use exactly those and nothing wider without a prompt. Empty when both lists are
+ * empty or omitted, which keeps every existing command byte-identical. The flag is variadic, so it is
+ * only ever followed by another `--` flag or the end of the command.
  */
 const buildClaudeAllowedToolsFlag = (
   allowedCommands: readonly string[] | undefined,
+  mcpServerNames: readonly string[],
 ): string => {
-  if (allowedCommands === undefined || allowedCommands.length === 0) {
-    return '';
-  }
-
-  const tools = allowedCommands.map((pattern) => {
+  const bashTools = (allowedCommands ?? []).map((pattern) => {
     return escapeShellArg(`Bash(${pattern})`);
   });
+  const mcpTools = mcpServerNames.map((name) => {
+    return escapeShellArg(`mcp__${name}`);
+  });
+  const tools = [...bashTools, ...mcpTools];
+
+  if (tools.length === 0) {
+    return '';
+  }
 
   return ` --allowedTools ${tools.join(' ')}`;
 };
@@ -142,6 +154,7 @@ export const claudeDriver = defineDriver({
     // below recovers the text-mode stdout from the terminal `result` event, so callers are unchanged.
     const allowedToolsFlag = buildClaudeAllowedToolsFlag(
       config.allowedCommands,
+      config.repoAgentConfig?.mcpServerNames ?? [],
     );
     const base = `${escapeShellArg(config.bin ?? 'claude')} -p --permission-mode acceptEdits "${safePrompt}" ${STREAM_JSON_FLAGS}${modelFlag}${effortFlag}${allowedToolsFlag}`;
 

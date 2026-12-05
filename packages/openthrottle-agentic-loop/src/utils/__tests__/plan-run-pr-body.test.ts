@@ -147,6 +147,7 @@ describe('buildPlanRunPrBody', () => {
       review: undefined,
       tasks: [],
       template: `# Summary\n\n**TODO:** What changed and why.\n\n## Testing\n\n- [ ] Pipelines should be passing\n`,
+      uiVerifications: [],
     });
 
     expect(body).not.toContain('TODO');
@@ -162,6 +163,7 @@ describe('buildPlanRunPrBody', () => {
       review: undefined,
       tasks: [task('t1', 'COMPLETED')],
       template,
+      uiVerifications: [],
     });
 
     expect(body).not.toContain('TODO');
@@ -184,6 +186,7 @@ describe('buildPlanRunPrBody', () => {
         task('blocked', 'BLOCKED'),
       ],
       template,
+      uiVerifications: [],
     });
 
     expect(body).toContain('### Not delivered');
@@ -205,6 +208,7 @@ describe('buildPlanRunPrBody', () => {
         task('t1', 'COMPLETED', '\n- Run the finalize suite\nmore detail'),
       ],
       template,
+      uiVerifications: [],
     });
 
     expect(body).toContain('- [ ] Check Task t1: Run the finalize suite');
@@ -220,6 +224,7 @@ describe('buildPlanRunPrBody', () => {
       review: undefined,
       tasks: [],
       template: '## Notes\n',
+      uiVerifications: [],
     });
 
     expect(body).toContain('## Notes\n\n## Summary');
@@ -235,6 +240,7 @@ describe('buildPlanRunPrBody', () => {
       review: undefined,
       tasks: [],
       template,
+      uiVerifications: [],
     });
 
     expect(body.startsWith(`${PLAN_RUN_BODY_OPEN_MARKER}\n`)).toBe(true);
@@ -244,6 +250,45 @@ describe('buildPlanRunPrBody', () => {
       ),
     );
     expect(classifyPlanRunPrBody(body)).toBe('host');
+  });
+
+  describe('browser verification', () => {
+    const record = {
+      outcome: {
+        evidence: ['.ot-loop/evidence/t1/a.png'],
+        reason: 'held',
+        status: 'passed' as const,
+      },
+      report: undefined,
+      taskId: 't1',
+      taskTitle: 'Show the toolbar',
+      uiLines: ['ui: /evals shows the toolbar'],
+    };
+    const build = (uiVerifications: (typeof record)[]) => {
+      return buildPlanRunPrBody({
+        commits: [],
+        footerTaskIds: ['t1'],
+        plan: PLAN,
+        planId: PLAN_ID,
+        review: undefined,
+        tasks: [],
+        template,
+        uiVerifications,
+      });
+    };
+
+    it('adds the section before the footer when a task had ui lines', () => {
+      const body = build([record]);
+
+      expect(body).toContain('## Browser verification');
+      expect(body.indexOf('## Browser verification')).toBeLessThan(
+        body.indexOf('Plan-Id:'),
+      );
+    });
+
+    it('adds no section when no task had ui lines', () => {
+      expect(build([])).not.toContain('Browser verification');
+    });
   });
 });
 

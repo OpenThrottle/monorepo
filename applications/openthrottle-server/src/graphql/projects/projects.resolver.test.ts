@@ -508,6 +508,7 @@ describe('ProjectsResolver', () => {
   describe('project favorites', () => {
     const principal: AuthPrincipal = {
       kind: AUTH_PRINCIPAL_KIND_USER,
+      readOnly: false,
       sub: 'user-1',
     };
 

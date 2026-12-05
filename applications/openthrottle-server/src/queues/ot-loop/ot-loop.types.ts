@@ -1,6 +1,10 @@
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
 import type { ExecuteGraphqlOptionsV2 } from '@openthrottle/nodejs-graphql';
-import type { LoopOutputKindValue } from '@openthrottle/openthrottle-agentic-loop';
+import type {
+  CommandSequenceResult,
+  LoopOutputKindValue,
+  UiVerificationConfig,
+} from '@openthrottle/openthrottle-agentic-loop';
 import type { PlanRunCommandRunner } from '@openthrottle/openthrottle-agentic-utils';
 import type {
   AgentDriver,
@@ -109,4 +113,20 @@ export interface OtLoopFinalizeOptions {
   readonly executeGraphqlV2: OtLoopExecuteGraphql;
   readonly output: PlanOutputWriter;
   readonly runCommand: PlanRunCommandRunner;
+}
+
+/** @description Inputs to {@link createOtLoopUiServer}. */
+export interface OtLoopUiServerOptions {
+  readonly baseBranch: string;
+  /** The repo's `uiVerification` block; `undefined` when it declares none. */
+  readonly config: UiVerificationConfig | undefined;
+  readonly cwd: string;
+  readonly runCommand: PlanRunCommandRunner;
+  /** Runs the `serve.start` and `serve.stop` command lists in the run's worktree. */
+  readonly runCommands: (input: {
+    readonly commands: readonly string[];
+    readonly signal: AbortSignal;
+  }) => Promise<CommandSequenceResult>;
+  readonly say: (message: string) => void;
+  readonly signal: AbortSignal;
 }

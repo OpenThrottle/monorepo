@@ -202,6 +202,7 @@ describe('EvalDatasetsResolver', () => {
       await resolver.createEvalDatasetFromTrajectories(buildInput(), {
         email: 'alice@example.com',
         kind: 'user',
+        readOnly: false,
         sub: 'sub-1',
       });
 

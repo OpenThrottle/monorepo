@@ -97,6 +97,33 @@ describe('createLoopGit.commit', () => {
     ).toEqual({ kind: 'nothing_to_commit' });
   });
 
+  it('commits real work but never stages UI evidence or the storage state', async () => {
+    const cwd = await createLocalRepo();
+    const { loopGit } = makeLoopGit(cwd);
+
+    await prepareResultDir(cwd);
+    await writeRepoFile(cwd, '.ot-loop/evidence/task-7/evals.png', 'png');
+    await writeRepoFile(
+      cwd,
+      '.ot-loop/ui/storage-state.json',
+      '{"cookies":[]}',
+    );
+    await writeRepoFile(cwd, 'a.txt', 'a\n');
+
+    const result = await loopGit.commit({
+      commitMessage: 'feat: ui work',
+      planId: PLAN_ID,
+      task: makeTask('task-7', {}),
+    });
+    const files = await git(cwd, ['show', '--name-only', '--format=', 'HEAD']);
+
+    expect(result.kind).toBe('committed');
+    expect(files.split('\n')).toEqual(['a.txt']);
+    expect(await git(cwd, ['status', '--porcelain', '--ignored'])).toContain(
+      '!! .ot-loop/',
+    );
+  });
+
   it('refuses when a .ot-loop/ path is staged anyway', async () => {
     const cwd = await createLocalRepo();
     const { loopGit } = makeLoopGit(cwd);

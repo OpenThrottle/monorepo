@@ -2,10 +2,15 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { LoopTask } from '@openthrottle/openthrottle-agentic-loop';
+import type {
+  LoopTask,
+  UiServerAvailability,
+} from '@openthrottle/openthrottle-agentic-loop';
 import { prepareResultDir } from '@openthrottle/openthrottle-agentic-loop';
 import type {
+  AgentDriver,
   DriverInvocationConfig,
+  DriverRepoAgentConfig,
   RunDriverOptions,
 } from '@openthrottle/openthrottle-drivers';
 import { getDriver } from '@openthrottle/openthrottle-drivers';
@@ -38,6 +43,10 @@ const GOOD_RESULT = JSON.stringify({
   version: 1,
 });
 
+const isUiKey = (key: string): boolean => {
+  return key.startsWith('OT_LOOP_UI_');
+};
+
 describe('createOtLoopWorkerRunner', () => {
   let cwd: string;
   const written: PlanOutputChunk[] = [];
@@ -50,23 +59,34 @@ describe('createOtLoopWorkerRunner', () => {
   const onUsageLimit = vi.fn();
   let seen: DriverInvocationConfig | undefined;
 
-  const build = (runDriver: OtLoopRunDriver) => {
+  const build = (
+    runDriver: OtLoopRunDriver,
+    repoAgentConfig: DriverRepoAgentConfig = {
+      kind: 'isolated',
+      mcpServerNames: [],
+      mcpServers: {},
+    },
+    driver: AgentDriver = getDriver('claude'),
+  ) => {
     return createOtLoopWorkerRunner({
       cwd,
-      driver: getDriver('claude'),
+      driver,
       effort: 'high',
-      env: buildWorkerEnv(),
+      env: buildWorkerEnv('read-only-jwt'),
       onUsageLimit,
       output,
       planId: 'plan-1',
       planRunId: 'run-1',
       pluginDirs: ['/ot/plugins/openthrottle-workflow'],
-      repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+      repoAgentConfig,
       runDriver,
       timeoutMs: 5000,
     });
   };
-  const input = (signal: AbortSignal = new AbortController().signal) => {
+  const input = (
+    signal: AbortSignal = new AbortController().signal,
+    uiVerification: UiServerAvailability = { kind: 'none' },
+  ) => {
     return {
       attempt: 3,
       guidance: ['skip nothing'],
@@ -74,6 +94,7 @@ describe('createOtLoopWorkerRunner', () => {
       previousFailure: undefined,
       signal,
       task,
+      uiVerification,
     };
   };
   /** A driver that records its config and runs `behave` as the CLI would. */
@@ -120,12 +141,16 @@ describe('createOtLoopWorkerRunner', () => {
       effort: 'high',
       model: 'sonnet',
       pluginDirs: ['/ot/plugins/openthrottle-workflow'],
-      repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+      repoAgentConfig: { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
       signal: controller.signal,
       timeoutMs: 5000,
     });
     expect(seen?.env).toEqual({
-      OPENTHROTTLE_MCP_AUTH_TOKEN: '',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL: '',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: '',
+      OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: '',
+      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '',
+      OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
       OPENTHROTTLE_PLAN_ID: 'plan-1',
       OPENTHROTTLE_PLAN_RUN_ID: 'run-1',
       OPENTHROTTLE_TASK_ID: 'task-1',
@@ -135,6 +160,66 @@ describe('createOtLoopWorkerRunner', () => {
     });
     expect(seen?.prompt).toContain('# Task\nParser');
     expect(seen?.prompt).toContain('skip nothing');
+  });
+
+  describe('UI verification env', () => {
+    const run = async (verification: UiServerAvailability) => {
+      const runner = build(
+        driverThat((_config, options) => {
+          options.onExit?.(0);
+
+          return 'done';
+        }),
+      );
+
+      await runner.run(input(undefined, verification));
+
+      return seen?.env;
+    };
+
+    it('adds the three OT_LOOP_UI_* variables for a task with a ready server', async () => {
+      const env = await run({
+        baseUrl: 'http://localhost:7460',
+        evidenceDir: '/wt/.ot-loop/evidence/task-1',
+        evidenceRelativeDir: '.ot-loop/evidence/x',
+        kind: 'available',
+        storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+        verifyCommand: 'pnpm run ui:verify --',
+      });
+
+      expect(env).toMatchObject({
+        OT_LOOP_UI_BASE_URL: 'http://localhost:7460',
+        OT_LOOP_UI_EVIDENCE_DIR: '/wt/.ot-loop/evidence/task-1',
+        OT_LOOP_UI_STORAGE_STATE: '/wt/.ot-loop/ui/storage-state.json',
+      });
+    });
+
+    it('adds none of them when UI verification is unavailable or not asked for', async () => {
+      const unavailable = await run({ kind: 'unavailable', reason: 'down' });
+      const none = await run({ kind: 'none' });
+
+      expect(Object.keys(unavailable ?? {}).filter(isUiKey)).toEqual([]);
+      expect(Object.keys(none ?? {}).filter(isUiKey)).toEqual([]);
+    });
+
+    it('never carries a sign-in credential', async () => {
+      const env = await run({
+        baseUrl: 'http://localhost:7460',
+        evidenceDir: '/e',
+        evidenceRelativeDir: '.ot-loop/evidence/x',
+        kind: 'available',
+        storageStatePath: '/s',
+        verifyCommand: 'pnpm run ui:verify --',
+      });
+
+      // Present only to blank the job's own values over the inherited process env.
+      const credentials = Object.entries(env ?? {}).filter(([key]) => {
+        return /BOOTSTRAP|PASSWORD/.test(key);
+      });
+
+      expect(credentials.length).toBeGreaterThan(0);
+      expect(credentials.every(([, value]) => value === '')).toBe(true);
+    });
   });
 
   it('returns the parsed result file', async () => {
@@ -320,6 +405,57 @@ describe('createOtLoopWorkerRunner', () => {
     expect(await runner.run(input())).toEqual({
       kind: 'error',
       message: 'ENOENT',
+    });
+  });
+
+  describe('tools and UI verification in the prompt', () => {
+    const uiTask = { ...task, requirements: ['ui: /evals shows the toolbar'] };
+    const trusted: DriverRepoAgentConfig = {
+      kind: 'trusted',
+      mcpServerNames: ['playwright'],
+    };
+    const promptFor = async (
+      driver: AgentDriver,
+    ): Promise<string | undefined> => {
+      const runner = build(
+        driverThat(async (_config, options) => {
+          options.onExit?.(0);
+          await writeFile(join(cwd, '.ot-loop', 'result.json'), GOOD_RESULT);
+
+          return 'done';
+        }),
+        trusted,
+        driver,
+      );
+
+      await runner.run({
+        ...input(undefined, {
+          baseUrl: 'http://localhost:6123',
+          evidenceDir: '.ot-loop/evidence/task-1',
+          evidenceRelativeDir: '.ot-loop/evidence/x',
+          kind: 'available',
+          storageStatePath: '.ot-loop/ui/storage-state.json',
+          verifyCommand: 'pnpm run ui:verify --',
+        }),
+        task: uiTask,
+      });
+
+      return seen?.prompt;
+    };
+
+    it('names the resolved servers and verifies with the browser tool', async () => {
+      const prompt = await promptFor(getDriver('claude'));
+
+      expect(prompt).toContain('# Tools available in this run\n');
+      expect(prompt).toContain('- playwright');
+      expect(prompt).toContain('Use the playwright tool');
+    });
+
+    it('names no server for a driver that cannot pre-approve MCP', async () => {
+      const prompt = await promptFor(getDriver('codex'));
+
+      expect(prompt).not.toContain('# Tools available in this run');
+      expect(prompt).toContain('pnpm run ui:verify');
     });
   });
 

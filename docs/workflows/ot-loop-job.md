@@ -82,9 +82,13 @@ not commit", but a CLI that loads the repo's MCP config could still reach OT —
 completes the last open task auto-closes the plan `COMPLETED`, which the server never reconciles
 downward. So the guard is two layers:
 
-1. **Prevention.** The worker's env drops the OT credentials the MCP authenticates with (the
-   `OPENTHROTTLE_*` token variables), so an OT MCP call from the worker fails auth instead of
-   writing.
+1. **Prevention.** The worker's env carries no full-access OT credential. Its OT MCP token
+   (`OPENTHROTTLE_MCP_AUTH_TOKEN`) is a short-lived (8h) JWT minted per run for the run's actor
+   user with a `readOnly` claim, and `GlobalAuthGuard` refuses every GraphQL mutation (judged by
+   the parsed operation type) and every non-GET/HEAD/OPTIONS REST call made with it as
+   `READ_ONLY_CREDENTIAL`, so the worker can search and read but never write. A run with no
+   actor user gets a non-empty placeholder token instead (a blank would make the MCP launcher
+   self-load the full token from `.env`); the other `OPENTHROTTLE_*` token variables stay blank.
 2. **Detection**, after every attempt, deterministically:
    - **Branch changed, or HEAD moved** → the worker switched branches or committed. The job checks
      out the run's branch and `git reset --soft <taskStartSha>` (keeps the changes, drops the
@@ -97,9 +101,11 @@ downward. So the guard is two layers:
 
 ## 3. Worker prompt
 
-Built from the task row only, plus the job's own operating instructions. No slash command, no MCP
-instruction, no skill reference, so it works on every registered driver (claude, codex, cursor,
-gemini, opencode, grok, antigravity). Derived from the skill's
+Built from the task row only, plus the job's own operating instructions. No slash command and no
+skill reference, so it works on every registered driver (claude, codex, cursor, gemini, opencode,
+grok, antigravity). The prompt never _assumes_ a tool. When the run has tools beyond the shell, a
+`# Tools available in this run` section lists the ones actually resolved for this run and driver,
+and the `# Verifying UI changes` section appears when a task asks for it (§ 14). Derived from the skill's
 [The delegation prompt must stand alone](../../skills/ot-loop/references/model-routing.md#the-delegation-prompt-must-stand-alone).
 
 ```text
@@ -125,7 +131,28 @@ Command: <command>
 Exit code: <n>
 Last <k> lines of output:
 <tail>
-(present only on a retry; see § 6)
+(present only on a retry; see § 6. A retry after a failed browser check carries
+"# Previous attempt failed UI verification" instead: the reason, the evidence paths and a line
+asking for a fix and a new check; see § 14)
+
+# Tools available in this run
+These MCP servers are pre-approved for this run. They are optional: the shell is always available.
+- <server name>
+(omitted when the run has no MCP server; lists exactly the resolved set, § 14)
+
+# Verifying UI changes
+This task has acceptance lines that ask for a browser check:
+- <each `ui:` requirement, verbatim>
+
+<available: a server is ALREADY running at <baseUrl>, signed in (storage state at <path>, or "needs
+no sign-in"); do not start, stop or restart it and do not sign in. Check each line in a real
+browser: with the playwright tool when it is in the tools list above, otherwise with
+`pnpm run ui:verify -- --path <p> [--expect-…]` (env already set; one concrete example is given).
+Save every screenshot under <evidenceDir>/, then fill "verification" in the result file.>
+<unavailable: the reason, then: finish the code work normally and set verification to
+{ "kind": "ui", "status": "unavailable", "reason": <the reason>, "evidence": [] }. Never write
+"blocked" for lack of a browser: a blocked result discards the work.>
+(omitted unless a requirement starts with `ui:`; § 14)
 
 # Repository rules
 Follow the repository's own AGENTS.md / CLAUDE.md / CONTRIBUTING.md. In particular, where they
@@ -143,6 +170,9 @@ one at a time.
 "skipped" result discards uncommitted changes to .ot-loop/patches/<taskId>.patch>
 Write it last. If you cannot finish, write status "blocked" with the reason.
 ```
+
+The field notes also document the optional `verification` field (§ 14): include it only when the
+prompt has a `# Verifying UI changes` section, omit it otherwise.
 
 The repo rules paragraph is the generic form of the skill's line. A repository can extend it later
 through the same config file as validation (§ 6); not needed for v1.
@@ -620,3 +650,269 @@ pass: the work is done, so the PR still opens.
 **Out of scope for the job.** The skill's step 5 (file a `follow-up` plan per recurring finding
 class) and its outcome telemetry need OT access the reviewer does not have and judgment the job does
 not; `outOfScope` lines in the PR body are the record, and a human files plans from them.
+
+---
+
+## 14. Worker tools and UI verification
+
+OT plan `6a65aab2`, decided 2026-11-29 (grilled with the plan owner). It replaces the earlier rule
+that "the OT Loop worker uses no MCP".
+
+### Why the old rule went
+
+Headless plan run `01a22518` (plan `04b89818`) blocked three browser-verify tasks. Each worker
+reported some form of "no built-in browser… the Maestro device and flow calls were denied
+permission… no Playwright", and two of them discarded a correct one-line fix to
+`.ot-loop/patches`. The checkout was trusted, so the worker _did_ load the repo's MCP servers. The
+calls were denied because a headless driver has nobody to approve them: the claude driver runs
+`-p --permission-mode acceptEdits` with an `--allowedTools` that lists only shell patterns. The
+"no MCP" rule protected against three real risks, and each has a narrower guard:
+
+| Risk                                                              | Guard kept                                                                                                                                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The prompt must work on every driver                              | The prompt names only tools resolved for _this_ run and driver, never a fixed list. A shell command (`ui:verify`) is always the fallback.                                      |
+| An untrusted repo's own MCP config can launch arbitrary processes | Unchanged: an isolated checkout never gets **repo-defined** servers. It can still get **user-defined** ones (below), which the user chose and which do not come from the repo. |
+| The worker must not change OT status                              | OT MCP is **read-only** for the worker: its token carries a scope the server refuses writes for. The detection layer (§ 2) stays as the backstop.                              |
+
+### Which tools a worker gets
+
+The job resolves one **tool set** per run, then hands it to the driver **pre-approved**:
+
+1. **Repo servers.** On a trusted checkout, `.agents/agent-config.json`'s `defaultOn` servers, as
+   today. An isolated checkout gets none.
+2. **User servers.** A tool set the user keeps in OT (user-level, applied to every repo, trusted or
+   not), merged on top. The storage and UI for it are a follow-up plan. Until it lands, only repo
+   servers apply.
+3. **OT MCP, read-only.** Always present when the server is reachable, with the read-only scope.
+
+Pre-approval is per driver and covers **exactly** the resolved set, nothing wider. For claude,
+`--allowedTools` gains one `mcp__<server>` entry per server. For cursor, the existing
+`--approve-mcps --trust`. Each other driver uses its own non-interactive approval, and a driver that
+cannot pre-approve MCP gets the shell-only set, with the gap narrated once at run start. Cross-agent
+parity follows the repo rule: `.agents/agent-config.json` is the one place a server is declared.
+
+`.agents/agent-config.json` gains **Playwright MCP** (`@playwright/mcp`, headless Chromium,
+`defaultOn: true`), pinned to an exact version (`@playwright/mcp@0.0.86`) on purpose: it is
+pre-approved for headless workers, so a floating `@latest` would run whatever npm published last.
+It is the same engine as `ui:verify`, so both paths produce the same behavior and the same
+evidence.
+
+### UI verification
+
+- **Opt-in.** A task asks for it with acceptance lines (`requirementsJson` entries) that start with
+  `ui:`, for example `ui: /evals shows the EvalsToolbar`. The job reads them before the worker runs,
+  and nothing else in the task row triggers it.
+- **Server.** The job owns it. It boots **lazily**, before the first task with a `ui:` line, using
+  the repo's `uiVerification.serve` command on the worktree's allocated ports. The job waits for
+  `readyPath`, shares the server with every later task and stops it on every settle path (done,
+  blocked, cancel, crash). A boot failure is narrated and makes verification `unavailable`. It never
+  fails the run.
+- **Database.** The primary's shared DB by default. If the branch adds a migration (any new file
+  matching the repo's `uiVerification.migrationsGlob` since the merge-base), the job runs the repo's
+  `uiVerification.serve.isolate` command before booting. In this repo that is
+  `pnpm worktree:db isolate`, which gives the run its own Postgres and Redis and migrates and seeds
+  them. Branch migrations never run against the shared DB. A repo that sets neither key gets no
+  migration detection and no isolation.
+- **Auth.** The job signs in once, through the app's real login form, as a dedicated
+  **read-only UI user**, and writes a Playwright `storageState` to `.ot-loop/ui/storage-state.json`.
+  Both the Playwright MCP and `ui:verify` load it. `bootstrap-default-user` and the hosted
+  `bootstrap` seed that user
+  (`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL`, default `ui-verify@openthrottle.ai`, and
+  `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`; without the password it skips the user) with the
+  `read-only` role (migration 210). The role grants every `*:read` permission, and login signs a
+  token for anyone holding it with the same `readOnly` claim as the worker's OT token (§ 2), so
+  `GlobalAuthGuard` refuses every GraphQL mutation and non-GET REST call the session makes with
+  `READ_ONLY_CREDENTIAL`. The session reads the whole app, and cannot write through it whatever the
+  worker does. Two consequences: the user's own data (repositories, workspace settings,
+  conversations, preferences) is its own, not the seeded admin's, so user-scoped pages show their
+  empty state; and live updates are off, because minting the graphql-ws token is a mutation too. No
+  credential appears in the prompt or the worker env: the `OPENTHROTTLE_BOOTSTRAP_UI_USER_*` and
+  the admin `OPENTHROTTLE_BOOTSTRAP_USER_*` variables are blanked there like the OT tokens (§ 2).
+  This is defense in depth, not isolation: a worker on the same machine can still read a `.env` on
+  disk, which is why the server-side refusal, not the blanking, is what keeps the session read-only.
+- **Worker env.** `OT_LOOP_UI_BASE_URL`, `OT_LOOP_UI_STORAGE_STATE` and `OT_LOOP_UI_EVIDENCE_DIR`
+  (`.ot-loop/evidence/<taskId>/`). The prompt's `# Verifying UI changes` section lists the task's
+  `ui:` lines, says a server is already running (do not start another), and names the browser tool
+  if one is resolved, with the repo's `uiVerification.verifyCommand` as the fallback (this repo:
+  `pnpm run ui:verify --`; the prompt appends `--path <path> ...` to it). A repo without
+  `verifyCommand` gets a prompt that names only the browser tool and says no verify command is
+  configured; with no browser tool either, the task's verification is `unavailable`. The prompt shows the evidence dir
+  worktree-relative; the result parser also accepts an absolute path inside the worktree and
+  normalizes it.
+- **`ui:verify`.** A repo command, headless Playwright Chromium. It takes the base URL, a path
+  (`--path`, repeatable) and optional expectations (`--expect-testid`, `--expect-role`,
+  `--expect-text`). It writes a full-page PNG per path plus `report.json` to the evidence dir, prints
+  the same JSON, and exits non-zero on a failed expectation or an uncaught page error. A worker that
+  checks with the MCP instead saves its screenshots to the same dir.
+
+### Result contract (version 1, additive)
+
+`.ot-loop/result.json` gains an optional field:
+
+```json
+"verification": {
+  "kind": "ui",
+  "status": "passed",
+  "reason": "2/2 paths: /evals shows EvalsToolbar; /evals?repo=x keeps the filter",
+  "evidence": [".ot-loop/evidence/<taskId>/evals.png"]
+}
+```
+
+Limits, enforced by the parser (a violation is `malformed`, with a message naming the field, such
+as `verification.status must be …`):
+
+- `kind`: always `"ui"`.
+- `status`: `"passed"`, `"failed"` or `"unavailable"`.
+- `reason`: 1 to 2000 characters, as for the top-level `reason`.
+- `evidence`: at most 20 relative paths, each under `.ot-loop/evidence/` with no `..` segment. Use
+  `[]` when there are none.
+
+The prompt requires the field whenever it has a `# Verifying UI changes` section and says to omit it
+otherwise.
+
+| `status`      | Meaning                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `passed`      | Every `ui:` line was checked in a browser and held. The task completes and its summary ends `Browser-verified: <n> ui line(s)`.                                                                                                                                                                                                                                                 |
+| `failed`      | A check ran and did not hold. The attempt fails (a new attempt failure kind, `ui-verification`, carrying the reason and evidence paths); the retry prompt gets `# Previous attempt failed UI verification`. After the last retry the task goes `BLOCKED`: `ui verification failed after <n> attempts: <reason>` (reason cut to its first line). Shares the `maxRetries` budget. |
+| `unavailable` | No browser, no config, or a server that did not boot. The task **completes**: validation and commit run as normal, the summary ends `Not browser-verified: <reason>`, and the PR body lists it. Never `blocked`.                                                                                                                                                                |
+
+**Order.** The check runs before validation: the worker reports verification in the result file, so
+it is known as soon as the result is read, and a failed browser check costs no validation run (the
+retry redoes the work, then validation runs on the new attempt). Only a `done` result is judged;
+`blocked` and `skipped` results behave as in § 5.
+
+**Absent and ignored.** A missing `verification` field is valid (older workers). On a task with `ui:`
+lines the job records it as `unavailable: worker reported no verification` and completes with the
+`Not browser-verified:` line. A task with no `ui:` line ignores any `verification` field. The prompt
+tells the worker that "could not verify" is `unavailable`, never `blocked`.
+
+**Carried outcome.** `runTask` returns the recorded outcome (`{ status, reason, evidence }`, or
+`undefined` for a task without `ui:` lines) on its `continue` step, and the loop keeps it per task id
+for the PR body. A task blocked by a failed check carries `failed`.
+
+### Evidence
+
+`.ot-loop/` is self-ignored (§ 5), so evidence is never committed.
+
+**Narration.** When a task's verification is judged (before validation, once per judged attempt),
+the job writes one plan-output line tagged with the task:
+
+- `ui verify: passed — <n> ui line(s)`
+- `ui verify: failed (attempt <k>) — <first line of the reason>`
+- `ui verify: unavailable — <reason>`
+
+If the task's evidence directory (`.ot-loop/evidence/<taskId>/`) holds a readable `report.json`, the
+line ends `, <passedPaths>/<totalPaths> paths, <consoleErrorCount> console errors` (the count is
+summed over every path). A worker that checked with the browser MCP writes only screenshots, so the
+report may be absent, and a malformed one is ignored: the line then has no suffix. The loop reads
+four fields per path (`path`, `passed`, `consoleErrors`, `screenshot`) through the `ui:verify`
+package's `parseUiVerifyReport`. That package's entry point is free of `playwright` (only the CLI
+loads the browser), so the runner still does not depend on a browser tool.
+
+**PR body.** The loop appends one record per task with `ui:` lines (title, `ui:` lines, outcome, the
+parsed report) to a caller-owned list that survives loop re-runs; a task recorded twice keeps its
+latest. finalize adds a `## Browser verification` section after the convention-review block and
+before the `Plan-Id`/`Task-Id` footer, both in the host-written body and in an agent-written
+`.ot-pr-draft` body. It is omitted when no task had `ui:` lines. It holds:
+
+- one line saying screenshots are neither uploaded nor committed and stay in the run's worktree under
+  `.ot-loop/evidence/` until teardown (uploading them is not done in v1);
+- per task: a `###` heading with the title, `status` (`passed`, `failed (task blocked)` or
+  `unavailable (not browser-verified)`), the `ui:` lines, the evidence (screenshot paths as inline
+  code, relative to the worktree: those the worker reported, then the report's), one bullet per
+  checked path with its pass/fail and console-error count when a `report.json` was found, and the
+  `reason` for any status but `passed`;
+- last, only when a task was `unavailable`, `Not browser-verified — click through these:` naming each
+  such task with its `ui:` lines, so a reviewer knows what to check by hand.
+
+### Foreign repos
+
+`.openthrottle/ot-loop.json` declares the feature. Absent means every `ui:` task is `unavailable`:
+
+```json
+"uiVerification": {
+  "auth": { "kind": "form", "path": "/auth" },
+  "baseUrl": "http://localhost:{uiPort}",
+  "migrationsGlob": "databases/*/migrations/**",
+  "readyPath": "/",
+  "serve": {
+    "isolate": "pnpm worktree:db isolate",
+    "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
+    "stop": ["pnpm worktree:serve --stop"]
+  },
+  "uiPort": {
+    "sources": [
+      { "file": ".env", "key": "OPENTHROTTLE_DEVELOPER_PORT" },
+      { "file": ".worktree-ports", "key": "OT_PORT_BASE" }
+    ]
+  },
+  "verifyCommand": "pnpm run ui:verify --"
+}
+```
+
+Four keys are optional, and each is what makes a repo's setup OpenThrottle-specific, so none is
+hardcoded in the job:
+
+- `serve.isolate`: the command that gives the run its own database. Absent means no isolation.
+- `migrationsGlob`: a glob, relative to the repo root, of the migration files a branch may add (for
+  example `db/migrate/**`). Isolation runs only when both `migrationsGlob` and `serve.isolate` are
+  set and the branch adds a matching file. Absent means no migration detection.
+- `verifyCommand`: the worker's shell fallback when no browser tool is resolved, as the command
+  prefix the prompt follows with `--path <path> [--expect-...]` (so it ends in `--` when the runner
+  needs one). Absent means the prompt names only the browser tool and says no verify command is
+  configured.
+- `uiPort`: where to read the worktree's UI port when `baseUrl` contains `{uiPort}`. See below.
+  Absent with a `{uiPort}` placeholder means every `ui:` task is `unavailable: could not resolve the
+worktree's ui port: the uiVerification.uiPort key is not configured`. A `baseUrl` without the
+  placeholder needs no `uiPort`.
+
+The three string keys are validated like the other keys: when present each must be a non-empty
+string, else the run's config check fails. `uiPort` must be an object whose `sources` is a non-empty
+array of `{ "file", "key" }`, else the same check fails.
+
+`auth.kind` is `none` or `form`. A `form` sign-in opens `baseUrl + auth.path`, fills the page's
+email and password fields (found by label, then by input type), submits, and counts only a URL
+that has left the sign-in route as signed in; otherwise verification is `unavailable: sign-in
+failed`. The credentials come from the job's own environment, never from the file or the worker:
+`OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL` (default `ui-verify@openthrottle.ai`) and
+`OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`, the read-only UI user `bootstrap-default-user` seeds. The
+hosted `bootstrap` (`applications/openthrottle-server/src/bootstrap.ts`) seeds it too, and the
+compose `bootstrap` and `server` services both receive the two variables. The
+job never falls back to the admin login. Without the password the verification is
+`unavailable: no sign-in credentials in the job env: set OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD and seed the user (docs/workflows/ot-loop-job.md § 14)`. A foreign repo's app has no `read-only` role,
+so its session is as capable as the account its operator puts in those variables: give it a
+read-only account there. This repo
+uses `/auth`, the developer app's sign-in route (the one an unauthenticated page redirects to).
+
+A checkout set up before the UI user existed has no `OPENTHROTTLE_BOOTSTRAP_UI_USER_*` in its
+`.env` (`setup` keeps an existing `.env`). Heal appends whichever of the two keys is absent, copying
+the value from `.env.default`, and never changes a key that is present, even an empty one (an empty
+password turns the UI user off). Then seed the user:
+
+1. In a worktree run `pnpm worktree:heal`; in the primary checkout run `./scripts/setup.sh`, whose `setup.ts` does the
+   same back-fill after its environment step (heal only runs in linked worktrees).
+2. Run `pnpm database:bootstrap-default-user`.
+
+`{uiPort}` is the worktree's allocated UI port, read from `uiPort.sources`: tried in order, the first
+that yields a number wins. Each source names a `file` (a path relative to the worktree root; absolute
+paths and `..` segments are refused at parse time and again at resolve time) and a `key`
+(an env-style identifier) whose `KEY=value` line (optional quotes) holds the port. This repo lists
+`OPENTHROTTLE_DEVELOPER_PORT` in `.env` (what `worktree:serve developer` binds), then `OT_PORT_BASE`
+in `.worktree-ports` (the developer app is `base + 0`). Each `start` command runs in the worktree,
+in order, and must return once its process is listening, which `worktree:serve` already does. The
+job then polls `readyPath` on `baseUrl` until it answers with a status below 500. A malformed
+block fails the run's config check like any other invalid `ot-loop.json` section.
+
+The controller (`createUiServerController`) is a state machine: `idle`, `booting`, then `ready` or
+`unavailable(reason)`. The first task with a `ui:` line triggers the boot, later tasks reuse the
+outcome, and a failed boot is never retried within a run. A migration the first `ui:` task adds
+itself is not seen at boot time (the worker has not run yet); only migrations from earlier commits
+on the branch trigger the isolated database. `serve.stop` runs once from a `finally` around the
+loop, so it covers done, blocked, cancel, usage limit and a throw, and a stop failure is narrated,
+never thrown.
+
+### Interactive parity
+
+The skill's interactive loop uses the same contract: verify `ui:` lines with the agent's own browser
+when it has one, otherwise with `pnpm run ui:verify`. It never blocks a task only because no browser
+is available (`skills/ot-loop/SKILL.md`).

@@ -4,6 +4,10 @@
  * agent-config trust and the worktree handoff.
  */
 
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { createMock } from '@golevelup/ts-vitest';
 import type { LoggerService } from '@openthrottle/nestjs-modules';
 import type { RepositoryCheckoutsRepository } from '@openthrottle/nestjs-repositories-server';
@@ -322,22 +326,76 @@ describe('PlanRunWorkspaceService', () => {
   });
 
   describe('buildRepoAgentConfig', () => {
-    it('is trusted for a trusted run', () => {
-      expect(
-        service.buildRepoAgentConfig({
-          posture: 'trusted',
-          reason: 'user-trusted',
-        }),
-      ).toEqual({ kind: 'trusted' });
+    const trusted = { posture: 'trusted', reason: 'user-trusted' } as const;
+    const isolated = { posture: 'isolated', reason: 'untrusted' } as const;
+
+    const writeAgentConfig = async (contents: string): Promise<string> => {
+      const directory = await mkdtemp(join(tmpdir(), 'agent-config-'));
+      await mkdir(join(directory, '.agents'));
+      await writeFile(
+        join(directory, '.agents', 'agent-config.json'),
+        contents,
+      );
+
+      return directory;
+    };
+
+    describe('when the run is trusted', () => {
+      it('resolves the defaultOn servers of the checkout, sorted', async () => {
+        const directory = await writeAgentConfig(
+          JSON.stringify({
+            mcpServers: {
+              'nx-mcp': { defaultOn: false },
+              'openthrottle-mcp': { defaultOn: true },
+              playwright: { defaultOn: true },
+            },
+          }),
+        );
+
+        expect(await service.buildRepoAgentConfig(trusted, directory)).toEqual({
+          kind: 'trusted',
+          mcpServerNames: ['openthrottle-mcp', 'playwright'],
+        });
+      });
+
+      it('resolves none when the file is missing', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'agent-config-'));
+
+        expect(await service.buildRepoAgentConfig(trusted, directory)).toEqual({
+          kind: 'trusted',
+          mcpServerNames: [],
+        });
+      });
+
+      it('resolves none when the file is not valid JSON', async () => {
+        const directory = await writeAgentConfig('{ nope');
+
+        expect(await service.buildRepoAgentConfig(trusted, directory)).toEqual({
+          kind: 'trusted',
+          mcpServerNames: [],
+        });
+      });
+
+      it('resolves none when the file has no mcpServers block', async () => {
+        const directory = await writeAgentConfig('{}');
+
+        expect(await service.buildRepoAgentConfig(trusted, directory)).toEqual({
+          kind: 'trusted',
+          mcpServerNames: [],
+        });
+      });
     });
 
-    it('is isolated with no MCP servers for an untrusted run', () => {
-      expect(
-        service.buildRepoAgentConfig({
-          posture: 'isolated',
-          reason: 'untrusted',
-        }),
-      ).toEqual({ kind: 'isolated', mcpServers: {} });
+    describe('when the run is isolated', () => {
+      it('gets no repo servers even when the checkout declares some', async () => {
+        const directory = await writeAgentConfig(
+          JSON.stringify({ mcpServers: { playwright: { defaultOn: true } } }),
+        );
+
+        expect(await service.buildRepoAgentConfig(isolated, directory)).toEqual(
+          { kind: 'isolated', mcpServerNames: [], mcpServers: {} },
+        );
+      });
     });
   });
 
@@ -347,7 +405,11 @@ describe('PlanRunWorkspaceService', () => {
         service.refuseUnlessDriverHonoursPosture({
           driver: getDriver('claude'),
           planId: PLAN_ID,
-          repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+          repoAgentConfig: {
+            kind: 'isolated',
+            mcpServerNames: [],
+            mcpServers: {},
+          },
         }),
       ).resolves.toBeUndefined();
     });
@@ -357,7 +419,11 @@ describe('PlanRunWorkspaceService', () => {
         service.refuseUnlessDriverHonoursPosture({
           driver: getDriver('cursor'),
           planId: PLAN_ID,
-          repoAgentConfig: { kind: 'isolated', mcpServers: {} },
+          repoAgentConfig: {
+            kind: 'isolated',
+            mcpServerNames: [],
+            mcpServers: {},
+          },
         }),
       ).rejects.toBeInstanceOf(UnrecoverableError);
       expect(planOutputStream.create).toHaveBeenCalledWith(
@@ -372,7 +438,7 @@ describe('PlanRunWorkspaceService', () => {
         service.refuseUnlessDriverHonoursPosture({
           driver: getDriver('cursor'),
           planId: PLAN_ID,
-          repoAgentConfig: { kind: 'trusted' },
+          repoAgentConfig: { kind: 'trusted', mcpServerNames: [] },
         }),
       ).resolves.toBeUndefined();
     });

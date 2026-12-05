@@ -17,6 +17,7 @@ const ANONYMOUS_ID = '01a1f71f-0a23-7a90-8d99-db6b6c205d95';
 
 const userPrincipal: AuthPrincipal = {
   kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
   sub: 'user-1',
 };
 
@@ -44,6 +45,7 @@ describe('resolveEvaluationPrincipal', () => {
     test('builds a user-shaped principal from anonymousId', () => {
       expect(resolveEvaluationPrincipal(undefined, ANONYMOUS_ID)).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ANONYMOUS_ID,
       });
     });
@@ -53,6 +55,7 @@ describe('resolveEvaluationPrincipal', () => {
         resolveEvaluationPrincipal(undefined, `  ${ANONYMOUS_ID}  `),
       ).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ANONYMOUS_ID,
       });
     });
@@ -60,6 +63,7 @@ describe('resolveEvaluationPrincipal', () => {
     test('uses degraded shared subject when anonymousId is missing', () => {
       expect(resolveEvaluationPrincipal(undefined, undefined)).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
       });
     });
@@ -67,10 +71,12 @@ describe('resolveEvaluationPrincipal', () => {
     test('uses degraded shared subject when anonymousId is empty/whitespace', () => {
       expect(resolveEvaluationPrincipal(undefined, '   ')).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
       });
       expect(resolveEvaluationPrincipal(undefined, null)).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
       });
     });
@@ -79,6 +85,7 @@ describe('resolveEvaluationPrincipal', () => {
       const upper = ANONYMOUS_ID.toUpperCase();
       expect(resolveEvaluationPrincipal(undefined, upper)).toEqual({
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: upper,
       });
     });
@@ -93,6 +100,7 @@ describe('resolveEvaluationPrincipal', () => {
       (anonymousId) => {
         expect(resolveEvaluationPrincipal(undefined, anonymousId)).toEqual({
           kind: AUTH_PRINCIPAL_KIND_USER,
+          readOnly: false,
           sub: ROLLOUT_DEGRADED_ANONYMOUS_SUB,
         });
       },

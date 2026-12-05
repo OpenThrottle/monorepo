@@ -36,6 +36,7 @@ describe('getAuthPrincipalFromRequest', () => {
       expect(principal).toEqual({
         email: 'user@example.com',
         kind: AUTH_PRINCIPAL_KIND_USER,
+        readOnly: false,
         sub: 'user-uuid-1',
       });
     });

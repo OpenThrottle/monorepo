@@ -1,8 +1,9 @@
-import { toErrorMessage } from '@openthrottle/nodejs-utils';
+import { fillTemplate, toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import { THIN_TASK_BLOCK_SUMMARY } from '../data/constants.ts';
 import { LOOP_PATCHES_DIR } from '../data/git.ts';
 import { LOOP_TASK_STATUS } from '../data/loop.ts';
+import { UI_BLOCKED_SUMMARY } from '../data/ui-verification.ts';
 import type {
   AttemptFailure,
   GitHeadState,
@@ -12,6 +13,10 @@ import type {
   WorkerAttemptResult,
   WorkerResult,
 } from '../types/loop.ts';
+import type {
+  TaskUiVerification,
+  UiServerAvailability,
+} from '../types/ui-verification.ts';
 import { describeAttemptFailure } from './describeAttemptFailure.ts';
 import {
   claimGuidance,
@@ -21,16 +26,28 @@ import {
 } from './loop-run.ts';
 import type { LoopRunContext } from './loop-run-context.ts';
 import { isThinTask } from './tasks.ts';
+import type { UiVerificationJudgement } from './ui-verification.ts';
+import {
+  describeUiVerification,
+  getUiRequirements,
+  judgeUiVerification,
+  readUiEvidenceReport,
+} from './ui-verification.ts';
 
 /** @description What the task loop does after one task: go on, or stop the run with an outcome. */
 export type TaskStep =
-  | { readonly kind: 'continue' }
+  | {
+      readonly kind: 'continue';
+      /** The task's UI verification outcome; `undefined` for a task without `ui:` lines or one that never got that far. */
+      readonly uiVerification: TaskUiVerification | undefined;
+    }
   | { readonly kind: 'stop'; readonly outcome: LoopOutcome };
 
 interface TaskScope {
   readonly boundarySnapshot: readonly LoopTask[];
   readonly startHead: GitHeadState;
   readonly task: LoopTask;
+  readonly uiVerification: UiServerAvailability;
 }
 
 interface AttemptSpec {
@@ -40,7 +57,7 @@ interface AttemptSpec {
   readonly retriesUsed: number;
 }
 
-const CONTINUE: TaskStep = { kind: 'continue' };
+const CONTINUE: TaskStep = { kind: 'continue', uiVerification: undefined };
 
 const flipTask = async (
   ctx: LoopRunContext,
@@ -106,6 +123,7 @@ const blockTask = async (
   scope: TaskScope,
   summary: string,
   followUps: readonly LoopFollowUp[],
+  uiVerification: TaskUiVerification | undefined,
 ): Promise<TaskStep> => {
   const patchPath = await discardChanges(ctx, scope);
   // The summary may describe edits that no longer exist, so say where they went.
@@ -116,7 +134,7 @@ const blockTask = async (
   await createFollowUps(ctx, followUps);
   await flipTask(ctx, scope.task, LOOP_TASK_STATUS.BLOCKED, blockedSummary);
 
-  return CONTINUE;
+  return { kind: 'continue', uiVerification };
 };
 
 const skipTask = async (
@@ -165,6 +183,7 @@ const commitAndComplete = async (
   scope: TaskScope,
   result: WorkerResult,
   spec: AttemptSpec,
+  ui: UiVerificationJudgement,
 ): Promise<TaskStep> => {
   const committed = await ctx.deps.git.commit({
     commitMessage: result.commitMessage,
@@ -179,6 +198,7 @@ const commitAndComplete = async (
         scope,
         `commit failed after a fix attempt: ${committed.output}`,
         result.followUps,
+        undefined,
       );
     }
 
@@ -191,10 +211,32 @@ const commitAndComplete = async (
 
   // Order (§ 7): commit -> follow-ups -> COMPLETED, so the auto-close never precedes follow-ups.
   await createFollowUps(ctx, result.followUps);
-  await flipTask(ctx, scope.task, LOOP_TASK_STATUS.COMPLETED, result.reason);
+  const isRecorded = ui.kind === 'recorded';
+  const summary = isRecorded
+    ? `${result.reason}\n${ui.summaryLine}`
+    : result.reason;
+
+  await flipTask(ctx, scope.task, LOOP_TASK_STATUS.COMPLETED, summary);
   ctx.tracker.completedTaskIds.push(scope.task.id);
 
-  return CONTINUE;
+  return {
+    kind: 'continue',
+    uiVerification: ui.kind === 'recorded' ? ui.outcome : undefined,
+  };
+};
+
+const failedOutcome = (
+  failure: AttemptFailure,
+): TaskUiVerification | undefined => {
+  if (failure.kind !== 'ui-verification') {
+    return undefined;
+  }
+
+  return {
+    evidence: failure.evidence,
+    reason: failure.reason,
+    status: 'failed',
+  };
 };
 
 /** @description A failed attempt consumes one retry; after the last one the task is BLOCKED. */
@@ -207,7 +249,7 @@ const failAttempt = async (
 ): Promise<TaskStep> => {
   // Follow-ups from a failed attempt are discarded: the result is never read past this point.
   if (spec.retriesUsed >= ctx.maxRetries) {
-    return blockTask(ctx, scope, blockSummary, []);
+    return blockTask(ctx, scope, blockSummary, [], failedOutcome(failure));
   }
 
   if (await ctx.deps.cancel.isCancelled()) {
@@ -234,6 +276,7 @@ const validateAndCommit = async (
   scope: TaskScope,
   result: WorkerResult,
   spec: AttemptSpec,
+  ui: UiVerificationJudgement,
 ): Promise<TaskStep> => {
   const validation = await ctx.deps.validator.validate({
     attempt: ctx.tracker.attempt ?? 1,
@@ -263,7 +306,45 @@ const validateAndCommit = async (
     );
   }
 
-  return commitAndComplete(ctx, scope, result, spec);
+  return commitAndComplete(ctx, scope, result, spec, ui);
+};
+
+/**
+ * @description Narrates the judged outcome as one task-tagged plan-output line and keeps the task's
+ * parsed `report.json` (when the evidence dir holds one) for the PR body (§ 14). A task without
+ * `ui:` lines says nothing.
+ */
+const narrateUiVerification = async (
+  ctx: LoopRunContext,
+  scope: TaskScope,
+  ui: UiVerificationJudgement,
+): Promise<void> => {
+  if (ui.kind === 'not_applicable') {
+    return;
+  }
+
+  const { uiVerification } = scope;
+  const isAvailable = uiVerification.kind === 'available';
+  const report = isAvailable
+    ? await readUiEvidenceReport(uiVerification.evidenceDir)
+    : undefined;
+
+  if (report === undefined) {
+    ctx.tracker.uiReports.delete(scope.task.id);
+  } else {
+    ctx.tracker.uiReports.set(scope.task.id, report);
+  }
+
+  await narrate(
+    ctx,
+    describeUiVerification({
+      attempt: ctx.tracker.attempt ?? 1,
+      outcome: ui.outcome,
+      report,
+      uiLineCount: getUiRequirements(scope.task.requirements).length,
+    }),
+    scope.task.id,
+  );
 };
 
 const interpretResult = async (
@@ -317,10 +398,35 @@ const interpretResult = async (
 
   // `blocked`, or `skipped` without operator guidance: BLOCKED, no validation, no retry.
   if (result.status !== 'done') {
-    return blockTask(ctx, scope, result.reason, result.followUps);
+    return blockTask(ctx, scope, result.reason, result.followUps, undefined);
   }
 
-  return validateAndCommit(ctx, scope, result, spec);
+  // Decided before validation: the worker reports it in the result, so a failed browser check
+  // costs no validation run (the retry has to redo the work anyway).
+  const ui = judgeUiVerification(scope.task, result.verification);
+
+  await narrateUiVerification(ctx, scope, ui);
+
+  if (ui.kind === 'failed') {
+    const { evidence, reason } = ui.outcome;
+
+    return failAttempt(
+      ctx,
+      scope,
+      spec,
+      { evidence, kind: 'ui-verification', reason },
+      fillTemplate(UI_BLOCKED_SUMMARY, {
+        attempts: String(spec.retriesUsed + 1),
+        reason: describeAttemptFailure({
+          evidence,
+          kind: 'ui-verification',
+          reason,
+        }),
+      }),
+    );
+  }
+
+  return validateAndCommit(ctx, scope, result, spec, ui);
 };
 
 const runWorker = async (
@@ -336,11 +442,34 @@ const runWorker = async (
       previousFailure: spec.failure,
       signal: ctx.deps.cancel.signal,
       task: scope.task,
+      uiVerification: scope.uiVerification,
     });
   } catch (error) {
     const message = toErrorMessage(error);
 
     return { kind: 'error', message };
+  }
+};
+
+/**
+ * @description Boots the UI server on the first task with a `ui:` line and reports its availability
+ * for this one (§ 14). The controller never throws; this guards the seam anyway, because a UI
+ * failure must never fail a task.
+ */
+const resolveUiVerification = async (
+  ctx: LoopRunContext,
+  task: LoopTask,
+): Promise<UiServerAvailability> => {
+  if (ctx.deps.ui === undefined) {
+    return getUiRequirements(task.requirements).length === 0
+      ? { kind: 'none' }
+      : { kind: 'unavailable', reason: 'no uiVerification in the repo config' };
+  }
+
+  try {
+    return await ctx.deps.ui.verificationFor(task);
+  } catch (error) {
+    return { kind: 'unavailable', reason: toErrorMessage(error) };
   }
 };
 
@@ -411,10 +540,11 @@ export const runTask = async (
   await narrate(ctx, `task started: ${task.title}`, task.id);
 
   const startHead = await git.head();
+  const uiVerification = await resolveUiVerification(ctx, task);
 
   return attempt(
     ctx,
-    { boundarySnapshot, startHead, task },
+    { boundarySnapshot, startHead, task, uiVerification },
     { commitFixUsed: false, failure: undefined, retriesUsed: 0 },
   );
 };

@@ -20,6 +20,11 @@
       "command": "bash",
       "type": "stdio"
     },
+    "playwright": {
+      "args": ["@playwright/mcp@0.0.86", "--headless"],
+      "command": "npx",
+      "type": "stdio"
+    },
     "shadcn": {
       "args": ["shadcn@latest", "mcp"],
       "command": "npx",

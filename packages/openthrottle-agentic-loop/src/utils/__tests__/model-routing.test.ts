@@ -173,8 +173,10 @@ describe('createModelRouter through the state machine', () => {
     await runOtLoop({
       deps: { ...world.deps, modelFor: router.modelFor },
       maxRetries: 0,
+      mcpServerNames: [],
       planId: 'p1',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(discoveries).toBe(1);
@@ -205,8 +207,10 @@ describe('createModelRouter through the state machine', () => {
     await runOtLoop({
       deps: { ...world.deps, modelFor: router.modelFor },
       maxRetries: 0,
+      mcpServerNames: [],
       planId: 'p1',
       taskId: undefined,
+      uiRecords: [],
     });
 
     expect(world.sessions.map((session) => session.model)).toEqual(['gpt-5']);

@@ -37,7 +37,11 @@ import { TagsService } from '../../services/tags/tags.service.ts';
 import { TagActionRulesResolver } from './tag-action-rules.resolver.ts';
 
 const userId = '22222222-2222-4222-8222-222222222222';
-const human: AuthPrincipal = { kind: AUTH_PRINCIPAL_KIND_USER, sub: userId };
+const human: AuthPrincipal = {
+  kind: AUTH_PRINCIPAL_KIND_USER,
+  readOnly: false,
+  sub: userId,
+};
 
 describe('TagActionRulesResolver', () => {
   let applications: RuleApplicationsRepositoryMock;

@@ -2,13 +2,16 @@ import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ROLE_PERMISSIONS, ROLES } from '@openthrottle/nestjs-rbac';
 import { describe, expect, it } from 'vitest';
 
 import type { MigrationFile } from '../check-admin-permission-coverage.ts';
 import {
   adminGrantInStatement,
   findAdminPermissionGaps,
+  findReadOnlyPermissionGaps,
   permissionsDefinedInStatement,
+  roleGrantInStatement,
 } from '../check-admin-permission-coverage.ts';
 
 const MIGRATIONS_DIR = join(
@@ -142,7 +145,150 @@ describe('findAdminPermissionGaps', () => {
   });
 });
 
+const DEFINE_READ_PERMS = `INSERT INTO permissions (name) VALUES ('plans:read'), ('plans:write')`;
+
+const grantReadOnly = (names: string): string => {
+  return `INSERT INTO role_permissions (role_id, permission_id)
+  SELECT r.id, p.id FROM roles r CROSS JOIN permissions p
+  WHERE r.name = 'read-only' AND p.name IN (${names})
+  ON CONFLICT DO NOTHING`;
+};
+
+const GRANT_READ_ONLY_BLANKET = `INSERT INTO role_permissions (role_id, permission_id)
+  SELECT r.id, p.id FROM roles r CROSS JOIN permissions p
+  WHERE r.name = 'read-only' ON CONFLICT DO NOTHING`;
+
+describe('roleGrantInStatement', () => {
+  it('detects a read-only IN (...) grant and ignores other roles', () => {
+    expect(
+      roleGrantInStatement(grantReadOnly(`'plans:read'`), 'read-only'),
+    ).toEqual({ blanket: false, names: ['plans:read'] });
+    expect(roleGrantInStatement(GRANT_ADMIN_NAMED, 'read-only')).toBeNull();
+    expect(roleGrantInStatement(GRANT_ADMIN_NAMED, 'admin')).not.toBeNull();
+  });
+
+  it('detects a blanket read-only grant', () => {
+    expect(roleGrantInStatement(GRANT_READ_ONLY_BLANKET, 'read-only')).toEqual({
+      blanket: true,
+      names: [],
+    });
+  });
+});
+
+describe('findReadOnlyPermissionGaps', () => {
+  const file = (filename: string, sql: string): MigrationFile => {
+    return { filename, sql };
+  };
+
+  it('passes when read-only holds exactly the :read permissions and TS matches', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [
+          file(
+            '045.sql',
+            `${DEFINE_READ_PERMS}; ${grantReadOnly(`'plans:read'`)};`,
+          ),
+        ],
+        ['plans:read'],
+      ),
+    ).toEqual([]);
+  });
+
+  it('flags a :read permission added after the role grant with no grant', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [
+          file(
+            '210.sql',
+            `${DEFINE_READ_PERMS}; ${grantReadOnly(`'plans:read'`)};`,
+          ),
+          file(
+            '220.sql',
+            `INSERT INTO permissions (name) VALUES ('queues:read');`,
+          ),
+        ],
+        ['plans:read'],
+      ),
+    ).toEqual([
+      { filename: '220.sql', kind: 'missing-read-grant', name: 'queues:read' },
+    ]);
+  });
+
+  it('flags a non-read grant to read-only', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [
+          file(
+            '210.sql',
+            `${DEFINE_READ_PERMS}; ${grantReadOnly(`'plans:read', 'plans:write'`)};`,
+          ),
+        ],
+        ['plans:read', 'plans:write'],
+      ).map((g) => [g.kind, g.name]),
+    ).toEqual([['non-read-grant', 'plans:write']]);
+  });
+
+  it('flags a blanket grant that covers a non-read permission', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [file('210.sql', `${DEFINE_READ_PERMS}; ${GRANT_READ_ONLY_BLANKET};`)],
+        ['plans:read'],
+      ).map((g) => [g.kind, g.name]),
+    ).toEqual([
+      ['non-read-grant', 'plans:write'],
+      ['sql-not-in-ts', 'plans:write'],
+    ]);
+  });
+
+  it('flags SQL grants missing from the TS table', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [
+          file(
+            '210.sql',
+            `${DEFINE_READ_PERMS}; ${grantReadOnly(`'plans:read'`)};`,
+          ),
+        ],
+        [],
+      ),
+    ).toEqual([
+      { filename: '210.sql', kind: 'sql-not-in-ts', name: 'plans:read' },
+    ]);
+  });
+
+  it('flags TS permissions missing from the SQL grants', () => {
+    expect(
+      findReadOnlyPermissionGaps(
+        [
+          file(
+            '210.sql',
+            `${DEFINE_READ_PERMS}; ${grantReadOnly(`'plans:read'`)};`,
+          ),
+        ],
+        ['plans:read', 'flags:read'],
+      ),
+    ).toEqual([{ filename: null, kind: 'ts-not-in-sql', name: 'flags:read' }]);
+  });
+});
+
 describe('real migrations corpus', () => {
+  it('read-only holds exactly the :read permissions, matching ROLE_PERMISSIONS', async () => {
+    const entries = await readdir(MIGRATIONS_DIR);
+    const files = await Promise.all(
+      entries
+        .filter((f) => f.endsWith('.sql'))
+        .sort()
+        .map(async (filename) => ({
+          filename,
+          sql: await readFile(join(MIGRATIONS_DIR, filename), 'utf8'),
+        })),
+    );
+
+    expect(
+      findReadOnlyPermissionGaps(files, ROLE_PERMISSIONS[ROLES.READ_ONLY]),
+    ).toEqual([]);
+  });
+
   it('admin is granted every permission defined across databases/openthrottle/migrations', async () => {
     const entries = await readdir(MIGRATIONS_DIR);
     const files = await Promise.all(

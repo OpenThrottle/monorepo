@@ -126,6 +126,16 @@ describe('roles', () => {
       expect(perms).not.toContain(PERMISSIONS.USERS_WRITE);
     });
 
+    it('read-only holds every read permission and no other', () => {
+      const reads = Object.values(PERMISSIONS).filter((permission) => {
+        return permission.endsWith(':read');
+      });
+
+      expect([...ROLE_PERMISSIONS[ROLES.READ_ONLY]].sort()).toEqual(
+        [...reads].sort(),
+      );
+    });
+
     it('plan-runner has plans read/write only', () => {
       const perms = ROLE_PERMISSIONS[ROLES.PLAN_RUNNER];
       expect(perms).toEqual([PERMISSIONS.PLANS_READ, PERMISSIONS.PLANS_WRITE]);
@@ -173,6 +183,7 @@ describe('roles', () => {
         [ROLES.USER]: [PERMISSIONS.USERS_READ] as const,
         [ROLES.VIEWER]: [] as const,
         [ROLES.PLAN_RUNNER]: [] as const,
+        [ROLES.READ_ONLY]: [] as const,
       };
       expect(
         roleHasPermission(ROLES.ADMIN, PERMISSIONS.USERS_WRITE, customMapping),

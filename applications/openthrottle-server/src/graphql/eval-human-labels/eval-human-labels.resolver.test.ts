@@ -112,6 +112,7 @@ describe('EvalHumanLabelsResolver', () => {
       await resolver.labelAgentTrajectory(buildInput(), {
         email: 'alice@example.com',
         kind: 'user',
+        readOnly: false,
         sub: 'sub-1',
       });
 
