@@ -57,16 +57,34 @@ export const createUiServerController = (
   let stopped: Promise<void> | undefined;
   let started = false;
 
-  const resolveBaseUrl = async (): Promise<string | undefined> => {
+  const resolveBaseUrl = async (): Promise<
+    | { readonly baseUrl: string; readonly kind: 'ok' }
+    | { readonly kind: 'unresolved'; readonly reason: string }
+  > => {
     if (!config.baseUrl.includes(UI_PORT_PLACEHOLDER)) {
-      return config.baseUrl;
+      return { baseUrl: config.baseUrl, kind: 'ok' };
+    }
+
+    if (config.uiPort === undefined) {
+      return {
+        kind: 'unresolved',
+        reason: `could not resolve the worktree's ui port: the uiVerification.uiPort key is not configured`,
+      };
     }
 
     const port = await ports.resolveUiPort();
 
-    return port === undefined
-      ? undefined
-      : config.baseUrl.replaceAll(UI_PORT_PLACEHOLDER, String(port));
+    if (port === undefined) {
+      return {
+        kind: 'unresolved',
+        reason: `could not resolve the worktree's ui port`,
+      };
+    }
+
+    return {
+      baseUrl: config.baseUrl.replaceAll(UI_PORT_PLACEHOLDER, String(port)),
+      kind: 'ok',
+    };
   };
 
   /** @description Recursion, not a loop around awaits: each probe depends on the one before. */
@@ -115,11 +133,13 @@ export const createUiServerController = (
       }
     }
 
-    const baseUrl = await resolveBaseUrl();
+    const resolved = await resolveBaseUrl();
 
-    if (baseUrl === undefined) {
-      return unavailable(`could not resolve the worktree's ui port`);
+    if (resolved.kind === 'unresolved') {
+      return unavailable(resolved.reason);
     }
+
+    const { baseUrl } = resolved;
 
     const startResult = await ports.runStart(config.serve.start);
 

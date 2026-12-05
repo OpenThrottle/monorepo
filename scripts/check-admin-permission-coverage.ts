@@ -4,6 +4,8 @@ import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ROLE_PERMISSIONS, ROLES } from '@openthrottle/nestjs-rbac';
+
 import { createLogger } from './utils/logger.ts';
 
 const logger = createLogger();
@@ -26,6 +28,13 @@ const logger = createLogger();
  * `CROSS JOIN permissions WHERE r.name = 'admin'`. Note a blanket grant only covers
  * permissions DEFINED UP TO the migration it appears in; permissions added afterwards
  * need their own admin grant.
+ *
+ * It also guards the `read-only` role (migration 210), mirroring
+ * `ROLE_PERMISSIONS[READ_ONLY]`: every `*:read` permission a migration defines must be
+ * granted to `read-only` (same snapshot semantics), `read-only` must hold nothing that
+ * is not `*:read`, and the SQL grant set must equal the TS table in both directions.
+ * Neither check models `DELETE FROM role_permissions` (the corpus has no revokes); a
+ * revoke would need the same treatment in both.
  */
 
 const MIGRATIONS_DIR = join(
@@ -77,16 +86,18 @@ export const permissionsDefinedInStatement = (statement: string): string[] => {
 };
 
 /**
- * @description How a statement grants the `admin` role. `blanket` = a
- * `CROSS JOIN permissions` grant covering every permission defined so far; `names`
- * = an explicit `p.name IN (...)` list. Returns null when the statement does not
- * grant admin (wrong table, or a different role).
+ * @description How a statement grants the named role (`admin` by default).
+ * `blanket` = a `CROSS JOIN permissions` grant covering every permission defined so
+ * far; `names` = an explicit `p.name IN (...)` list. Returns null when the statement
+ * does not grant that role (wrong table, or a different role).
  */
-export const adminGrantInStatement = (
+export const roleGrantInStatement = (
   statement: string,
+  role: string,
 ): { blanket: boolean; names: string[] } | null => {
   if (!/insert\s+into\s+role_permissions\b/i.test(statement)) return null;
-  if (!/r\.name\s*=\s*'admin'/i.test(statement)) return null;
+  const roleName = statement.match(/r\.name\s*=\s*'([^']+)'/i)?.[1];
+  if (roleName?.toLowerCase() !== role.toLowerCase()) return null;
 
   const inList = statement.match(/p\.name\s+in\s*\(([^)]*)\)/i);
   if (inList) {
@@ -97,6 +108,13 @@ export const adminGrantInStatement = (
     return { blanket: true, names: [] };
   }
   return null;
+};
+
+/** @description How a statement grants the `admin` role; see {@link roleGrantInStatement}. */
+export const adminGrantInStatement = (
+  statement: string,
+): { blanket: boolean; names: string[] } | null => {
+  return roleGrantInStatement(statement, ROLES.ADMIN);
 };
 
 /**
@@ -140,6 +158,80 @@ export const findAdminPermissionGaps = (
     .sort((a, b) => a.name.localeCompare(b.name));
 };
 
+/** @description Why `read-only` is out of step with the `:read` invariant. */
+export type ReadOnlyGapKind =
+  'missing-read-grant' | 'non-read-grant' | 'sql-not-in-ts' | 'ts-not-in-sql';
+
+export interface ReadOnlyGap {
+  readonly filename: string | null;
+  readonly kind: ReadOnlyGapKind;
+  readonly name: string;
+}
+
+const READ_SUFFIX = ':read';
+
+/**
+ * @description Pure read-only check. Walks the migrations in order (same snapshot
+ * semantics as {@link findAdminPermissionGaps}) and returns every way `read-only`
+ * breaks the invariant "holds exactly the `*:read` permissions":
+ * a defined `:read` permission never granted to it, a granted permission that is not
+ * `:read`, and any difference between the SQL grant set and `tsReadOnly`
+ * (`ROLE_PERMISSIONS[ROLES.READ_ONLY]`, passed in so this stays pure).
+ */
+export const findReadOnlyPermissionGaps = (
+  files: readonly MigrationFile[],
+  tsReadOnly: readonly string[],
+): ReadOnlyGap[] => {
+  const ordered = [...files].sort((a, b) =>
+    a.filename.localeCompare(b.filename),
+  );
+
+  const definedBy = new Map<string, string>();
+  const grantedBy = new Map<string, string>();
+
+  for (const { filename, sql } of ordered) {
+    const stmts = statements(sql);
+    for (const stmt of stmts) {
+      for (const name of permissionsDefinedInStatement(stmt)) {
+        if (!definedBy.has(name)) definedBy.set(name, filename);
+      }
+    }
+    for (const stmt of stmts) {
+      const grant = roleGrantInStatement(stmt, ROLES.READ_ONLY);
+      if (!grant) continue;
+      const names = grant.blanket ? [...definedBy.keys()] : grant.names;
+      for (const name of names) {
+        if (!grantedBy.has(name)) grantedBy.set(name, filename);
+      }
+    }
+  }
+
+  const gaps: ReadOnlyGap[] = [];
+  for (const [name, filename] of definedBy) {
+    if (name.endsWith(READ_SUFFIX) && !grantedBy.has(name)) {
+      gaps.push({ filename, kind: 'missing-read-grant', name });
+    }
+  }
+  for (const [name, filename] of grantedBy) {
+    if (!name.endsWith(READ_SUFFIX)) {
+      gaps.push({ filename, kind: 'non-read-grant', name });
+    }
+  }
+  const tsSet = new Set(tsReadOnly);
+  for (const [name, filename] of grantedBy) {
+    if (!tsSet.has(name)) gaps.push({ filename, kind: 'sql-not-in-ts', name });
+  }
+  for (const name of tsSet) {
+    if (!grantedBy.has(name)) {
+      gaps.push({ filename: null, kind: 'ts-not-in-sql', name });
+    }
+  }
+
+  return gaps.sort(
+    (a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name),
+  );
+};
+
 const readMigrations = async (): Promise<MigrationFile[]> => {
   const entries = await readdir(MIGRATIONS_DIR);
   const sqlFiles = entries.filter((f) => f.endsWith('.sql')).sort();
@@ -151,8 +243,30 @@ const readMigrations = async (): Promise<MigrationFile[]> => {
   );
 };
 
+const describeReadOnlyGap = (gap: ReadOnlyGap): string => {
+  switch (gap.kind) {
+    case 'missing-read-grant': {
+      return `${gap.name} (defined in ${gap.filename}) is never granted to read-only: add a migration granting it (see 210) and add it to ROLE_PERMISSIONS[READ_ONLY]`;
+    }
+    case 'non-read-grant': {
+      return `${gap.name} is granted to read-only in ${gap.filename} but is not a :read permission: add a migration that DELETEs it from role_permissions for read-only`;
+    }
+    case 'sql-not-in-ts': {
+      return `${gap.name} is granted to read-only in ${gap.filename} but missing from ROLE_PERMISSIONS[READ_ONLY]: add it there or revoke it in a new migration`;
+    }
+    case 'ts-not-in-sql': {
+      return `${gap.name} is in ROLE_PERMISSIONS[READ_ONLY] but no migration grants it to read-only: add a migration granting it, or remove it from the TS table`;
+    }
+  }
+};
+
 async function main(): Promise<void> {
-  const gaps = findAdminPermissionGaps(await readMigrations());
+  const files = await readMigrations();
+  const gaps = findAdminPermissionGaps(files);
+  const readOnlyGaps = findReadOnlyPermissionGaps(
+    files,
+    ROLE_PERMISSIONS[ROLES.READ_ONLY],
+  );
 
   if (gaps.length > 0) {
     logger.fail(
@@ -168,10 +282,23 @@ async function main(): Promise<void> {
         `permissions must also grant the new permission to admin (see 085 for the ` +
         `pattern; databases/openthrottle/README.md § RBAC). admin must stay the full superset.`,
     );
-    process.exit(1);
   }
 
-  logger.success('admin role covers every defined permission.');
+  if (readOnlyGaps.length > 0) {
+    logger.fail(
+      'The read-only role must hold exactly every :read permission, in SQL and in ROLE_PERMISSIONS[READ_ONLY]:',
+    );
+    logger.blank();
+    for (const gap of readOnlyGaps) logger.detail(describeReadOnlyGap(gap));
+    logger.blank();
+    logger.fail(`${readOnlyGaps.length} read-only gap(s).`);
+  }
+
+  if (gaps.length > 0 || readOnlyGaps.length > 0) process.exit(1);
+
+  logger.success(
+    'admin role covers every defined permission; read-only holds exactly the :read permissions.',
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

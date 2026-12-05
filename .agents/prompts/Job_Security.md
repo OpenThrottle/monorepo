@@ -16,7 +16,7 @@ Commands this job uses:
 gitleaks detect --config .gitleaks.toml --no-banner       # secret scan (config committed at repo root)
 gitleaks protect --staged --config .gitleaks.toml         # uncommitted/staged secrets
 pnpm audit                                                # dependency advisories
-pnpm run check:rbac-admin-coverage                        # scripts/check-admin-permission-coverage.ts
+pnpm run check:rbac-admin-coverage                        # admin: all; read-only: every *:read
 pnpm run check:bootstrap-secrets                          # scripts/check-bootstrap-secrets.ts
 pnpm nx run <project>:lint
 ```

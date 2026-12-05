@@ -42,7 +42,7 @@ export type UiCredentialEnvKeysValue =
 export const UI_DEFAULT_EMAIL = 'ui-verify@openthrottle.ai';
 
 /** @public */
-export const UI_NO_CREDENTIALS_REASON = `no sign-in credentials in the job env`;
+export const UI_NO_CREDENTIALS_REASON = `no sign-in credentials in the job env: set ${UI_CREDENTIAL_ENV_KEYS.PASSWORD} and seed the user (docs/workflows/ot-loop-job.md § 14)`;
 
 /** @description Recorded for a `ui:` task whose done result carries no `verification` (§ 14). */
 export const UI_VERIFICATION_NO_REPORT_REASON = `worker reported no verification`;

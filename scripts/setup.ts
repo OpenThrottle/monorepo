@@ -26,6 +26,7 @@ import {
 } from './utils/agent-checkout-registrations.ts';
 import { configureBlameIgnoreRevs, isLinkedWorktree } from './utils/git.ts';
 import { createLogger } from './utils/logger.ts';
+import { backfillUiUserEnv } from './utils/ui-user-env.ts';
 
 const logger = createLogger();
 
@@ -116,6 +117,14 @@ const main = async (): Promise<void> => {
 
   logger.heading('Environment files 🔐');
   await resetEnvironmentFiles(process.cwd(), interactiveConfirm);
+
+  // An existing .env is kept, so one made before the UI user existed lacks its
+  // keys. The seed step below creates the user once the keys are present.
+  const uiKeys = backfillUiUserEnv(process.cwd());
+
+  if (uiKeys.length > 0) {
+    logger.info(`added ${uiKeys.join(', ')} to .env from .env.default`);
+  }
 
   for (const step of buildSetupSteps()) {
     if (!runStep(step)) {

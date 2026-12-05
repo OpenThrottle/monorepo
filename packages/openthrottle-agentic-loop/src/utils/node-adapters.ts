@@ -1,5 +1,5 @@
 import { access, mkdir, readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 import { sleep, toErrorMessage } from '@openthrottle/nodejs-utils';
 
@@ -9,6 +9,7 @@ import {
   UI_SIGN_IN_TIMEOUT_MS,
 } from '../data/ui-verification.ts';
 import type {
+  UiPortSource,
   UiServerPorts,
   UiSignInResult,
 } from '../types/ui-verification.ts';
@@ -72,31 +73,71 @@ export const systemScheduleClock: ScheduleClock = {
 
 const PROBE_TIMEOUT_MS = 5_000;
 const HYDRATION_SETTLE_MS = 800;
-const DEVELOPER_PORT_LINE = /^OPENTHROTTLE_DEVELOPER_PORT=["']?(\d+)["']?\s*$/m;
-const PORT_BASE_LINE = /^OT_PORT_BASE=(\d+)\s*$/m;
+
+const PORT_VALUE = /^["']?(\d+)["']?$/;
+
+/** @description The number on the first `KEY=value` line for `key` (optional quotes), if any. */
+const findPortLine = (content: string, key: string): number | undefined => {
+  for (const line of content.split(/\r?\n/)) {
+    const match = line.startsWith(`${key}=`)
+      ? PORT_VALUE.exec(line.slice(key.length + 1).trim())
+      : null;
+
+    if (match?.[1] !== undefined) {
+      return Number(match[1]);
+    }
+  }
+
+  return undefined;
+};
+
+const readPortFromSource = async (input: {
+  readonly fs: ResolverFs;
+  readonly source: UiPortSource;
+  readonly worktreeRoot: string;
+}): Promise<number | undefined> => {
+  const { fs, source, worktreeRoot } = input;
+  const root = resolve(worktreeRoot);
+  const path = resolve(root, source.file);
+  const fromRoot = relative(root, path);
+
+  if (
+    fromRoot === '' ||
+    fromRoot === '..' ||
+    fromRoot.startsWith(`..${sep}`) ||
+    isAbsolute(fromRoot)
+  ) {
+    return undefined;
+  }
+
+  const content = await fs.readFile(path);
+
+  return content === undefined ? undefined : findPortLine(content, source.key);
+};
 
 /**
- * @description The worktree's UI (developer app) port: `OPENTHROTTLE_DEVELOPER_PORT` in the
- * worktree's root `.env` (what `worktree:serve developer` binds), else the allocated block's base
- * from `.worktree-ports` (the developer app is `base + 0`). `undefined` when neither says.
+ * @description The worktree's UI port, read from the repo's configured `uiVerification.uiPort`
+ * sources in order: the first `KEY=value` line (optional quotes) that holds a number wins. A source
+ * whose file resolves outside the worktree is skipped. `undefined` when no source says.
  * @public
  */
 export const resolveUiPort = async (input: {
   readonly fs: ResolverFs;
+  readonly sources: readonly UiPortSource[];
   readonly worktreeRoot: string;
 }): Promise<number | undefined> => {
-  const { fs, worktreeRoot } = input;
-  const env = await fs.readFile(join(worktreeRoot, '.env'));
-  const fromEnv = env?.match(DEVELOPER_PORT_LINE)?.[1];
+  const { fs, sources, worktreeRoot } = input;
 
-  if (fromEnv !== undefined) {
-    return Number(fromEnv);
+  for (const source of sources) {
+    // eslint-disable-next-line no-await-in-loop -- sequential on purpose
+    const port = await readPortFromSource({ fs, source, worktreeRoot });
+
+    if (port !== undefined) {
+      return port;
+    }
   }
 
-  const ports = await fs.readFile(join(worktreeRoot, '.worktree-ports'));
-  const fromBase = ports?.match(PORT_BASE_LINE)?.[1];
-
-  return fromBase === undefined ? undefined : Number(fromBase);
+  return undefined;
 };
 
 /**

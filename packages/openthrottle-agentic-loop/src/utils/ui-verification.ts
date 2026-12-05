@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 
 import { fillTemplate, isRecord } from '@openthrottle/nodejs-utils';
 import type { UiVerifyReport } from '@openthrottle/openthrottle-agentic-ui-verify';
@@ -22,6 +22,8 @@ import {
 import type { LoopTask, WorkerVerification } from '../types/loop.ts';
 import type {
   TaskUiVerification,
+  UiPortConfig,
+  UiPortSource,
   UiVerificationAuth,
   UiVerificationConfigRead,
 } from '../types/ui-verification.ts';
@@ -241,6 +243,76 @@ const readOptionalString = (value: unknown, name: string): OptionalRead => {
   return { kind: 'ok', value };
 };
 
+const ENV_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+type UiPortSourceRead =
+  | { readonly kind: 'invalid'; readonly message: string }
+  | { readonly kind: 'ok'; readonly source: UiPortSource };
+
+/**
+ * @description True for a path that is relative and stays inside its root: not absolute, no `..`
+ * segment. Also guarded again at resolve time.
+ */
+const isInsideRoot = (path: string): boolean => {
+  return !isAbsolute(path) && !path.split(/[\\/]/).includes('..');
+};
+
+const readUiPortSource = (value: unknown, index: number): UiPortSourceRead => {
+  const name = `uiPort.sources[${index}]`;
+
+  if (!isRecord(value)) {
+    return invalid(`"${name}" must be an object with "file" and "key"`);
+  }
+
+  const { file, key } = value;
+
+  if (!isNonBlank(file) || !isInsideRoot(file)) {
+    return invalid(
+      `"${name}.file" must be a non-empty path relative to the worktree root, without ".."`,
+    );
+  }
+
+  if (!isNonBlank(key) || !ENV_KEY.test(key)) {
+    return invalid(`"${name}.key" must be an env-style identifier`);
+  }
+
+  return { kind: 'ok', source: { file, key } };
+};
+
+type UiPortRead =
+  | { readonly kind: 'invalid'; readonly message: string }
+  | { readonly kind: 'ok'; readonly uiPort: UiPortConfig | undefined };
+
+const readUiPort = (value: unknown): UiPortRead => {
+  if (value === undefined) {
+    return { kind: 'ok', uiPort: undefined };
+  }
+
+  if (!isRecord(value)) {
+    return invalid(`"uiPort" must be an object with "sources"`);
+  }
+
+  const raw = value['sources'];
+
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return invalid(`"uiPort.sources" must be a non-empty array`);
+  }
+
+  const sources: UiPortSource[] = [];
+
+  for (const [index, entry] of raw.entries()) {
+    const read = readUiPortSource(entry, index);
+
+    if (read.kind === 'invalid') {
+      return read;
+    }
+
+    sources.push(read.source);
+  }
+
+  return { kind: 'ok', uiPort: { sources } };
+};
+
 /**
  * @description Parses the optional `uiVerification` block of `.openthrottle/ot-loop.json`
  * (docs/workflows/ot-loop-job.md § 14). Absent yields `absent` (the feature is off); a block that
@@ -310,6 +382,12 @@ export const parseUiVerificationConfig = (
     return migrationsGlob;
   }
 
+  const uiPort = readUiPort(block['uiPort']);
+
+  if (uiPort.kind === 'invalid') {
+    return uiPort;
+  }
+
   const verifyCommand = readOptionalString(
     block['verifyCommand'],
     'verifyCommand',
@@ -330,6 +408,7 @@ export const parseUiVerificationConfig = (
         start: start.commands,
         stop: stop.commands,
       },
+      uiPort: uiPort.uiPort,
       verifyCommand: verifyCommand.value,
     },
     kind: 'ok',

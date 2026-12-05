@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { UI_NO_CREDENTIALS_REASON } from '../../data/ui-verification.ts';
 import type {
   UiServerControllerOptions,
   UiServerPorts,
@@ -20,6 +21,7 @@ const CONFIG: UiVerificationConfig = {
     start: ['start server', 'start ui'],
     stop: ['stop all'],
   },
+  uiPort: { sources: [{ file: '.env', key: 'APP_PORT' }] },
   verifyCommand: 'pnpm run ui:verify --',
 };
 const UI_TASK = { id: 't1', requirements: ['ui: /evals renders'] };
@@ -318,8 +320,11 @@ describe('createUiServerController', () => {
 
       expect(await harness.controller.verificationFor(UI_TASK)).toEqual({
         kind: 'unavailable',
-        reason: 'no sign-in credentials in the job env',
+        reason: UI_NO_CREDENTIALS_REASON,
       });
+      expect(UI_NO_CREDENTIALS_REASON).toContain(
+        'OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD',
+      );
     });
 
     it('is unavailable when the ui port cannot be resolved', async () => {
@@ -330,6 +335,36 @@ describe('createUiServerController', () => {
       expect(harness.calls.some((call) => call.startsWith('start:'))).toBe(
         false,
       );
+    });
+
+    it('says uiPort is not configured when baseUrl needs it and it is absent', async () => {
+      const harness = makeHarness({
+        config: { ...CONFIG, uiPort: undefined },
+      });
+
+      expect(await harness.controller.verificationFor(UI_TASK)).toEqual({
+        kind: 'unavailable',
+        reason: expect.stringContaining('uiVerification.uiPort'),
+      });
+      expect(harness.calls.some((call) => call.startsWith('start:'))).toBe(
+        false,
+      );
+    });
+
+    it('needs no uiPort when baseUrl has no placeholder', async () => {
+      const harness = makeHarness({
+        config: {
+          ...CONFIG,
+          baseUrl: 'http://localhost:3000',
+          uiPort: undefined,
+        },
+      });
+      const verification = await harness.controller.verificationFor(UI_TASK);
+
+      expect(verification).toMatchObject({
+        baseUrl: 'http://localhost:3000',
+        kind: 'available',
+      });
     });
 
     it('is unavailable when the run is cancelled mid-boot', async () => {

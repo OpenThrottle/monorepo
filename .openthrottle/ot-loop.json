@@ -28,6 +28,12 @@
       "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
       "stop": ["pnpm worktree:serve --stop"]
     },
+    "uiPort": {
+      "sources": [
+        { "file": ".env", "key": "OPENTHROTTLE_DEVELOPER_PORT" },
+        { "file": ".worktree-ports", "key": "OT_PORT_BASE" }
+      ]
+    },
     "verifyCommand": "pnpm run ui:verify --"
   }
 }
