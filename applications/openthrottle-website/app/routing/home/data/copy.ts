@@ -65,7 +65,7 @@ export const APEX_HERO = {
     note: 'early access on macOS',
   },
   lede: `OpenThrottle is a Mac app that puts the agent CLIs you already pay for, like Claude Code and Codex, in a loop. Give it a plan and the loop works through its tasks one at a time in the plan's own worktree, checking and committing each before the next, so a run keeps going long after you've walked away.`,
-  requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
+  requirements: `macOS 14 or later · Apple silicon · iPhone companion coming soon`,
   sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
   /**
    * The share card's headline. It is seen on its own, so it names the agents
@@ -133,7 +133,7 @@ export const APEX_SETUP = {
   lede: `Everything Apex puts on your Mac fits in the list beside the window, and you only ever open one of them. Removing it means dragging the app to the Bin and deleting one folder.`,
   parts: [
     {
-      body: `Native on macOS, with an iPhone companion. Not a browser tab in a frame.`,
+      body: `Native on macOS, with an iPhone companion coming soon. Not a browser tab in a frame.`,
       name: 'OpenThrottle.app',
       title: 'The app',
     },
@@ -242,7 +242,7 @@ export const APEX_VIGNETTES = {
     },
   },
   phone: {
-    body: `Pair the iPhone app with a QR code. Follow a run and approve the push from wherever you are.`,
+    body: `Coming soon: pair the iPhone app with a QR code, then follow a run and approve the push from wherever you are.`,
     caption: { first: 'Scan once.', second: 'No account.' },
     heading: 'Your phone comes along',
   },
@@ -253,7 +253,7 @@ export const APEX_FAQ = {
   kicker: 'Questions',
   questions: [
     {
-      answer: `No. Apex runs the agent CLIs you have already signed in to, and pairing your phone is a QR code. There is nothing to sign up for.`,
+      answer: `No. Apex runs the agent CLIs you have already signed in to. There is nothing to sign up for.`,
       question: 'Do I need an account?',
     },
     {
@@ -261,7 +261,7 @@ export const APEX_FAQ = {
       question: 'Which agents does it run?',
     },
     {
-      answer: `Not today. Apex needs Apple silicon and macOS 14 or later. The iPhone companion needs iOS 17.`,
+      answer: `Not today. Apex needs Apple silicon and macOS 14 or later. The iPhone companion, coming soon, will need iOS 17.`,
       question: 'Does it run on an Intel Mac?',
     },
     {
