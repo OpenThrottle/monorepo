@@ -64,7 +64,7 @@ export const APEX_HERO = {
     brand: 'OpenThrottle',
     note: 'early access on macOS',
   },
-  lede: `OpenThrottle is a Mac app that runs Claude Code, Codex and the other agent CLIs you already pay for through your plan, one task at a time. Each task runs in its own worktree and gets checked and committed before the next one starts.`,
+  lede: `OpenThrottle is a Mac app that hands your plan to Claude Code, Codex or any other agent CLI you already pay for, and works through it one task at a time. Each plan runs in its own worktree, and every task is checked and committed before the next one starts.`,
   requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
   sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
   /**
@@ -282,6 +282,6 @@ export const APEX_CLOSE = {
 } as const;
 
 export const APEX_META = {
-  description: `OpenThrottle Apex is a native Mac app that runs Claude Code, Codex and the other agent CLIs you already pay for through your plan, one task at a time, and every commit names the plan behind it.`,
+  description: `OpenThrottle Apex is a native Mac app that hands your plan to Claude Code, Codex or any other agent CLI you already pay for, works through it one task at a time, and names the plan behind every commit.`,
   title: `OpenThrottle Apex · Your agents need a plan, not a babysitter`,
 } as const;
