@@ -115,7 +115,7 @@ const renderDialLabels = (): string => {
 };
 
 const renderCard = (fontFaces: string, apexTokens: string): string => {
-  const { kicker, requirements, shareHeadline: headline } = APEX_HERO;
+  const { kicker, requirements, shareHeadline } = APEX_HERO;
   const { startDegrees } = HERO_DIAL;
   const { lap, speed, sweepDegrees } = HERO_RESTING_FRAME;
 
@@ -145,7 +145,7 @@ h1 > span { display: block; text-wrap: balance; }
 .loop > span { color: var(--apex-paper); }
 </style></head><body><div class="card">
 <div class="brand">${renderMark()}<span>${BRAND_LOGO.first}<span class="accent">${BRAND_LOGO.second}</span></span><span class="badge">${kicker.badge}</span></div>
-<h1><span>${headline.first}<span class="dot">.</span></span><span>${headline.second}<span class="dot">.</span></span></h1>
+<h1><span>${shareHeadline.first}<span class="dot">.</span></span><span>${shareHeadline.second}<span class="dot">.</span></span></h1>
 <div class="dial">${renderDialLayers()}<div class="needle"><span class="knob"></span></div>${renderDialLabels()}<span class="unit">${APEX_DIAL.unit}</span><div class="readout"><span class="speed">${speed}</span><div class="loop">${APEX_DIAL.loop} <span>${lap}</span></div></div></div>
 <div class="meta">${requirements}</div>
 </div></body></html>`;
