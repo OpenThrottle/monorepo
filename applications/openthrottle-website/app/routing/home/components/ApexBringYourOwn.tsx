@@ -1,6 +1,7 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { KICKER_ICONS } from '~/routing/home/config/kicker-icons';
 import { APEX_BYO } from '~/routing/home/data/copy';
 import { formatOrdinal } from '~/routing/home/utils/format';
 
@@ -57,7 +58,7 @@ export const ApexBringYourOwn = (
       innerClassName="flex flex-wrap items-center gap-x-20 gap-y-12"
     >
       <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-5">
-        <ApexKicker>{kicker}</ApexKicker>
+        <ApexKicker icon={KICKER_ICONS.byo}>{kicker}</ApexKicker>
         <ApexHeading level="h2">{heading}</ApexHeading>
         <p className="text-apex-paper/70 m-0 max-w-[31em] text-[16.5px] text-pretty md:text-[18px]">
           {lede}

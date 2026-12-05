@@ -1,6 +1,7 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { KICKER_ICONS } from '~/routing/home/config/kicker-icons';
 import type { APEX_PRODUCT } from '~/routing/home/data/copy';
 import { formatOrdinal } from '~/routing/home/utils/format';
 
@@ -64,7 +65,7 @@ export const ApexProductRow = (
         shot={row.shot}
       />
       <div className="flex min-w-0 flex-col gap-[18px] md:flex-1">
-        <ApexKicker>{row.kicker}</ApexKicker>
+        <ApexKicker icon={KICKER_ICONS[row.shot]}>{row.kicker}</ApexKicker>
         <ApexHeading level="h3">{row.heading}</ApexHeading>
         <p className="text-apex-paper/70 m-0 text-[16.5px] text-pretty md:text-[17px]">
           {row.body}

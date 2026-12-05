@@ -1,6 +1,7 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { KICKER_ICONS } from '~/routing/home/config/kicker-icons';
 import { APEX_SETUP } from '~/routing/home/data/copy';
 
 import { ApexHeading } from './ApexHeading';
@@ -56,7 +57,7 @@ export const ApexSetup = (props: ApexSetupProps): React.ReactElement => {
       innerClassName="flex flex-col gap-10 md:gap-[60px]"
     >
       <div className="flex max-w-[46em] flex-col gap-5">
-        <ApexKicker>{kicker}</ApexKicker>
+        <ApexKicker icon={KICKER_ICONS.setup}>{kicker}</ApexKicker>
         <ApexHeading level="h2">{heading}</ApexHeading>
         <p className="text-apex-paper/70 m-0 max-w-[34em] text-[16.5px] text-pretty md:text-[18px]">
           {lede}

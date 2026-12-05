@@ -7,6 +7,7 @@ import {
 } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { KICKER_ICONS } from '~/routing/home/config/kicker-icons';
 import { APEX_FAQ } from '~/routing/home/data/copy';
 
 import { ApexHeading } from './ApexHeading';
@@ -58,7 +59,7 @@ export const ApexFaq = (props: ApexFaqProps): React.ReactElement => {
       innerClassName="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-24"
     >
       <div className="flex min-w-0 flex-col gap-5 lg:flex-[1_1_300px]">
-        <ApexKicker>{kicker}</ApexKicker>
+        <ApexKicker icon={KICKER_ICONS.faq}>{kicker}</ApexKicker>
         <ApexHeading level="h2">{heading}</ApexHeading>
       </div>
       <Accordion
