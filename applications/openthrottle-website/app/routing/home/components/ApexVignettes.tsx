@@ -1,6 +1,7 @@
 import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
+import { ApexQrMark } from '~/routing/home/components/ApexQrMark';
 import { APEX_VIGNETTES } from '~/routing/home/data/copy';
 
 export interface ApexVignettesProps {
@@ -22,13 +23,6 @@ export const ApexVignettes = (
   // Setup
   const { approval, commits, phone } = APEX_VIGNETTES;
   const card = `bg-apex-ink-card border-apex-paper/10 flex min-h-[290px] min-w-0 flex-col gap-[22px] rounded-[22px] border p-7`;
-  const qrStyle: React.CSSProperties = {
-    backgroundColor: 'var(--apex-paper)',
-    backgroundImage: `radial-gradient(var(--apex-ink-raised) 46%, transparent 48%), linear-gradient(var(--apex-ink-raised), var(--apex-ink-raised)), linear-gradient(var(--apex-ink-raised), var(--apex-ink-raised)), linear-gradient(var(--apex-ink-raised), var(--apex-ink-raised))`,
-    backgroundPosition: '0 0, 0 0, 100% 0, 0 100%',
-    backgroundRepeat: 'repeat, no-repeat, no-repeat, no-repeat',
-    backgroundSize: '6px 6px, 20px 20px, 20px 20px, 20px 20px',
-  };
 
   // Handlers
 
@@ -87,9 +81,9 @@ export const ApexVignettes = (
         <div className="flex items-center gap-[18px]">
           <div
             aria-hidden="true"
-            className="bg-apex-paper size-[84px] flex-none rounded-xl p-[9px]"
+            className="bg-apex-paper size-[108px] flex-none rounded-2xl p-2"
           >
-            <div className="size-full" style={qrStyle} />
+            <ApexQrMark className="size-full" />
           </div>
           <p className="text-apex-paper/80 m-0 text-[15px] leading-[1.4]">
             {phone.caption.first}
