@@ -282,6 +282,6 @@ export const APEX_CLOSE = {
 } as const;
 
 export const APEX_META = {
-  description: `OpenThrottle Apex is a native Mac app that hands your plan to Claude Code, Codex or any other agent CLI you already pay for, works through it one task at a time, and names the plan behind every commit.`,
+  description: `OpenThrottle Apex is a native Mac app that puts Claude Code, Codex and the other agent CLIs you already pay for in a loop. Give it a plan and the loop works through its tasks one at a time, checking and committing each, so a run keeps going after you walk away.`,
   title: `OpenThrottle Apex · Your agents need a plan, not a babysitter`,
 } as const;
