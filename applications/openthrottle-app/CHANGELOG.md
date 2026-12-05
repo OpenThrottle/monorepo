@@ -1,3 +1,7 @@
+## 3.1.0 (2026-12-05)
+
+This was a version bump only for openthrottle-app to align it with other projects, there were no code changes.
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features

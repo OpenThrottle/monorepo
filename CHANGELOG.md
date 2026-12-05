@@ -1,3 +1,23 @@
+## 6.1.0 (2026-12-05)
+
+| Project                  | From  | To        |
+| ------------------------ | ----- | --------- |
+| `monorepo`               | 6.0.0 | **6.1.0** |
+| `openthrottle-admin`     | 3.0.0 | **3.1.0** |
+| `openthrottle-app`       | 3.0.0 | **3.1.0** |
+| `openthrottle-cms`       | 3.0.0 | **3.1.0** |
+| `openthrottle-developer` | 3.0.0 | **3.1.0** |
+| `openthrottle-server`    | 3.0.0 | **3.1.0** |
+| `openthrottle-website`   | 3.0.0 | **3.1.0** |
+
+### 🚀 Features
+
+- **openthrottle-agentic-loop:** let headless ot loop workers verify ui changes in a browser ([#1052](https://github.com/OpenThrottle/monorepo/pull/1052))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 6.0.0 (2026-11-30)
 
 ### 🚀 Features
