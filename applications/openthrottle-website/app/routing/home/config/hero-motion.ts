@@ -46,7 +46,7 @@ export type HeroMotionValue = (typeof HERO_MOTION)[HeroMotionKey];
  * shown before the lap starts and whenever motion is reduced.
  */
 export const HERO_RESTING_FRAME = {
-  lap: 1,
+  lap: 44,
   speed: 210,
   sweepDegrees: 236.2,
 } as const;

@@ -40,15 +40,16 @@ export const getLapAnimation = (name: string): string => {
 
 /**
  * @description The LOOP counter: one count each time the rider passes an
- * apex. It rests on 1, steps as the first apex is reached, then once per
- * apex (they are evenly spaced round the lap) until it wraps at `maxCount`.
+ * apex. It rests on the resting frame's lap, steps as the first apex is
+ * reached, then once per apex (they are evenly spaced round the lap) until
+ * it wraps at `maxCount`.
  * No fill mode, so the resting value shows until the first apex.
  */
 export const getLapCounterAnimation = (): string => {
   const { delaySeconds, durationSeconds, maxCount } = HERO_LAP;
   const firstApex = HERO_TRACK_APEXES[0]?.at ?? 0;
   const stepSeconds = durationSeconds / HERO_TRACK_APEXES.length;
-  const steps = maxCount - 1;
+  const steps = maxCount - HERO_RESTING_FRAME.lap;
   const total = (stepSeconds * steps).toFixed(3);
   const delay = (delaySeconds + (durationSeconds * firstApex) / 100).toFixed(3);
 
