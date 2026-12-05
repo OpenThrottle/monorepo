@@ -64,7 +64,7 @@ export const APEX_HERO = {
     brand: 'OpenThrottle',
     note: 'early access on macOS',
   },
-  lede: `OpenThrottle is a Mac app that hands your plan to Claude Code, Codex or any other agent CLI you already pay for, and works through it one task at a time. Each plan runs in its own worktree, and every task is checked and committed before the next one starts.`,
+  lede: `OpenThrottle is a Mac app that puts the agent CLIs you already pay for, like Claude Code and Codex, in a loop. Give it a plan and the loop works through its tasks one at a time in the plan's own worktree, checking and committing each before the next, so a run keeps going long after you've walked away.`,
   requirements: `macOS 14 or later · Apple silicon · iPhone companion included`,
   sceneLabel: `A figure of eight circuit, the infinity sign, laid flat and seen in perspective, with a speedometer above it. A rider laps the circuit without stopping; the needle falls under braking into each tight end, then sweeps back up as the rider accelerates out of the apex.`,
   /**
