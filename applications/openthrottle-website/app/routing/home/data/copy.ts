@@ -167,16 +167,41 @@ export const APEX_BYO = {
   lede: `Apex does not resell tokens or sit between you and your provider. It drives the agent CLIs you have already signed in to, so the work runs on your own plan or API key, with the models you choose.`,
   note: 'Tokens are billed by your provider, on the plan you already have.',
   /**
-   * The per-thread picker. Claude Code's models are the Claude driver's
-   * aliases; the other CLIs report their models at run time, so the page
-   * offers their default. Efforts are the drivers' shared levels.
+   * The per-thread picker, with each agent's models as the app lists them.
+   * Efforts are the drivers' shared levels.
    */
   picker: {
     agents: [
       { models: ['Opus', 'Fable', 'Sonnet', 'Haiku'], name: 'Claude Code' },
-      { models: ['Default'], name: 'Codex' },
-      { models: ['Default'], name: 'Copilot' },
-      { models: ['Default'], name: 'OpenCode' },
+      {
+        models: ['GPT-6-Luna', 'GPT-5.6-Terra', 'GPT-5.6-Luna'],
+        name: 'Codex',
+      },
+      {
+        models: [
+          'Auto',
+          'Composer 2.5',
+          'Claude Opus 5.5 High',
+          'Claude Sonnet 5.5 High',
+          'Claude Fable 5.2 High',
+          'GPT-5.6 Sol High',
+          'Codex 5.3',
+          'Gemini 4 Hydrogen High',
+          'Grok 4.7 High',
+        ],
+        name: 'Cursor',
+      },
+      {
+        models: [
+          'Big Pickle',
+          'DeepSeek V4.1 Flash (free)',
+          'MiMo V2.6 Flash (free)',
+          'Nemotron 3.5 Super VL (free)',
+        ],
+        name: 'OpenCode',
+      },
+      { models: ['Auto'], name: 'GitHub Copilot' },
+      { models: ['Gemini 4 Hydrogen'], name: 'Antigravity' },
     ],
     efforts: ['low', 'medium', 'high', 'extra high', 'max'],
     initialEffort: 'medium',

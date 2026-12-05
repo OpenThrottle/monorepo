@@ -67,6 +67,34 @@ describe('ApexThreadPicker Component', () => {
     });
   });
 
+  describe.each(agents.map((agent) => [agent.name, agent] as const))(
+    'with %s picked',
+    (_name, agent) => {
+      test("offers that agent's models under a Model heading", async () => {
+        const user = userEvent.setup();
+
+        await user.click(
+          component.getByRole('combobox', { name: labels.agent }),
+        );
+        await user.click(
+          await component.findByRole('option', { name: agent.name }),
+        );
+        await user.click(
+          component.getByRole('combobox', { name: labels.model }),
+        );
+
+        const options = await component.findAllByRole('option');
+
+        expect(options.map((option) => option.textContent)).toEqual([
+          ...agent.models,
+        ]);
+        expect(
+          component.getByText(labels.model, { selector: '[role="group"] > *' }),
+        ).toBeInTheDocument();
+      });
+    },
+  );
+
   test('lists every effort level', async () => {
     const user = userEvent.setup();
 

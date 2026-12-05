@@ -2,7 +2,9 @@ import {
   cn,
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@openthrottle/react-router-shadcn';
@@ -16,7 +18,7 @@ export interface ApexThreadPickerProps {
 
 /**
  * @description The per-thread agent, model and effort picker, as the app
- * shows it. Each is a real select; picking another agent swaps the model
+ * shows it, with each agent's models as the app lists them. Each is a real select; picking another agent swaps the model
  * list to that agent's and keeps the model when the new list has it.
  */
 export const ApexThreadPicker = (
@@ -38,6 +40,7 @@ export const ApexThreadPicker = (
   const trigger = `border-apex-paper/16 bg-apex-paper/4 h-auto w-auto gap-[7px] rounded-[9px] px-3 py-2 text-[14px] font-medium focus:ring-offset-0 [&>svg]:opacity-60`;
 
   const menu = `bg-apex-ink-raised text-apex-paper border-apex-paper/14 font-body rounded-[11px] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]`;
+  const heading = `text-apex-paper/45 pt-1 pb-1 text-[12px] font-medium`;
   const item = `focus:bg-apex-paper/8 focus:text-apex-paper rounded-[7px] py-2 text-[14px]`;
 
   // Handlers
@@ -81,7 +84,12 @@ export const ApexThreadPicker = (
         >
           <SelectValue>{value}</SelectValue>
         </SelectTrigger>
-        <SelectContent className={menu}>{items}</SelectContent>
+        <SelectContent className={menu}>
+          <SelectGroup>
+            <SelectLabel className={heading}>{name}</SelectLabel>
+            {items}
+          </SelectGroup>
+        </SelectContent>
       </Select>
     );
   };
