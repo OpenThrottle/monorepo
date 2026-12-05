@@ -35,6 +35,11 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 // packages/agentic-hooks/src/scripts/cursor-bash-guard.ts
 var import_node_fs = __toESM(require("node:fs"), 1);
 
+// packages/nodejs-utils/src/utils/guards.ts
+var isRecord = (value) => {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+};
+
 // packages/agentic-hooks/src/utils/logging.ts
 var logHookError = (message, err) => {
   try {
@@ -45,11 +50,6 @@ var logHookError = (message, err) => {
     );
   } catch {
   }
-};
-
-// packages/nodejs-utils/src/utils/guards.ts
-var isRecord = (value) => {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
 // packages/agentic-hooks/src/utils/bash-guard-types.ts

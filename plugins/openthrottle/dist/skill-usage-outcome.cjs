@@ -45,6 +45,16 @@ var import_node_fs = __toESM(require("node:fs"), 1);
 var import_node_os = __toESM(require("node:os"), 1);
 var import_node_path = __toESM(require("node:path"), 1);
 
+// packages/nodejs-utils/src/utils/errors.ts
+var toErrorMessage = (error) => {
+  return error instanceof Error ? error.message : String(error);
+};
+
+// packages/nodejs-utils/src/utils/guards.ts
+var isRecord = (value) => {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+};
+
 // packages/agentic-hooks/src/utils/logging.ts
 var logHookError = (message, err) => {
   try {
@@ -68,6 +78,7 @@ var OT_MARKER_REL = import_node_path.default.join(
 );
 var OT_MARKER_NAME = "openthrottle-server";
 var checkoutCache = /* @__PURE__ */ new Map();
+var GIT_PROBE_TIMEOUT_MS = 5e3;
 var isOpenThrottleCheckout = (repoRoot) => {
   if (!repoRoot) {
     return false;
@@ -95,7 +106,7 @@ var resolveGitBranch = (repoRoot) => {
       cwd: repoRoot,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-      timeout: 2e3
+      timeout: GIT_PROBE_TIMEOUT_MS
     }).trim();
   } catch {
     return "";
@@ -259,16 +270,6 @@ var startCorrelationKey = (entry) => {
   const startedAt = typeof entry?.started_at === "string" ? entry.started_at : "";
   const disc = toolUseId || startedAt;
   return `${sid}::${skill}::${disc}`;
-};
-
-// packages/nodejs-utils/src/utils/errors.ts
-var toErrorMessage = (error) => {
-  return error instanceof Error ? error.message : String(error);
-};
-
-// packages/nodejs-utils/src/utils/guards.ts
-var isRecord = (value) => {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
 // packages/agentic-hooks/src/config/isTelemetryDisabled.ts

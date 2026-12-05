@@ -40,6 +40,16 @@ var import_node_fs = __toESM(require("node:fs"), 1);
 var import_node_os = __toESM(require("node:os"), 1);
 var import_node_path = __toESM(require("node:path"), 1);
 
+// packages/nodejs-utils/src/utils/errors.ts
+var toErrorMessage = (error) => {
+  return error instanceof Error ? error.message : String(error);
+};
+
+// packages/nodejs-utils/src/utils/guards.ts
+var isRecord = (value) => {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+};
+
 // packages/agentic-hooks/src/utils/logging.ts
 var logHookError = (message, err) => {
   try {
@@ -203,16 +213,6 @@ var resolveAuthToken = (repoRoot, options) => {
     }
     return null;
   }) ?? "";
-};
-
-// packages/nodejs-utils/src/utils/errors.ts
-var toErrorMessage = (error) => {
-  return error instanceof Error ? error.message : String(error);
-};
-
-// packages/nodejs-utils/src/utils/guards.ts
-var isRecord = (value) => {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
 // packages/agentic-hooks/src/data/graphql.ts

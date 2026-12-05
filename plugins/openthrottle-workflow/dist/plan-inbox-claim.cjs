@@ -43,6 +43,16 @@ var import_node_fs = __toESM(require("node:fs"), 1);
 var import_node_os = __toESM(require("node:os"), 1);
 var import_node_path = __toESM(require("node:path"), 1);
 
+// packages/nodejs-utils/src/utils/errors.ts
+var toErrorMessage = (error) => {
+  return error instanceof Error ? error.message : String(error);
+};
+
+// packages/nodejs-utils/src/utils/guards.ts
+var isRecord = (value) => {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+};
+
 // packages/agentic-hooks/src/utils/logging.ts
 var logHookError = (message, err) => {
   try {
@@ -215,16 +225,6 @@ var resolveTelemetryDir = () => {
 };
 var sanitizeSessionId = (sessionId) => {
   return String(sessionId).replace(/[^A-Za-z0-9._-]/g, "-");
-};
-
-// packages/nodejs-utils/src/utils/errors.ts
-var toErrorMessage = (error) => {
-  return error instanceof Error ? error.message : String(error);
-};
-
-// packages/nodejs-utils/src/utils/guards.ts
-var isRecord = (value) => {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
 // packages/agentic-hooks/src/data/graphql.ts
