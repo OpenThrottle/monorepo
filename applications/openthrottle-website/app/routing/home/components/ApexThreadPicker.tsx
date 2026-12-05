@@ -17,9 +17,10 @@ export interface ApexThreadPickerProps {
 }
 
 /**
- * @description The per-thread agent, model and effort picker, as the app
- * shows it, with each agent's models as the app lists them. Each is a real select; picking another agent swaps the model
- * list to that agent's and keeps the model when the new list has it.
+ * @description The per-thread agent, model and effort picker, as the Mac
+ * app shows it. Picking another agent swaps in its models and efforts,
+ * keeping the current choice when the new list has it; an agent with no
+ * efforts leaves the Effort select empty and disabled.
  */
 export const ApexThreadPicker = (
   props: ApexThreadPickerProps,
@@ -27,10 +28,10 @@ export const ApexThreadPicker = (
   const { className } = props;
 
   // Hooks
-  const { agents, efforts, initialEffort, label, labels } = APEX_BYO.picker;
+  const { agents, defaultEffort, label, labels } = APEX_BYO.picker;
   const [agentName, setAgentName] = React.useState<string>(agents[0].name);
   const [model, setModel] = React.useState<string>(agents[0].models[0]);
-  const [effort, setEffort] = React.useState<string>(initialEffort);
+  const [effort, setEffort] = React.useState<string>(defaultEffort);
 
   // Setup
   const agent =
@@ -53,9 +54,16 @@ export const ApexThreadPicker = (
         return candidate === model;
       }) ?? false;
 
+    const nextEfforts: readonly string[] = next?.efforts ?? [];
+
     setAgentName(value);
     if (!keepsModel && next) {
       setModel(next.models[0]);
+    }
+    if (!nextEfforts.includes(effort)) {
+      const fallback = nextEfforts.includes(defaultEffort) ? defaultEffort : '';
+
+      setEffort(nextEfforts[0] === undefined ? '' : fallback);
     }
   };
 
@@ -74,7 +82,11 @@ export const ApexThreadPicker = (
     ));
 
     return (
-      <Select onValueChange={onChange} value={value}>
+      <Select
+        disabled={options.length === 0}
+        onValueChange={onChange}
+        value={value}
+      >
         <SelectTrigger
           aria-label={name}
           className={cn(
@@ -82,7 +94,9 @@ export const ApexThreadPicker = (
             isPrimary ? 'text-apex-paper' : 'text-apex-paper/80',
           )}
         >
-          <SelectValue>{value}</SelectValue>
+          <SelectValue placeholder={name}>
+            {value === '' ? name : value}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent className={menu}>
           <SelectGroup>
@@ -117,7 +131,7 @@ export const ApexThreadPicker = (
         true,
       )}
       {renderSelect(labels.model, model, agent.models, setModel, false)}
-      {renderSelect(labels.effort, effort, efforts, setEffort, false)}
+      {renderSelect(labels.effort, effort, agent.efforts, setEffort, false)}
     </div>
   );
 };

@@ -155,7 +155,7 @@ export const APEX_BYO = {
     agents: [
       { command: 'claude', name: 'Claude Code', plan: 'Claude Max' },
       { command: 'codex', name: 'Codex', plan: 'ChatGPT plan' },
-      { command: 'copilot', name: 'Copilot', plan: 'GitHub Copilot' },
+      { command: 'copilot', name: 'GitHub Copilot', plan: 'Copilot plan' },
       { command: 'opencode', name: 'OpenCode', plan: 'Your API key' },
     ],
     heading: 'Found on this Mac',
@@ -167,17 +167,25 @@ export const APEX_BYO = {
   lede: `Apex does not resell tokens or sit between you and your provider. It drives the agent CLIs you have already signed in to, so the work runs on your own plan or API key, with the models you choose.`,
   note: 'Tokens are billed by your provider, on the plan you already have.',
   /**
-   * The per-thread picker, with each agent's models as the app lists them.
-   * Efforts are the drivers' shared levels.
+   * The per-thread picker, as the Mac app offers it: each agent with the
+   * models and effort levels its driver lists. Cursor, GitHub Copilot and
+   * OpenCode list no efforts (the model carries it), so their Effort select
+   * is empty and disabled, as in the app.
    */
   picker: {
     agents: [
-      { models: ['Opus', 'Fable', 'Sonnet', 'Haiku'], name: 'Claude Code' },
       {
+        efforts: ['low', 'medium', 'high', 'xhigh', 'max'],
+        models: ['Opus', 'Sonnet', 'Fable'],
+        name: 'Claude Code',
+      },
+      {
+        efforts: ['low', 'medium', 'high', 'xhigh', 'max'],
         models: ['GPT-6-Luna', 'GPT-5.6-Terra', 'GPT-5.6-Luna'],
         name: 'Codex',
       },
       {
+        efforts: [],
         models: [
           'Auto',
           'Composer 2.5',
@@ -192,6 +200,7 @@ export const APEX_BYO = {
         name: 'Cursor',
       },
       {
+        efforts: [],
         models: [
           'Big Pickle',
           'DeepSeek V4.1 Flash (free)',
@@ -200,11 +209,14 @@ export const APEX_BYO = {
         ],
         name: 'OpenCode',
       },
-      { models: ['Auto'], name: 'GitHub Copilot' },
-      { models: ['Gemini 4 Hydrogen'], name: 'Antigravity' },
+      { efforts: [], models: ['Auto'], name: 'GitHub Copilot' },
+      {
+        efforts: ['low', 'medium', 'high', 'xhigh'],
+        models: ['Gemini 4 Hydrogen'],
+        name: 'Antigravity',
+      },
     ],
-    efforts: ['low', 'medium', 'high', 'extra high', 'max'],
-    initialEffort: 'medium',
+    defaultEffort: 'medium',
     label: 'This thread runs on',
     labels: { agent: 'Agent', effort: 'Effort', model: 'Model' },
   },

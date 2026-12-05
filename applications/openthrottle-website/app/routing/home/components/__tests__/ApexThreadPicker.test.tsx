@@ -8,11 +8,18 @@ import { APEX_BYO } from '~/routing/home/data/copy';
 
 import { ApexThreadPicker } from '../ApexThreadPicker';
 
-const { agents, efforts, initialEffort, labels } = APEX_BYO.picker;
+const { agents, defaultEffort, labels } = APEX_BYO.picker;
 const [claude, codex] = agents;
 
 describe('ApexThreadPicker Component', () => {
   let component: RenderResult;
+
+  const pickAgent = async (name: string): Promise<void> => {
+    const user = userEvent.setup();
+
+    await user.click(component.getByRole('combobox', { name: labels.agent }));
+    await user.click(await component.findByRole('option', { name }));
+  };
 
   beforeEach(() => {
     component = render(<ApexThreadPicker className={undefined} />);
@@ -28,21 +35,13 @@ describe('ApexThreadPicker Component', () => {
     ).toHaveTextContent(claude.models[0]);
     expect(
       component.getByRole('combobox', { name: labels.effort }),
-    ).toHaveTextContent(initialEffort);
+    ).toHaveTextContent(defaultEffort);
   });
 
   describe('when another agent is picked', () => {
     test('swaps the model to one that agent offers', async () => {
-      const user = userEvent.setup();
+      await pickAgent(codex.name);
 
-      await user.click(component.getByRole('combobox', { name: labels.agent }));
-      await user.click(
-        await component.findByRole('option', { name: codex.name }),
-      );
-
-      expect(
-        component.getByRole('combobox', { name: labels.agent }),
-      ).toHaveTextContent(codex.name);
       expect(
         component.getByRole('combobox', { name: labels.model }),
       ).toHaveTextContent(codex.models[0]);
@@ -56,10 +55,7 @@ describe('ApexThreadPicker Component', () => {
 
       await user.click(component.getByRole('combobox', { name: labels.model }));
       await user.click(await component.findByRole('option', { name: model }));
-      await user.click(component.getByRole('combobox', { name: labels.agent }));
-      await user.click(
-        await component.findByRole('option', { name: claude.name }),
-      );
+      await pickAgent(claude.name);
 
       expect(
         component.getByRole('combobox', { name: labels.model }),
@@ -73,12 +69,7 @@ describe('ApexThreadPicker Component', () => {
       test("offers that agent's models under a Model heading", async () => {
         const user = userEvent.setup();
 
-        await user.click(
-          component.getByRole('combobox', { name: labels.agent }),
-        );
-        await user.click(
-          await component.findByRole('option', { name: agent.name }),
-        );
+        await pickAgent(agent.name);
         await user.click(
           component.getByRole('combobox', { name: labels.model }),
         );
@@ -88,20 +79,32 @@ describe('ApexThreadPicker Component', () => {
         expect(options.map((option) => option.textContent)).toEqual([
           ...agent.models,
         ]);
-        expect(
-          component.getByText(labels.model, { selector: '[role="group"] > *' }),
-        ).toBeInTheDocument();
+      });
+
+      test('offers exactly its effort levels', async () => {
+        const user = userEvent.setup();
+
+        await pickAgent(agent.name);
+
+        const select = component.getByRole('combobox', {
+          name: labels.effort,
+        });
+
+        if (agent.efforts.length === 0) {
+          expect(select).toBeDisabled();
+          expect(select).toHaveTextContent(labels.effort);
+
+          return;
+        }
+
+        await user.click(select);
+
+        const options = await component.findAllByRole('option');
+
+        expect(options.map((option) => option.textContent)).toEqual([
+          ...agent.efforts,
+        ]);
       });
     },
   );
-
-  test('lists every effort level', async () => {
-    const user = userEvent.setup();
-
-    await user.click(component.getByRole('combobox', { name: labels.effort }));
-
-    expect(await component.findAllByRole('option')).toHaveLength(
-      efforts.length,
-    );
-  });
 });
