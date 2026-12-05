@@ -160,6 +160,7 @@ docker compose up -d
 #     cd /opt/openthrottle
 #     OPENTHROTTLE_MCP_AUTH_TOKEN='ot_sa_...' \
 #     OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD='...' \
+#     OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD='...' \
 #       docker compose run --rm bootstrap
 #
 # Idempotent, and safe to run before every token is decided — bootstrap logs

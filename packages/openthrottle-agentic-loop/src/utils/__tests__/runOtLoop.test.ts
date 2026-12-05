@@ -609,6 +609,7 @@ describe('runOtLoop ui verification', () => {
     evidenceRelativeDir: '.ot-loop/evidence/1',
     kind: 'available',
     storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+    verifyCommand: undefined,
   } as const;
 
   it('hands each attempt the controller answer for its task', async () => {

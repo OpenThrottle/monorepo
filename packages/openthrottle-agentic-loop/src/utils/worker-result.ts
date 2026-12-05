@@ -243,7 +243,7 @@ const parseVerification = (
  */
 export const parseWorkerResult = (
   raw: string | undefined,
-  worktreeRoot?: string,
+  worktreeRoot: string | undefined,
 ): WorkerResultRead => {
   if (raw === undefined) {
     return { kind: 'missing' };

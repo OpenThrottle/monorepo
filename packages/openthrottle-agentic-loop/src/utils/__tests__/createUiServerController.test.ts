@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { UI_NO_CREDENTIALS_REASON } from '../../data/ui-verification.ts';
 import type {
   UiServerControllerOptions,
   UiServerPorts,
@@ -13,8 +14,15 @@ const GREEN: CommandSequenceResult = { kind: 'green' };
 const CONFIG: UiVerificationConfig = {
   auth: { kind: 'form', path: '/auth' },
   baseUrl: 'http://localhost:{uiPort}',
+  migrationsGlob: 'databases/*/migrations/**',
   readyPath: '/',
-  serve: { start: ['start server', 'start ui'], stop: ['stop all'] },
+  serve: {
+    isolate: 'pnpm worktree:db isolate',
+    start: ['start server', 'start ui'],
+    stop: ['stop all'],
+  },
+  uiPort: { sources: [{ file: '.env', key: 'APP_PORT' }] },
+  verifyCommand: 'pnpm run ui:verify --',
 };
 const UI_TASK = { id: 't1', requirements: ['ui: /evals renders'] };
 const PLAIN_TASK = { id: 't2', requirements: ['tests pass'] };
@@ -142,6 +150,7 @@ describe('createUiServerController', () => {
         evidenceRelativeDir: '.ot-loop/evidence/t1',
         kind: 'available',
         storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+        verifyCommand: 'pnpm run ui:verify --',
       });
       expect(harness.calls).toEqual([
         'migration-check',
@@ -235,6 +244,43 @@ describe('createUiServerController', () => {
     });
   });
 
+  describe('a repo without isolation config', () => {
+    it.each([
+      [
+        'serve.isolate',
+        { ...CONFIG, serve: { ...CONFIG.serve, isolate: undefined } },
+      ],
+      ['migrationsGlob', { ...CONFIG, migrationsGlob: undefined }],
+    ])(
+      'never checks for or isolates on a migration without %s',
+      async (_name, config) => {
+        const harness = makeHarness({ addsMigration: true, config });
+
+        await harness.controller.verificationFor(UI_TASK);
+
+        expect(
+          harness.calls.filter((call) => {
+            return call === 'migration-check' || call.startsWith('start:');
+          }),
+        ).toEqual(['start:start server|start ui']);
+      },
+    );
+
+    it('carries verifyCommand (or its absence) to the worker', async () => {
+      const withCommand = makeHarness();
+      const without = makeHarness({
+        config: { ...CONFIG, verifyCommand: undefined },
+      });
+
+      expect(
+        await withCommand.controller.verificationFor(UI_TASK),
+      ).toMatchObject({ verifyCommand: 'pnpm run ui:verify --' });
+      expect(await without.controller.verificationFor(UI_TASK)).toMatchObject({
+        verifyCommand: undefined,
+      });
+    });
+  });
+
   describe('failures never fail the run', () => {
     it('is unavailable when a start command fails', async () => {
       const harness = makeHarness({
@@ -274,8 +320,11 @@ describe('createUiServerController', () => {
 
       expect(await harness.controller.verificationFor(UI_TASK)).toEqual({
         kind: 'unavailable',
-        reason: 'no sign-in credentials in the job env',
+        reason: UI_NO_CREDENTIALS_REASON,
       });
+      expect(UI_NO_CREDENTIALS_REASON).toContain(
+        'OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD',
+      );
     });
 
     it('is unavailable when the ui port cannot be resolved', async () => {
@@ -286,6 +335,36 @@ describe('createUiServerController', () => {
       expect(harness.calls.some((call) => call.startsWith('start:'))).toBe(
         false,
       );
+    });
+
+    it('says uiPort is not configured when baseUrl needs it and it is absent', async () => {
+      const harness = makeHarness({
+        config: { ...CONFIG, uiPort: undefined },
+      });
+
+      expect(await harness.controller.verificationFor(UI_TASK)).toEqual({
+        kind: 'unavailable',
+        reason: expect.stringContaining('uiVerification.uiPort'),
+      });
+      expect(harness.calls.some((call) => call.startsWith('start:'))).toBe(
+        false,
+      );
+    });
+
+    it('needs no uiPort when baseUrl has no placeholder', async () => {
+      const harness = makeHarness({
+        config: {
+          ...CONFIG,
+          baseUrl: 'http://localhost:3000',
+          uiPort: undefined,
+        },
+      });
+      const verification = await harness.controller.verificationFor(UI_TASK);
+
+      expect(verification).toMatchObject({
+        baseUrl: 'http://localhost:3000',
+        kind: 'available',
+      });
     });
 
     it('is unavailable when the run is cancelled mid-boot', async () => {

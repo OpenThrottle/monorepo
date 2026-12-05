@@ -8,9 +8,11 @@ import { randomUUID } from 'node:crypto';
 import { ConflictException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
+import { ROLES } from '@openthrottle/nestjs-rbac';
 import type { User } from '@openthrottle/nestjs-repositories-server';
 import {
   hashPassword,
+  RolesRepository,
   UsersRepository,
 } from '@openthrottle/nestjs-repositories-server';
 import { GraphQLError } from 'graphql';
@@ -27,15 +29,24 @@ export class AuthService {
   constructor(
     private readonly configService: ConfigService,
     private readonly jwtService: JwtService,
+    private readonly rolesRepository: RolesRepository,
     private readonly usersRepository: UsersRepository,
   ) {}
 
   /**
    * @description Issue a JWT for a validated user. Call after AuthGuard('local') has set request.user.
+   * A user holding the `read-only` role gets the `readOnly` claim, so `GlobalAuthGuard` refuses
+   * every write made with the token (`READ_ONLY_CREDENTIAL`), whatever other roles they hold.
    */
   async login(user: User): Promise<{ accessToken: string }> {
     const issuer = this.configService.get<string>('JWT_ISSUER');
-    const payload = { email: user.email ?? undefined, sub: user.id };
+    const roleNames = await this.rolesRepository.findRoleNamesByUserId(user.id);
+    const readOnly = roleNames.includes(ROLES.READ_ONLY);
+    const payload = {
+      email: user.email ?? undefined,
+      ...(readOnly ? { readOnly: true } : {}),
+      sub: user.id,
+    };
     const options: JwtSignOptions = issuer
       ? { expiresIn: DEFAULT_EXPIRES_IN, issuer }
       : { expiresIn: DEFAULT_EXPIRES_IN };

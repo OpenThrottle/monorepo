@@ -16,12 +16,24 @@
     ]
   },
   "uiVerification": {
-    "auth": { "kind": "form", "path": "/auth" },
+    "auth": {
+      "kind": "form",
+      "path": "/auth"
+    },
     "baseUrl": "http://localhost:{uiPort}",
+    "migrationsGlob": "databases/*/migrations/**",
     "readyPath": "/",
     "serve": {
+      "isolate": "pnpm worktree:db isolate",
       "start": ["pnpm worktree:serve server", "pnpm worktree:serve developer"],
       "stop": ["pnpm worktree:serve --stop"]
-    }
+    },
+    "uiPort": {
+      "sources": [
+        { "file": ".env", "key": "OPENTHROTTLE_DEVELOPER_PORT" },
+        { "file": ".worktree-ports", "key": "OT_PORT_BASE" }
+      ]
+    },
+    "verifyCommand": "pnpm run ui:verify --"
   }
 }

@@ -18,7 +18,7 @@ import {
 import type { LoopRunContext } from './loop-run-context.ts';
 import { runTask } from './runTask.ts';
 import { closePlan, selectNextTask } from './tasks.ts';
-import { getUiRequirements } from './uiRequirements.ts';
+import { getUiRequirements } from './ui-verification.ts';
 
 const cancelledOutcome = async (ctx: LoopRunContext): Promise<LoopOutcome> => {
   await endTaskSession(ctx);

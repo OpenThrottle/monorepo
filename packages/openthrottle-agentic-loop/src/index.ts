@@ -35,14 +35,12 @@ export { clampMaxRetries } from './utils/loop-run.ts';
 export * from './utils/mergePlanRunTuningWithConfig.ts';
 export * from './utils/model-routing.ts';
 export * from './utils/node-adapters.ts';
-export * from './utils/parseUiVerificationConfig.ts';
 export * from './utils/plan-run-config.ts';
 export * from './utils/plan-run-pr-body.ts';
 export * from './utils/plan-run-pr-draft.ts';
 export * from './utils/plan-run-pr-review.ts';
 export * from './utils/plan-run-pr-ui-verification.ts';
 export * from './utils/plan-task-list-order.ts';
-export * from './utils/readUiEvidenceReport.ts';
 export * from './utils/resolveOtLoopCommands.ts';
 export * from './utils/review-result.ts';
 export * from './utils/runConventionReview.ts';
@@ -50,7 +48,10 @@ export * from './utils/runOtLoop.ts';
 export * from './utils/shell-command.ts';
 export * from './utils/splitToolRuns.ts';
 export { closePlan, isThinTask, selectNextTask } from './utils/tasks.ts';
-export * from './utils/ui-node-adapters.ts';
-export * from './utils/uiRequirements.ts';
+export {
+  getUiRequirements,
+  parseUiVerificationConfig,
+  readUiEvidenceReport,
+} from './utils/ui-verification.ts';
 export * from './utils/worker-prompt.ts';
 export * from './utils/worker-result.ts';

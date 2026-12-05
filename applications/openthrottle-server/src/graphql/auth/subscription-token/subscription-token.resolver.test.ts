@@ -1,7 +1,10 @@
 import { createMock } from '@golevelup/ts-vitest';
 import type { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import type { UsersRepository } from '@openthrottle/nestjs-repositories-server';
+import type {
+  RolesRepository,
+  UsersRepository,
+} from '@openthrottle/nestjs-repositories-server';
 import { createUsersRepositoryMock } from '@openthrottle/nestjs-repositories-server/testing';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -24,7 +27,12 @@ function makeAuthService(jwtService: JwtService, issuer?: string): AuthService {
   const usersRepository = createMock<UsersRepository>(
     createUsersRepositoryMock(),
   );
-  return new AuthService(config, jwtService, usersRepository);
+  return new AuthService(
+    config,
+    jwtService,
+    createMock<RolesRepository>(),
+    usersRepository,
+  );
 }
 
 describe('AuthService.signSubscriptionToken', () => {

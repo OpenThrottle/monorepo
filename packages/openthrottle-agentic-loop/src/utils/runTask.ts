@@ -10,15 +10,14 @@ import type {
   LoopFollowUp,
   LoopOutcome,
   LoopTask,
-  TaskUiVerification,
   WorkerAttemptResult,
   WorkerResult,
 } from '../types/loop.ts';
-import type { UiTaskVerification } from '../types/ui-verification.ts';
+import type {
+  TaskUiVerification,
+  UiServerAvailability,
+} from '../types/ui-verification.ts';
 import { describeAttemptFailure } from './describeAttemptFailure.ts';
-import { describeUiVerification } from './describeUiVerification.ts';
-import type { UiVerificationJudgement } from './judgeUiVerification.ts';
-import { judgeUiVerification } from './judgeUiVerification.ts';
 import {
   claimGuidance,
   endTaskSession,
@@ -26,9 +25,14 @@ import {
   narrate,
 } from './loop-run.ts';
 import type { LoopRunContext } from './loop-run-context.ts';
-import { readUiEvidenceReport } from './readUiEvidenceReport.ts';
 import { isThinTask } from './tasks.ts';
-import { getUiRequirements } from './uiRequirements.ts';
+import type { UiVerificationJudgement } from './ui-verification.ts';
+import {
+  describeUiVerification,
+  getUiRequirements,
+  judgeUiVerification,
+  readUiEvidenceReport,
+} from './ui-verification.ts';
 
 /** @description What the task loop does after one task: go on, or stop the run with an outcome. */
 export type TaskStep =
@@ -43,7 +47,7 @@ interface TaskScope {
   readonly boundarySnapshot: readonly LoopTask[];
   readonly startHead: GitHeadState;
   readonly task: LoopTask;
-  readonly uiVerification: UiTaskVerification;
+  readonly uiVerification: UiServerAvailability;
 }
 
 interface AttemptSpec {
@@ -455,7 +459,7 @@ const runWorker = async (
 const resolveUiVerification = async (
   ctx: LoopRunContext,
   task: LoopTask,
-): Promise<UiTaskVerification> => {
+): Promise<UiServerAvailability> => {
   if (ctx.deps.ui === undefined) {
     return getUiRequirements(task.requirements).length === 0
       ? { kind: 'none' }

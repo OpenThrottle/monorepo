@@ -12,6 +12,7 @@
  * worktree built by an older generator picks up its fixes. Never creates the
  * file and never touches Docker. Finally ensures the primary checkout's codex
  * trust entry (see utils/codex-trust.ts), for worktrees made before provision did.
+ * Also appends the UI user's sign-in keys to .env when absent (utils/ui-user-env.ts).
  *
  * Discovered and exec'd directly by ot-worktree's heal action (heal hook rung
  * 3) and run by bare Node's native type stripping — no tsx, no dependencies.
@@ -21,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ensurePrimaryCheckoutCodexTrust } from './utils/codex-trust.ts';
 import { createLogger } from './utils/logger.ts';
+import { backfillUiUserEnv, UI_USER_SEED_HINT } from './utils/ui-user-env.ts';
 import { refreshWorktreeComposeOverride, WORKTREE_COMPOSE_FILE } from './utils/worktree-compose.ts'; // prettier-ignore
 import { backfillWorktreeDbMarker } from './utils/worktree-db.ts';
 
@@ -31,6 +33,12 @@ const main = (): void => {
 
   if (changed.length > 0) {
     logger.info(`🌳 backfilled OT_WORKTREE_DB=shared into ${changed.length} .env file(s)`); // prettier-ignore
+  }
+
+  const uiKeys = backfillUiUserEnv(process.cwd());
+
+  if (uiKeys.length > 0) {
+    logger.info(`🌳 added ${uiKeys.join(', ')} to .env from .env.default; ${UI_USER_SEED_HINT}`); // prettier-ignore
   }
 
   const compose = refreshWorktreeComposeOverride(process.cwd());

@@ -252,6 +252,7 @@ describe('runTask UI verification narration', () => {
               evidenceRelativeDir: '.ot-loop/evidence/1',
               kind: 'available',
               storageStatePath: undefined,
+              verifyCommand: undefined,
             });
           },
         },

@@ -1,3 +1,5 @@
+import { OT_LOOP_DIR_NAME } from '@openthrottle/openthrottle-agentic-ui-verify';
+
 /** Constants for UI verification (docs/workflows/ot-loop-job.md § 14). */
 
 /** @public */
@@ -7,13 +9,10 @@ export const UI_LINE_PREFIX = 'ui:';
 export const UI_PORT_PLACEHOLDER = '{uiPort}';
 
 /** @public */
-export const UI_ISOLATE_DB_COMMAND = 'pnpm worktree:db isolate';
+export const UI_STORAGE_STATE_RELATIVE_PATH = `${OT_LOOP_DIR_NAME}/ui/storage-state.json`;
 
 /** @public */
-export const UI_STORAGE_STATE_RELATIVE_PATH = '.ot-loop/ui/storage-state.json';
-
-/** @public */
-export const UI_EVIDENCE_RELATIVE_DIR = '.ot-loop/evidence';
+export const UI_EVIDENCE_RELATIVE_DIR = `${OT_LOOP_DIR_NAME}/evidence`;
 
 /** @public */
 export const UI_READY_POLL_INTERVAL_MS = 1_000;
@@ -24,10 +23,15 @@ export const UI_READY_TIMEOUT_MS = 180_000;
 /** @public */
 export const UI_SIGN_IN_TIMEOUT_MS = 30_000;
 
-/** @public */
+/**
+ * @description The job-env variables the form sign-in reads: the read-only UI verification user
+ * `scripts/bootstrap-default-user.ts` seeds (role `read-only`, so the server refuses every write
+ * its session makes), never the admin login.
+ * @public
+ */
 export const UI_CREDENTIAL_ENV_KEYS = {
-  EMAIL: 'OPENTHROTTLE_BOOTSTRAP_USER_EMAIL',
-  PASSWORD: 'OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD',
+  EMAIL: 'OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL',
+  PASSWORD: 'OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD',
 } as const;
 
 export type UiCredentialEnvKeysKey = keyof typeof UI_CREDENTIAL_ENV_KEYS;
@@ -35,10 +39,10 @@ export type UiCredentialEnvKeysValue =
   (typeof UI_CREDENTIAL_ENV_KEYS)[UiCredentialEnvKeysKey];
 
 /** @public */
-export const UI_DEFAULT_EMAIL = 'developer@openthrottle.ai';
+export const UI_DEFAULT_EMAIL = 'ui-verify@openthrottle.ai';
 
 /** @public */
-export const UI_NO_CREDENTIALS_REASON = `no sign-in credentials in the job env`;
+export const UI_NO_CREDENTIALS_REASON = `no sign-in credentials in the job env: set ${UI_CREDENTIAL_ENV_KEYS.PASSWORD} and seed the user (docs/workflows/ot-loop-job.md § 14)`;
 
 /** @description Recorded for a `ui:` task whose done result carries no `verification` (§ 14). */
 export const UI_VERIFICATION_NO_REPORT_REASON = `worker reported no verification`;

@@ -1,3 +1,9 @@
+import {
+  OT_LOOP_DIR_NAME,
+  OT_LOOP_GITIGNORE_CONTENT,
+  UI_VERIFY_EVIDENCE_PREFIX,
+} from '@openthrottle/openthrottle-agentic-ui-verify';
+
 /** @description Worker re-invocations after a red validation when the caller gives none. */
 export const DEFAULT_MAX_RETRIES = 2;
 
@@ -14,13 +20,13 @@ export const THIN_TASK_MIN_CHARS = 60;
 export const THIN_TASK_BLOCK_SUMMARY = `task row too thin to delegate: add a description or acceptance criteria`;
 
 /** @description Directory (relative to the worktree root) holding the worker result file (§ 5). */
-export const RESULT_DIR_NAME = '.ot-loop';
+export const RESULT_DIR_NAME = OT_LOOP_DIR_NAME;
 
 /** @description Result file name inside `RESULT_DIR_NAME` (§ 5). */
 export const RESULT_FILE_NAME = 'result.json';
 
 /** @description Self-ignoring `.gitignore` body written into `RESULT_DIR_NAME`, so nothing in it can be staged (§ 5). */
-export const RESULT_DIR_GITIGNORE = '*\n';
+export const RESULT_DIR_GITIGNORE = OT_LOOP_GITIGNORE_CONTENT;
 
 /** @description Schema version the result file must carry (§ 5). */
 export const RESULT_SCHEMA_VERSION = 1;
@@ -41,7 +47,7 @@ export const RESULT_FOLLOW_UP_DESCRIPTION_MAX_CHARS = 4000;
 export const RESULT_VERIFICATION_EVIDENCE_MAX = 20;
 
 /** @description Evidence paths must sit under this prefix, relative to the worktree root (§ 14). */
-export const RESULT_VERIFICATION_EVIDENCE_PREFIX = '.ot-loop/evidence/';
+export const RESULT_VERIFICATION_EVIDENCE_PREFIX = UI_VERIFY_EVIDENCE_PREFIX;
 
 /** @description Failure tail line cap for a retry prompt (§ 6). */
 export const FAILURE_TAIL_MAX_LINES = 200;

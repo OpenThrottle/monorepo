@@ -4,20 +4,19 @@ import { toErrorMessage } from '@openthrottle/nodejs-utils';
 
 import {
   UI_EVIDENCE_RELATIVE_DIR,
-  UI_ISOLATE_DB_COMMAND,
   UI_NO_CREDENTIALS_REASON,
   UI_PORT_PLACEHOLDER,
   UI_READY_POLL_INTERVAL_MS,
   UI_STORAGE_STATE_RELATIVE_PATH,
 } from '../data/ui-verification.ts';
 import type {
+  UiServerAvailability,
   UiServerController,
   UiServerControllerOptions,
   UiServerState,
-  UiTaskVerification,
 } from '../types/ui-verification.ts';
 import type { CommandSequenceResult } from '../types/validation.ts';
-import { getUiRequirements } from './uiRequirements.ts';
+import { getUiRequirements } from './ui-verification.ts';
 
 /** @description The two states a boot ends in. */
 type BootOutcome = Extract<UiServerState, { kind: 'ready' | 'unavailable' }>;
@@ -58,16 +57,34 @@ export const createUiServerController = (
   let stopped: Promise<void> | undefined;
   let started = false;
 
-  const resolveBaseUrl = async (): Promise<string | undefined> => {
+  const resolveBaseUrl = async (): Promise<
+    | { readonly baseUrl: string; readonly kind: 'ok' }
+    | { readonly kind: 'unresolved'; readonly reason: string }
+  > => {
     if (!config.baseUrl.includes(UI_PORT_PLACEHOLDER)) {
-      return config.baseUrl;
+      return { baseUrl: config.baseUrl, kind: 'ok' };
+    }
+
+    if (config.uiPort === undefined) {
+      return {
+        kind: 'unresolved',
+        reason: `could not resolve the worktree's ui port: the uiVerification.uiPort key is not configured`,
+      };
     }
 
     const port = await ports.resolveUiPort();
 
-    return port === undefined
-      ? undefined
-      : config.baseUrl.replaceAll(UI_PORT_PLACEHOLDER, String(port));
+    if (port === undefined) {
+      return {
+        kind: 'unresolved',
+        reason: `could not resolve the worktree's ui port`,
+      };
+    }
+
+    return {
+      baseUrl: config.baseUrl.replaceAll(UI_PORT_PLACEHOLDER, String(port)),
+      kind: 'ok',
+    };
   };
 
   /** @description Recursion, not a loop around awaits: each probe depends on the one before. */
@@ -95,12 +112,19 @@ export const createUiServerController = (
   };
 
   const bootServer = async (): Promise<BootOutcome> => {
-    if (await ports.branchAddsMigration()) {
+    const { isolate } = config.serve;
+    const { migrationsGlob } = config;
+
+    if (
+      isolate !== undefined &&
+      migrationsGlob !== undefined &&
+      (await ports.branchAddsMigration(migrationsGlob))
+    ) {
       ports.say(
         `this branch adds a migration: isolating the database before the ui server boots`,
       );
 
-      const isolated = await ports.runStart([UI_ISOLATE_DB_COMMAND]);
+      const isolated = await ports.runStart([isolate]);
 
       if (isolated.kind !== 'green') {
         return unavailable(
@@ -109,11 +133,13 @@ export const createUiServerController = (
       }
     }
 
-    const baseUrl = await resolveBaseUrl();
+    const resolved = await resolveBaseUrl();
 
-    if (baseUrl === undefined) {
-      return unavailable(`could not resolve the worktree's ui port`);
+    if (resolved.kind === 'unresolved') {
+      return unavailable(resolved.reason);
     }
+
+    const { baseUrl } = resolved;
 
     const startResult = await ports.runStart(config.serve.start);
 
@@ -183,7 +209,7 @@ export const createUiServerController = (
   const verificationFor = async (task: {
     readonly id: string;
     readonly requirements: readonly string[];
-  }): Promise<UiTaskVerification> => {
+  }): Promise<UiServerAvailability> => {
     if (getUiRequirements(task.requirements).length === 0) {
       return { kind: 'none' };
     }
@@ -212,6 +238,7 @@ export const createUiServerController = (
       evidenceRelativeDir,
       kind: 'available',
       storageStatePath: outcome.storageStatePath,
+      verifyCommand: config.verifyCommand,
     };
   };
 

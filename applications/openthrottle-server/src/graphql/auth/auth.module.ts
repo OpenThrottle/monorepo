@@ -7,7 +7,10 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { LoggerModule } from '@openthrottle/nestjs-modules';
-import { UsersModule } from '@openthrottle/nestjs-repositories-server';
+import {
+  RolesModule,
+  UsersModule,
+} from '@openthrottle/nestjs-repositories-server';
 
 import { AuthResolver } from './auth.resolver.ts';
 import { AuthService } from './auth.service.ts';
@@ -19,6 +22,7 @@ import { SubscriptionTokenResolver } from './subscription-token/subscription-tok
 
 @Module({
   imports: [
+    RolesModule,
     UsersModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],

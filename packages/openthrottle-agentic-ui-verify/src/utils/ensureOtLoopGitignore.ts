@@ -1,7 +1,10 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { dirname, join, parse } from 'node:path';
 
-const OT_LOOP_DIR_NAME = '.ot-loop';
+import {
+  OT_LOOP_DIR_NAME,
+  OT_LOOP_GITIGNORE_CONTENT,
+} from '../data/contract.ts';
 
 /**
  * @description Finds the nearest `.ot-loop` directory at or above `dir` by path segments (the
@@ -41,5 +44,5 @@ export const ensureOtLoopGitignore = (outDir: string): void => {
     return;
   }
 
-  writeFileSync(file, '*\n', 'utf8');
+  writeFileSync(file, OT_LOOP_GITIGNORE_CONTENT, 'utf8');
 };

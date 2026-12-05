@@ -4,9 +4,12 @@
  * @description Creates the default local development user with all roles (admin, user, viewer)
  * assigned, ready for openthrottle-developer / openthrottle-admin login. Idempotent: an existing
  * user keeps their password (unless they have none); missing roles are assigned on every run.
- * Requires migrations 026/031/034 and a running OpenThrottle Postgres.
+ * Also seeds the OT Loop job's UI verification user (role `read-only`, so every session it signs
+ * in is refused writes; docs/workflows/ot-loop-job.md § 14) when its password is set.
+ * Requires migrations 026/031/034/210 and a running OpenThrottle Postgres.
  */
 
+import { ROLES } from '@openthrottle/nestjs-rbac';
 import {
   getOpenThrottleTypeOrmOptions,
   hashPassword,
@@ -16,6 +19,10 @@ import {
   User,
   UsersRepository,
 } from '@openthrottle/nestjs-repositories-server';
+import {
+  UI_CREDENTIAL_ENV_KEYS,
+  UI_DEFAULT_EMAIL,
+} from '@openthrottle/openthrottle-agentic-loop';
 import { DataSource } from 'typeorm';
 
 import { upsertLocalSecrets } from './local-secrets-file.ts';
@@ -41,7 +48,15 @@ const DEFAULT_USER = {
 const ADMIN_URL: string = process.env.OPENTHROTTLE_DEVELOPER_APP_URL_ADMIN?.trim() || 'http://localhost:6022'; // prettier-ignore
 const DEVELOPER_URL: string = process.env.OPENTHROTTLE_DEVELOPER_APP_URL?.trim() || 'http://localhost:6020'; // prettier-ignore
 
-const ROLE_NAMES = ['admin', 'user', 'viewer'] as const;
+const ROLE_NAMES = [ROLES.ADMIN, ROLES.USER, ROLES.VIEWER] as const;
+
+// The OT Loop job's UI verification user. Optional: without a password it is skipped and the
+// job reports `ui:` checks as unavailable. Its password is re-set from the env on every run, so
+// the env (which the job signs in from) is always the source of truth.
+const UI_USER_EMAIL: string = process.env[UI_CREDENTIAL_ENV_KEYS.EMAIL]?.trim() || UI_DEFAULT_EMAIL; // prettier-ignore
+const UI_USER_PASSWORD: string = process.env[UI_CREDENTIAL_ENV_KEYS.PASSWORD]?.trim() ?? ''; // prettier-ignore
+const UI_USER_GITHUB = 'openthrottle-ui-verify';
+const UI_USER_ROLE_NAME = ROLES.READ_ONLY;
 
 async function ensureDefaultUser(
   usersRepository: UsersRepository,
@@ -98,6 +113,60 @@ async function ensureAllRoles(
     logger.success(`Role ${roleName}: assigned.`);
   }
   /* eslint-enable no-await-in-loop */
+}
+
+/**
+ * @description Create the UI verification user, or reset its password to the env value, and
+ * assign it the `read-only` role. Refuses an email equal to the default user's: that would make
+ * the admin login read-only.
+ */
+async function ensureUiVerifyUser(
+  usersRepository: UsersRepository,
+  rolesRepository: RolesRepository,
+): Promise<void> {
+  if (UI_USER_PASSWORD === '') {
+    logger.warn(
+      `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD is not set: skipped the UI verification user (OT Loop \`ui:\` checks report unavailable).`,
+    );
+
+    return;
+  }
+
+  if (UI_USER_EMAIL.toLowerCase() === DEFAULT_USER.email.toLowerCase()) {
+    logger.fail(
+      `OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL must differ from the default user's email (${DEFAULT_USER.email}).`,
+    );
+
+    process.exit(1);
+  }
+
+  const role = await rolesRepository.findByName(UI_USER_ROLE_NAME);
+
+  if (role == null) {
+    logger.fail(
+      `Missing role "${UI_USER_ROLE_NAME}". Run: pnpm run database:migrate`,
+    );
+
+    process.exit(1);
+  }
+
+  const passwordHash = await hashPassword(UI_USER_PASSWORD);
+  const existing = await usersRepository.findByEmail(UI_USER_EMAIL);
+  let user: User;
+
+  if (existing == null) {
+    user = await usersRepository.create({
+      email: UI_USER_EMAIL,
+      githubUsername: UI_USER_GITHUB,
+      passwordHash,
+    });
+  } else {
+    user = await usersRepository.update(existing.id, { passwordHash });
+  }
+
+  await rolesRepository.assignRoleToUser(user.id, role.id);
+
+  logger.success(`UI verification user ready: ${UI_USER_EMAIL} (read-only).`);
 }
 
 /**
@@ -176,6 +245,7 @@ async function main(): Promise<void> {
     const user = await ensureDefaultUser(usersRepository);
     await ensureAllRoles(rolesRepository, user.id);
     await linkActingUser(dataSource, user.id);
+    await ensureUiVerifyUser(usersRepository, rolesRepository);
 
     // Record the login to the git-ignored local file so a fresh machine can
     // sign in without scrolling back through setup output. Upsert semantics

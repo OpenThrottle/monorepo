@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { UiTaskVerification } from '../../types/ui-verification.ts';
+import {
+  WORKER_PROMPT_UI_NO_BROWSER_REASON,
+  WORKER_PROMPT_UI_PLAYWRIGHT_ONLY,
+} from '../../data/worker-prompt.ts';
+import type { UiServerAvailability } from '../../types/ui-verification.ts';
 import type { BuildWorkerPromptInput } from '../worker-prompt.ts';
 import {
   buildWorkerPrompt,
@@ -29,7 +33,8 @@ const AVAILABLE = {
   evidenceRelativeDir: '.ot-loop/evidence/1',
   kind: 'available',
   storageStatePath: '.ot-loop/ui/storage-state.json',
-} satisfies UiTaskVerification;
+  verifyCommand: 'pnpm run ui:verify --',
+} satisfies UiServerAvailability;
 
 const sectionOf = (prompt: string, heading: string): string => {
   const start = prompt.indexOf(`\n${heading}\n`) + 1;
@@ -247,6 +252,58 @@ describe('buildWorkerPrompt UI verification section', () => {
       expect(section).toContain('OT_LOOP_UI_BASE_URL');
       expect(section).toContain('--allow-redirect');
       expect(section).not.toContain('Use the playwright tool');
+    });
+  });
+
+  describe('available with no verify command configured', () => {
+    const noCommand = { ...AVAILABLE, verifyCommand: undefined };
+
+    it('names only the playwright tool, and says so', () => {
+      const prompt = buildWorkerPrompt({
+        ...NO_TOOLS_NO_UI,
+        guidance: [],
+        mcpServerNames: ['playwright'],
+        previousFailure: undefined,
+        task: uiTask,
+        uiVerification: noCommand,
+      });
+      const section = sectionOf(prompt, '# Verifying UI changes');
+
+      expect(section).toContain('Use the playwright tool');
+      expect(section).toContain(WORKER_PROMPT_UI_PLAYWRIGHT_ONLY);
+      expect(section).not.toContain('--path');
+    });
+
+    it('is unavailable (never a made-up command) when no browser tool resolved either', () => {
+      const prompt = buildWorkerPrompt({
+        ...NO_TOOLS_NO_UI,
+        guidance: [],
+        previousFailure: undefined,
+        task: uiTask,
+        uiVerification: noCommand,
+      });
+      const section = sectionOf(prompt, '# Verifying UI changes');
+
+      expect(section).toContain(WORKER_PROMPT_UI_NO_BROWSER_REASON);
+      expect(section).toContain('"status": "unavailable"');
+      expect(section).not.toContain('--path');
+    });
+  });
+
+  describe('available with a custom verify command', () => {
+    it('uses the configured command in the fallback', () => {
+      const prompt = buildWorkerPrompt({
+        ...NO_TOOLS_NO_UI,
+        guidance: [],
+        previousFailure: undefined,
+        task: uiTask,
+        uiVerification: { ...AVAILABLE, verifyCommand: 'npx check-ui' },
+      });
+      const section = sectionOf(prompt, '# Verifying UI changes');
+
+      expect(section).toContain('`npx check-ui --path <path>');
+      expect(section).toContain('`npx check-ui --path /evals --expect-testid');
+      expect(section).not.toContain('pnpm');
     });
   });
 

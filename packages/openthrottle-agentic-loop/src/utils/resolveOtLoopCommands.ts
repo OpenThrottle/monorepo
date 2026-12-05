@@ -15,7 +15,7 @@ import type {
   ResolveOtLoopCommandsResult,
   ResolverFs,
 } from '../types/validation.ts';
-import { parseUiVerificationConfig } from './parseUiVerificationConfig.ts';
+import { parseUiVerificationConfig } from './ui-verification.ts';
 
 export interface ResolveOtLoopCommandsInput {
   readonly fs: ResolverFs;

@@ -17,6 +17,7 @@ Roles and permissions are defined in the package and used by guards (see task â€
 | `viewer`      | Read-only (settings and users).                                                                       |
 | `mcp`         | Read/write plans, draft blog posts, search code, manage its own scheduled jobs (MCP service account). |
 | `plan-runner` | Read/write plans (plan-run worker account).                                                           |
+| `read-only`   | Every `*:read` permission; its holder's login token is read-only (writes refused server-side).        |
 
 ### Permissions
 
@@ -44,6 +45,7 @@ Roles and permissions are defined in the package and used by guards (see task â€
 - **viewer:** `code:read`, `flags:read`, `schedules:read`, `settings:read`, `users:read`
 - **mcp:** `blog:draft`, `code:read`, `plans:read`, `plans:write`, `schedules:read`, `schedules:write`
 - **plan-runner:** `plans:read`, `plans:write`
+- **read-only:** `code:read`, `flags:read`, `plans:read`, `schedules:read`, `settings:read`, `users:read`
 
 Usage (for guards and app code):
 

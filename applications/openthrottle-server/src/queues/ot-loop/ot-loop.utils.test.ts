@@ -8,6 +8,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { UI_CREDENTIAL_ENV_KEYS } from '@openthrottle/openthrottle-agentic-loop';
 import { getDriver, runDriverAsync } from '@openthrottle/openthrottle-drivers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -121,6 +122,8 @@ describe('toLoopTask', () => {
 describe('buildWorkerEnv', () => {
   it('passes only the read-only token and blanks every other OT credential variable', () => {
     expect(buildWorkerEnv('read-only-jwt')).toEqual({
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_EMAIL: '',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: '',
       OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: '',
       OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '',
       OPENTHROTTLE_MCP_AUTH_TOKEN: 'read-only-jwt',
@@ -128,6 +131,14 @@ describe('buildWorkerEnv', () => {
       OPENTHROTTLE_WORKFLOWS_AUTH_TOKEN: '',
       OT_MCP_AUTH_TOKEN_ENV_FILE: '',
     });
+  });
+
+  it('blanks the read-only UI user credentials the job signs in with (§ 14)', () => {
+    const env = buildWorkerEnv('read-only-jwt');
+
+    for (const key of Object.values(UI_CREDENTIAL_ENV_KEYS)) {
+      expect(env[key]).toBe('');
+    }
   });
 
   it.each([undefined, ''])(
@@ -348,6 +359,7 @@ describe('buildUiWorkerEnv', () => {
         evidenceRelativeDir: '.ot-loop/evidence/x',
         kind: 'available',
         storageStatePath: '/wt/.ot-loop/ui/storage-state.json',
+        verifyCommand: undefined,
       }),
     ).toEqual({
       OT_LOOP_UI_BASE_URL: 'http://localhost:7460',
@@ -364,6 +376,7 @@ describe('buildUiWorkerEnv', () => {
         evidenceRelativeDir: '.ot-loop/evidence/x',
         kind: 'available',
         storageStatePath: undefined,
+        verifyCommand: undefined,
       }),
     ).toEqual({
       OT_LOOP_UI_BASE_URL: 'http://localhost:7460',

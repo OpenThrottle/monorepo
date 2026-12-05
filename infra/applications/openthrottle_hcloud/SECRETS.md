@@ -23,6 +23,7 @@ Audited from the source rather than from `.env.default`, because the two disagre
 | `OPENTHROTTLE_MCP_AUTH_TOKEN`                                    | No at server boot; **yes for `mcp`**   | `bootstrap.ts` logs "Skip … not set" rather than throwing  |
 | `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN`                         | No — same skip path                    | `bootstrap.ts` `BOOTSTRAP_ACCOUNTS`                        |
 | `OPENTHROTTLE_BOOTSTRAP_USER_*`                                  | No — has defaults                      | `bootstrap.ts`                                             |
+| `OPENTHROTTLE_BOOTSTRAP_UI_USER_*`                               | No — empty password skips the UI user  | `bootstrap.ts` `ensureUiVerifyUser`                        |
 
 ### Three corrections this audit produced
 
@@ -86,7 +87,7 @@ is ever shared or snapshotted.
 ### 3. Provisioned out of band — the manual bootstrap step
 
 `OPENTHROTTLE_MCP_AUTH_TOKEN`, `OPENTHROTTLE_WORKER_GRAPHQL_AUTH_TOKEN` and
-`OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD` are exactly what `docker compose run --rm bootstrap` exists to
+`OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD` (plus the optional `OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD`) are exactly what `docker compose run --rm bootstrap` exists to
 install — and that step is deliberately manual, run over SSH after the first successful `up`.
 
 That timing is the whole trick: an operator can pass these in the environment of that one invocation,
@@ -96,6 +97,7 @@ so they reach the database without ever touching `user_data` or Terraform.
 # On the box, after the first successful `up`.
 OPENTHROTTLE_MCP_AUTH_TOKEN='ot_sa_…' \
 OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD='…' \
+OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD='…' \
   docker compose run --rm bootstrap
 ```
 

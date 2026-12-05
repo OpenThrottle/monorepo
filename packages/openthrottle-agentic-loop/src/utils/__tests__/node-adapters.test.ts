@@ -14,7 +14,7 @@ import {
   isOnAuthRoute,
   probeUrl,
   resolveUiPort,
-} from '../ui-node-adapters.ts';
+} from '../node-adapters.ts';
 
 const listen = async (server: Server): Promise<string> => {
   await new Promise<void>((resolve) => {
@@ -38,30 +38,82 @@ const makeFs = (files: Record<string, string>): ResolverFs => {
 };
 
 describe('resolveUiPort', () => {
-  it('reads OPENTHROTTLE_DEVELOPER_PORT from the worktree .env', async () => {
+  const SOURCES = [
+    { file: '.env', key: 'APP_PORT' },
+    { file: '.ports', key: 'PORT_BASE' },
+  ];
+
+  it('reads the first source', async () => {
     const port = await resolveUiPort({
       fs: makeFs({
-        '/wt/.env': `A=1\nOPENTHROTTLE_DEVELOPER_PORT=7460\nOPENTHROTTLE_SERVER_PORT=7461\n`,
+        '/wt/.env': `A=1\nAPP_PORT=7460\nOTHER=7461\n`,
+        '/wt/.ports': 'PORT_BASE=7470\n',
       }),
+      sources: SOURCES,
       worktreeRoot: '/wt',
     });
 
     expect(port).toBe(7460);
   });
 
-  it('falls back to the allocated block base', async () => {
+  it('falls back to a later source', async () => {
     const port = await resolveUiPort({
-      fs: makeFs({ '/wt/.worktree-ports': 'OT_PORT_BASE=7470\n' }),
+      fs: makeFs({ '/wt/.ports': 'PORT_BASE=7470\n' }),
+      sources: SOURCES,
       worktreeRoot: '/wt',
     });
 
     expect(port).toBe(7470);
   });
 
+  it('reads a quoted value', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/wt/.env': `APP_PORT="7480"\n` }),
+      sources: SOURCES,
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBe(7480);
+  });
+
   it('is undefined when nothing says', async () => {
     expect(
-      await resolveUiPort({ fs: makeFs({}), worktreeRoot: '/wt' }),
+      await resolveUiPort({
+        fs: makeFs({}),
+        sources: SOURCES,
+        worktreeRoot: '/wt',
+      }),
     ).toBeUndefined();
+  });
+
+  it('is undefined with no sources', async () => {
+    expect(
+      await resolveUiPort({
+        fs: makeFs({ '/wt/.env': 'APP_PORT=7460\n' }),
+        sources: [],
+        worktreeRoot: '/wt',
+      }),
+    ).toBeUndefined();
+  });
+
+  it('refuses a source that escapes the worktree', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/other/.env': 'APP_PORT=7460\n' }),
+      sources: [{ file: '../other/.env', key: 'APP_PORT' }],
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBeUndefined();
+  });
+
+  it('refuses an absolute source path', async () => {
+    const port = await resolveUiPort({
+      fs: makeFs({ '/etc/ports': 'APP_PORT=7460\n' }),
+      sources: [{ file: '/etc/ports', key: 'APP_PORT' }],
+      worktreeRoot: '/wt',
+    });
+
+    expect(port).toBeUndefined();
   });
 });
 
@@ -96,9 +148,24 @@ describe('createPlaywrightUiSignIn without credentials', () => {
     ).toEqual({ kind: 'no_credentials' });
   });
 
+  it('never falls back to the admin login: only the read-only UI user signs in', async () => {
+    const signIn = createPlaywrightUiSignIn({
+      OPENTHROTTLE_BOOTSTRAP_USER_EMAIL: 'developer@openthrottle.ai',
+      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 'admin-secret',
+    });
+
+    expect(
+      await signIn({
+        authPath: '/auth',
+        baseUrl: 'http://127.0.0.1:1',
+        storageStatePath: '/nowhere/state.json',
+      }),
+    ).toEqual({ kind: 'no_credentials' });
+  });
+
   it('treats a blank password as missing', async () => {
     const signIn = createPlaywrightUiSignIn({
-      OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: '  ',
+      OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: '  ',
     });
 
     expect(
@@ -138,7 +205,10 @@ describe.skipIf(!hasChromium)(
             body += chunk.toString();
           });
           request.on('end', () => {
-            const ok = body.includes('password=s3cret');
+            // The read-only UI user's default email (UI_DEFAULT_EMAIL), form-encoded.
+            const ok =
+              body.includes('email=ui-verify%40openthrottle.ai') &&
+              body.includes('password=s3cret');
 
             response.writeHead(303, {
               location: ok ? '/dashboard' : '/auth?error=1',
@@ -163,10 +233,10 @@ describe.skipIf(!hasChromium)(
       await rm(workDir, { force: true, recursive: true });
     });
 
-    it('signs in and writes a storage state holding the session', async () => {
+    it('signs in as the read-only UI user and writes a storage state holding the session', async () => {
       const statePath = join(workDir, 'ui', 'storage-state.json');
       const signIn = createPlaywrightUiSignIn({
-        OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 's3cret',
+        OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: 's3cret',
       });
       const result = await signIn({
         authPath: '/auth',
@@ -181,7 +251,7 @@ describe.skipIf(!hasChromium)(
     it('fails, writing no state, when the form rejects the password', async () => {
       const statePath = join(workDir, 'bad', 'storage-state.json');
       const signIn = createPlaywrightUiSignIn(
-        { OPENTHROTTLE_BOOTSTRAP_USER_PASSWORD: 'wrong' },
+        { OPENTHROTTLE_BOOTSTRAP_UI_USER_PASSWORD: 'wrong' },
         3_000,
       );
       const result = await signIn({
