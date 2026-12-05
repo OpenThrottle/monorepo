@@ -73,7 +73,12 @@ var normalizeRemoteUrl = (raw) => {
   if (!/^https:\/\/[^/]+\/.+/.test(url)) {
     return null;
   }
-  url = url.replace(/\.git$/, "").replace(/\/+$/, "");
+  url = url.replace(/\.git$/, "");
+  let urlEnd = url.length;
+  while (urlEnd > 0 && url.charAt(urlEnd - 1) === "/") {
+    urlEnd -= 1;
+  }
+  url = url.slice(0, urlEnd);
   const withoutScheme = url.slice("https://".length);
   const slashIndex = withoutScheme.indexOf("/");
   if (slashIndex === -1) {
@@ -821,9 +826,27 @@ var parseMarketplaceInstall = (rawJson) => {
 // packages/agentic-hooks/src/utils/claude-doctor.ts
 var MIN_SCRUBBED_TOKEN_LENGTH = 6;
 var MIN_SCRUBBED_HOSTNAME_LENGTH = 4;
-var EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+var EMAIL_DOMAIN_PATTERN = /@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+var EMAIL_LOCAL_CHAR_PATTERN = /[A-Za-z0-9._%+-]/;
 var ID_COLUMN_WIDTH = 14;
 var STATUS_COLUMN_WIDTH = 4;
+var scrubEmails = (text) => {
+  let out = "";
+  let copiedTo = 0;
+  for (const match of text.matchAll(EMAIL_DOMAIN_PATTERN)) {
+    const domainStart = match.index;
+    let localStart = domainStart;
+    while (localStart > copiedTo && EMAIL_LOCAL_CHAR_PATTERN.test(text.charAt(localStart - 1))) {
+      localStart -= 1;
+    }
+    if (localStart === domainStart) {
+      continue;
+    }
+    out += `${text.slice(copiedTo, localStart)}<email>`;
+    copiedTo = domainStart + match[0].length;
+  }
+  return out + text.slice(copiedTo);
+};
 var scrubText = (text, scrubber) => {
   let out = text;
   if (scrubber.token !== null && scrubber.token.length >= MIN_SCRUBBED_TOKEN_LENGTH) {
@@ -833,7 +856,7 @@ var scrubText = (text, scrubber) => {
   for (const home of homes) {
     out = out.split(home).join("~");
   }
-  out = out.replace(EMAIL_PATTERN, "<email>");
+  out = scrubEmails(out);
   const host = scrubber.hostname;
   if (host !== null && host.length >= MIN_SCRUBBED_HOSTNAME_LENGTH && host !== "localhost") {
     out = out.split(host).join("<host>");

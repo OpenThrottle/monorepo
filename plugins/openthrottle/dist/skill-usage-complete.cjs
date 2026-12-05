@@ -55,6 +55,25 @@ var isRecord = (value) => {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
+// packages/nodejs-utils/src/utils/trim.ts
+var trimEndChars = (value, chars) => {
+  let end = value.length;
+  while (end > 0 && chars.includes(value.charAt(end - 1))) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+};
+var trimStartChars = (value, chars) => {
+  let start = 0;
+  while (start < value.length && chars.includes(value.charAt(start))) {
+    start += 1;
+  }
+  return value.slice(start);
+};
+var trimChars = (value, chars) => {
+  return trimEndChars(trimStartChars(value, chars), chars);
+};
+
 // packages/agentic-hooks/src/utils/logging.ts
 var logHookError = (message, err) => {
   try {
@@ -77,7 +96,12 @@ var normalizeRemoteUrl = (raw) => {
   if (!/^https:\/\/[^/]+\/.+/.test(url)) {
     return null;
   }
-  url = url.replace(/\.git$/, "").replace(/\/+$/, "");
+  url = url.replace(/\.git$/, "");
+  let urlEnd = url.length;
+  while (urlEnd > 0 && url.charAt(urlEnd - 1) === "/") {
+    urlEnd -= 1;
+  }
+  url = url.slice(0, urlEnd);
   const withoutScheme = url.slice("https://".length);
   const slashIndex = withoutScheme.indexOf("/");
   if (slashIndex === -1) {
@@ -4243,6 +4267,7 @@ var DEFAULT_TRAJECTORY_LIMITS = {
   totalBytes: 4 * 1024 * 1024
 };
 var MARKER_RESERVE_BYTES = 40;
+var REPLACEMENT_CHARACTER = "�";
 var encoder = new TextEncoder();
 var decoder = new TextDecoder("utf-8", { fatal: false });
 var byteLength = (value) => {
@@ -4254,7 +4279,7 @@ var elisionMarker = (elidedBytes) => {
 `;
 };
 var decodeWhole = (bytes) => {
-  return decoder.decode(bytes).replace(/^�+|�+$/g, "");
+  return trimChars(decoder.decode(bytes), REPLACEMENT_CHARACTER);
 };
 var capContent = (content, limit) => {
   const bytes = encoder.encode(content);
@@ -4816,9 +4841,17 @@ var withSubagentRefs = (trajectory, spawned, embeddedIds) => {
 };
 var HAND_BACK_EXCERPT_CHARS = 480;
 var AGENT_MESSAGE_FROM = /<agent-message\s+from="([A-Za-z0-9_-]+)"/i;
-var TASK_NOTIFICATION_SUMMARY = /<summary>([\s\S]*?)<\/summary>/i;
-var TASK_NOTIFICATION_STATUS = /<status>([\s\S]*?)<\/status>/i;
-var SYSTEM_REMINDER_INNER = /<system-reminder>([\s\S]*?)<\/system-reminder>/i;
+var firstTagBody = (text, tagName) => {
+  const open = new RegExp(`<${tagName}>`, "i").exec(text);
+  if (open === null) {
+    return void 0;
+  }
+  const bodyStart = open.index + open[0].length;
+  const close = new RegExp(`</${tagName}>`, "gi");
+  close.lastIndex = bodyStart;
+  const end = close.exec(text);
+  return end === null ? void 0 : text.slice(bodyStart, end.index);
+};
 var userTurnText = (event) => {
   const message = isRecord(event.message) ? event.message : void 0;
   const content = message?.content;
@@ -4902,8 +4935,8 @@ var handBackStep = (text, timestamp) => {
   };
 };
 var taskNotificationMessage = (text) => {
-  const summary = TASK_NOTIFICATION_SUMMARY.exec(text)?.[1]?.trim();
-  const status = TASK_NOTIFICATION_STATUS.exec(text)?.[1]?.trim();
+  const summary = firstTagBody(text, "summary")?.trim();
+  const status = firstTagBody(text, "status")?.trim();
   if (summary === void 0) {
     return "Background task notification";
   }
@@ -4921,10 +4954,10 @@ var taskNotificationStep = (text, timestamp) => {
   };
 };
 var systemReminderTagBody = (inner, tagName) => {
-  return new RegExp(`<${tagName}>([\\s\\S]*?)</${tagName}>`, "i").exec(inner)?.[1]?.trim();
+  return firstTagBody(inner, tagName)?.trim();
 };
 var systemReminderMessage = (text) => {
-  const inner = SYSTEM_REMINDER_INNER.exec(text)?.[1]?.trim() ?? text.trim();
+  const inner = firstTagBody(text, "system-reminder")?.trim() ?? text.trim();
   const tagName = /<([a-zA-Z][\w-]*)>/.exec(inner)?.[1];
   if (tagName === void 0) {
     return "System reminder";

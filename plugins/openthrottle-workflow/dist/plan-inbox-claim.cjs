@@ -421,7 +421,7 @@ var claimPlanInbox = async ({
 };
 
 // packages/agentic-hooks/src/data/destructive-commands.ts
-var AT_COMMAND = String.raw`(?:^|[;&|({\n]|\b(?:sudo|xargs|then|do|else))\s*`;
+var AT_COMMAND = String.raw`(?:(?:^|[;&|({]|\b(?:sudo|xargs|then|do|else))\s*|\n[^\S\n]*)`;
 var GIT = String.raw`git\s+(?:-[cC]\s+\S+\s+)*`;
 var ANY_ARGS = String.raw`[^;&|\n]*`;
 var DESTRUCTIVE_COMMAND_PATTERNS = [

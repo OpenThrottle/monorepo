@@ -78,7 +78,12 @@ var normalizeRemoteUrl = (raw) => {
   if (!/^https:\/\/[^/]+\/.+/.test(url)) {
     return null;
   }
-  url = url.replace(/\.git$/, "").replace(/\/+$/, "");
+  url = url.replace(/\.git$/, "");
+  let urlEnd = url.length;
+  while (urlEnd > 0 && url.charAt(urlEnd - 1) === "/") {
+    urlEnd -= 1;
+  }
+  url = url.slice(0, urlEnd);
   const withoutScheme = url.slice("https://".length);
   const slashIndex = withoutScheme.indexOf("/");
   if (slashIndex === -1) {
@@ -1045,7 +1050,7 @@ var CURSOR_INVOCATION_PATHS = Object.freeze({
   SKILL_READ: SKILL_READ_INVOCATION_PATH,
   SLASH: "slash"
 });
-var SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)\s*([\s\S]*)$/;
+var SLASH_COMMAND_PATTERN = /^\s*\/([A-Za-z0-9][\w.:-]*)/;
 var readString = (value) => {
   return typeof value === "string" && value ? value : null;
 };
@@ -1100,7 +1105,7 @@ var normalizeSlashCommand = (payload) => {
     return null;
   }
   return {
-    args: match?.[2] ?? "",
+    args: match ? prompt.slice(match[0].length).trimStart() : "",
     cwd: resolveCwd(payload),
     hook_event_name: "beforeSubmitPrompt",
     invocation_path: CURSOR_INVOCATION_PATHS.SLASH,
