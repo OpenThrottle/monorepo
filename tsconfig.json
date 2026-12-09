@@ -255,6 +255,9 @@
     },
     {
       "path": "./packages/openthrottle-agentic-ui-verify"
+    },
+    {
+      "path": "./packages/openthrottle-agentic-pr-checks"
     }
   ]
 }

@@ -219,6 +219,7 @@ describe('antigravity driver', () => {
       permissionMode: true,
       pluginDir: false,
       preApprovesMcp: true,
+      readOnlyTools: false,
       reportsToolCalls: true,
       skipWorktreeSetup: false,
       supportsCustomBaseUrl: false,

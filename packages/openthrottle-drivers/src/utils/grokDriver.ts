@@ -90,6 +90,7 @@ const capabilities: DriverCapabilities = {
    * treated as shell-only rather than guessing at an MCP rule syntax.
    */
   preApprovesMcp: false,
+  readOnlyTools: false,
   /**
    * grok 1.x `streaming-json` carries `tool_call` / `tool_call_update` events (verified against
    * grok 1.0.77); 0.2.112 emitted only `thought` / `text` / `end`.

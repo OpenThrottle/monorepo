@@ -22,5 +22,6 @@ export * from './utils/registry.ts';
 export * from './utils/runAgentPrompt.ts';
 export * from './utils/shell.ts';
 export * from './utils/shell-flags.ts';
+export * from './utils/tool-access.ts';
 export * from './utils/UnknownDriverError.ts';
 export * from './utils/UnsupportedDriverModeError.ts';

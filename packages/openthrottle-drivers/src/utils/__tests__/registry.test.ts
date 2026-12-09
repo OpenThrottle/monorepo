@@ -24,6 +24,7 @@ const fakeDriver = (id: string): AgentDriver => {
       permissionMode: false,
       pluginDir: false,
       preApprovesMcp: false,
+      readOnlyTools: false,
       reportsToolCalls: false,
       skipWorktreeSetup: false,
       supportsCustomBaseUrl: false,
