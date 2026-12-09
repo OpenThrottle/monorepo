@@ -1,0 +1,58 @@
+{
+  "author": {
+    "email": "matthew.scholta@gmail.com",
+    "name": "Matthew Scholta",
+    "url": "https://mattscholta.com"
+  },
+  "dependencies": {
+    "@openthrottle/nodejs-utils": "workspace:^",
+    "@openthrottle/openthrottle-drivers": "workspace:^",
+    "yaml": "catalog:",
+    "zod": "catalog:"
+  },
+  "description": "Agentic PR checks: markdown-defined checks from .agents/checks/ run headlessly on an OT driver against a PR diff, with read-only tools, and posted as one GitHub check run per check with line suggestions.",
+  "devDependencies": {
+    "vitest": "catalog:"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "name": "@openthrottle/openthrottle-agentic-pr-checks",
+  "module": "./src/index.ts",
+  "nx": {
+    "$schema": "{workspaceRoot}/node_modules/nx/schemas/project-schema.json",
+    "projectType": "library",
+    "sourceRoot": "./",
+    "tags": [
+      "name:@openthrottle/openthrottle-agentic-pr-checks",
+      "production:true",
+      "publish:false",
+      "technology:nodejs",
+      "type:package"
+    ],
+    "targets": {
+      "__build": {},
+      "__build-package": {},
+      "lint": {},
+      "test": {},
+      "typecheck": {}
+    }
+  },
+  "peerDependencies": {},
+  "private": true,
+  "repository": "git://github.com/OpenThrottle/monorepo.git",
+  "scripts": {},
+  "sideEffects": [
+    "./src/scripts/pr-checks.ts"
+  ],
+  "type": "module",
+  "types": "./src/index.ts",
+  "version": "1.0.0",
+  "bin": {
+    "pr-checks": "./src/scripts/pr-checks.ts"
+  }
+}

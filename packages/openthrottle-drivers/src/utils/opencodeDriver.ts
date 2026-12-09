@@ -47,6 +47,7 @@ const capabilities: DriverCapabilities = {
    * per-server allowlist, so the resolved names are not emitted, only covered by `--auto`.
    */
   preApprovesMcp: true,
+  readOnlyTools: false,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: true,
