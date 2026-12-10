@@ -167,6 +167,7 @@ describe('translateManagedMcpToOpencode — permission slice', () => {
     expect(config.permission).toEqual({
       bash: 'ask',
       edit: 'ask',
+      external_directory: 'ask',
       'openthrottle-mcp*': 'allow',
     });
   });
@@ -180,6 +181,7 @@ describe('translateManagedMcpToOpencode — permission slice', () => {
     expect(config.permission).toEqual({
       bash: 'ask',
       edit: 'ask',
+      external_directory: 'ask',
       'openthrottle-mcp*': 'allow',
     });
   });
@@ -193,6 +195,7 @@ describe('translateManagedMcpToOpencode — permission slice', () => {
     expect(config.permission).toEqual({
       bash: 'ask',
       edit: 'allow',
+      external_directory: 'ask',
       'openthrottle-mcp*': 'allow',
     });
   });
@@ -206,10 +209,11 @@ describe('translateManagedMcpToOpencode — permission slice', () => {
     expect(config.permission).toBeUndefined();
   });
 
-  it('supervised/default with no servers: still asks for edit and bash', () => {
+  it('supervised/default with no servers: still asks for edit, bash and external directories', () => {
     expect(translateManagedMcpToOpencode({}).permission).toEqual({
       bash: 'ask',
       edit: 'ask',
+      external_directory: 'ask',
     });
   });
 
@@ -219,7 +223,11 @@ describe('translateManagedMcpToOpencode — permission slice', () => {
       CONVERSATION_PERMISSION_MODES.autoAcceptEdits,
     );
 
-    expect(config.permission).toEqual({ bash: 'ask', edit: 'allow' });
+    expect(config.permission).toEqual({
+      bash: 'ask',
+      edit: 'allow',
+      external_directory: 'ask',
+    });
   });
 });
 
@@ -235,6 +243,7 @@ describe('writeOpencodeMcpConfig — permission slice', () => {
     expect(written.permission).toEqual({
       bash: 'ask',
       edit: 'ask',
+      external_directory: 'ask',
       'openthrottle-mcp*': 'allow',
     });
     file.cleanup();
@@ -252,7 +261,11 @@ describe('writeOpencodeMcpConfig — permission slice', () => {
     }
     const written = JSON.parse(readFileSync(file.path, 'utf8'));
     expect(written.mcp).toBeUndefined();
-    expect(written.permission).toEqual({ bash: 'ask', edit: 'allow' });
+    expect(written.permission).toEqual({
+      bash: 'ask',
+      edit: 'allow',
+      external_directory: 'ask',
+    });
     file.cleanup();
   });
 
@@ -267,7 +280,11 @@ describe('writeOpencodeMcpConfig — permission slice', () => {
       return;
     }
     const written = JSON.parse(readFileSync(file.path, 'utf8'));
-    expect(written.permission).toEqual({ bash: 'ask', edit: 'ask' });
+    expect(written.permission).toEqual({
+      bash: 'ask',
+      edit: 'ask',
+      external_directory: 'ask',
+    });
     file.cleanup();
   });
 

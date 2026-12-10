@@ -5,8 +5,9 @@
  * incremental delta), so the mapper tracks the emitted length per part and emits
  * only the newly-appended suffix — this is opencode's double-count guard. It
  * also surfaces the minted session id (from the first event's top-level
- * `sessionID`) exactly once. A real opencode 1.18.16 stream is captured in
- * `__tests__/opencode-1-18-tool-use.fixture.ts`.
+ * `sessionID`) exactly once. Real streams are captured in
+ * `__tests__/opencode-1-18-tool-use.fixture.ts` (v1) and
+ * `__tests__/opencode-2-4-tool-use.fixture.ts` (v2, same event names).
  *
  * There is NO terminal event: opencode signals turn completion by process exit,
  * so the mapper never emits `done:true` — the stream driver does, on close.
@@ -70,7 +71,9 @@ function mapTool(
 ): ConversationStreamChunk[] {
   const state = isRecord(part.state) ? part.state : undefined;
   const status = asString(state?.status);
-  const callId = asString(part.callID) ?? null;
+  // v1 carries the call id in `callID`; v2 dropped it, making the part's own
+  // `id` the call id (the part id moved to `partID`).
+  const callId = asString(part.callID) ?? asString(part.id) ?? null;
   const toolName = asString(part.tool) ?? null;
   // The raw part is deliberately NOT forwarded: it holds the output twice
   // (state.output and state.metadata.output) on top of the `toolCall` copy, and

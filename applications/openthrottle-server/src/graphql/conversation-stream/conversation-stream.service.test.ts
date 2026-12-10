@@ -516,7 +516,9 @@ describe('ConversationStreamService', () => {
         costUsd: expect.closeTo(0.03, 5),
         inputTokens: 800,
         outputTokens: 100,
-        totalTokens: 900,
+        // No `tokens.total` (the opencode v2 shape): rebuilt as input + output +
+        // cache, the way v1's total counted it.
+        totalTokens: 1040,
       },
       userId: 'user-1',
     });

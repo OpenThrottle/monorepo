@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createOpencodeEventMapper } from '../createOpencodeEventMapper.ts';
 import { OPENCODE_1_18_TOOL_USE_EVENTS } from './opencode-1-18-tool-use.fixture.ts';
+import { OPENCODE_2_4_TOOL_USE_EVENTS } from './opencode-2-4-tool-use.fixture.ts';
 
 const step = (sessionID: string) => {
   return {
@@ -267,6 +268,98 @@ describe('createOpencodeEventMapper', () => {
       const done = mapper.map(part('completed'));
 
       expect(done.map((c) => c.kind)).toEqual(['tool_result']);
+    });
+  });
+
+  describe('opencode 2.4 `tool_use` events', () => {
+    const mapAll = () => {
+      const mapper = createOpencodeEventMapper();
+
+      return OPENCODE_2_4_TOOL_USE_EVENTS.flatMap((event) => mapper.map(event));
+    };
+
+    it('pairs each call by its part id, now that v2 has no callID', () => {
+      const toolChunks = mapAll()
+        .filter((c) => c.kind === 'tool_call' || c.kind === 'tool_result')
+        .map((c) => ({
+          callId: c.metadata?.callId,
+          isError: c.metadata?.isError,
+          kind: c.kind,
+          toolCall: c.metadata?.toolCall,
+          toolName: c.metadata?.toolName,
+        }));
+
+      expect(toolChunks).toEqual([
+        {
+          callId: 'call_58e883d0b28a4cab9efc3d7b',
+          isError: undefined,
+          kind: 'tool_call',
+          toolCall: { path: 'note.txt' },
+          toolName: 'read',
+        },
+        {
+          callId: 'call_58e883d0b28a4cab9efc3d7b',
+          isError: false,
+          kind: 'tool_result',
+          toolCall: 'Read file note.txt, lines 1-1\n1: hello',
+          toolName: 'read',
+        },
+        {
+          callId: 'call_2700fba0583246549c6ce8c5',
+          isError: undefined,
+          kind: 'tool_call',
+          toolCall: { command: 'pwd' },
+          toolName: 'shell',
+        },
+        {
+          callId: 'call_2700fba0583246549c6ce8c5',
+          isError: false,
+          kind: 'tool_result',
+          toolCall: '/repo\n',
+          toolName: 'shell',
+        },
+      ]);
+    });
+
+    it('surfaces the session once and the reply text', () => {
+      const chunks = mapAll();
+
+      expect(chunks.filter((c) => c.kind === 'session')).toEqual([
+        expect.objectContaining({
+          metadata: { sessionId: 'ses_d9eb18438ffepMoDoiTdsjBSu9' },
+        }),
+      ]);
+      expect(
+        chunks
+          .filter((c) => c.kind === 'text')
+          .map((c) => c.delta)
+          .join(''),
+      ).toBe('done');
+    });
+
+    it('maps each step_finish to a usage chunk with tokens and cost', () => {
+      const usage = mapAll().filter((c) => c.kind === 'usage');
+
+      expect(usage.map((c) => c.metadata)).toEqual([
+        {
+          cost: 0,
+          tokens: {
+            cache: { read: 2688, write: 0 },
+            input: 7381,
+            output: 67,
+            reasoning: 0,
+          },
+        },
+        {
+          cost: 0,
+          tokens: {
+            cache: { read: 9984, write: 0 },
+            input: 191,
+            output: 3,
+            reasoning: 0,
+          },
+        },
+      ]);
     });
   });
 

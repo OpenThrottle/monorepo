@@ -25,7 +25,7 @@ const EXPECTED_CURL_INSTALL: Record<
   codex: { installerShell: 'sh', url: 'https://chatgpt.com/codex/install.sh' },
   cursor: { installerShell: 'bash', url: 'https://cursor.com/install' },
   grok: { installerShell: 'bash', url: 'https://x.ai/cli/install.sh' },
-  opencode: { installerShell: 'bash', url: 'https://opencode.ai/install' },
+  opencode: { installerShell: 'bash', url: 'https://opencode.ai/v2/install' },
 };
 
 describe('driver install/update descriptors', () => {

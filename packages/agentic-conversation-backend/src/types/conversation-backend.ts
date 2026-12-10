@@ -71,7 +71,7 @@ export function toConversationPermissionMode(
  * composer's `ChatReasoningLevel` (`@openthrottle/react-router-chat`). Carried as
  * the raw UI enum end-to-end and mapped to each backend's real vocabulary inside
  * its argv/request builder (claude `--effort`, grok `--reasoning-effort`, codex
- * `-c model_reasoning_effort=`, opencode `--variant`, cursor model-string
+ * `-c model_reasoning_effort=`, opencode `--variant` (v2: `-m provider/model#variant`), cursor model-string
  * `[effort=…]`, openai `reasoning_effort`). Not every backend accepts every
  * level, so each builder clamps to its own accepted set.
  *
