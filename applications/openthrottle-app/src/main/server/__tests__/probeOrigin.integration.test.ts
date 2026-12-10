@@ -42,7 +42,12 @@ describe('probeOrigin', () => {
     });
     servers.push(server);
 
-    const result = await probeOrigin(await listen(server), realOptions);
+    // A generous deadline: three real round trips plus two sleeps can overrun 300ms on a loaded
+    // full-suite run, and the probe returns on the first 200, so this costs nothing when healthy.
+    const result = await probeOrigin(await listen(server), {
+      ...realOptions,
+      timeoutMs: 10_000,
+    });
 
     expect(result).toEqual({ ok: true });
     expect(calls).toBe(3);

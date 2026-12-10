@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { CONVERSATION_REASONING_EFFORTS } from '../../types/conversation-backend.ts';
 import { buildOpencodeArgv } from '../opencode-argv.ts';
@@ -13,7 +13,11 @@ const valueAfter = (
 
 describe('buildOpencodeArgv', () => {
   it('builds a first-turn run with no -s (opencode mints the session)', () => {
-    const argv = buildOpencodeArgv({ cwd: '/repo', prompt: 'hello' });
+    const argv = buildOpencodeArgv({
+      cliMajorVersion: undefined,
+      cwd: '/repo',
+      prompt: 'hello',
+    });
 
     expect(argv).toEqual([
       'run',
@@ -29,6 +33,7 @@ describe('buildOpencodeArgv', () => {
 
   it('resumes with -s and selects the model, prompt stays last after --', () => {
     const argv = buildOpencodeArgv({
+      cliMajorVersion: undefined,
       cwd: '/repo',
       model: 'opencode/nemotron-3-ultra-free',
       prompt: '---\npersona\n---\ndo it',
@@ -43,6 +48,7 @@ describe('buildOpencodeArgv', () => {
 
   it('omits -s and -m when blank', () => {
     const argv = buildOpencodeArgv({
+      cliMajorVersion: undefined,
       cwd: '/repo',
       model: '',
       prompt: 'hi',
@@ -57,6 +63,7 @@ describe('buildOpencodeArgv', () => {
     it('emits --auto right after run when auto is true (fullAccess)', () => {
       const argv = buildOpencodeArgv({
         auto: true,
+        cliMajorVersion: undefined,
         cwd: '/repo',
         prompt: 'hi',
       });
@@ -68,11 +75,20 @@ describe('buildOpencodeArgv', () => {
 
     it('omits --auto for the default/scoped postures', () => {
       expect(
-        buildOpencodeArgv({ auto: false, cwd: '/repo', prompt: 'hi' }),
+        buildOpencodeArgv({
+          auto: false,
+          cliMajorVersion: undefined,
+          cwd: '/repo',
+          prompt: 'hi',
+        }),
       ).not.toContain('--auto');
-      expect(buildOpencodeArgv({ cwd: '/repo', prompt: 'hi' })).not.toContain(
-        '--auto',
-      );
+      expect(
+        buildOpencodeArgv({
+          cliMajorVersion: undefined,
+          cwd: '/repo',
+          prompt: 'hi',
+        }),
+      ).not.toContain('--auto');
     });
   });
 
@@ -81,7 +97,12 @@ describe('buildOpencodeArgv', () => {
       reasoning: (typeof CONVERSATION_REASONING_EFFORTS)[keyof typeof CONVERSATION_REASONING_EFFORTS],
     ): string | undefined => {
       return valueAfter(
-        buildOpencodeArgv({ cwd: '/repo', prompt: 'hi', reasoning }),
+        buildOpencodeArgv({
+          cliMajorVersion: undefined,
+          cwd: '/repo',
+          prompt: 'hi',
+          reasoning,
+        }),
         '--variant',
       );
     };
@@ -99,7 +120,11 @@ describe('buildOpencodeArgv', () => {
     });
 
     it('omits --variant when no reasoning level is given, prompt stays last', () => {
-      const argv = buildOpencodeArgv({ cwd: '/repo', prompt: 'hi' });
+      const argv = buildOpencodeArgv({
+        cliMajorVersion: undefined,
+        cwd: '/repo',
+        prompt: 'hi',
+      });
       expect(argv).not.toContain('--variant');
       expect(argv.at(-1)).toBe('hi');
     });
@@ -108,6 +133,7 @@ describe('buildOpencodeArgv', () => {
   describe('file attachments', () => {
     it('emits one --file per attachment, before the -- marker', () => {
       const argv = buildOpencodeArgv({
+        cliMajorVersion: undefined,
         cwd: '/repo',
         filePaths: ['/att/a.png', '/att/b.jpg'],
         prompt: 'look',
@@ -124,9 +150,98 @@ describe('buildOpencodeArgv', () => {
     });
 
     it('emits no --file when there are none', () => {
-      expect(buildOpencodeArgv({ cwd: '/repo', prompt: 'p' })).not.toContain(
-        '--file',
-      );
+      expect(
+        buildOpencodeArgv({
+          cliMajorVersion: undefined,
+          cwd: '/repo',
+          prompt: 'p',
+        }),
+      ).not.toContain('--file');
+    });
+  });
+  describe('opencode 2 (cliMajorVersion >= 2)', () => {
+    it('drops --dir and adds --standalone, prompt stays last', () => {
+      const argv = buildOpencodeArgv({
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        prompt: 'hello',
+      });
+
+      expect(argv).toEqual([
+        'run',
+        '--standalone',
+        '--format',
+        'json',
+        '--',
+        'hello',
+      ]);
+    });
+
+    it('keeps --auto, -s and --file', () => {
+      const argv = buildOpencodeArgv({
+        auto: true,
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        filePaths: ['/att/a.png'],
+        prompt: 'hi',
+        sessionId: 'ses_1',
+      });
+
+      expect(argv[1]).toBe('--auto');
+      expect(valueAfter(argv, '-s')).toBe('ses_1');
+      expect(valueAfter(argv, '--file')).toBe('/att/a.png');
+      expect(argv).not.toContain('--dir');
+    });
+
+    it('folds the effort into -m provider/model#variant', () => {
+      const argv = buildOpencodeArgv({
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        model: 'anthropic/claude-sonnet',
+        prompt: 'hi',
+        reasoning: CONVERSATION_REASONING_EFFORTS.extraHigh,
+      });
+
+      expect(valueAfter(argv, '-m')).toBe('anthropic/claude-sonnet#high');
+      expect(argv).not.toContain('--variant');
+    });
+
+    it('passes the bare model when no effort is set', () => {
+      const argv = buildOpencodeArgv({
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        model: 'anthropic/claude-sonnet',
+        prompt: 'hi',
+      });
+
+      expect(valueAfter(argv, '-m')).toBe('anthropic/claude-sonnet');
+    });
+
+    it('omits the variant with a warning when no model is set', () => {
+      const warn = vi.fn();
+      const argv = buildOpencodeArgv({
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        prompt: 'hi',
+        reasoning: CONVERSATION_REASONING_EFFORTS.max,
+        warn,
+      });
+
+      expect(argv).not.toContain('-m');
+      expect(argv).not.toContain('--variant');
+      expect(warn).toHaveBeenCalledOnce();
+    });
+
+    it('does not warn when neither model nor effort is set', () => {
+      const warn = vi.fn();
+      buildOpencodeArgv({
+        cliMajorVersion: 2,
+        cwd: '/repo',
+        prompt: 'hi',
+        warn,
+      });
+
+      expect(warn).not.toHaveBeenCalled();
     });
   });
 });

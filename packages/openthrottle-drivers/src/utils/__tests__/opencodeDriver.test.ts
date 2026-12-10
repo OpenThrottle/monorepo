@@ -3,7 +3,7 @@
  * including prompt/model escaping and confirmation that it advertises no worktree capability.
  */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { DriverInvocationConfig } from '../../types/index.ts';
 import { getDriver } from '../driver-registry.ts';
@@ -120,6 +120,81 @@ describe('opencode driver', () => {
       worktree: false,
       worktreeBase: false,
     });
+  });
+
+  it('probes the CLI major through detectCliMajorVersion', () => {
+    expect(opencodeDriver.detectCliMajorVersion).toBeTypeOf('function');
+  });
+
+  describe('opencode 2', () => {
+    it('adds --standalone and keeps --auto when no model is set', () => {
+      expect(
+        opencodeDriver.buildShellCommand(config({ cliMajorVersion: 2 })),
+      ).toBe('opencode run --auto --standalone "do the thing"');
+    });
+
+    it('emits -m (not --model) with the effort folded in as #variant', () => {
+      expect(
+        opencodeDriver.buildShellCommand(
+          config({
+            cliMajorVersion: 2,
+            effort: 'extraHigh',
+            model: 'anthropic/claude',
+          }),
+        ),
+      ).toBe(
+        'opencode run --auto --standalone "do the thing" -m "anthropic/claude#high"',
+      );
+    });
+
+    it('passes the bare model when no effort is set', () => {
+      expect(
+        opencodeDriver.buildShellCommand(
+          config({ cliMajorVersion: 2, model: 'anthropic/claude' }),
+        ),
+      ).toBe(
+        'opencode run --auto --standalone "do the thing" -m anthropic/claude',
+      );
+    });
+
+    it('omits the variant with a warning when no model is set', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      try {
+        const command = opencodeDriver.buildShellCommand(
+          config({ cliMajorVersion: 2, effort: 'max', model: 'auto' }),
+        );
+        expect(command).toBe('opencode run --auto --standalone "do the thing"');
+        expect(warn).toHaveBeenCalledOnce();
+      } finally {
+        warn.mockRestore();
+      }
+    });
+
+    it('keeps the OPENCODE_CONFIG prefix and the json format flag', () => {
+      expect(
+        opencodeDriver.buildShellCommand(
+          config({
+            cliMajorVersion: 2,
+            endpoint: {
+              baseUrl: 'http://localhost:11434/v1',
+              configFilePath: '/tmp/oc/config.json',
+            },
+            model: 'local/llama3',
+            outputFormat: 'structured',
+          }),
+        ),
+      ).toBe(
+        'OPENCODE_CONFIG=/tmp/oc/config.json opencode run --auto --standalone "do the thing" --format json -m local/llama3',
+      );
+    });
+  });
+
+  it('keeps the v1 --variant flag on an unknown or v1 major', () => {
+    expect(
+      opencodeDriver.buildShellCommand(
+        config({ cliMajorVersion: 1, effort: 'high', model: 'a/b' }),
+      ),
+    ).toBe('opencode run --auto "do the thing" --model a/b --variant high');
   });
 
   it('is resolvable from the registry', () => {

@@ -13,11 +13,20 @@ calls it `run --format json` (NDJSON).
 
 ## 1. Invocation contract
 
-Chat path (`argv.ts`, `buildOpencodeArgv`), spawned without a shell:
+The flags differ by opencode major. Both paths read it with `detectOpencodeMajorVersion`
+(`openthrottle-drivers`, `utils/opencode-version.ts`): `<bin> --version`, which prints a bare
+`1.19.6` on v1 and `opencode v2.4.1` on v2, cached per binary for five minutes. A probe that fails,
+times out or prints no `X.Y.Z` counts as unknown and keeps the v1 flags. The plan-run engine fills
+`DriverInvocationConfig.cliMajorVersion` through the driver's `detectCliMajorVersion` hook; the chat
+backend passes it to `buildOpencodeArgv`.
+
+### opencode 1 (v1.18/1.19)
+
+Chat path (`opencode-argv.ts`, `buildOpencodeArgv`), spawned without a shell:
 
 ```
 opencode run [--auto] --format json --dir <cwd> [-s <session-id>] [-m <provider/model>] \
-  [--variant <v>] -- "<prompt>"
+  [--variant <v>] [--file <path>]… -- "<prompt>"
 ```
 
 | Flag                  | Meaning                                                                                                            |
@@ -29,18 +38,57 @@ opencode run [--auto] --format json --dir <cwd> [-s <session-id>] [-m <provider/
 | `-s <session-id>`     | Resume. Omitted on the first turn; opencode mints the id.                                                          |
 | `-m <provider/model>` | Omitted when unset.                                                                                                |
 | `--variant <v>`       | Reasoning effort: `low`, `medium`, `high` (from `high`/`extraHigh`), `max` (from `max`/`ultra`).                   |
+| `--file <path>`       | One per attached image.                                                                                            |
 | `--`                  | End-of-options marker; persona frontmatter (`---`) would otherwise be parsed as an option.                         |
-
-Binary: `OPENTHROTTLE_OPENCODE_BIN`, else `opencode` on PATH. opencode has no system-prompt flag, so
-the persona is a prompt prefix.
 
 Plan-run path (driver `buildShellCommand`):
 
 ```
-[OPENCODE_CONFIG=<path>] opencode run --auto "<prompt>" --format json [-m <provider/model>] [--variant <v>]
+[OPENCODE_CONFIG=<path>] opencode run --auto "<prompt>" --format json [--model <provider/model>] [--variant <v>]
 ```
 
-`--format json` is added only when `outputFormat` is `structured`.
+### opencode 2 (v2.x, verified against v2.4.1)
+
+v2 rejects `--dir` and `--variant` (`Unrecognized flag`). The variant moves into the model reference,
+and `run` attaches to the user's background service when one is running, which would ignore the
+child's scrubbed env and the per-run `OPENCODE_CONFIG` (MCP servers, permission slice, local
+endpoint). `--standalone` makes it start its own server instead.
+
+Chat path:
+
+```
+opencode run [--auto] --standalone --format json [-s <session-id>] [-m <provider/model>[#<v>]] \
+  [--file <path>]… -- "<prompt>"
+```
+
+Plan-run path:
+
+```
+[OPENCODE_CONFIG=<path>] opencode run --auto --standalone "<prompt>" --format json [-m <provider/model>[#<v>]]
+```
+
+| Change from v1                 | Why                                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| no `--dir`                     | Removed in v2; the spawn cwd is the workspace.                                                  |
+| `--standalone`                 | Keeps this run's env and `OPENCODE_CONFIG` from being bypassed by a running background service. |
+| `-m <provider/model>#<v>`      | Replaces `--variant`; same `<v>` mapping as v1.                                                 |
+| effort with no model ⇒ dropped | There is no model reference to carry it; a warning is logged and opencode uses its defaults.    |
+| plan run emits `-m`            | v2 accepts `-m`/`--model`; `-m` matches the `provider/model#variant` form in its help.          |
+
+### Both majors
+
+Binary: `OPENTHROTTLE_OPENCODE_BIN`, else `opencode` on PATH. opencode has no system-prompt flag, so
+the persona is a prompt prefix. On the plan-run path `--format json` is added only when
+`outputFormat` is `structured`.
+
+Permission slice (`opencode-mcp-config.ts`): one V1 `permission` map for both majors. v2 still
+reads it and turns it into its ordered `permissions` array (`bash` → `shell`), as
+`opencode debug config` on v2.4.1 shows. Every posture except `fullAccess` sets
+`external_directory: ask` explicitly, because v2 changed that default from `ask` to `allow`.
+
+Install: the driver's `install.url` is `https://opencode.ai/v2/install`. The unversioned
+`https://opencode.ai/install` still installs the newest v1, and an existing v1 binary keeps working
+through the version probe.
 
 ## 2. Framing & event taxonomy
 
@@ -149,6 +197,9 @@ Maps to: `session`, `tool_result` (`write`), `usage`, and nothing for the `error
 ```bash
 opencode --version
 S=$(mktemp -d); cd "$S"
+# v1:
 opencode run --auto --format json --dir "$S" -- "Create hello.txt containing hi, then reply DONE" > out.ndjson
+# v2:
+opencode run --auto --standalone --format json -- "Create hello.txt containing hi, then reply DONE" > out.ndjson
 jq -r '[.type, .part.type // .error.name]|@tsv' out.ndjson | sort | uniq -c
 ```

@@ -116,12 +116,18 @@ export interface DriverInvocationConfig {
    * command, so callers never set it themselves; builders shell-escape it.
    */
   readonly bin?: string;
+  /**
+   * Major version of the resolved CLI, for drivers whose flags differ by major (opencode 2 dropped
+   * `--dir` and `--variant`). The engine fills it through {@link AgentDriver.detectCliMajorVersion}
+   * when the caller leaves it unset; `undefined` ⇒ unknown, and builders keep their historical flags.
+   */
+  readonly cliMajorVersion?: number;
   /** Process cwd for the subprocess; inherits `process.cwd()` when omitted. */
   readonly cwd?: string;
   /**
    * Reasoning effort for the run. Mapped per CLI by the shared helpers in `utils/reasoning-effort.ts`
-   * (claude `--effort`, codex `-c model_reasoning_effort=`, grok `--reasoning-effort`, opencode
-   * `--variant`), clamping to what that CLI accepts. Omitted ⇒ no flag. CLIs with no reasoning knob
+   * (claude `--effort`, codex `-c model_reasoning_effort=`, grok `--reasoning-effort`, opencode 1
+   * `--variant`, opencode 2 `-m provider/model#variant`), clamping to what that CLI accepts. Omitted ⇒ no flag. CLIs with no reasoning knob
    * (cursor, antigravity) ignore it silently.
    */
   readonly effort?: DriverReasoningEffortsValue;
@@ -359,6 +365,15 @@ export interface AgentDriver {
   readonly childEnv?: (
     env: NodeJS.ProcessEnv,
   ) => Readonly<Record<string, string>>;
+  /**
+   * Probes the resolved executable's major version, for a builder whose flags differ by major. The
+   * engine calls it before {@link buildShellCommand} when {@link DriverInvocationConfig.cliMajorVersion}
+   * is unset. Omitted ⇒ no probe; the builder sees `undefined`.
+   */
+  readonly detectCliMajorVersion?: (
+    bin: string,
+    env: NodeJS.ProcessEnv,
+  ) => number | undefined;
   /** How discovery enumerates this CLI's models; omitted ⇒ availability-only (`models: []`). */
   readonly discoverModels?: DriverModelListing;
   /**

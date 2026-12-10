@@ -57,7 +57,12 @@ const reasoningFlagPresent: Record<
     return argv.includes('--reasoning-effort') && !!value && value.length > 0;
   },
   opencode: (reasoning) => {
-    const argv = buildOpencodeArgv({ cwd: '/w', prompt: 'p', reasoning });
+    const argv = buildOpencodeArgv({
+      cliMajorVersion: undefined,
+      cwd: '/w',
+      prompt: 'p',
+      reasoning,
+    });
     const value = argv[argv.indexOf('--variant') + 1];
     return argv.includes('--variant') && !!value && value.length > 0;
   },
