@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import { APEX_QR } from '~/routing/home/config/qr-mark';
 
-import { getQrModules } from '../qr-mark';
+import { getQrModules } from '../getQrModules';
 
 describe('getQrModules', () => {
   const { finder, knockout, size } = APEX_QR;

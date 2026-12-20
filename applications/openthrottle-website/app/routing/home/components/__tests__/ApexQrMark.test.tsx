@@ -5,7 +5,7 @@ import { createRoutesStub } from 'react-router';
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { BRAND_MARK_PATHS } from '~/global/data/brand-mark';
-import { getQrModules } from '~/routing/home/utils/qr-mark';
+import { getQrModules } from '~/routing/home/utils/getQrModules';
 
 import type { ApexQrMarkProps } from '../ApexQrMark';
 import { ApexQrMark } from '../ApexQrMark';

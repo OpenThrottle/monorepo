@@ -6,7 +6,7 @@ import {
   BRAND_MARK_VIEW_BOX,
 } from '~/global/data/brand-mark';
 import { APEX_QR } from '~/routing/home/config/qr-mark';
-import { getQrModules } from '~/routing/home/utils/qr-mark';
+import { getQrModules } from '~/routing/home/utils/getQrModules';
 
 export interface ApexQrMarkProps {
   readonly className: string | undefined;
