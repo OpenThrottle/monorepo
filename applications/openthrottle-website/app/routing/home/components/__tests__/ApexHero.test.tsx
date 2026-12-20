@@ -56,7 +56,7 @@ describe('ApexHero Component', () => {
     });
   });
 
-  test('links the .dmg download to the latest GitHub release', () => {
+  test('links the .dmg download to its GitHub release', () => {
     expect(
       component.getByRole('link', { name: APEX_HERO.download.label }),
     ).toHaveAttribute('href', APEX_HERO.download.href);
