@@ -3,8 +3,30 @@
  * stay presentational and read their strings from here.
  */
 
+import { OPENTHROTTLE_GITHUB_URL } from '@openthrottle/react-router-utils';
+
+/**
+ * @description The wordmark is two-tone: `first` in the text colour, `second`
+ * in brand blue. `label` names the mark when it stands alone.
+ */
+export const BRAND_LOGO = {
+  first: 'Open',
+  label: 'OpenThrottle',
+  second: 'Throttle',
+} as const;
+
+export type BrandLogoKey = keyof typeof BRAND_LOGO;
+export type BrandLogoValue = (typeof BRAND_LOGO)[BrandLogoKey];
+
 export const GLOBAL_FOOTER = {
   blogLink: { href: '/blog', label: 'Blog' },
+  docsLink: {
+    href: `${OPENTHROTTLE_GITHUB_URL}/apex/tree/main/docs`,
+    label: 'Docs',
+  },
+  githubLink: { href: `${OPENTHROTTLE_GITHUB_URL}/apex`, label: 'GitHub' },
+  homeLabel: 'OpenThrottle home',
+  license: 'Apache 2.0',
   navAriaLabel: 'Footer',
   /**
    * @description The public GitHub Sponsors page for the OpenThrottle org — the
@@ -16,5 +38,4 @@ export const GLOBAL_FOOTER = {
     label: `Sponsor`,
     prompt: `Hosting and CI come out of pocket.`,
   },
-  versionLabel: 'Version',
 } as const;

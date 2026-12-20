@@ -184,6 +184,8 @@
       ],
     },
     "applications/openthrottle-website": {
+      // Each script is run by an Nx target (generate-share-image), not imported.
+      "entry": ["scripts/*.ts"],
       // Read by apollo.config.mjs, which the root ignore hides.
       "ignoreDependencies": ["dotenv"],
     },

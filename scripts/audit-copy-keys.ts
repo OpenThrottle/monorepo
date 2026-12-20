@@ -39,8 +39,10 @@ const COPY_FILE_GLOBS = [
   'packages/react-router-*/src/**/data/copy.ts',
 ];
 
+// An app's `scripts/` count too: a build script (the website's share card)
+// can be a copy key's only reader.
 const SOURCE_GLOBS = [
-  'applications/*/{app,src}/**/*.{ts,tsx}',
+  'applications/*/{app,scripts,src}/**/*.{ts,tsx}',
   'packages/*/src/**/*.{ts,tsx}',
 ];
 
