@@ -55,7 +55,7 @@ const SITE_SHARE_IMAGE_ALT = renderHeroAlt(PRODUCT_POSITIONING);
  * @description The square brand icon, for the Organization JSON-LD `logo` (search engines
  * want a square logo there, not a wide share card).
  */
-const SITE_LOGO = `${OPENTHROTTLE_BUCKET}/branding/icons/red/icon-512.png`;
+const SITE_LOGO = `${OPENTHROTTLE_BUCKET}/branding/icons/blue/icon-512.png`;
 
 /**
  * @external https://reactrouter.com/start/framework/route-module#shouldrevalidate
@@ -108,8 +108,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // Setup
   const env = getDocumentEnv(data?.env);
   const envHtml = `window.env = ${JSON.stringify(env)}`;
-  const favicon = `${OPENTHROTTLE_BUCKET}/branding/icons/red/favicon.ico`;
-  const faviconPng = `${OPENTHROTTLE_BUCKET}/branding/icons/red/favicon.png`;
+  const favicon = `${OPENTHROTTLE_BUCKET}/branding/icons/blue/favicon.ico`;
+  const faviconPng = `${OPENTHROTTLE_BUCKET}/branding/icons/blue/favicon.png`;
   const manifest = `/manifest.json`;
 
   const viewport = `initial-scale=1, maximum-scale=1, viewport-fit=cover, width=device-width`;

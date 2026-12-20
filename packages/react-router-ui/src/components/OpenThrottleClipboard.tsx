@@ -2,7 +2,11 @@ import { cn } from '@openthrottle/react-router-shadcn';
 import * as React from 'react';
 
 export interface OpenThrottleClipboardProps {
+  /** Names the button for assistive tech while idle; defaults to `label`. */
+  readonly ariaLabel?: string;
   readonly className?: string;
+  /** Shown for two seconds after a successful copy. */
+  readonly copiedLabel?: string;
   readonly label?: string;
   readonly text: string;
 }
@@ -13,12 +17,19 @@ export interface OpenThrottleClipboardProps {
 export const OpenThrottleClipboard = (
   props: OpenThrottleClipboardProps,
 ): React.ReactElement => {
-  const { className, label = 'Copy to clipboard', text } = props;
+  const {
+    ariaLabel,
+    className,
+    copiedLabel = 'Copied!',
+    label = 'Copy to clipboard',
+    text,
+  } = props;
 
   // Hooks
   const [copied, setCopied] = React.useState(false);
 
   // Setup
+  const idleAriaLabel = ariaLabel ?? label;
 
   // Handlers
   const onClick = (): void => {
@@ -79,12 +90,12 @@ export const OpenThrottleClipboard = (
 
   return (
     <button
-      aria-label={copied ? 'Copied' : label}
+      aria-label={copied ? 'Copied' : idleAriaLabel}
       className={cn('cursor-pointer', className)}
       onClick={onClick}
       type="button"
     >
-      {copied ? 'Copied!' : label}
+      {copied ? copiedLabel : label}
     </button>
   );
 };
