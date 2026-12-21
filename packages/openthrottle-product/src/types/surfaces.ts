@@ -1,3 +1,4 @@
+import type { ApexLinks, ApexProfile } from './apex';
 import type {
   ProductFeature,
   ProductPositioning,
@@ -22,6 +23,9 @@ export interface SurfaceStats {
  * @public
  */
 export interface SurfaceInput {
+  /** Apex copy and links; only the org profile reads them. */
+  readonly apex: ApexProfile;
+  readonly apexLinks: ApexLinks;
   readonly features: readonly ProductFeature[];
   readonly positioning: ProductPositioning;
   /** The org profile's project status table, in display order. */

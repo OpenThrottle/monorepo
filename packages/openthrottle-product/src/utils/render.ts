@@ -1,3 +1,6 @@
+import { fillTemplate } from '@openthrottle/nodejs-utils';
+
+import { APEX_SHIPPED_FEATURE_IDS, HOMEBREW_TAP_URL } from '../data/apex';
 import {
   LINKEDIN_COPY,
   ORG_PROFILE_COPY,
@@ -18,7 +21,7 @@ import {
   isLandedFeature,
   isUpcomingFeature,
 } from './features';
-import { renderHeroAlt } from './hero-graphic';
+import { renderApexHeroAlt } from './hero-graphic';
 import { escapeXml, renderStatsAlt } from './stats-graphic';
 
 const ORG_PROFILE_COLUMNS = 3;
@@ -142,8 +145,9 @@ export const replaceMarkedSection = (
 };
 
 const renderOrgProfileHeader = (input: SurfaceInput): string[] => {
-  const { repositoryUrl, websiteUrl } = input;
-  const alt = renderHeroAlt(input.positioning);
+  const { apexLinks, websiteUrl } = input;
+  const alt = renderApexHeroAlt();
+  const releaseBadge = `https://img.shields.io/github/v/release/OpenThrottle/apex?style=for-the-badge&label=Apex&include_prereleases`;
 
   return [
     '<p align="center">',
@@ -158,29 +162,49 @@ const renderOrgProfileHeader = (input: SurfaceInput): string[] => {
     '',
     '<p align="center">',
     `  <a href="${websiteUrl}"><img alt="Website" src="https://img.shields.io/badge/openthrottle.ai-FF0000?style=for-the-badge&logo=speedtest&logoColor=white"></a>`,
-    `  <a href="${repositoryUrl}"><img alt="Monorepo" src="https://img.shields.io/badge/monorepo-0A0D0F?style=for-the-badge&logo=github&logoColor=white"></a>`,
-    `  <a href="${repositoryUrl}/actions/workflows/continuous-integration.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/OpenThrottle/monorepo/continuous-integration.yml?branch=main&style=for-the-badge&label=CI"></a>`,
-    `  <a href="${repositoryUrl}/blob/main/LICENSE.md"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-20262D?style=for-the-badge"></a>`,
+    `  <a href="${apexLinks.releasesUrl}"><img alt="Apex latest release" src="${releaseBadge}"></a>`,
+    `  <a href="${apexLinks.repositoryUrl}"><img alt="Apex repository" src="https://img.shields.io/badge/apex-0A0D0F?style=for-the-badge&logo=github&logoColor=white"></a>`,
+    `  <a href="${apexLinks.repositoryUrl}/blob/main/LICENSE.md"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-20262D?style=for-the-badge"></a>`,
     '</p>',
   ];
 };
 
-const renderOrgProfileTable = (input: SurfaceInput): string[] => {
-  const landed = getLanded(input);
+interface OrgProfileCard {
+  readonly body: string;
+  readonly preview: boolean;
+  readonly title: string;
+}
+
+const getPlatformCards = (input: SurfaceInput): OrgProfileCard[] => {
+  return getLanded(input).map((feature) => {
+    return {
+      body: feature.oneLiner,
+      preview: feature.status === 'preview',
+      title: `${feature.emoji} ${feature.name}`,
+    };
+  });
+};
+
+const getApexCards = (input: SurfaceInput): OrgProfileCard[] => {
+  return input.apex.features.map((feature) => {
+    return { body: feature.body, preview: false, title: feature.title };
+  });
+};
+
+const renderOrgProfileTable = (cards: readonly OrgProfileCard[]): string[] => {
   const lines: string[] = ['<table>'];
 
-  for (let index = 0; index < landed.length; index += ORG_PROFILE_COLUMNS) {
-    const row = landed.slice(index, index + ORG_PROFILE_COLUMNS);
+  for (let index = 0; index < cards.length; index += ORG_PROFILE_COLUMNS) {
+    const row = cards.slice(index, index + ORG_PROFILE_COLUMNS);
 
     lines.push('  <tr>');
 
-    for (const feature of row) {
-      const preview =
-        feature.status === 'preview' ? ' <sub><code>preview</code></sub>' : '';
+    for (const card of row) {
+      const preview = card.preview ? ' <sub><code>preview</code></sub>' : '';
 
       lines.push('    <td width="33%" valign="top">');
-      lines.push(`      <h3>${feature.emoji} ${feature.name}${preview}</h3>`);
-      lines.push(`      ${feature.oneLiner}`);
+      lines.push(`      <h3>${card.title}${preview}</h3>`);
+      lines.push(`      ${card.body}`);
       lines.push('    </td>');
     }
 
@@ -225,40 +249,69 @@ const renderOrgProfileStats = (stats: SurfaceStats): string[] => {
   ];
 };
 
-/**
- * @description The OpenThrottle/.github org profile README. Written to a local
- * file; publishing it is a separate, owner-approved PR.
- * @public
- */
-export const renderOrgProfile = (input: SurfaceInput): string => {
-  const { positioning, stats } = input;
-  const roadmap = getRoadmap(input);
-  const lines: string[] = [
-    SURFACE_BANNER,
+const renderOrgProfileInstall = (input: SurfaceInput): string[] => {
+  const { apex, apexLinks } = input;
+  const note = fillTemplate(ORG_PROFILE_COPY.installNote, {
+    releasesUrl: apexLinks.releasesUrl,
+  });
+
+  return [
+    ORG_PROFILE_COPY.installTitle,
     '',
-    ...renderOrgProfileHeader(input),
+    '```bash',
+    apex.installCommand,
+    '```',
+    '',
+    `${apex.requirements}. ${note}`,
+  ];
+};
+
+const renderOrgProfileRepositories = (input: SurfaceInput): string[] => {
+  const { repositoryRows } = ORG_PROFILE_COPY;
+  const rows = [
+    `| [\`apex\`](${input.apexLinks.repositoryUrl}) | ${repositoryRows.apex} |`,
+    `| [\`monorepo\`](${input.repositoryUrl}) | ${repositoryRows.monorepo} |`,
+    `| [\`homebrew-tap\`](${HOMEBREW_TAP_URL}) | ${repositoryRows.homebrewTap} |`,
+  ];
+
+  return [
+    ORG_PROFILE_COPY.repositoriesTitle,
+    '',
+    ...ORG_PROFILE_COPY.repositoriesHeader,
+    ...rows,
+  ];
+};
+
+const renderOrgProfilePlatform = (input: SurfaceInput): string[] => {
+  const { positioning, stats } = input;
+  const roadmap = getRoadmap(input).filter((feature) => {
+    return !APEX_SHIPPED_FEATURE_IDS.includes(feature.id);
+  });
+  const lines: string[] = [
+    '<details>',
+    `<summary><b>${ORG_PROFILE_COPY.platformSummary}</b></summary>`,
+    '<br>',
+    '',
+    ORG_PROFILE_COPY.platformIntro,
     '',
     `**${positioning.tagline.medium}** ${positioning.lede.long}`,
     '',
-    '<p align="center">',
-    '  <picture>',
-    '    <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg">',
-    '    <source media="(prefers-color-scheme: light)" srcset="./assets/loop-light.svg">',
-    '    <img src="./assets/loop-dark.svg" alt="The loop: Plan, Run, Validate, Ship, Remember, then back to Plan." width="100%">',
-    '  </picture>',
-    '</p>',
+    ORG_PROFILE_COPY.platformFeaturesTitle,
     '',
-    ORG_PROFILE_COPY.featuresTitle,
-    '',
-    ...renderOrgProfileTable(input),
+    ...renderOrgProfileTable(getPlatformCards(input)),
   ];
 
   if (stats !== undefined) {
-    lines.push('', ...renderOrgProfileStats(stats));
+    lines.push(
+      '',
+      ORG_PROFILE_COPY.platformStatsLabel,
+      '',
+      ...renderOrgProfileStats(stats),
+    );
   }
 
   if (roadmap.length > 0) {
-    lines.push('', ORG_PROFILE_COPY.roadmapTitle, '', positioning.closing, '');
+    lines.push('', ORG_PROFILE_COPY.platformRoadmapTitle, '');
 
     for (const feature of roadmap) {
       lines.push(`- **${feature.name}.** ${feature.oneLiner}`);
@@ -284,13 +337,61 @@ export const renderOrgProfile = (input: SurfaceInput): string => {
     '',
     ORG_PROFILE_COPY.quickstartAfter,
     '',
-    '<details>',
-    `<summary><b>${ORG_PROFILE_COPY.builtWithTitle}</b></summary>`,
-    '<br>',
-    '',
-    ORG_PROFILE_COPY.builtWith,
+    `**${ORG_PROFILE_COPY.builtWithTitle}** ${ORG_PROFILE_COPY.builtWith}`,
     '',
     '</details>',
+  );
+
+  return lines;
+};
+
+/**
+ * @description The OpenThrottle/.github org profile README. Apex leads and the
+ * TypeScript platform follows, collapsed. Written to a local file; publishing
+ * it is a separate, owner-approved PR.
+ * @public
+ */
+export const renderOrgProfile = (input: SurfaceInput): string => {
+  const { apex } = input;
+  const lines: string[] = [
+    SURFACE_BANNER,
+    '',
+    ...renderOrgProfileHeader(input),
+    '',
+    apex.lede,
+    '',
+    ...renderOrgProfileInstall(input),
+    '',
+    '<p align="center">',
+    '  <picture>',
+    '    <source media="(prefers-color-scheme: dark)" srcset="./assets/loop-dark.svg">',
+    '    <source media="(prefers-color-scheme: light)" srcset="./assets/loop-light.svg">',
+    '    <img src="./assets/loop-dark.svg" alt="The loop: Plan, Run, Validate, Ship, Remember, then back to Plan." width="100%">',
+    '  </picture>',
+    '</p>',
+    '',
+    ORG_PROFILE_COPY.apexFeaturesTitle,
+    '',
+    ...renderOrgProfileTable(getApexCards(input)),
+    '',
+    ORG_PROFILE_COPY.agentsTitle,
+    '',
+    `${ORG_PROFILE_COPY.agentsLead} ${apex.agents.join(', ')}.`,
+  ];
+
+  if (apex.upcoming.length > 0) {
+    lines.push('', ORG_PROFILE_COPY.comingSoonTitle, '');
+
+    for (const item of apex.upcoming) {
+      lines.push(`- **${item.title}.** ${item.body}`);
+    }
+  }
+
+  lines.push(
+    '',
+    ...renderOrgProfileRepositories(input),
+    '',
+    ...renderOrgProfilePlatform(input),
     '',
     ORG_PROFILE_COPY.openSourceTitle,
     '',

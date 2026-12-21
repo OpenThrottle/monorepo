@@ -5,6 +5,7 @@ The positioning canon and the feature registry, as typed `as const` data. Every 
 ## Layout
 
 - [src/data/positioning.ts](src/data/positioning.ts) — `PRODUCT_POSITIONING`. Owner-approved wording; do not reword it without the owner.
+- [src/data/apex.ts](src/data/apex.ts) — `APEX_PROFILE`, the Apex (native Mac app) copy for the org profile only; types in [src/types/apex.ts](src/types/apex.ts), links from `getApexLinks` in [src/utils/apex.ts](src/utils/apex.ts). Restated from the website's `routing/home/data/copy.ts`, so change both together.
 - [src/data/features.ts](src/data/features.ts) — `PRODUCT_FEATURES`, grouped by pillar, in display order.
 - [src/types/product.ts](src/types/product.ts) — the discriminated union and copy types.
 - [src/utils/features.ts](src/utils/features.ts) — selectors and `getFeatureLink`.

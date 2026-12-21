@@ -42,28 +42,44 @@ export const AGENT_CLI_DISPLAY_ORDER: readonly string[] = [
 
 /** @public */
 export const ORG_PROFILE_COPY = {
+  agentsLead: `Apex drives the agent CLIs you already have signed in:`,
+  agentsTitle: '## 🤝 Bring your own agent',
+  apexFeaturesTitle: '## 🏁 What you get',
   builtWith: `TypeScript end to end in an Nx + pnpm monorepo: **NestJS** and **Apollo GraphQL** on the server, **React Router** + **Vite** + **Tailwind** + **shadcn/ui** on the client, **Postgres** + **pgvector** for data and search, **Redis** + **BullMQ** for queues, and **Electron** for desktop.`,
   builtWithTitle: '🛠️ Built with',
-  featuresTitle: "## 🏁 What's under the hood",
+  comingSoonTitle: '## 🔜 Coming soon',
   footer: `<p align="center"><sub>Built with ❤️ and a heavy right foot.</sub></p>`,
-  openSource: `OpenThrottle is **open core**. The core is licensed under the **Apache License, Version 2.0**, and commercial/enterprise modules are reserved under a separate EULA. The **OpenThrottle** name and logo are trademarks (Apache-2.0 §6 grants no trademark rights). You can build on the code freely; use of the marks is covered by our trademark policy.`,
+  installNote: `Early access. Download the app from [the latest release]({releasesUrl}).`,
+  installTitle: '## ⚡ Install',
+  openSource: `**Apex** is licensed under the **Apache License, Version 2.0**. The **TypeScript platform** is **open core**: its core is Apache-2.0, and commercial/enterprise modules are reserved under a separate EULA. The **OpenThrottle** name and logo are trademarks (Apache-2.0 §6 grants no trademark rights). You can build on the code freely; use of the marks is covered by our trademark policy.`,
   openSourceHelp: `Want to help? Start with [CONTRIBUTING](https://github.com/OpenThrottle/.github/blob/main/CONTRIBUTING.md), find help in [SUPPORT](https://github.com/OpenThrottle/.github/blob/main/SUPPORT.md), and report vulnerabilities privately via [SECURITY](https://github.com/OpenThrottle/.github/blob/main/SECURITY.md).`,
   openSourceTitle: '## 🤝 Open source',
+  platformFeaturesTitle: "### What's under the hood",
+  platformIntro: `The TypeScript platform is the self-hosted server, developer app and MCP server that Apex grew out of. It runs on Postgres and Redis.`,
+  platformRoadmapTitle: '### 🔧 In the garage',
+  platformStatsLabel: `_Counts for the monorepo only, not Apex:_`,
+  platformSummary: '🧰 The TypeScript platform',
   projectStatusLabels: {
     experimental: '🚧 Experimental',
     planned: '🧭 Planned',
     stable: '✅ Stable',
   },
   projectsHeader: ['| Project | Status | What it is |', '| --- | --- | --- |'],
-  projectsTitle: '## 🚦 Project status',
+  projectsTitle: '### 🚦 Project status',
   quickstart: [
     'git clone https://github.com/OpenThrottle/monorepo.git && cd monorepo',
     'nvm use && ./scripts/setup.sh   # Postgres, Redis, migrations, a seeded login',
     'pnpm run start                  # API on :6021, developer app on :6020',
   ],
   quickstartAfter: `Then point your agent at \`openthrottle-mcp\` and ask it what's in progress. The [local quickstart](https://github.com/OpenThrottle/monorepo/blob/main/docs/openthrottle/local-quickstart.md) walks through it end to end.`,
-  quickstartTitle: '## ⚡ Zero to sixty',
-  roadmapTitle: '## 🔧 In the garage',
+  quickstartTitle: '### ⚡ Zero to sixty',
+  repositoriesHeader: ['| Repository | What it is |', '| --- | --- |'],
+  repositoriesTitle: '## 📦 Repositories',
+  repositoryRows: {
+    apex: 'The native Mac app: the Rust daemon and the SwiftUI app. Apache-2.0.',
+    homebrewTap: 'The Homebrew tap that installs Apex.',
+    monorepo: `The TypeScript platform: server, developer app, MCP server and the website.`,
+  },
 } as const;
 
 /** @public */
