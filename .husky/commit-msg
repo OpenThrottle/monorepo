@@ -20,13 +20,15 @@
 #
 # Propose a better commit type than "chore"
 #
+# Reads the message file git passes as $1: `$(git rev-parse --git-dir)/COMMIT_EDITMSG`
+# is not guaranteed to exist (it was missing in OT Loop worktree commits), and a
+# failed `cat` fails the whole hook.
+#
 proposeBetterCommitType () {
-  GIT_DIR=$(git rev-parse --git-dir)
-  THE_COMMIT_MESSAGE=$(cat "$GIT_DIR/COMMIT_EDITMSG")
-  # echo "💬 THE_COMMIT_MESSAGE: $THE_COMMIT_MESSAGE"
+  THE_COMMIT_MESSAGE=$(cat "$1" 2>/dev/null)
 
-  if [[ $THE_COMMIT_MESSAGE = chore* ]];
-  then
+  case $THE_COMMIT_MESSAGE in
+  chore*)
     echo "
   ⚠️  The \"chore\" type is generally used for maintenance and housekeeping tasks.
 
@@ -35,7 +37,8 @@ proposeBetterCommitType () {
     "
 
     # proposeBetterCommitTypeDelay;
-  fi
+    ;;
+  esac
 }
 
 #
@@ -60,6 +63,6 @@ proposeBetterCommitTypeDelay () {
 echo "💬 Commit Lint"
 
 pnpm exec commitlint --edit $1
-proposeBetterCommitType;
+proposeBetterCommitType "$1";
 
 echo "✅ Commit Lint Passed"

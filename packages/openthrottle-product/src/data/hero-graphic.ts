@@ -34,6 +34,22 @@ export const HERO_GRAPHIC_COPY = {
 } as const;
 
 /**
+ * @description The org profile banner's Apex words: the product name and the
+ * website's headline (`APEX_HERO` in the website's home copy), with the
+ * install command where the platform hero draws its loop. Only the org
+ * profile banner uses it; the share card and the website alt keep
+ * `HERO_GRAPHIC_COPY`.
+ * @public
+ */
+export const HERO_GRAPHIC_APEX_COPY = {
+  brand: 'OpenThrottle',
+  brandSuffix: ' Apex',
+  eyebrow: 'NATIVE MAC APP · EARLY ACCESS · APACHE-2.0',
+  footer: '$ brew install --cask openthrottle/tap/openthrottle',
+  taglineLines: ['Hand your agents a plan', 'Come back to commits'],
+} as const;
+
+/**
  * @description The two canvases the hero is drawn on. `banner` is the org
  * profile hero (1280×360, rounded and bordered for GitHub). `share` is the
  * 1200×630 Open Graph / Twitter card: the same artwork at the same scale,

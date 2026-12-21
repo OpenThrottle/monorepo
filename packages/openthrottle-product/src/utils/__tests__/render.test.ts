@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
+import { APEX_PROFILE } from '../../data/apex';
 import { PRODUCT_FEATURES } from '../../data/features';
 import { PRODUCT_POSITIONING } from '../../data/positioning';
 import { PRODUCT_PROJECTS } from '../../data/projects';
 import { ORG_PROFILE_COPY, SURFACE_MARKERS } from '../../data/surfaces';
 import type { ProductFeature } from '../../types/product';
 import type { SurfaceInput } from '../../types/surfaces';
+import { getApexLinks } from '../apex';
 import {
   renderLinkedInBlock,
   renderOrgProfile,
@@ -14,6 +16,8 @@ import {
 } from '../render';
 
 const input: SurfaceInput = {
+  apex: APEX_PROFILE,
+  apexLinks: getApexLinks('https://github.com/OpenThrottle/apex'),
   features: PRODUCT_FEATURES,
   positioning: PRODUCT_POSITIONING,
   projects: PRODUCT_PROJECTS,
@@ -108,42 +112,132 @@ describe('replaceMarkedSection', () => {
 });
 
 describe('renderOrgProfile', () => {
-  it('embeds the stats graphic for both colour schemes when stats are present', () => {
-    const profile = renderOrgProfile(input);
+  const profile = renderOrgProfile(input);
+  const at = (needle: string): number => {
+    return profile.indexOf(needle);
+  };
 
-    expect(profile).toContain('srcset="./assets/stats-dark.svg"');
-    expect(profile).toContain('srcset="./assets/stats-light.svg"');
-    expect(profile).not.toContain('By the numbers');
+  it('puts Apex and the brew command before any monorepo content', () => {
+    const brew = at(APEX_PROFILE.installCommand);
+    const platform = at('<details>');
+
+    expect(brew).toBeGreaterThan(-1);
+    expect(brew).toBeLessThan(platform);
+    expect(at(APEX_PROFILE.lede)).toBeLessThan(brew);
+    expect(profile.slice(0, platform)).not.toContain('git clone');
+    expect(profile.slice(0, platform)).not.toContain('Postgres');
+  });
+
+  it('orders the sections as designed', () => {
+    const order = [
+      'hero-dark.svg',
+      'img.shields.io/github/v/release/OpenThrottle/apex',
+      APEX_PROFILE.lede,
+      ORG_PROFILE_COPY.installTitle,
+      'loop-dark.svg',
+      ORG_PROFILE_COPY.apexFeaturesTitle,
+      ORG_PROFILE_COPY.agentsTitle,
+      ORG_PROFILE_COPY.comingSoonTitle,
+      ORG_PROFILE_COPY.repositoriesTitle,
+      '<details>',
+      ORG_PROFILE_COPY.quickstartTitle,
+      '</details>',
+      ORG_PROFILE_COPY.openSourceTitle,
+      ORG_PROFILE_COPY.footer,
+    ].map(at);
+
+    expect(order.every((index) => index > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('links downloads to the latest release, never a disk image', () => {
+    expect(profile).toContain(
+      '(https://github.com/OpenThrottle/apex/releases/latest)',
+    );
+    expect(profile).not.toContain('.dmg');
+  });
+
+  it('badges the website, the Apex release, the Apex repo and the license', () => {
+    expect(profile).toContain('alt="Website"');
+    expect(profile).toContain('alt="Apex latest release"');
+    expect(profile).toContain(
+      '<a href="https://github.com/OpenThrottle/apex">',
+    );
+    expect(profile).toContain('alt="License: Apache-2.0"');
+    expect(profile).not.toContain('alt="CI"');
+  });
+
+  it('lists the three repositories with links', () => {
+    expect(profile).toContain('[`apex`](https://github.com/OpenThrottle/apex)');
+    expect(profile).toContain(
+      '[`monorepo`](https://github.com/OpenThrottle/monorepo)',
+    );
+    expect(profile).toContain(
+      '[`homebrew-tap`](https://github.com/OpenThrottle/homebrew-tap)',
+    );
+  });
+
+  it('names the six agents and the early-access stage', () => {
+    for (const agent of APEX_PROFILE.agents) {
+      expect(profile).toContain(agent);
+    }
+
+    expect(profile).toContain(APEX_PROFILE.requirements);
+    expect(profile).toContain('Early access');
+    expect(profile).toContain('iPhone companion');
+  });
+
+  it('scopes the open-core and EULA sentence to the platform', () => {
+    expect(profile).toContain('**Apex** is licensed under');
+    expect(profile).toContain('The **TypeScript platform** is **open core**');
+  });
+
+  it('collapses the platform, with the quickstart and project status inside', () => {
+    const open = at('<details>');
+    const close = at('</details>');
+
+    for (const needle of [
+      ORG_PROFILE_COPY.projectsTitle,
+      ORG_PROFILE_COPY.quickstartTitle,
+      'git clone',
+    ]) {
+      expect(at(needle)).toBeGreaterThan(open);
+      expect(at(needle)).toBeLessThan(close);
+    }
+  });
+
+  it('labels the stats card as monorepo-only, inside the platform section', () => {
+    const label = at(ORG_PROFILE_COPY.platformStatsLabel);
+
+    expect(label).toBeGreaterThan(at('<details>'));
+    expect(at('stats-dark.svg')).toBeGreaterThan(label);
+    expect(at('stats-dark.svg')).toBeLessThan(at('</details>'));
+    expect(at('srcset="./assets/stats-light.svg"')).toBeGreaterThan(-1);
   });
 
   it('carries the computed stats in the graphic alt text', () => {
-    expect(renderOrgProfile(input)).toContain(
+    expect(profile).toContain(
       `alt="700+ pull requests merged, 70 packages, 7 applications, 2 agent CLIs: Claude Code and Codex."`,
     );
   });
 
-  it('places the stats graphic between the features and the roadmap', () => {
-    const profile = renderOrgProfile(input);
-    const stats = profile.indexOf('stats-dark.svg');
-
-    expect(stats).toBeGreaterThan(profile.indexOf('</table>'));
-    expect(stats).toBeLessThan(profile.indexOf(ORG_PROFILE_COPY.roadmapTitle));
-  });
-
   it('omits the stats graphic when offline', () => {
-    const profile = renderOrgProfile({ ...input, stats: undefined });
+    const offline = renderOrgProfile({ ...input, stats: undefined });
 
-    expect(profile).not.toContain('stats-dark.svg');
-    expect(profile).not.toContain('pull requests merged');
+    expect(offline).not.toContain('stats-dark.svg');
+    expect(offline).not.toContain(ORG_PROFILE_COPY.platformStatsLabel);
   });
 
-  it('heads each feature card with its emoji', () => {
-    const profile = renderOrgProfile(input);
-    const [first] = PRODUCT_FEATURES.filter((feature) => {
-      return feature.public && feature.status === 'shipped';
-    });
+  it('drops garage entries Apex already ships', () => {
+    expect(profile).not.toContain('Standalone install');
+    expect(profile).not.toContain('Signed desktop releases');
+    expect(profile).toContain('**Phone access.**');
+  });
 
-    expect(profile).toContain(`<h3>${first?.emoji} ${first?.name}</h3>`);
+  it('renders a card for every Apex feature', () => {
+    for (const feature of APEX_PROFILE.features) {
+      expect(profile).toContain(`<h3>${feature.title}</h3>`);
+    }
   });
 
   it('pads a short final row so every row has three cells', () => {
@@ -159,20 +253,19 @@ describe('renderOrgProfile', () => {
       since: '2026-11-15',
       status: 'shipped',
     };
-    const profile = renderOrgProfile({ ...input, features: [feature] });
-    const cells = profile.match(/<td width="33%" valign="top">/g) ?? [];
+    const platform = renderOrgProfile({ ...input, features: [feature] }).split(
+      '<details>',
+    )[1];
+    const cells = platform?.match(/<td width="33%" valign="top">/g) ?? [];
 
     expect(cells).toHaveLength(3);
   });
 
   it('renders the project status table', () => {
-    const profile = renderOrgProfile(input);
-
-    expect(profile).toContain('## 🚦 Project status');
+    expect(profile).toContain('### 🚦 Project status');
     expect(profile).toContain(
       '| `openthrottle-server` | ✅ Stable | NestJS code-first GraphQL API: the backbone of the platform. |',
     );
-    expect(profile).toContain('| `openthrottle-admin` | 🧭 Planned |');
   });
 
   it('omits the project status section when there are no projects', () => {
@@ -182,8 +275,6 @@ describe('renderOrgProfile', () => {
   });
 
   it('never renders a private entry', () => {
-    const profile = renderOrgProfile(input);
-
     for (const feature of privateFeatures) {
       expect(profile).not.toContain(feature.oneLiner);
     }

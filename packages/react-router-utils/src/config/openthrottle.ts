@@ -16,6 +16,11 @@ export const OPENTHROTTLE_GITHUB_URL_MONOREPO = `${OPENTHROTTLE_GITHUB_URL}/mono
 export const OPENTHROTTLE_GITHUB_REPOSITORY = new URL(
   OPENTHROTTLE_GITHUB_URL_MONOREPO,
 ).pathname.slice(1);
+/**
+ * @description The Apex (native Mac app) repository, `OpenThrottle/apex`.
+ * @public
+ */
+export const OPENTHROTTLE_GITHUB_URL_APEX = `${OPENTHROTTLE_GITHUB_URL}/apex`;
 export const OPENTHROTTLE_GITHUB_URL_DISCUSSIONS = `https://github.com/orgs/OpenThrottle/discussions`;
 export const OPENTHROTTLE_GITHUB_URL_TEAM = `https://github.com/orgs/OpenThrottle/people`;
 

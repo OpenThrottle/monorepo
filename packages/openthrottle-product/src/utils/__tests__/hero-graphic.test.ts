@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  HERO_GRAPHIC_APEX_COPY,
   HERO_GRAPHIC_COPY,
   HERO_GRAPHIC_ICON,
   HERO_GRAPHIC_LAYOUTS,
 } from '../../data/hero-graphic';
 import { PRODUCT_POSITIONING } from '../../data/positioning';
 import { STATS_GRAPHIC_PALETTES } from '../../data/stats-graphic';
-import { renderHeroAlt, renderHeroSvg } from '../hero-graphic';
+import {
+  renderApexHeroAlt,
+  renderHeroAlt,
+  renderHeroSvg,
+} from '../hero-graphic';
 
 describe('renderHeroAlt', () => {
   it('names the product and its short tagline', () => {
@@ -75,5 +80,42 @@ describe('renderHeroSvg', () => {
       expect(svg).toContain('@media (prefers-reduced-motion: no-preference)');
       expect(svg.match(/class="streak s\d"/g)).toHaveLength(4);
     });
+  });
+
+  describe('apex variant', () => {
+    it.each(['dark', 'light'] as const)(
+      'draws the Apex headline in the %s banner',
+      (scheme) => {
+        const svg = renderHeroSvg(scheme, 'banner', 'apex');
+
+        expect(svg).toContain(STATS_GRAPHIC_PALETTES[scheme].bg);
+        expect(svg).toContain('Hand your agents a plan');
+        expect(svg).toContain('Come back to commits');
+        expect(svg).toContain(HERO_GRAPHIC_APEX_COPY.brandSuffix);
+        expect(svg).toContain(
+          'brew install --cask openthrottle/tap/openthrottle',
+        );
+        expect(svg).not.toContain(HERO_GRAPHIC_COPY.taglineLines[0]);
+        expect(svg).toContain('@media (prefers-reduced-motion: no-preference)');
+        expect(svg.match(/class="streak s\d"/g)).toHaveLength(4);
+      },
+    );
+
+    it('leaves the default and share output unchanged', () => {
+      expect(renderHeroSvg('dark', 'share')).toBe(
+        renderHeroSvg('dark', 'share', 'platform'),
+      );
+      expect(renderHeroSvg('dark', 'share')).toContain(
+        HERO_GRAPHIC_COPY.taglineLines[0],
+      );
+    });
+  });
+});
+
+describe('renderApexHeroAlt', () => {
+  it('matches the banner headline', () => {
+    expect(renderApexHeroAlt()).toBe(
+      'OpenThrottle Apex: Hand your agents a plan. Come back to commits.',
+    );
   });
 });

@@ -19,10 +19,12 @@ import { promisify } from 'node:util';
 import { DRIVER_IDS } from '@openthrottle/openthrottle-drivers';
 import {
   OPENTHROTTLE_GITHUB_REPOSITORY,
+  OPENTHROTTLE_GITHUB_URL_APEX,
   OPENTHROTTLE_GITHUB_URL_MONOREPO,
   OPENTHROTTLE_WEBSITE_URL,
 } from '@openthrottle/react-router-utils';
 
+import { APEX_PROFILE } from '../data/apex';
 import { PRODUCT_FEATURES } from '../data/features';
 import { PRODUCT_POSITIONING } from '../data/positioning';
 import { PRODUCT_PROJECTS } from '../data/projects';
@@ -31,6 +33,7 @@ import type {
   SurfaceInput,
   SurfaceStats,
 } from '../types/surfaces';
+import { getApexLinks } from '../utils/apex';
 import { renderHeroSvg } from '../utils/hero-graphic';
 import {
   renderLinkedInBlock,
@@ -91,6 +94,8 @@ const main = async (): Promise<number> => {
   const isOffline = args.has('--offline');
   const stats = isOffline ? undefined : await getStats();
   const input: SurfaceInput = {
+    apex: APEX_PROFILE,
+    apexLinks: getApexLinks(OPENTHROTTLE_GITHUB_URL_APEX),
     features: PRODUCT_FEATURES,
     positioning: PRODUCT_POSITIONING,
     projects: PRODUCT_PROJECTS,
@@ -127,7 +132,7 @@ const main = async (): Promise<number> => {
   for (const scheme of STATS_GRAPHIC_SCHEMES) {
     const heroUrl = new URL(`hero-${scheme}.svg`, assetsUrl);
 
-    writes.push(writeFile(heroUrl, renderHeroSvg(scheme, 'banner')));
+    writes.push(writeFile(heroUrl, renderHeroSvg(scheme, 'banner', 'apex')));
   }
 
   if (stats !== undefined) {

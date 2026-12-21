@@ -1,5 +1,6 @@
 import type { HeroGraphicLayoutKey } from '../data/hero-graphic';
 import {
+  HERO_GRAPHIC_APEX_COPY,
   HERO_GRAPHIC_COPY,
   HERO_GRAPHIC_GLOW,
   HERO_GRAPHIC_ICON,
@@ -25,6 +26,20 @@ const ARTWORK_WIDTH = 1280;
 export const renderHeroAlt = (positioning: ProductPositioning): string => {
   return `OpenThrottle: ${positioning.tagline.short}`;
 };
+
+/**
+ * @description The hero's alt text for the Apex org profile banner: the
+ * product name and the two headline lines.
+ * @public
+ */
+export const renderApexHeroAlt = (): string => {
+  const [first, second] = HERO_GRAPHIC_APEX_COPY.taglineLines;
+
+  return `${HERO_GRAPHIC_APEX_COPY.brand}${HERO_GRAPHIC_APEX_COPY.brandSuffix}: ${first}. ${second}.`;
+};
+
+/** @description The words one hero draws; `apex` swaps in the Apex banner copy. */
+export type HeroGraphicVariant = 'apex' | 'platform';
 
 const renderLoopLine = (red: string): string => {
   const { loop, loopEnd, loopSeparator } = HERO_GRAPHIC_COPY;
@@ -56,12 +71,17 @@ const renderIcon = (): string => {
 export const renderHeroSvg = (
   scheme: StatsGraphicScheme,
   layoutKey: HeroGraphicLayoutKey,
+  variant: HeroGraphicVariant = 'platform',
 ): string => {
   const p = STATS_GRAPHIC_PALETTES[scheme];
   const glow = HERO_GRAPHIC_GLOW[scheme];
   const { framed, height, offsetX, offsetY, width } =
     HERO_GRAPHIC_LAYOUTS[layoutKey];
-  const copy = HERO_GRAPHIC_COPY;
+  const isApex = variant === 'apex';
+  const copy = isApex ? HERO_GRAPHIC_APEX_COPY : HERO_GRAPHIC_COPY;
+  const footer = isApex
+    ? escapeXml(HERO_GRAPHIC_APEX_COPY.footer)
+    : renderLoopLine(p.red);
   const [firstLine, secondLine] = copy.taglineLines;
 
   const streaks = HERO_GRAPHIC_STREAKS.map(([y, length, opacity], index) => {
@@ -122,7 +142,7 @@ ${clipOpen}
   <text class="sans" x="376" y="186" font-size="78" font-weight="800" letter-spacing="-2.5" fill="${p.fg}">${escapeXml(copy.brand)}<tspan fill="${p.red}">${escapeXml(copy.brandSuffix)}</tspan></text>
   <text class="sans" x="380" y="236" font-size="25" fill="${p.muted}">${escapeXml(firstLine)}</text>
   <text class="sans" x="380" y="270" font-size="25" fill="${p.muted}">${escapeXml(secondLine)}</text>
-  <text class="mono" x="380" y="320" font-size="19" fill="${p.fg}">${renderLoopLine(p.red)}</text>
+  <text class="mono" x="380" y="320" font-size="19" fill="${p.fg}">${footer}</text>
   </g>
   <rect x="0" y="${height - 4}" width="${width}" height="4" fill="${p.red}" opacity=".9"/>
 </g>

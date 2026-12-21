@@ -19,13 +19,16 @@ import { promisify } from 'node:util';
 import { isRecord, toErrorMessage } from '@openthrottle/nodejs-utils';
 import {
   OPENTHROTTLE_GITHUB_REPOSITORY,
+  OPENTHROTTLE_GITHUB_URL_APEX,
   OPENTHROTTLE_GITHUB_URL_MONOREPO,
   OPENTHROTTLE_WEBSITE_URL,
 } from '@openthrottle/react-router-utils';
 
+import { APEX_PROFILE } from '../data/apex';
 import { PRODUCT_FEATURES } from '../data/features';
 import { PRODUCT_POSITIONING } from '../data/positioning';
 import { PRODUCT_PROJECTS } from '../data/projects';
+import { getApexLinks } from '../utils/apex';
 import { isLandedFeature, isUpcomingFeature } from '../utils/features';
 import { renderReadmeSection, replaceMarkedSection } from '../utils/render';
 import { validateProjects, validateRegistry } from '../utils/validate';
@@ -52,6 +55,8 @@ type NetworkResult =
 const checkReadme = async (): Promise<string[]> => {
   const readme = await readFile(README_URL, 'utf8');
   const section = renderReadmeSection({
+    apex: APEX_PROFILE,
+    apexLinks: getApexLinks(OPENTHROTTLE_GITHUB_URL_APEX),
     features: PRODUCT_FEATURES,
     positioning: PRODUCT_POSITIONING,
     projects: PRODUCT_PROJECTS,
