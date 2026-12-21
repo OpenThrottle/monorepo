@@ -20,11 +20,15 @@ export interface ApexNavLink {
 // Off until the DMG ships: the nav, the phone menu and the close band share it.
 // const EARLY_ACCESS = { href: '/download', label: 'Get early access' } as const;
 
-/** @description The disk image each Apex release attaches, under one name. */
+/** @description The disk image's name in the installer picture. */
 const DMG_FILE = 'OpenThrottle-macos-arm64.dmg';
 
-/** @description GitHub redirects `latest` to the newest published release. */
-const DMG_HREF = `${GLOBAL_FOOTER.githubLink.href}/releases/latest/download/${DMG_FILE}`;
+/**
+ * @description Pinned to v0.1.0, whose only disk image has a versioned name.
+ * Once a published release also attaches `DMG_FILE` (OpenThrottle/apex#282),
+ * go back to `/releases/latest/download/${DMG_FILE}`.
+ */
+const DMG_HREF = `${GLOBAL_FOOTER.githubLink.href}/releases/download/v0.1.0/OpenThrottle-0.1.0-macos-arm64.dmg`;
 
 export const APEX_NAV = {
   ariaLabel: 'Primary',
