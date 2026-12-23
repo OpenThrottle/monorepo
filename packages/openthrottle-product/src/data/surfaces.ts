@@ -76,7 +76,7 @@ export const ORG_PROFILE_COPY = {
   repositoriesHeader: ['| Repository | What it is |', '| --- | --- |'],
   repositoriesTitle: '## 📦 Repositories',
   repositoryRows: {
-    apex: 'The native Mac app: the Rust daemon and the SwiftUI app. Apache-2.0.',
+    apex: 'The native Mac app: the Rust daemon and the Dioxus app. Apache-2.0.',
     homebrewTap: 'The Homebrew tap that installs Apex.',
     monorepo: `The TypeScript platform: server, developer app, MCP server and the website.`,
   },

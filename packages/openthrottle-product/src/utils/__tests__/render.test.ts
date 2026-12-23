@@ -128,6 +128,16 @@ describe('renderOrgProfile', () => {
     expect(profile.slice(0, platform)).not.toContain('Postgres');
   });
 
+  it('names the Dioxus app in the apex row, not SwiftUI', () => {
+    const row = profile
+      .split('\n')
+      .find((line) => line.includes(ORG_PROFILE_COPY.repositoryRows.apex));
+
+    expect(row).toBeDefined();
+    expect(row).toContain('Dioxus');
+    expect(profile).not.toContain('SwiftUI');
+  });
+
   it('orders the sections as designed', () => {
     const order = [
       'hero-dark.svg',
