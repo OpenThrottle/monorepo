@@ -46,6 +46,12 @@ Grok, OpenCode). Each CLI is one `defineDriver(...)` module; a shared engine
 - Built package (real `build`/`build-package`, `exports` → `dist/`) — server consumes
   it at runtime, so relative imports use `.ts` extensions. Tag public API `@public`.
 
+- **`toolAccess: 'read-only'`** (`utils/tool-access.ts`) drops every tool that would need
+  approval instead of approving it (claude: `--permission-prompts none --tools Read,Grep,Glob` in place
+  of `--permission-mode acceptEdits`). The engine and `runAgentPrompt` refuse it on a driver without
+  `capabilities.readOnlyTools`, and refuse it alongside a non-empty `allowedCommands`. Omitted keeps
+  every existing argv byte-identical. Consumer: `openthrottle-agentic-pr-checks`.
+
 ## Local-endpoint targeting (`DriverInvocationConfig.endpoint`)
 
 A driver can be pointed at a discovered local OpenAI-compatible model server

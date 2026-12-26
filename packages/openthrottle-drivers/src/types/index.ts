@@ -10,6 +10,7 @@ import type { DriverHostEnv } from '../utils/child-env.ts';
 import type { UsageLimit } from '../utils/claude-output.ts';
 import type { DriverOutputFormatsValue } from '../utils/output-format.ts';
 import type { DriverReasoningEffortsValue } from '../utils/reasoning-effort.ts';
+import type { DriverToolAccessValue } from '../utils/tool-access.ts';
 
 /**
  * @description One chunk of subprocess output when a driver is run through the async engine.
@@ -169,6 +170,12 @@ export interface DriverInvocationConfig {
   readonly signal?: AbortSignal;
   /** Per-invocation timeout in ms (async path only); on expiry the child is SIGTERM→SIGKILL'd. */
   readonly timeoutMs?: number;
+  /**
+   * Which tools the run gets. Omitted ⇒ `default` (the CLI's own set under its unattended approval
+   * flag). `read-only` keeps only the file-reading tools and denies everything else; a driver without
+   * {@link DriverCapabilities.readOnlyTools} is refused by the engine instead of spawned.
+   */
+  readonly toolAccess?: DriverToolAccessValue;
   /** Optional worktree flags; honored per {@link DriverCapabilities}. */
   readonly worktree?: DriverWorktreeOptions;
 }
@@ -257,6 +264,13 @@ export interface DriverCapabilities {
    * {@link DriverCapabilities.attachesWorkspaceMcp}. Each driver module records the evidence.
    */
   readonly preApprovesMcp: boolean;
+  /**
+   * Can honour {@link DriverInvocationConfig.toolAccess} `read-only`: spawn the CLI with only its
+   * file-reading tools and nobody to approve anything else, so a write, shell, network or MCP call is
+   * denied rather than approved. A read-only run on a driver without it is refused by the engine.
+   * Each driver module records the CLI version this was verified against.
+   */
+  readonly readOnlyTools: boolean;
   /**
    * In structured output mode, the CLI's stream carries discrete tool-call events, so a run
    * transcript can record what the agent did and not only what it said. A driver whose stream

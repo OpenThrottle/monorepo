@@ -30,6 +30,7 @@ repo root
 ├── skills-lock.json                  # Lockfile for external skills (npx skills add …), hash-pinned
 ├── .agents/                          # SSOT for personas, prompts
 │   ├── skills/                       # GENERATED merged view: symlinks → skills/*  +  real dirs = external installs
+│   ├── checks/                       # Agentic PR checks (one rule per file) — SSOT; see docs/openthrottle/agentic-pr-checks.md
 │   ├── personas/                     # Role prompts (architect, product, …) — SSOT
 │   └── prompts/                      # Prompt fragments + Job_* scheduled runs — SSOT
 ├── .claude-plugin/marketplace.json    # Marketplace listing for plugins/ (this repo hosts its own)

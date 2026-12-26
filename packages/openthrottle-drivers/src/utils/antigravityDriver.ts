@@ -84,6 +84,7 @@ const capabilities: DriverCapabilities = {
    * approval only; whether a server is reachable is {@link DriverCapabilities.attachesWorkspaceMcp}.
    */
   preApprovesMcp: true,
+  readOnlyTools: false,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   /**

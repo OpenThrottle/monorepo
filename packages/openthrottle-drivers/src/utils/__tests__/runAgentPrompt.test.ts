@@ -413,6 +413,59 @@ describe('runAgentPrompt — repo agent-config posture', () => {
   });
 });
 
+describe('runAgentPrompt — tool access', () => {
+  beforeEach(() => {
+    vi.mocked(spawn).mockReset();
+  });
+
+  describe('when the posture is read-only on claude', () => {
+    it('spawns with read-only tools and no edit approval', async () => {
+      const child = makeChild();
+      vi.mocked(spawn).mockReturnValue(child);
+
+      const promise = runAgentPrompt({
+        driverId: 'claude',
+        prompt: 'x',
+        toolAccess: 'read-only',
+      });
+      child.emit('close', 0);
+      await promise;
+
+      const command = String(vi.mocked(spawn).mock.calls[0]?.[0]);
+      expect(command).toContain('-p --permission-prompts none');
+      expect(command).toContain(' --tools Read,Grep,Glob');
+      expect(command).not.toContain('acceptEdits');
+    });
+  });
+
+  describe('when the driver cannot drop tools', () => {
+    it('throws before spawning', async () => {
+      await expect(
+        runAgentPrompt({
+          driverId: 'codex',
+          prompt: 'x',
+          toolAccess: 'read-only',
+        }),
+      ).rejects.toBeInstanceOf(DriverCapabilityError);
+      expect(spawn).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when a read-only run also pre-approves commands', () => {
+    it('throws before spawning', async () => {
+      await expect(
+        runAgentPrompt({
+          allowedCommands: ['pnpm test'],
+          driverId: 'claude',
+          prompt: 'x',
+          toolAccess: 'read-only',
+        }),
+      ).rejects.toBeInstanceOf(DriverCapabilityError);
+      expect(spawn).not.toHaveBeenCalled();
+    });
+  });
+});
+
 describe('runAgentPrompt — child env (scheduled-job path)', () => {
   beforeEach(() => {
     vi.mocked(spawn).mockReset();

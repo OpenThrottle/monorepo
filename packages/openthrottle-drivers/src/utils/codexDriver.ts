@@ -68,6 +68,7 @@ const capabilities: DriverCapabilities = {
    * lives in the host's `~/.codex/config.toml`, so a codex run is shell-only as far as OT can tell.
    */
   preApprovesMcp: false,
+  readOnlyTools: false,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: true,

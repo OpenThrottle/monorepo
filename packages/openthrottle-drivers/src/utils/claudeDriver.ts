@@ -26,6 +26,8 @@ import {
   appendWorktreeShellFlags,
   OPENTHROTTLE_CLAUDE_PLUGIN_DIR_RELS,
 } from './shell-flags.ts';
+import type { DriverToolAccessValue } from './tool-access.ts';
+import { DRIVER_TOOL_ACCESS } from './tool-access.ts';
 
 const capabilities: DriverCapabilities = {
   allowedCommands: true,
@@ -68,6 +70,11 @@ const capabilities: DriverCapabilities = {
    * {@link buildClaudeAllowedToolsFlag}.
    */
   preApprovesMcp: true,
+  /**
+   * Verified against Claude Code 2.1.332: `--tools Read,Grep,Glob` leaves only those built-ins and
+   * `--permission-prompts none` denies anything that would prompt. See {@link buildClaudeToolAccessFlags}.
+   */
+  readOnlyTools: true,
   reportsToolCalls: true,
   skipWorktreeSetup: false,
   supportsCustomBaseUrl: false,
@@ -122,6 +129,32 @@ const buildClaudeAllowedToolsFlag = (
   return ` --allowedTools ${tools.join(' ')}`;
 };
 
+/**
+ * @description The built-in tools a read-only run keeps: reading, searching and listing files.
+ */
+const CLAUDE_READ_ONLY_TOOLS = 'Read,Grep,Glob';
+
+/**
+ * @description The permission flag and the trailing tools flag for a tool-access posture. The
+ * default keeps `--permission-mode acceptEdits` and adds nothing, so every existing command stays
+ * byte-identical. Read-only swaps it for `--permission-prompts none` (verified against Claude Code
+ * 2.1.332: with nobody to answer, anything that would prompt is denied) and appends
+ * `--tools Read,Grep,Glob`, which removes every other built-in tool, Bash, Edit and WebFetch
+ * included. `--tools` is variadic, so it goes last, where only another `--` flag can follow it.
+ */
+const buildClaudeToolAccessFlags = (
+  toolAccess: DriverToolAccessValue | undefined,
+): { readonly permissionFlag: string; readonly toolsFlag: string } => {
+  if (toolAccess === DRIVER_TOOL_ACCESS.readOnly) {
+    return {
+      permissionFlag: '--permission-prompts none',
+      toolsFlag: ` --tools ${CLAUDE_READ_ONLY_TOOLS}`,
+    };
+  }
+
+  return { permissionFlag: '--permission-mode acceptEdits', toolsFlag: '' };
+};
+
 /** @description `--verbose` is required by the CLI for `stream-json` under `--print`. */
 const STREAM_JSON_FLAGS = '--output-format stream-json --verbose';
 
@@ -156,7 +189,10 @@ export const claudeDriver = defineDriver({
       config.allowedCommands,
       config.repoAgentConfig?.mcpServerNames ?? [],
     );
-    const base = `${escapeShellArg(config.bin ?? 'claude')} -p --permission-mode acceptEdits "${safePrompt}" ${STREAM_JSON_FLAGS}${modelFlag}${effortFlag}${allowedToolsFlag}`;
+    const { permissionFlag, toolsFlag } = buildClaudeToolAccessFlags(
+      config.toolAccess,
+    );
+    const base = `${escapeShellArg(config.bin ?? 'claude')} -p ${permissionFlag} "${safePrompt}" ${STREAM_JSON_FLAGS}${modelFlag}${effortFlag}${allowedToolsFlag}${toolsFlag}`;
 
     // `--effort` follows `--model`. `--plugin-dir` sits after them and before the worktree flags, matching where cursor
     // threads its MCP flags — the position is asserted in the parity tests, not incidental.

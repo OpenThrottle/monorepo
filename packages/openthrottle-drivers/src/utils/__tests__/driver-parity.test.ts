@@ -47,6 +47,16 @@ describe('claude driver parity', () => {
     );
   });
 
+  it('swaps acceptEdits for read-only tools when tool access is read-only', () => {
+    expect(
+      claudeDriver.buildShellCommand(
+        config({ model: 'sonnet', toolAccess: 'read-only' }),
+      ),
+    ).toBe(
+      `claude -p --permission-prompts none "${SAFE}" --output-format stream-json --verbose --model sonnet --tools Read,Grep,Glob`,
+    );
+  });
+
   it('emits --model for a plain model', () => {
     expect(claudeDriver.buildShellCommand(config({ model: 'sonnet' }))).toBe(
       `${CLAUDE_BASE} --model sonnet`,
@@ -160,6 +170,7 @@ describe('claude driver parity', () => {
       permissionMode: true,
       pluginDir: true,
       preApprovesMcp: true,
+      readOnlyTools: true,
       reportsToolCalls: true,
       skipWorktreeSetup: false,
       supportsCustomBaseUrl: false,
@@ -252,6 +263,7 @@ describe('cursor driver parity', () => {
       permissionMode: false,
       pluginDir: true,
       preApprovesMcp: true,
+      readOnlyTools: false,
       reportsToolCalls: true,
       skipWorktreeSetup: true,
       supportsCustomBaseUrl: false,

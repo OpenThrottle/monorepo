@@ -26,6 +26,7 @@ import { escalateKill } from './child-kill.ts';
 import type { UsageLimit } from './claude-output.ts';
 import type { DriverLogger } from './logger.ts';
 import { noopDriverLogger } from './logger.ts';
+import { checkToolAccess } from './tool-access.ts';
 
 /**
  * @description Child stdio for every driver run: no stdin (a driver never reads it — the prompt is
@@ -182,6 +183,23 @@ export const checkRepoAgentConfig = (
 };
 
 /**
+ * @description Both pre-spawn gates in one: the repo agent-config trust gate, then the tool-access
+ * gate. The first refusal wins.
+ */
+const checkInvocationGates = (
+  driver: AgentDriver,
+  config: DriverInvocationConfig,
+): RepoAgentConfigCheck => {
+  const trust = checkRepoAgentConfig(driver, config);
+
+  if (!trust.ok) {
+    return trust;
+  }
+
+  return checkToolAccess(driver, config);
+};
+
+/**
  * @description The string a refused invocation returns in place of output, in the engine's
  * `<promise>ERROR</promise>` sentinel convention.
  */
@@ -233,7 +251,7 @@ export const runDriverSync = (
   options: RunDriverOptions = {},
 ): string => {
   const logger = options.logger ?? noopDriverLogger;
-  const check = checkRepoAgentConfig(driver, config);
+  const check = checkInvocationGates(driver, config);
   if (!check.ok) {
     logger.debug('runDriverSync: refused by the trust gate', {
       iteration: config.iteration,
@@ -303,7 +321,7 @@ export const runDriverAsync = (
 ): Promise<string> => {
   const logger = options.logger ?? noopDriverLogger;
   const runnerLabel = driver.label;
-  const check = checkRepoAgentConfig(driver, config);
+  const check = checkInvocationGates(driver, config);
   if (!check.ok) {
     logger.debug('runDriverAsync: refused by the trust gate', {
       iteration: config.iteration,

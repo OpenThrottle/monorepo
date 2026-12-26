@@ -24,6 +24,8 @@ import type { RunDriverOptions } from './engine.ts';
 import { checkRepoAgentConfig, runDriverAsync } from './engine.ts';
 import type { DriversValue } from './registry.ts';
 import { parseDriverId } from './registry.ts';
+import type { DriverToolAccessValue } from './tool-access.ts';
+import { checkToolAccess } from './tool-access.ts';
 
 /**
  * @description The typed subset of driver tuning knobs a generic caller may set. Deliberately NOT a
@@ -73,6 +75,12 @@ export interface RunAgentPromptConfig {
   readonly signal?: AbortSignal;
   /** Per-invocation timeout in ms; on expiry the child is SIGTERM→SIGKILL'd. */
   readonly timeoutMs?: number;
+  /**
+   * Which tools the run gets (see {@link DriverInvocationConfig.toolAccess}). `read-only` on a
+   * driver without `readOnlyTools`, or with a non-empty `allowedCommands`, throws
+   * {@link DriverCapabilityError} before anything spawns.
+   */
+  readonly toolAccess?: DriverToolAccessValue;
 }
 
 /**
@@ -180,6 +188,15 @@ export const runAgentPrompt = async (
     );
   }
 
+  const toolCheck = checkToolAccess(driver, config);
+  if (!toolCheck.ok) {
+    throw new DriverCapabilityError(
+      driverId,
+      'read-only tool access',
+      toolCheck.reason,
+    );
+  }
+
   const buffered: string[] = [];
   const invocationConfig: DriverInvocationConfig = {
     allowedCommands,
@@ -195,6 +212,7 @@ export const runAgentPrompt = async (
     repoAgentConfig: config.repoAgentConfig,
     signal: config.signal,
     timeoutMs: config.timeoutMs,
+    toolAccess: config.toolAccess,
     worktree,
   };
 
