@@ -1,3 +1,23 @@
+## 3.1.0 (2026-12-26)
+
+### 🚀 Features
+
+- **openthrottle-website:** rebuild the landing page for the Apex launch ([#1059](https://github.com/OpenThrottle/monorepo/pull/1059))
+- **openthrottle-website:** serve apex's oauth client metadata document ([#1057](https://github.com/OpenThrottle/monorepo/pull/1057))
+
+### 🩹 Fixes
+
+- **openthrottle-website:** link the apex download to the latest release ([#1066](https://github.com/OpenThrottle/monorepo/pull/1066))
+- **openthrottle-website:** point the apex download at the v0.1.0 dmg ([#1063](https://github.com/OpenThrottle/monorepo/pull/1063))
+
+### 🏡 Chore
+
+- **graphql-codegen:** upgrade codegen and graphql-subscriptions ahead of graphql 17 ([#920](https://github.com/OpenThrottle/monorepo/pull/920))
+
+### ❤️ Thank You
+
+- Matthew Scholta @visormatt
+
 # 3.0.0 (2026-11-30)
 
 ### 🚀 Features
