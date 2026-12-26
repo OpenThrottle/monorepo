@@ -67,7 +67,7 @@ export const AGENT_CLI_CATALOG: Record<
     label: 'Grok',
   },
   opencode: {
-    installUrl: 'https://opencode.ai/install',
+    installUrl: 'https://opencode.ai/v2/install',
     label: 'OpenCode',
   },
 };

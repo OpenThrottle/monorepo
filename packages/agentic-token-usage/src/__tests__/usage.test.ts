@@ -168,6 +168,33 @@ describe('normalizeUsage — edge cases', () => {
   });
 });
 
+describe('normalizeUsage — opencode v2 (no tokens.total)', () => {
+  it('rebuilds the total from the tokens tree, as v1 reported it', () => {
+    // step_finish from opencode 2.4.1 (agentic-conversation-backend
+    // opencode-2-4-tool-use.fixture.ts). v1's total for the same shape was
+    // input + output + reasoning + cache.read + cache.write.
+    expect(
+      normalizeUsage({
+        cost: 0,
+        tokens: {
+          cache: { read: 2688, write: 0 },
+          input: 7381,
+          output: 67,
+          reasoning: 0,
+        },
+      }),
+    ).toEqual({
+      cacheReadTokens: 2688,
+      cacheWriteTokens: 0,
+      costUsd: 0,
+      inputTokens: 7381,
+      outputTokens: 67,
+      reasoningTokens: 0,
+      totalTokens: 10136,
+    });
+  });
+});
+
 describe('sumUsage — opencode multi-step accumulation', () => {
   it('folds two mid-stream opencode chunks into one turn total', () => {
     const stepA = normalizeUsage({

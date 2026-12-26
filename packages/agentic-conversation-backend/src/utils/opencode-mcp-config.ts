@@ -15,6 +15,12 @@
  * injected managed MCP servers (`<server>*`) so their tools are callable in a
  * headless run, mirroring claude's `--allowedTools`. `fullAccess` is handled by
  * the `--auto` flag instead (see argv.ts), so it writes no permission slice.
+ *
+ * The slice stays the V1 `permission` map on both majors. opencode 2 still reads
+ * it and translates it into its ordered `permissions` array (`bash` → `shell`,
+ * one `{ action, resource: '*', effect }` rule per key, in key order): checked
+ * with `opencode debug config` on v2.4.1, 2026-12-10. One map therefore serves a
+ * v1 and a v2 binary, and the writer needs no version probe.
  */
 
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -154,6 +160,10 @@ const toStringRecord = (value: unknown): Record<string, string> | undefined => {
  * injected managed MCP servers (`<server>*`) so their tools stay callable
  * headless without a blanket bypass. `fullAccess` returns undefined — it is
  * handled by the `--auto` flag, not a permission slice.
+ *
+ * `external_directory` is set to `ask` explicitly because opencode 2 flipped
+ * its default from `ask` to `allow`, which would let a supervised turn touch
+ * files outside the workspace. On v1 the explicit `ask` matches the default.
  */
 function buildOpencodePermission(
   managedNames: readonly string[],
@@ -167,6 +177,7 @@ function buildOpencodePermission(
   const permission: Record<string, OpencodePermissionAction> = {
     bash: 'ask',
     edit: isAcceptEdits ? 'allow' : 'ask',
+    external_directory: 'ask',
   };
   for (const name of managedNames) {
     permission[`${name}*`] = 'allow';

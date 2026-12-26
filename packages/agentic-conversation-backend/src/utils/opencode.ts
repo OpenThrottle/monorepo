@@ -17,7 +17,10 @@
 
 import { spawn } from 'node:child_process';
 
-import { opencodeDriver } from '@openthrottle/openthrottle-drivers';
+import {
+  detectOpencodeMajorVersion,
+  opencodeDriver,
+} from '@openthrottle/openthrottle-drivers';
 
 import type {
   ConversationBackend,
@@ -176,10 +179,13 @@ async function* streamOpencode(
   // Abort + timeouts are managed explicitly (not via the spawn `signal` option)
   // so teardown escalates SIGTERM→SIGKILL rather than a single signal. sessionId
   // is optional: absent → opencode mints a new session on this run.
+  // opencode 2 changed the run flags; the probe is cached per binary.
+  const bin = resolveOpencodeBin();
   const child = spawn(
-    resolveOpencodeBin(),
+    bin,
     buildOpencodeArgv({
       auto: run.permissionMode === CONVERSATION_PERMISSION_MODES.fullAccess,
+      cliMajorVersion: detectOpencodeMajorVersion(bin),
       cwd: run.cwd,
       filePaths: attachmentPaths(run.attachments),
       model,

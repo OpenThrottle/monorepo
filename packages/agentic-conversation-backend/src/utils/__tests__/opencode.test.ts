@@ -5,16 +5,25 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import type { ConversationStreamChunk } from '../../types/conversation-backend.ts';
+import { CONVERSATION_REASONING_EFFORTS } from '../../types/conversation-backend.ts';
 import { AGENT_IDLE_TIMEOUT_MS_ENV } from '../cursor-agent-teardown.ts';
 import { opencodeConversationBackend } from '../opencode.ts';
 import { OPENCODE_BIN_ENV } from '../opencode-argv.ts';
 
 let dir: string;
 
-/** @description Write an executable node script and return its path. */
-function writeFakeBin(name: string, body: string): string {
+/**
+ * @description Write an executable node script and return its path. It answers the backend's
+ * `--version` probe with `version` (v1's bare form by default) before running `body`.
+ */
+function writeFakeBin(name: string, body: string, version = '1.19.6'): string {
   const path = join(dir, name);
-  writeFileSync(path, `#!/usr/bin/env node\n${body}\n`, 'utf8');
+  const versionGuard = `if (process.argv.includes('--version')) { process.stdout.write(${JSON.stringify(version)} + '\\n'); process.exit(0); }`;
+  writeFileSync(
+    path,
+    `#!/usr/bin/env node\n${versionGuard}\n${body}\n`,
+    'utf8',
+  );
   chmodSync(path, 0o755);
   return path;
 }
@@ -172,5 +181,53 @@ describe('opencodeConversationBackend', () => {
     const terminal = chunks.at(-1);
     expect(terminal).toMatchObject({ done: true });
     expect(terminal?.error).toContain('cancelled');
+  });
+
+  describe('argv per installed major', () => {
+    /** @description A bin that reports `version` and echoes its run argv back as one text event. */
+    const argvEchoBin = (name: string, version: string): string => {
+      return writeFakeBin(
+        name,
+        `process.stdout.write(JSON.stringify({ type: 'text', sessionID: 'ses_1', part: { id: 'p', type: 'text', text: JSON.stringify(process.argv.slice(2)) } }) + '\\n');`,
+        version,
+      );
+    };
+
+    const spawnedArgv = async (): Promise<unknown> => {
+      const chunks = await collect({
+        cwd: dir,
+        messages: [{ content: 'hi', role: 'user' }],
+        model: 'anthropic/claude',
+        reasoning: CONVERSATION_REASONING_EFFORTS.high,
+      });
+      const textChunk = chunks.find((chunk) => chunk.kind === 'text');
+
+      return JSON.parse(textChunk?.delta ?? '[]');
+    };
+
+    it('keeps --dir and --variant for opencode 1', async () => {
+      process.env[OPENCODE_BIN_ENV] = argvEchoBin(
+        'opencode-v1-argv.js',
+        '1.19.6',
+      );
+
+      const argv = await spawnedArgv();
+      expect(argv).toContain('--dir');
+      expect(argv).toContain('--variant');
+      expect(argv).not.toContain('--standalone');
+    });
+
+    it('drops --dir, folds the variant into -m and adds --standalone for opencode 2', async () => {
+      process.env[OPENCODE_BIN_ENV] = argvEchoBin(
+        'opencode-v2-argv.js',
+        'opencode v2.4.1',
+      );
+
+      const argv = await spawnedArgv();
+      expect(argv).not.toContain('--dir');
+      expect(argv).not.toContain('--variant');
+      expect(argv).toContain('--standalone');
+      expect(argv).toContain('anthropic/claude#high');
+    });
   });
 });

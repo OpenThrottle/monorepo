@@ -55,7 +55,10 @@ export interface NormalizedTokenUsage {
   readonly outputTokens?: number;
   /** Reasoning/thinking tokens, when the backend accounts them separately (opencode `tokens.reasoning`). */
   readonly reasoningTokens?: number;
-  /** Total tokens: the backend's explicit total, else the sum of input + output when either is present. */
+  /**
+   * Total tokens: the backend's explicit total, else the sum of input + output when either is
+   * present (for opencode's `tokens` tree, plus reasoning and cache, matching v1's `tokens.total`).
+   */
   readonly totalTokens?: number;
 }
 
@@ -207,7 +210,17 @@ export const normalizeUsage = (input: unknown): NormalizedTokenUsage => {
     largestModelContextWindow(meta.modelUsage),
   );
 
-  const summable = [inputTokens, outputTokens].filter(
+  // opencode v1 sent `tokens.total` = input + output + reasoning + cache; v2
+  // dropped it, so rebuild the same sum from its `tokens` tree rather than
+  // fall back to input + output and under-count every v2 turn.
+  const isOpencodeTree = Object.keys(tokens).length > 0;
+  const opencodeExtras = [reasoningTokens, cacheReadTokens, cacheWriteTokens];
+  const totalParts = [
+    inputTokens,
+    outputTokens,
+    ...(isOpencodeTree ? opencodeExtras : []),
+  ];
+  const summable = totalParts.filter(
     (value): value is number => value !== undefined,
   );
   const totalTokens =

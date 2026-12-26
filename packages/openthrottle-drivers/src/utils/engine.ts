@@ -193,15 +193,19 @@ const refusalOutput = (reason: string): string => {
  * @description Builds the shell command with the executable resolved from the driver's `binEnv`
  * override in the child's effective env (inherited `process.env` + `config.env`) — the same rule
  * discovery and chat use — so a stub named by `OPENTHROTTLE_<X>_BIN` is what a plan or scheduled
- * run actually spawns, not whatever `<binary>` is first on PATH.
+ * run actually spawns, not whatever `<binary>` is first on PATH. A driver with
+ * `detectCliMajorVersion` has that binary probed so its builder can pick the flags its major takes.
  */
 const buildCommand = (
   driver: AgentDriver,
   config: DriverInvocationConfig,
 ): string => {
-  const bin = resolveDriverBinary(driver, { ...process.env, ...config.env });
+  const env = { ...process.env, ...config.env };
+  const bin = resolveDriverBinary(driver, env);
+  const cliMajorVersion =
+    config.cliMajorVersion ?? driver.detectCliMajorVersion?.(bin, env);
 
-  return driver.buildShellCommand({ ...config, bin });
+  return driver.buildShellCommand({ ...config, bin, cliMajorVersion });
 };
 
 /**

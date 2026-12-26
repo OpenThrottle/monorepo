@@ -16,6 +16,7 @@ export * from './utils/DriverCapabilityError.ts';
 export * from './utils/engine.ts';
 export * from './utils/formatToolLine.ts';
 export * from './utils/logger.ts';
+export * from './utils/opencode-version.ts';
 export * from './utils/output-format.ts';
 export * from './utils/reasoning-effort.ts';
 export * from './utils/registry.ts';

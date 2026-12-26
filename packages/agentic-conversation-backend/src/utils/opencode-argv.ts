@@ -3,10 +3,18 @@
  * and persona — is a discrete array element, never interpolated into a string,
  * so shell metacharacters can never escape (the adapter spawns without a shell).
  * The flag set is the one verified in
- * docs/openthrottle/opencode-stream-json-schema.md §1.
+ * docs/openthrottle/opencode-stream-json-schema.md §1, which differs by major:
+ * opencode 2 has no `--dir` (the spawn cwd is the workspace) and no `--variant`
+ * (the variant rides in `-m provider/model#variant`), and needs `--standalone`
+ * so the run's env and `OPENCODE_CONFIG` are not bypassed by a background service.
  */
 
-import { opencodeVariant } from '@openthrottle/openthrottle-drivers';
+import {
+  isOpencodeV2,
+  OPENCODE_V2_VARIANT_WITHOUT_MODEL_WARNING,
+  opencodeModelReference,
+  opencodeVariant,
+} from '@openthrottle/openthrottle-drivers';
 
 import type { ConversationReasoningEffort } from '../types/conversation-backend.ts';
 
@@ -32,7 +40,12 @@ export interface OpencodeArgvOptions {
    * `permission` slice (see mcp-config.ts), not here.
    */
   readonly auto?: boolean;
-  /** Workspace directory; passed as `--dir` (and used as the spawn cwd). */
+  /**
+   * Installed opencode major (from `detectOpencodeMajorVersion`); `undefined` ⇒
+   * unknown, which keeps the v1 flags.
+   */
+  readonly cliMajorVersion: number | undefined;
+  /** Workspace directory; passed as `--dir` on v1 (and always used as the spawn cwd). */
   readonly cwd: string;
   /**
    * Absolute paths of attached images, emitted as one `--file <path>` each
@@ -47,7 +60,8 @@ export interface OpencodeArgvOptions {
    */
   readonly prompt: string;
   /**
-   * Composer reasoning effort, mapped to opencode's `--variant` (provider-
+   * Composer reasoning effort, mapped to opencode's `--variant` on v1 and the
+   * `#variant` suffix of `-m` on v2 (dropped with a warning when no model is set) (provider-
    * specific model variant / reasoning effort). Uses the token set opencode
    * documents (`minimal`/`high`/`max`) plus the OpenAI-style middle levels:
    * `low`→`low`, `medium`→`medium`, `high`/`extraHigh`→`high`,
@@ -59,6 +73,8 @@ export interface OpencodeArgvOptions {
    * new session (its id is surfaced in the stream, not supplied by us).
    */
   readonly sessionId?: string;
+  /** Sink for the dropped-variant warning; defaults to `console.warn`. */
+  readonly warn?: (message: string) => void;
 }
 
 /**
@@ -69,24 +85,39 @@ export interface OpencodeArgvOptions {
  */
 export function buildOpencodeArgv(options: OpencodeArgvOptions): string[] {
   const argv = ['run'];
+  const isV2 = isOpencodeV2(options.cliMajorVersion);
 
   if (options.auto === true) {
     argv.push('--auto');
   }
 
-  argv.push('--format', 'json', '--dir', options.cwd);
+  if (isV2) {
+    argv.push('--standalone', '--format', 'json');
+  } else {
+    argv.push('--format', 'json', '--dir', options.cwd);
+  }
 
   if (options.sessionId !== undefined && options.sessionId !== '') {
     argv.push('-s', options.sessionId);
   }
 
-  if (options.model !== undefined && options.model !== '') {
-    argv.push('-m', options.model);
-  }
-
+  const model = options.model ?? '';
+  const hasModel = model !== '';
   const modelVariant = opencodeVariant(options.reasoning);
-  if (modelVariant !== undefined) {
-    argv.push('--variant', modelVariant);
+
+  if (isV2) {
+    if (hasModel) {
+      argv.push('-m', opencodeModelReference(model, modelVariant));
+    } else if (modelVariant !== undefined) {
+      (options.warn ?? console.warn)(OPENCODE_V2_VARIANT_WITHOUT_MODEL_WARNING);
+    }
+  } else {
+    if (hasModel) {
+      argv.push('-m', model);
+    }
+    if (modelVariant !== undefined) {
+      argv.push('--variant', modelVariant);
+    }
   }
 
   for (const filePath of options.filePaths ?? []) {
